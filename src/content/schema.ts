@@ -22,13 +22,15 @@ export const topicSchema = z.object({
 export const pathSchema = z.object({ id: slug, slug, title: text, summary: text, prerequisites: z.array(text), objectives: z.array(text).min(1), lessons: z.array(slug).min(1) })
 
 const block = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('heading'), text }),
   z.object({ type: z.literal('prose'), text }),
-  z.object({ type: z.literal('callout'), tone: z.enum(['info', 'warning']), text }),
+  z.object({ type: z.literal('callout'), title: text, text }),
   z.object({ type: z.literal('list'), items: z.array(text).min(1) }),
   z.object({ type: z.literal('table'), head: z.array(text).min(1), rows: z.array(z.array(z.string())).min(1) }),
-  z.object({ type: z.literal('code'), sample, title: text }),
+  z.object({ type: z.literal('code'), sample, marks: lines.optional() }),
   z.object({ type: z.literal('compare'), before: sample, after: sample, caption: text }),
-  z.object({ type: z.literal('demo'), id: slug }),
+  /** Code that changes as requests arrive. */
+  z.object({ type: z.literal('evolution'), steps: z.array(z.object({ label: text, note: text, sample, marks: lines.optional() })).min(2) }),
 ])
 const blocks = z.array(block).min(1)
 
@@ -55,6 +57,7 @@ export const lessonSchema = z.object({
     .refine((p) => p.files.includes(p.entry), { message: 'entry must be one of the files', path: ['entry'] }),
   applications: z.array(z.object({ title: text, why: text, sample: sample.optional() })).min(1),
   mistakes: z.array(z.object({
+    title: text,
     kind: z.enum(['implementation', 'assumption', 'overengineering', 'performance', 'accessibility', 'maintainability']),
     wrong: sample, right: sample, why: text,
   })).min(1),

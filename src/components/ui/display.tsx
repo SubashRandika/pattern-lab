@@ -32,15 +32,6 @@ export function Progress({ label, value, max = 100 }: { label: string; value: nu
   )
 }
 
-export function CodeBlock({ title, code }: { title: string; code: string }) {
-  return (
-    <figure className="overflow-hidden rounded-card border border-line bg-code">
-      <figcaption className="border-b border-line px-4 py-2 font-mono text-xs text-fg-2">{title}</figcaption>
-      <pre tabIndex={0} role="region" aria-label={`Code: ${title}`} className="overflow-x-auto p-4 font-mono text-[13px] leading-6"><code>{code}</code></pre>
-    </figure>
-  )
-}
-
 export function Message({ kind, title, children, action }: { kind: 'empty' | 'error' | 'success'; title: string; children: ReactNode; action?: ReactNode }) {
   const Icon = kind === 'error' ? CircleAlert : kind === 'success' ? CircleCheck : Info
   const color = kind === 'error' ? 'text-error' : kind === 'success' ? 'text-success' : 'text-accent'

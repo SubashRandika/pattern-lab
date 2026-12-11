@@ -1,6 +1,9 @@
 import { expect, test } from 'vitest'
-import { scenes } from '@/content/scenes'
+import { lesson as compoundComponents } from '@/content/lessons/compound-components/lesson'
+import { scenes as others } from '@/content/scenes'
 import { boxOf, curveOf, nodeSize, pointOn } from '@/engines/viz/layout'
+
+const scenes = { ...others, [compoundComponents.id]: compoundComponents.scene }
 
 test.each(Object.entries(scenes))('%s: no node overlaps another, and no line crosses a node', (_, scene) => {
   const boxes = scene.nodes.map((n) => ({ id: n.id, ...boxOf(n) }))

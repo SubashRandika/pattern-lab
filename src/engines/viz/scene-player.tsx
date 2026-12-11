@@ -4,6 +4,7 @@ import { LazyMotion, domAnimation } from 'motion/react'
 import { ChevronLeft, ChevronRight, Code, Pause, Play, RotateCcw, SkipBack } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/display'
+import type { CodeLine } from '@/lib/code'
 import { CodePane } from './code-pane'
 import { frameAt } from './frame'
 import { reduce, speeds, startPlayer, stepTime } from './player'
@@ -13,7 +14,7 @@ import type { Scene } from './scene-schema'
 type Props = {
   scene: Scene
   /** Source of every sample the scene mentions, by file name. */
-  code: Record<string, string>
+  code: Record<string, CodeLine[]>
   showCode: boolean
   onShowCode: (show: boolean) => void
   /** Called when every step has been seen. */
@@ -91,7 +92,7 @@ export function ScenePlayer({ scene, code, showCode, onShowCode, onFinish }: Pro
         </details>
         <Button size="sm" variant="ghost" onClick={() => onShowCode(!showCode)}><Code aria-hidden className="size-4" />{showCode ? 'Hide code' : 'Show code'}</Button>
       </div>
-      {showCode && file && <div className="mt-2"><CodePane title={file} code={code[file] ?? ''} lines={frame.step.code?.lines ?? null} /></div>}
+      {showCode && file && <div className="mt-2"><CodePane title={file} code={code[file] ?? []} lines={frame.step.code?.lines ?? null} /></div>}
     </LazyMotion>
   )
 }

@@ -1,9 +1,10 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { plainLines } from '@/lib/code'
 import { fixtureScene } from '@/test/scene-fixture'
 import { ScenePlayer } from './scene-player'
 
-const code = { 'a.tsx': 'line one\nline two\nline three' }
+const code = { 'a.tsx': plainLines('line one\nline two\nline three') }
 const show = (props: Partial<Parameters<typeof ScenePlayer>[0]> = {}) => render(<ScenePlayer scene={fixtureScene} code={code} showCode onShowCode={() => {}} {...props} />)
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms))

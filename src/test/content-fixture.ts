@@ -23,7 +23,7 @@ export function validContent(): any {
       implementation: [{ stage: 'basic', title: 'Basic', sample: 'basic.tsx', notes: [{ lines: [1, 2], text: 'Note.' }] }],
       playground: { files: ['app.tsx'], entry: 'app.tsx', tryThis: ['Change it.'] },
       applications: [{ title: 'Tabs', why: 'Because.' }],
-      mistakes: [{ kind: 'implementation', wrong: 'wrong.tsx', right: 'right.tsx', why: 'Because.' }],
+      mistakes: [{ title: 'Mistake', kind: 'implementation', wrong: 'wrong.tsx', right: 'right.tsx', why: 'Because.' }],
       assessment: [
         ask('q1', 'single', { options: options() }), ask('q2', 'identify', { options: options() }), ask('q3', 'scenario', { options: options() }),
         ask('q4', 'boolean', { answer: true, because: 'Yes.' }), ask('q5', 'predict', { sample: 'basic.tsx', options: options() }),

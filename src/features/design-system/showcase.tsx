@@ -1,10 +1,12 @@
 'use client'
 import { useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
-import { Badge, Card, CodeBlock, Message, Progress, Skeleton } from '@/components/ui/display'
+import { Badge, Card, Message, Progress, Skeleton } from '@/components/ui/display'
+import { CodeBlock } from '@/components/ui/code-block'
 import { Input } from '@/components/ui/input'
 import { LessonNav } from '@/components/ui/lesson-nav'
 import { Logo } from '@/components/ui/logo'
+import { plainLines } from '@/lib/code'
 import { Dialog, DialogClose, Popover, Select, Tabs, Tooltip } from '@/components/ui/overlays'
 
 const colors = ['bg', 'surface', 'elevated', 'inset', 'border', 'control', 'text', 'text-2', 'text-3', 'accent', 'violet', 'success', 'warning', 'error']
@@ -41,7 +43,7 @@ export function Showcase() {
       <Group title="Tabs"><Tabs label="Example" items={[{ id: 'p', label: 'Preview', content: 'Preview content' }, { id: 'c', label: 'Code', content: 'Code content' }]} /></Group>
       <Group title="Status"><div className="mb-4 flex flex-wrap gap-2"><Badge>Neutral</Badge><Badge tone="accent">Accent</Badge><Badge tone="violet">Category</Badge><Badge tone="success">Passed</Badge><Badge tone="warning">Due</Badge><Badge tone="error">Failed</Badge><Badge tone="info">Info</Badge></div><Card><Progress label="Sections completed" value={4} max={9} /></Card></Group>
       <Group title="Lesson navigation"><Card className="max-w-xs"><LessonNav current="a" sections={[{ id: 'a', title: 'Discover the problem', href: '/patterns/compound-components/discover', done: true }, { id: 'b', title: 'Understand the concept', href: '/patterns/compound-components/concept', done: false }]} /></Card></Group>
-      <Group title="Code"><CodeBlock title="example.tsx" code={'export function Hello() {\n  return <p>Hello</p>\n}'} /></Group>
+      <Group title="Code"><CodeBlock title="example.tsx" code={plainLines('export function Hello() {\n  return <p>Hello</p>\n}')} /></Group>
       <Group title="Empty, error, success and loading"><div className="grid gap-4 md:grid-cols-2"><Message kind="empty" title="Nothing here yet">Finish a section to see it here.</Message><Message kind="error" title="Progress could not be saved">Your browser blocked storage.</Message><Message kind="success" title="Challenge passed">All five checks passed.</Message><Card className="space-y-3"><span className="sr-only">Loading</span><Skeleton className="h-6 w-1/2" /><Skeleton /><Skeleton className="h-4 w-3/4" /></Card></div></Group>
     </>
   )

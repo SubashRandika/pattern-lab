@@ -115,6 +115,10 @@ type Challenge = {
 }
 ```
 
+The current contract is `src/content/schema.ts`. A lesson lives in `src/content/lessons/<id>/`: `lesson.ts` for the text, `scene.ts` for the visualization, `samples/` for code, and tests beside them. Lesson text may use `code` in backticks and **bold**, and nothing else. Code is coloured by Shiki during the build.
+
+A challenge's `spec.tsx` exports a list of checks (`src/content/challenge.ts`). Its tests prove that the solution passes, the starter fails, and typical wrong solutions fail for the right reason.
+
 `SampleRef` points to a real `.tsx` file, so samples are type-checked and tested. Planned topics carry metadata only and have a separate type, so they can never be rendered as lessons.
 
 ## 5. Code Playground

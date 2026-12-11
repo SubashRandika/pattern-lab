@@ -27,6 +27,8 @@ export default defineConfig([
   ...['viz', 'playground', 'progress'].map((name) => layer(`engines/${name}`, [...above.engines, '@/engines/**'], 'Engines must not know about lessons, screens or each other.')),
   layer('content', [...above.content, '@/components/**', '@/engines/**', '!@/engines/viz', '!@/engines/viz/scene-schema'], 'Lessons must not know about the interface.'),
   layer('features', above.features, 'Screens must not import routes.'),
+  // Starter code is unfinished on purpose.
+  { files: ['src/content/lessons/*/samples/challenge/{starter,wrong}/**'], rules: { '@typescript-eslint/no-unused-vars': 'off' } },
   { files: ['postcss.config.mjs'], rules: { 'import/no-anonymous-default-export': 'off' } },
   globalIgnores(['.next/**', 'out/**', 'next-env.d.ts', 'test-results/**', 'playwright-report/**']),
 ])

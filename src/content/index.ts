@@ -1,14 +1,18 @@
 import 'server-only'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { cache } from 'react'
+import type { Scene } from '@/engines/viz/scene-schema'
+import type { CodeLine } from '@/lib/code'
+import { highlight } from './highlight'
+import { lesson as compoundComponents } from './lessons/compound-components/lesson'
 import { paths } from './paths'
 import type { LearningPath, Lesson, Topic } from './schema'
 import { scenes } from './scenes'
 import { topics } from './topics'
 import { validateContent } from './validate'
 
-/** Full lessons. The first three are written in Phase 5. */
-const lessons: Lesson[] = []
+const lessons: Lesson[] = [compoundComponents]
 
 function readSample(lessonId: string, file: string): string | null {
   try {
@@ -22,13 +26,25 @@ function readSample(lessonId: string, file: string): string | null {
 const problems = validateContent({ topics, paths, lessons, scenes }, readSample)
 if (problems.length > 0) throw new Error(`Lesson content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`)
 
-export { paths, scenes, topics }
+export { paths, topics }
+
+/** The full lesson, or undefined when it is not written yet. */
+export const lessonFor = (topicId: string): Lesson | undefined => lessons.find((l) => l.id === topicId)
+
+export const sceneFor = (topicId: string): Scene | undefined => lessonFor(topicId)?.scene ?? scenes[topicId]
 
 /** A path's lessons, in order. Validation above guarantees they all exist. */
 export const lessonsIn = (path: LearningPath): Topic[] => path.lessons.map((id) => topics.find((t) => t.id === id)!)
 
-/** The source of every sample a visualization shows, by file name. */
-export function sceneCode(topicId: string): Record<string, string> {
-  const files = new Set(scenes[topicId]?.steps.flatMap((s) => s.code?.sample ?? []))
-  return Object.fromEntries([...files].map((file) => [file, readSample(topicId, file)!.trimEnd()]))
+/** A sample's source, coloured and ready to show. */
+export const sampleCode = cache(async (topicId: string, file: string): Promise<CodeLine[]> => {
+  const source = readSample(topicId, file)
+  if (source === null) throw new Error(`${topicId} has no sample ${file}`)
+  return highlight(source.trimEnd())
+})
+
+/** Every sample a visualization shows, by file name. */
+export async function sceneCode(topicId: string): Promise<Record<string, CodeLine[]>> {
+  const files = new Set(sceneFor(topicId)?.steps.flatMap((s) => s.code?.sample ?? []))
+  return Object.fromEntries(await Promise.all([...files].map(async (file) => [file, await sampleCode(topicId, file)] as const)))
 }

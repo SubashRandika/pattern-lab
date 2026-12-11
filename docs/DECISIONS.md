@@ -84,3 +84,9 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-24 Scenes live outside the lesson until Phase 5
 **Accepted, 2026-12-11.** `src/content/scenes.ts` holds them until full lessons exist.
+
+## D-25 Reading sections are completed by the learner
+**Accepted, 2026-12-11.** An "I understand this" button, as the PRD requires an action. It is self-reported, so Proficient and Mastered still depend on the assessment and the challenge.
+
+## D-26 Wrong solutions are part of a challenge
+**Accepted, 2026-12-11.** Each challenge is tested against typical mistakes. This has already caught a check that was too weak.

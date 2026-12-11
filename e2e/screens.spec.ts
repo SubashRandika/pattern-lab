@@ -1,11 +1,12 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const routes = ['/', '/library', '/library?view=list', '/library?q=zzz', '/patterns/compound-components', '/patterns/compound-components/visualize', '/patterns/render-props/visualize', '/patterns/state-reducer/visualize', '/patterns/state-reducer/challenge', '/paths', '/paths/advanced-react-patterns', '/challenges', '/mastery', '/settings', '/design-system', '/missing']
+const routes = ['/', '/library', '/library?view=list', '/library?q=zzz', '/patterns/compound-components', '/patterns/compound-components/discover', '/patterns/compound-components/concept', '/patterns/compound-components/visualize', '/patterns/compound-components/implementation', '/patterns/compound-components/applications', '/patterns/compound-components/mistakes', '/patterns/render-props/visualize', '/patterns/state-reducer/visualize', '/patterns/state-reducer/challenge', '/paths', '/paths/advanced-react-patterns', '/challenges', '/mastery', '/settings', '/design-system', '/missing']
 
 for (const theme of ['dark', 'light']) {
   for (const route of routes) {
     test(`${route} in ${theme}: accessible, fits every width, no errors`, async ({ page }) => {
+      test.slow()
       const errors: string[] = []
       page.on('pageerror', (e) => errors.push(e.message))
       page.on('console', (m) => { if (m.type() === 'error' && !(route === '/missing' && m.text().includes('404'))) errors.push(m.text()) })

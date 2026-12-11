@@ -12,7 +12,7 @@ function repeats(values: string[]): string[] {
 }
 
 const blockSamples = (blocks: Block[]) =>
-  blocks.flatMap((b) => (b.type === 'code' ? [b.sample] : b.type === 'compare' ? [b.before, b.after] : []))
+  blocks.flatMap((b) => (b.type === 'code' ? [b.sample] : b.type === 'compare' ? [b.before, b.after] : b.type === 'evolution' ? b.steps.map((s) => s.sample) : []))
 
 function sampleFiles(l: Lesson): string[] {
   return [
