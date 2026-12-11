@@ -22,7 +22,7 @@ Use semantic names (`bg-surface`, `text-fg-2`), never hex values. Dark uses the 
 | Visualization | `--viz-node`, `-edge`, `-active`, `-state` |
 
 ## Type
-Space Grotesk for headings, Inter for text, JetBrains Mono for code and metadata. Fonts are bundled, so they work offline.
+Space Grotesk for headings, Nunito for text, navigation and controls, JetBrains Mono for code and metadata. Fonts are bundled, so they work offline.
 
 | Use | Size |
 | --- | --- |

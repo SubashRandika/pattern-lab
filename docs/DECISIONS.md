@@ -90,3 +90,6 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-26 Wrong solutions are part of a challenge
 **Accepted, 2026-12-11.** Each challenge is tested against typical mistakes. This has already caught a check that was too weak.
+
+## D-27 Nunito for body text
+**Decided by the product owner, 2026-12-12.** Nunito replaces Inter for body text, navigation, buttons and forms. Headings stay in Space Grotesk and code in JetBrains Mono. CLAUDE.md still names Inter; this decision overrides it.

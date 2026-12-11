@@ -24,7 +24,7 @@ export function Showcase() {
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">{colors.map((c) => <li key={c}><div className="h-14 rounded-control border border-control" style={{ background: `var(--${c})` }} /><code className="font-mono text-xs text-fg-2">{c}</code></li>)}</ul>
       </Group>
       <Group title="Type">
-        <p className="font-display text-4xl font-semibold">Space Grotesk display</p><p className="font-display text-xl font-semibold">Space Grotesk heading</p><p>Inter body text, sized for long reading.</p><p className="font-mono text-sm text-fg-2">JetBrains Mono for code and metadata</p>
+        <p className="font-display text-4xl font-semibold">Space Grotesk display</p><p className="font-display text-xl font-semibold">Space Grotesk heading</p><p>Nunito body text, sized for long reading.</p><p className="font-mono text-sm text-fg-2">JetBrains Mono for code and metadata</p>
       </Group>
       <Group title="Buttons">
         <div className="flex flex-wrap gap-3"><Button variant="primary">Primary</Button><Button>Secondary</Button><Button variant="ghost">Ghost</Button><Button variant="danger">Danger</Button><Button size="sm">Small</Button><Button disabled>Disabled</Button><Button variant="primary" loading>Loading</Button></div>

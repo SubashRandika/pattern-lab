@@ -37,7 +37,7 @@
   --color-violet: var(--violet); --color-violet-text: var(--violet-text); --color-violet-soft: var(--violet-soft);
   --color-success: var(--success); --color-warning: var(--warning); --color-error: var(--error); --color-info: var(--info);
   --color-hover: var(--hover); --color-code: var(--code-bg);
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
   --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --radius-control: 8px; --radius-card: 14px;
