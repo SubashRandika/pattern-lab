@@ -66,3 +66,12 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-18 Opening a section is recorded once a day
 **Accepted, 2026-12-11.** Keeps the record list small. Attempts at assessments and challenges are always recorded.
+
+## D-19 A learning path is complete when every lesson is Proficient
+**Accepted, 2026-12-11.** Mastered would be too strict for a first pass, and anything lower does not show understanding.
+
+## D-20 The last place in a lesson is kept apart from progress
+**Accepted, 2026-12-11.** Progress records a section once a day (D-18), so it cannot tell where the learner was last. A small Local Storage value does.
+
+## D-21 Library filters use the address bar directly
+**Accepted, 2026-12-11.** Next.js's `useSearchParams` applies changes slightly late, which can misplace the cursor in a search box. `src/lib/use-url-search.ts` reads the address without that delay.

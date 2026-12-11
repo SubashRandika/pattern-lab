@@ -11,7 +11,7 @@ const ask = (id: string, kind: string, rest: object) => ({ id, kind, prompt: 'Wh
 export function validContent(): any {
   return {
     topics: [topic('one', 'One'), topic('two', 'Two')],
-    paths: [{ id: 'path', slug: 'path', title: 'Path', summary: 'A path.', objectives: ['Learn'], lessons: ['one', 'two'] }],
+    paths: [{ id: 'path', slug: 'path', title: 'Path', summary: 'A path.', prerequisites: [], objectives: ['Learn'], lessons: ['one', 'two'] }],
     lessons: [{
       id: 'one', discover: prose, concept: prose,
       scene: {

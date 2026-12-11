@@ -58,6 +58,11 @@ export function Skeleton({ className = 'h-4 w-full' }: { className?: string }) {
   return <div aria-hidden className={`animate-pulse rounded-control bg-line ${className}`} />
 }
 
+/** Says plainly that something is not finished. */
+export function Note({ label, children }: { label: string; children: ReactNode }) {
+  return <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-2"><Badge tone="info">{label}</Badge>{children}</p>
+}
+
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return <header className="mb-8"><h1 className="text-3xl font-semibold md:text-4xl">{title}</h1><p className="mt-2 max-w-2xl text-fg-2">{children}</p></header>
 }

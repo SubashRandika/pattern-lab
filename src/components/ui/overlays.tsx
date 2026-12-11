@@ -53,8 +53,8 @@ export function Select({ label, value, onChange, options, disabled }: {
 }) {
   return (
     <S.Root value={value} onValueChange={onChange} disabled={disabled}>
-      <S.Trigger aria-label={label} className="inline-flex h-10 items-center justify-between gap-3 rounded-control border border-control bg-inset px-3 disabled:opacity-50">
-        <S.Value /><S.Icon><ChevronDown aria-hidden className="size-4 text-fg-3" /></S.Icon>
+      <S.Trigger aria-label={label} className="inline-flex h-10 min-w-0 items-center justify-between gap-3 rounded-control border border-control bg-inset px-3 disabled:opacity-50">
+        <span className="truncate"><S.Value /></span><S.Icon className="shrink-0"><ChevronDown aria-hidden className="size-4 text-fg-3" /></S.Icon>
       </S.Trigger>
       <S.Portal>
         <S.Content position="popper" sideOffset={6} className={`z-50 min-w-(--radix-select-trigger-width) p-1 ${float}`}>

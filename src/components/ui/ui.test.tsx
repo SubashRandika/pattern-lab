@@ -33,17 +33,17 @@ test('an error message interrupts, other messages do not', () => {
   expect(screen.getByRole('alert')).toHaveTextContent('Broken')
   expect(screen.getByRole('status')).toHaveTextContent('Empty')
 })
-test('lesson navigation marks the current section and reports a choice', async () => {
-  const choose = vi.fn()
-  render(<LessonNav current="a" onSelect={choose} sections={[{ id: 'a', title: 'First', done: true }, { id: 'b', title: 'Second', done: false }]} />)
-  expect(screen.getByRole('button', { name: /First/ })).toHaveAttribute('aria-current', 'step')
-  await userEvent.click(screen.getByRole('button', { name: /Second/ }))
-  expect(choose).toHaveBeenCalledWith('b')
+const sections = [{ id: 'a', title: 'First', href: '/a', done: true }, { id: 'b', title: 'Second', href: '/b', done: false }]
+test('lesson navigation links to each section and marks the current one', () => {
+  render(<LessonNav current="a" sections={sections} />)
+  expect(screen.getByRole('link', { name: /First/ })).toHaveAttribute('aria-current', 'page')
+  expect(screen.getByRole('link', { name: /Second/ })).toHaveAttribute('href', '/b')
+  expect(screen.getByRole('link', { name: /Second/ })).not.toHaveAttribute('aria-current')
 })
 test('lesson navigation says which sections are complete', () => {
-  render(<LessonNav current="a" onSelect={() => {}} sections={[{ id: 'a', title: 'First', done: true }, { id: 'b', title: 'Second', done: false }]} />)
-  expect(screen.getByRole('button', { name: 'First, completed' })).toBeVisible()
-  expect(screen.getByRole('button', { name: 'Second, not completed' })).toBeVisible()
+  render(<LessonNav current="a" sections={sections} />)
+  expect(screen.getByRole('link', { name: 'First, completed' })).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Second, not completed' })).toBeVisible()
 })
 test('tabs move with the arrow keys', async () => {
   render(<Tabs label="Example" items={[{ id: 'a', label: 'A', content: 'Content A' }, { id: 'b', label: 'B', content: 'Content B' }]} />)

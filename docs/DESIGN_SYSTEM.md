@@ -57,7 +57,7 @@ Lucide, 16 px beside text, hidden from screen readers when a label is present. I
 The Pattern Explorer has two layouts. **Reading** is one column, for Discover, Understand, Applications, Mistakes and Assessment. **Workspace** is two panels, for Visualize, Implementation, Playground and Challenge.
 
 ## Components
-Button, Input, Select, Tabs, Tooltip, Dialog, Popover, Card, Badge, Progress, CodeBlock, LessonNav, Message (empty, error, success), Skeleton, PageHeader, Logo. Interactive ones use Radix UI for keyboard and screen-reader behaviour.
+Button, Input, Select, Tabs, Tooltip, Dialog, Popover, Card, Badge, Progress, CodeBlock, LessonNav, Message (empty, error, success), Skeleton, PageHeader, Note, LevelBadge, Logo. Interactive ones use Radix UI for keyboard and screen-reader behaviour.
 
 ## Checks
 `npm run build`, then `npm run test:e2e`, tests every screen in both themes at four widths for accessibility, sideways scrolling and console errors.

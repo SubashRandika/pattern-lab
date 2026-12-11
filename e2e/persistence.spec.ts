@@ -14,8 +14,9 @@ test('a saved light theme is applied before the page is drawn', async ({ page })
 test('activity is saved and survives a reload', async ({ page }) => {
   await page.goto('/settings')
   await expect(card(page)).toHaveText('Nothing saved yet.')
-  await page.goto('/patterns/render-props')
-  await page.getByRole('button', { name: 'Next section' }).click()
+  await page.goto('/patterns/render-props/discover')
+  await page.getByRole('link', { name: 'Next section' }).click()
+  await expect(page).toHaveURL(/concept/)
   await page.getByRole('link', { name: 'Settings' }).click()
   await expect(card(page)).toHaveText('2 activities saved in this browser.')
   await page.reload()
@@ -23,8 +24,8 @@ test('activity is saved and survives a reload', async ({ page }) => {
 })
 
 test('a corrupt record does not break the app', async ({ page }) => {
-  await page.goto('/patterns/render-props')
-  await page.goto('/settings')
+  await page.goto('/patterns/render-props/discover')
+  await page.getByRole('link', { name: 'Settings' }).click()
   await expect(card(page)).toHaveText('1 activity saved in this browser.')
   await page.evaluate(() => new Promise<void>((resolve, reject) => {
     const open = indexedDB.open('patternlab')

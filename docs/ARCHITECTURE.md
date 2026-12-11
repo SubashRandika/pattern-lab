@@ -66,6 +66,7 @@ docs/
 | --- | --- |
 | `/` | Lab Overview |
 | `/library` | Pattern Library; filters kept in the URL |
+| `/patterns/[slug]` | About the lesson: objectives, prerequisites, start or continue |
 | `/patterns/[slug]/[section]` | Pattern Explorer; a shared layout keeps the side panel mounted |
 | `/challenges`, `/challenges/[id]` | Challenge Arena |
 | `/paths`, `/paths/[slug]` | Learning Paths |
@@ -197,7 +198,7 @@ type Evidence = { id: string; v: 1; at: string; localDay: string; lessonId: stri
 ```
 
 - Mastery, streaks, achievements, weak areas and revision dates are **pure functions of the evidence list**. Changing a threshold needs no data migration, and the rules are easy to test.
-- **IndexedDB** holds evidence, code drafts and bookmarks. **Local Storage** holds theme and editor preferences, which are needed before first paint.
+- **IndexedDB** holds evidence, code drafts and bookmarks. **Local Storage** holds small values: theme, name, editor preferences and the last section opened in each lesson (`src/lib/local-setting.ts`).
 - UI reads progress through `useSyncExternalStore`; there is no state library and no progress provider.
 - **Future sync:** the store sits behind a `ProgressRepository` interface. Records are append-only with unique ids, so merging two devices is a union.
 - **Bad data:** each record is validated on read. Invalid ones are set aside and counted in Settings. If storage is unavailable the app runs in memory and says so.

@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const routes = ['/', '/library', '/patterns/compound-components', '/paths', '/challenges', '/mastery', '/settings', '/design-system', '/missing']
+const routes = ['/', '/library', '/library?view=list', '/library?q=zzz', '/patterns/compound-components', '/patterns/compound-components/visualize', '/patterns/state-reducer/challenge', '/paths', '/paths/advanced-react-patterns', '/challenges', '/mastery', '/settings', '/design-system', '/missing']
 
 for (const theme of ['dark', 'light']) {
   for (const route of routes) {
@@ -45,6 +45,6 @@ test('the library can be searched, including by other names', async ({ page }) =
   await expect(page.getByText('1 pattern', { exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: /Render Props/ })).toBeVisible()
   await page.getByLabel('Search patterns').fill('zzz')
-  await page.getByRole('button', { name: 'Clear search' }).click()
+  await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(page.getByText('3 patterns')).toBeVisible()
 })

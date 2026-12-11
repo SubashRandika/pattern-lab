@@ -19,7 +19,7 @@ export const topicSchema = z.object({
   prerequisites: z.array(text), objectives: z.array(text).min(1), related: z.array(slug),
 })
 
-export const pathSchema = z.object({ id: slug, slug, title: text, summary: text, objectives: z.array(text).min(1), lessons: z.array(slug).min(1) })
+export const pathSchema = z.object({ id: slug, slug, title: text, summary: text, prerequisites: z.array(text), objectives: z.array(text).min(1), lessons: z.array(slug).min(1) })
 
 const block = z.discriminatedUnion('type', [
   z.object({ type: z.literal('prose'), text }),
