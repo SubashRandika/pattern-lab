@@ -1,0 +1,46 @@
+import { describe, expect, test } from 'vitest'
+import { brokenBy, validContent } from '@/test/content-fixture'
+import { validateContent } from './validate'
+
+const errors = (content: unknown, files = () => 'line 1\nline 2\nline 3') => validateContent(content, files)
+
+test('accepts complete, consistent content', () => expect(errors(validContent())).toEqual([]))
+
+describe('lists a readable problem for', () => {
+  test.each<[string, RegExp, (c: ReturnType<typeof validContent>) => void]>([
+    ['a missing title', /topics.*0.*title/, (c) => { c.topics[0].title = '' }],
+    ['an unknown difficulty', /difficulty/, (c) => { c.topics[0].difficulty = 'impossible' }],
+    ['a duplicate topic id', /"one".*more than once/, (c) => { c.topics[1].id = 'one' }],
+    ['a duplicate slug', /"one".*more than once/, (c) => { c.topics[1].slug = 'one' }],
+    ['an alias that matches another title', /"two".*more than once/, (c) => { c.topics[0].aliases = ['Two'] }],
+    ['a related topic that does not exist', /one.*"ghost"/, (c) => { c.topics[0].related = ['ghost'] }],
+    ['a path to a lesson that does not exist', /path.*"ghost"/, (c) => { c.paths[0].lessons.push('ghost') }],
+    ['a lesson with no topic', /"ghost".*no topic/, (c) => { c.lessons[0].id = 'ghost' }],
+    ['a missing lesson section', /lessons.*concept/, (c) => { delete c.lessons[0].concept }],
+    ['too few questions', /assessment/, (c) => { c.lessons[0].assessment.length = 2 }],
+    ['a question with no right answer', /q1.*exactly one/, (c) => { c.lessons[0].assessment[0].options[0].correct = false }],
+    ['a question with two right answers', /q1.*exactly one/, (c) => { c.lessons[0].assessment[0].options[1].correct = true }],
+    ['an answer without an explanation', /because/, (c) => { c.lessons[0].assessment[0].options[0].because = '' }],
+    ['a question about no objective', /q1.*objective/, (c) => { c.lessons[0].assessment[0].objective = 9 }],
+    ['repeated question ids', /"q1".*more than once/, (c) => { c.lessons[0].assessment[1].id = 'q1' }],
+    ['too few question formats', /formats/, (c) => { c.lessons[0].assessment.forEach((q: { kind: string }) => { if (['identify', 'scenario', 'predict'].includes(q.kind)) q.kind = 'single' }) }],
+    ['a bug on a line the sample does not have', /line 40/, (c) => { c.lessons[0].assessment[5].line = 40 }],
+    ['fewer than three hints', /hints/, (c) => { c.lessons[0].challenge.hints = ['one'] }],
+    ['an edge to a node that does not exist', /edge "e".*"ghost"/, (c) => { c.lessons[0].scene.edges[0].to = 'ghost' }],
+    ['a step that changes a node that does not exist', /step "s".*"ghost"/, (c) => { c.lessons[0].scene.steps[0].set = { ghost: { status: 'active' } } }],
+    ['a step that uses an edge that does not exist', /step "s".*"ghost"/, (c) => { c.lessons[0].scene.steps[0].flow = ['ghost'] }],
+    ['a playground entry that is not one of its files', /playground.*entry/, (c) => { c.lessons[0].playground.entry = 'ghost.tsx' }],
+    ['a reference that is not a web address', /references/, (c) => { c.lessons[0].references[0].url = 'react docs' }],
+  ])('%s', (_, message, change) => {
+    const found = errors(brokenBy(change))
+    expect(found.join('\n')).toMatch(message)
+  })
+
+  test('a sample file that does not exist', () => {
+    expect(validateContent(validContent(), (_, file) => (file === 'basic.tsx' ? null : 'code')).join('\n')).toMatch(/one.*basic\.tsx/)
+  })
+})
+
+test('lists every problem at once', () => {
+  expect(errors(brokenBy((c) => { c.topics[0].related = ['ghost']; c.paths[0].lessons.push('phantom') }))).toHaveLength(2)
+})

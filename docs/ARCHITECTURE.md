@@ -17,7 +17,9 @@ content/  ──(validated data)──►  features/  ──►  app/ (routes)
 
 - `content/` knows nothing about the UI.
 - The three engines know nothing about specific lessons or each other.
-- `features/` combines them. An ESLint import rule enforces this.
+- `features/` combines them.
+
+ESLint enforces this: each folder may import only from folders before it in the order `lib`, `components`, `engines`, `content`, `features`, `app`. Lessons also may not import components.
 
 ## 2. Stack
 
@@ -53,8 +55,8 @@ src/
     playground/             editor, compiler, sandbox host
     progress/               evidence store, mastery rules, repository
   content/
-    schema.ts               content contracts (Zod)
-    index.ts                list of lessons, paths, planned topics
+    schema.ts, validate.ts  content contracts (Zod) and consistency checks
+    index.ts                loads all content; a mistake stops the build
     lessons/<slug>/         lesson.ts, scene.ts, samples/*.tsx, challenge/, *.test.tsx
 sandbox/                    source of the sandbox page, built to public/sandbox.html
 docs/
@@ -220,7 +222,7 @@ Targets, measured from Phase 2 onwards:
 
 | Item | Target | Evidence |
 | --- | --- | --- |
-| Reading and dashboard pages, initial JS | 200 KB gzip or less | To be baselined |
+| Reading and dashboard pages, initial JS | 200 KB gzip or less | 134–183 measured in Phase 2; checked by `npm run check:size` |
 | Playground, loaded on demand | 250 KB gzip or less | Editor 165 + compiler 80 measured |
 | Sandbox page, loaded on demand | 200 KB gzip or less | 185 measured |
 

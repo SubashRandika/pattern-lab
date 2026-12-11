@@ -2,28 +2,28 @@
 
 Last updated: 2026-12-11
 
-**Current phase:** 1, UX/UI and Design System. Built; **awaiting approval**. Phase 0 approved 2026-12-11.
+**Current phase:** 3, Core Application Screens. Started.
 
 ## Completed
-- Repository and environment inspected: empty apart from `CLAUDE.md`, not a git repository, Node 22.23.4, npm 10.9.9
-- Package versions and compatibility checked
-- Sandbox isolation prototyped in Chromium (throwaway, not in this folder)
-- PRD, CURRICULUM, ARCHITECTURE, IMPLEMENTATION_PLAN, DECISIONS written
-
-- Phase 1: tokens, both themes, logo, UI components, app shell, screen layouts, DESIGN_SYSTEM.md
+- **Phase 0, specification.** Approved 2026-12-11.
+- **Phase 1, design system.** Approved 2026-12-11. Tokens, both themes, logo, components, app shell, screen layouts.
+- **Phase 2, foundation.** Approved 2026-12-11. Folder rules, saved progress, lesson validation, unit and browser tests, page size check.
 
 ## In progress
 - Nothing
 
 ## Remaining
-- Phases 2–10, in CLAUDE.md order; see [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
+- Phases 3–10, in CLAUDE.md order; see [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
+
+## How to check the project
+`npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- Screens in `src/prototypes/` use sample data; replaced in Phases 3–8
-- Checked in Chromium 159 only
-- Sandbox not yet tested in Firefox or Safari
-- Online React and Next.js documentation was not consulted: the download was refused by the permission check. Next.js facts come from the documentation inside its npm package; React facts come from running React 19.3.1.
+- Screens in `src/prototypes/` are Phase 1 layouts, replaced in Phases 3–8. All three lessons show the same example.
+- Browser tests run in Edge only; see D-16. The sandbox is not yet tested in Firefox or Safari.
+- Pages load up to 183 KB of JavaScript against a 200 KB budget, so Motion (Phase 4) must load on demand.
+- Two open tabs each show their own new activity until reloaded. Nothing is lost.
+- npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
 
 ## Next actions
-1. Product owner reviews Phase 1
-2. On approval, Phase 2: finish configuration, feature folders, storage, tests, linting
+1. Phase 3: the seven core screens

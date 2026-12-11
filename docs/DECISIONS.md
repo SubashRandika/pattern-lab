@@ -56,3 +56,13 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-15 CLAUDE.md remains the master prompt
 **Accepted.** `MASTER_PROMPT.md` points to it instead of duplicating it, so the two cannot disagree.
+
+## D-16 Browser tests use the installed Edge
+**Accepted, 2026-12-11.** Windows Application Control on this computer blocks Playwright's own browser because it is unsigned. Edge is signed and already trusted.
+*Consequence:* Playwright's Firefox and WebKit are probably blocked too, which affects the cross-browser sandbox tests planned for Phase 6.
+
+## D-17 Unreadable progress records are kept, not deleted
+**Accepted, 2026-12-11.** They are skipped, counted and mentioned in Settings, so a future fix can still recover them.
+
+## D-18 Opening a section is recorded once a day
+**Accepted, 2026-12-11.** Keeps the record list small. Attempts at assessments and challenges are always recorded.

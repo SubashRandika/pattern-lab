@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { buttonClass } from '@/components/ui/button'
 import { Card, PageHeader, Progress } from '@/components/ui/display'
-import { patterns } from '@/prototypes/data'
+import { topics } from '@/content'
 import { PreviewNote } from '@/prototypes/preview-note'
 import { ComponentTree } from '@/prototypes/tree'
 
@@ -19,7 +19,7 @@ export default function OverviewPage() {
         <ComponentTree />
       </section>
       <section className="mt-8 grid gap-4 md:grid-cols-[2fr_1fr]">
-        <Card><h2 className="mb-4 text-lg font-semibold">Mastery</h2><div className="space-y-4">{patterns.map((p) => <Progress key={p.slug} label={p.title} value={0} max={5} />)}</div></Card>
+        <Card><h2 className="mb-4 text-lg font-semibold">Mastery</h2><div className="space-y-4">{topics.map((p) => <Progress key={p.slug} label={p.title} value={0} max={5} />)}</div></Card>
         <Card><h2 className="mb-2 text-lg font-semibold">Recent activity</h2><p className="text-fg-2">Nothing yet. What you finish will appear here.</p></Card>
       </section>
       <div className="mt-8"><PreviewNote>Progress is connected in a later phase.</PreviewNote></div>

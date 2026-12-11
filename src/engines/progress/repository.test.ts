@@ -1,0 +1,50 @@
+import { IDBFactory } from 'fake-indexeddb'
+import 'fake-indexeddb/auto'
+import { openDB } from 'idb'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import type { Evidence } from './evidence'
+import { createIndexedDbRepository } from './repository'
+
+const record: Evidence = { id: 'a', v: 1, at: '2026-12-11T10:00:00.000Z', localDay: '2026-12-11', lessonId: 'render-props', type: 'section-opened', section: 'discover' }
+
+beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()))
+afterEach(() => vi.unstubAllGlobals())
+
+test('a new learner has no evidence', async () => {
+  const repo = await createIndexedDbRepository()
+  expect(await repo.load()).toEqual({ evidence: [], rejected: 0 })
+})
+
+test('evidence is still there after reopening', async () => {
+  await (await createIndexedDbRepository()).add(record)
+  expect(await (await createIndexedDbRepository()).load()).toEqual({ evidence: [record], rejected: 0 })
+})
+
+test('evidence is returned oldest first', async () => {
+  const repo = await createIndexedDbRepository()
+  await repo.add({ ...record, id: 'a', at: '2026-12-12T10:00:00.000Z' })
+  await repo.add({ ...record, id: 'b', at: '2026-12-11T10:00:00.000Z' })
+  expect((await repo.load()).evidence.map((e) => e.id)).toEqual(['b', 'a'])
+})
+
+test('a corrupt record is counted and kept, and the rest still load', async () => {
+  const repo = await createIndexedDbRepository()
+  await repo.add(record)
+  const db = await openDB('patternlab', 1)
+  await db.put('evidence', { id: 'broken', type: 'nonsense' })
+  expect(await repo.load()).toEqual({ evidence: [record], rejected: 1 })
+  expect(await db.count('evidence')).toBe(2)
+})
+
+test('a database from a newer app version is refused, not damaged', async () => {
+  const db = await openDB('patternlab', 99, { upgrade: (d) => { d.createObjectStore('evidence', { keyPath: 'id' }) } })
+  await db.put('evidence', record)
+  db.close()
+  await expect(createIndexedDbRepository()).rejects.toThrow()
+  expect(await (await openDB('patternlab', 99)).count('evidence')).toBe(1)
+})
+
+test('missing IndexedDB is refused', async () => {
+  vi.stubGlobal('indexedDB', undefined)
+  await expect(createIndexedDbRepository()).rejects.toThrow()
+})

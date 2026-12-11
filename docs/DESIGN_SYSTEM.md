@@ -60,4 +60,4 @@ The Pattern Explorer has two layouts. **Reading** is one column, for Discover, U
 Button, Input, Select, Tabs, Tooltip, Dialog, Popover, Card, Badge, Progress, CodeBlock, LessonNav, Message (empty, error, success), Skeleton, PageHeader, Logo. Interactive ones use Radix UI for keyboard and screen-reader behaviour.
 
 ## Checks
-With the app running, `node scripts/check-ui.mjs` tests every screen in both themes for accessibility, horizontal overflow and console errors. `BASE_URL` and `CHROME_PATH` are optional settings.
+`npm run build`, then `npm run test:e2e`, tests every screen in both themes at four widths for accessibility, sideways scrolling and console errors.

@@ -1,5 +1,6 @@
 import { Card, PageHeader } from '@/components/ui/display'
-import { levels, patterns } from '@/prototypes/data'
+import { topics } from '@/content'
+import { levels } from '@/prototypes/data'
 import { PreviewNote } from '@/prototypes/preview-note'
 
 export const metadata = { title: 'Mastery Tracker' }
@@ -8,7 +9,7 @@ export default function Page() {
     <>
       <PageHeader title="Mastery Tracker">What you have shown you can do, and what comes next.</PageHeader>
       <div className="space-y-4">
-        {patterns.map((p) => (
+        {topics.map((p) => (
           <Card key={p.slug}>
             <h2 className="mb-4 text-lg font-semibold">{p.title}</h2>
             <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
