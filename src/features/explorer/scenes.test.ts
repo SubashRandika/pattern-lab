@@ -1,0 +1,18 @@
+import { expect, test } from 'vitest'
+import { scenes } from '@/content/scenes'
+import { boxOf, curveOf, nodeSize, pointOn } from '@/engines/viz/layout'
+
+test.each(Object.entries(scenes))('%s: no node overlaps another, and no line crosses a node', (_, scene) => {
+  const boxes = scene.nodes.map((n) => ({ id: n.id, ...boxOf(n) }))
+  const problems: string[] = []
+  for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1))
+    if (Math.abs(a.x - b.x) < nodeSize.width && Math.abs(a.y - b.y) < nodeSize.height) problems.push(`${a.id} overlaps ${b.id}`)
+  for (const edge of scene.edges) {
+    const curve = curveOf(scene, edge.id)
+    for (const box of boxes.filter((b) => b.id !== edge.from && b.id !== edge.to)) {
+      const hit = Array.from({ length: 41 }, (_, i) => pointOn(curve, i / 40)).some((p) => p.x > box.x && p.x < box.x + nodeSize.width && p.y > box.y && p.y < box.y + nodeSize.height)
+      if (hit) problems.push(`${edge.id} crosses ${box.id}`)
+    }
+  }
+  expect(problems).toEqual([])
+})

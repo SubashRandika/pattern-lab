@@ -14,9 +14,10 @@ export const loadingSnapshot: ProgressSnapshot = { status: 'loading', evidence: 
 /** crypto.randomUUID only exists on https and localhost, so it is missing when testing on a phone over the local network. */
 const newId = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(16)).join('-')
 
+/** Opening or completing a section is worth recording once a day. Attempts at assessments and challenges always are. */
 const isRepeat = (input: EvidenceInput, localDay: string, existing: readonly Evidence[]) =>
-  input.type === 'section-opened' &&
-  existing.some((e) => e.type === 'section-opened' && e.lessonId === input.lessonId && e.section === input.section && e.localDay === localDay)
+  (input.type === 'section-opened' || input.type === 'section-completed') &&
+  existing.some((e) => e.type === input.type && e.lessonId === input.lessonId && e.section === input.section && e.localDay === localDay)
 
 export function createProgressStore(open: () => Promise<ProgressRepository>, now = () => new Date()) {
   let snapshot = loadingSnapshot

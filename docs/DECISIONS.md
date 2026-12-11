@@ -64,7 +64,7 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 ## D-17 Unreadable progress records are kept, not deleted
 **Accepted, 2026-12-11.** They are skipped, counted and mentioned in Settings, so a future fix can still recover them.
 
-## D-18 Opening a section is recorded once a day
+## D-18 Opening or completing a section is recorded once a day
 **Accepted, 2026-12-11.** Keeps the record list small. Attempts at assessments and challenges are always recorded.
 
 ## D-19 A learning path is complete when every lesson is Proficient
@@ -75,3 +75,12 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-21 Library filters use the address bar directly
 **Accepted, 2026-12-11.** Next.js's `useSearchParams` applies changes slightly late, which can misplace the cursor in a search box. `src/lib/use-url-search.ts` reads the address without that delay.
+
+## D-22 Seeing every step completes the Visualize section
+**Accepted, 2026-12-11.** Jumping straight to the last step does not count.
+
+## D-23 Visualizations list what runs, not only what renders
+**Accepted, 2026-12-11.** Render props and reducers are ordinary functions, and when they run is the point of those lessons. The field is called `runs`.
+
+## D-24 Scenes live outside the lesson until Phase 5
+**Accepted, 2026-12-11.** `src/content/scenes.ts` holds them until full lessons exist.

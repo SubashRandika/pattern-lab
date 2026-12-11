@@ -67,6 +67,22 @@ test('opening the same section twice in a day counts once', async () => {
   expect(added).toHaveLength(1)
 })
 
+test('completing the same section twice in a day counts once', async () => {
+  const { repo, added } = fakeRepository()
+  const store = make(repo)
+  const done = { type: 'section-completed', lessonId: 'render-props', section: 'visualize' } as const
+  await Promise.all([store.record(done), store.record(done)])
+  expect(added).toHaveLength(1)
+})
+
+test('opening and completing a section are different things', async () => {
+  const { repo, added } = fakeRepository()
+  const store = make(repo)
+  await store.record(open('concept'))
+  await store.record({ ...open('concept'), type: 'section-completed' })
+  expect(added).toHaveLength(2)
+})
+
 test('opening it again on another day counts again', async () => {
   const { repo, added } = fakeRepository()
   await make(repo).record(open('discover'))

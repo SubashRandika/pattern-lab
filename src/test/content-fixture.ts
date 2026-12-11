@@ -12,12 +12,13 @@ export function validContent(): any {
   return {
     topics: [topic('one', 'One'), topic('two', 'Two')],
     paths: [{ id: 'path', slug: 'path', title: 'Path', summary: 'A path.', prerequisites: [], objectives: ['Learn'], lessons: ['one', 'two'] }],
+    scenes: { two: { nodes: [{ id: 'a', kind: 'component', label: 'A', at: [0, 0], about: 'A.' }, { id: 'b', kind: 'component', label: 'B', at: [0, 1], about: 'B.' }], edges: [], steps: [{ id: 's', title: 'S', caption: 'S.', code: { sample: 'basic.tsx', lines: [1, 2] } }, { id: 't', title: 'T', caption: 'T.' }] } },
     lessons: [{
       id: 'one', discover: prose, concept: prose,
       scene: {
         nodes: [{ id: 'a', kind: 'component', label: 'A', at: [0, 0], about: 'The parent.' }, { id: 'b', kind: 'state', label: 'B', at: [1, 1], about: 'Its state.' }],
         edges: [{ id: 'e', from: 'a', to: 'b', kind: 'renders' }],
-        steps: [{ id: 's', title: 'Start', caption: 'A renders B.', set: { a: { status: 'rendering' } }, flow: ['e'], renders: ['A'] }],
+        steps: [{ id: 's', title: 'Start', caption: 'A renders B.', set: { a: { status: 'rendering' } }, flow: ['e'], runs: ['A'] }, { id: 's2', title: 'End', caption: 'Done.' }],
       },
       implementation: [{ stage: 'basic', title: 'Basic', sample: 'basic.tsx', notes: [{ lines: [1, 2], text: 'Note.' }] }],
       playground: { files: ['app.tsx'], entry: 'app.tsx', tryThis: ['Change it.'] },

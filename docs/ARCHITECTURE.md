@@ -162,28 +162,28 @@ A challenge's `spec` uses Testing Library to act like a user and inspect the res
 
 ## 6. Visualization engine
 
-A visualization is data:
+A visualization is data: nodes, edges and steps. The contract is `src/engines/viz/scene-schema.ts`, and the examples are `src/content/lessons/*/scene.ts`.
 
-```ts
-type Scene = {
-  nodes: { id: string; kind: 'component' | 'element' | 'state' | 'context' | 'function'
-           label: string; at: [col: number, row: number]; about: string }[]
-  edges: { id: string; from: string; to: string; kind: 'renders' | 'props' | 'context' | 'calls' | 'event' }[]
-  steps: {
-    id: string; title: string; caption: string
-    set?: Record<string, { status?: 'idle' | 'active' | 'rendering' | 'skipped'; value?: string }>
-    flow?: string[]                       // edges that carry a signal in this step
-    code?: { sample: SampleRef; lines: [number, number] }
-    renders?: string[]                    // claimed render order, verified by a test
-  }[]
-}
-```
+| File in `src/engines/viz/` | Job |
+| --- | --- |
+| `frame.ts` | Works out everything on screen at one step. It depends only on the step, so jumping, resetting and reduced motion need no special cases. |
+| `player.ts` | Playback rules: play, pause, next, previous, jump, replay, reset, speed, and when every step has been seen |
+| `layout.ts` | Places nodes and draws the lines between them |
+| `scene-canvas.tsx` | The SVG diagram, animated with Motion |
+| `code-pane.tsx` | Source code with the current step's lines marked |
+| `scene-player.tsx` | Puts them together. Loaded on demand, 37 KB gzipped. |
 
-- **Any step is computable directly.** `resolveFrame(scene, step)` is a pure function, so previous, jump, reset and reduced motion all use one code path.
-- **The player** is a small reducer: play, pause, next, previous, replay, reset and speed (0.5×, 1×, 2×).
-- **SVG primitives** (node, edge, signal, state badge, annotation) are animated with Motion.
-- **Accessibility:** each step's caption is announced, and an equivalent text outline is available. Reduced motion shows each step as a still frame. Status always has an icon or label as well as colour.
-- **Accuracy:** a step's `renders` claim is compared with the log from a real component.
+### Adding a visualization
+
+1. Write the example as a real component in `src/content/lessons/<id>/samples/`.
+2. Describe it in `src/content/lessons/<id>/scene.ts`, and list it in `src/content/scenes.ts`.
+3. Add `scene.test.tsx`, which runs the example and compares it with each step's `runs`. `src/test/run-log.ts` records what React runs without changing the example.
+
+No engine file changes. The build rejects a scene that mentions a missing node, edge, file or line. A test rejects one whose boxes overlap or whose lines cross a box.
+
+### Accessibility
+
+Each step's caption is announced, and the whole sequence is available as text. Parts of the diagram are buttons. Status has a word and line style as well as a colour. Reduced motion shows each step as a still picture. On narrow screens the diagram scrolls inside its own box and follows the action.
 
 ## 7. Progress and persistence
 
@@ -223,7 +223,7 @@ Targets, measured from Phase 2 onwards:
 
 | Item | Target | Evidence |
 | --- | --- | --- |
-| Reading and dashboard pages, initial JS | 200 KB gzip or less | 134–183 measured in Phase 2; checked by `npm run check:size` |
+| Reading and dashboard pages, initial JS | 200 KB gzip or less | Up to 187 measured in Phase 4; checked by `npm run check:size` |
 | Playground, loaded on demand | 250 KB gzip or less | Editor 165 + compiler 80 measured |
 | Sandbox page, loaded on demand | 200 KB gzip or less | 185 measured |
 

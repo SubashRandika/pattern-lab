@@ -14,7 +14,7 @@ const sizes: Record<Size, string> = { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4', i
 
 /** Class names for a button, so links can look like one without nesting elements. */
 export function buttonClass(variant: Variant = 'secondary', size: Size = 'md') {
-  return `inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium transition-colors disabled:opacity-50 ${variants[variant]} ${sizes[size]}`
+  return `inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium transition-colors disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50 ${variants[variant]} ${sizes[size]}`
 }
 
 type Props = ComponentProps<'button'> & { variant?: Variant; size?: Size; loading?: boolean }

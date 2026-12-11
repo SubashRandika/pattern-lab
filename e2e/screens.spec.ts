@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const routes = ['/', '/library', '/library?view=list', '/library?q=zzz', '/patterns/compound-components', '/patterns/compound-components/visualize', '/patterns/state-reducer/challenge', '/paths', '/paths/advanced-react-patterns', '/challenges', '/mastery', '/settings', '/design-system', '/missing']
+const routes = ['/', '/library', '/library?view=list', '/library?q=zzz', '/patterns/compound-components', '/patterns/compound-components/visualize', '/patterns/render-props/visualize', '/patterns/state-reducer/visualize', '/patterns/state-reducer/challenge', '/paths', '/paths/advanced-react-patterns', '/challenges', '/mastery', '/settings', '/design-system', '/missing']
 
 for (const theme of ['dark', 'light']) {
   for (const route of routes) {
@@ -12,6 +12,7 @@ for (const theme of ['dark', 'light']) {
       await page.addInitScript((t) => localStorage.setItem('pl-theme', t), theme)
       await page.goto(route)
       await expect(page.getByRole('heading', { level: 1 })).toBeAttached()
+      if (route.endsWith('/visualize')) await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
       for (const width of [360, 768, 1024, 1440]) {
         await page.setViewportSize({ width, height: 900 })
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `sideways scroll at ${width}px`).toBeLessThanOrEqual(0)

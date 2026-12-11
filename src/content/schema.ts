@@ -67,7 +67,7 @@ export const lessonSchema = z.object({
   references: z.array(z.object({ title: text, url: z.url({ protocol: /^https$/ }) })).min(1),
 })
 
-export const contentSchema = z.object({ topics: z.array(topicSchema), paths: z.array(pathSchema), lessons: z.array(lessonSchema) })
+export const contentSchema = z.object({ topics: z.array(topicSchema), paths: z.array(pathSchema), lessons: z.array(lessonSchema), scenes: z.record(z.string(), sceneSchema) })
 
 export type Topic = z.infer<typeof topicSchema>
 export type LearningPath = z.infer<typeof pathSchema>
