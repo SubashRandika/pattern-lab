@@ -1,0 +1,58 @@
+# PatternLab: Decisions
+
+Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
+
+## D-01 Static Next.js app with no server code
+**Accepted.** Every page is generated at build time. The first release has no backend, and static files keep hosting options open.
+*Rejected:* Vite single-page app. Simpler, but the master prompt prefers Next.js, and Server Components keep lesson text and highlighted code out of the browser bundle.
+
+## D-02 TypeScript 6.0.3, not 7
+**Accepted.** `typescript-eslint` and `eslint-config-next` both require TypeScript `<6.1.0`. The Next.js documentation confirms that installing 7 directly breaks ESLint.
+*Rejected:* running 6 and 7 side by side. Supported, but more setup for a faster type check this project does not need yet.
+*Revisit:* when typescript-eslint supports 7.
+
+## D-03 Our own sandbox, not Sandpack
+**Accepted.** A sandboxed iframe, a strict content policy and a small module loader. Prototyped successfully; see ARCHITECTURE §5.
+*Rejected:* Sandpack. Last released April 2025, and by default it loads its bundler from CodeSandbox's servers, which conflicts with local-first.
+*Cost:* we maintain it, and learners cannot install npm packages. No planned lesson needs to.
+
+## D-04 CodeMirror 6, not Monaco
+**Accepted.** Measured sizes, gzipped: CodeMirror 165 KB; Monaco 1,195 KB plus a 7 MB (uncompressed) TypeScript worker. CodeMirror also works on touch screens.
+*Cost:* no autocomplete from types and no type errors in the playground. This matters most for State Reducer, whose lesson will show expected type errors in its text instead.
+*Revisit:* if learners miss type errors, add type checking on demand.
+
+## D-05 Sucrase and Acorn for compiling, with loop guards
+**Accepted.** 80 KB gzipped together, against 550 KB for Babel. Acorn finds loops so guards can be added. The prototype showed guards are essential: an unguarded infinite loop prevented a new sandbox from starting.
+
+## D-06 Store evidence, calculate progress
+**Accepted.** The app records what the learner did. Levels, streaks and achievements are computed.
+*Rejected:* storing the levels. Any change to the rules would need a migration, and nothing could explain why a level was given.
+
+## D-07 SVG and Motion for visualizations
+**Accepted.** The three scenes are small fixed diagrams with discrete steps.
+*Rejected for now:* React Flow (for diagrams users pan and rearrange), GSAP (a second animation system), Three.js (none of these concepts is spatial).
+
+## D-08 No state management library
+**Accepted.** Progress is read with `useSyncExternalStore`; everything else is local state.
+
+## D-09 Lessons are TypeScript files with real sample files
+**Accepted.** Validated by Zod in tests and builds. Samples are real `.tsx` files, so they cannot silently break.
+*Rejected:* MDX. Pleasant for prose, but lessons here are mostly structured data.
+
+## D-10 One lesson per subject, with aliases
+**Confirmed by the product owner, 2026-12-11.** Duplicate and redundant topics are merged: 71 listed topics become 39 lessons; see CURRICULUM §1.
+
+## D-11 Phase order
+**Decided by the product owner.** Follow the order in CLAUDE.md. A proposed reorder was rejected.
+
+## D-12 Separate accent shades for the light theme
+**Accepted.** Every brand accent fails text contrast on white; see ARCHITECTURE §8. Dark mode uses the official palette unchanged.
+
+## D-13 React Compiler off
+**Accepted.** Lessons teach what re-renders and why; automatic memoization would change the answer. The playground and render tests never use it. The app itself may adopt it in Phase 9 if measurements justify it.
+
+## D-14 Radix UI for accessible primitives
+**Accepted.** Dialogs, menus, tooltips and selects are hard to make accessible. Appearance stays entirely ours.
+
+## D-15 CLAUDE.md remains the master prompt
+**Accepted.** `MASTER_PROMPT.md` points to it instead of duplicating it, so the two cannot disagree.

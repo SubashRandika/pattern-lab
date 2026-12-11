@@ -1,0 +1,236 @@
+# PatternLab: Architecture
+
+Status: **approved 2026-12-11**. Reasons and rejected alternatives are in [DECISIONS.md](DECISIONS.md).
+
+## 1. Overview
+
+A statically generated Next.js app. There is no server code, so there is nothing to host beyond files. Four parts stay independent of each other:
+
+```
+content/  ──(validated data)──►  features/  ──►  app/ (routes)
+                                   │
+                  ┌────────────────┼────────────────┐
+                  ▼                ▼                ▼
+              viz engine       playground        progress
+             (scene → SVG)   (code → sandbox)  (evidence → level)
+```
+
+- `content/` knows nothing about the UI.
+- The three engines know nothing about specific lessons or each other.
+- `features/` combines them. An ESLint import rule enforces this.
+
+## 2. Stack
+
+Versions are the current npm releases, checked 2026-12-11.
+
+| Concern | Choice | Version |
+| --- | --- | --- |
+| App | Next.js, React | 16.5.1, 19.3.1 |
+| Language | TypeScript, strict | **6.0.3** (not 7, see D-02) |
+| Styling | Tailwind CSS with CSS-variable tokens | 4.3.5 |
+| Accessible primitives | Radix UI | 1.8.4 |
+| Animation | Motion | 15.0.2 |
+| Icons | Lucide | 1.90.0 |
+| Static code blocks | Shiki, at build time | 4.6.1 |
+| Editor | CodeMirror 6 | 6.x |
+| In-browser compile | Sucrase, Acorn | 3.35.1, current |
+| Resizable panels | react-resizable-panels | 4.27.2 |
+| Storage | IndexedDB through `idb` | 8.0.4 |
+| Content validation | Zod, build and test only | 4.6.7 |
+| Tests | Vitest, React Testing Library, Playwright, axe | 5.1.2, 16.3.3, 1.66.0, 4.14.1 |
+
+Runtime: Node 22.23.4 (installed), npm.
+
+## 3. Structure and routes
+
+```
+src/
+  app/                      routes only
+  components/ui/            design system
+  features/                 overview, library, explorer, arena, paths, mastery, settings
+  engines/
+    viz/                    scene model, player, SVG primitives
+    playground/             editor, compiler, sandbox host
+    progress/               evidence store, mastery rules, repository
+  content/
+    schema.ts               content contracts (Zod)
+    index.ts                list of lessons, paths, planned topics
+    lessons/<slug>/         lesson.ts, scene.ts, samples/*.tsx, challenge/, *.test.tsx
+sandbox/                    source of the sandbox page, built to public/sandbox.html
+docs/
+```
+
+| Route | Screen |
+| --- | --- |
+| `/` | Lab Overview |
+| `/library` | Pattern Library; filters kept in the URL |
+| `/patterns/[slug]/[section]` | Pattern Explorer; a shared layout keeps the side panel mounted |
+| `/challenges`, `/challenges/[id]` | Challenge Arena |
+| `/paths`, `/paths/[slug]` | Learning Paths |
+| `/mastery` | Mastery Tracker |
+| `/settings` | Settings |
+
+Content pages are Server Components. Client components are limited to interactive islands.
+
+## 4. Content model
+
+```ts
+type Lesson = {
+  id: string; slug: string; title: string; summary: string
+  aliases: string[]                       // other names that should find this lesson
+  category: CategoryId
+  classification: 'design-pattern' | 'component-pattern' | 'react-api'
+    | 'state-technique' | 'performance-practice' | 'architecture'
+  difficulty: 'beginner' | 'intermediate' | 'advanced' | 'expert'
+  minutes: number
+  prerequisites: string[]; objectives: string[]; related: string[]
+  discover: Block[]; concept: Block[]
+  scene: Scene
+  implementation: { stage: Stage; title: string; sample: SampleRef; notes: Note[] }[]
+  playground: { files: SampleRef[]; entry: string; tryThis: string[] }
+  applications: Application[]
+  mistakes: { wrong: SampleRef; right: SampleRef; why: string; kind: MistakeKind }[]
+  assessment: Question[]
+  challenge: Challenge
+  references: { title: string; url: string }[]
+}
+
+type Block =
+  | { type: 'prose' | 'callout'; text: string }
+  | { type: 'list' | 'table' | 'code' | 'compare'; /* … */ }
+  | { type: 'demo'; id: string }          // escape hatch for a bespoke interactive demo
+
+type Question = { id: string; prompt: string; objective: number } & (
+  | { kind: 'single' | 'identify' | 'scenario'; options: Option[] }   // each option explains itself
+  | { kind: 'boolean'; answer: boolean; because: string }
+  | { kind: 'predict'; sample: SampleRef; options: Option[] }
+  | { kind: 'spot-bug'; sample: SampleRef; line: number; because: string })
+
+type Challenge = {
+  brief: string; instructions: string[]; hints: string[]
+  starter: SampleRef[]; solution: SampleRef[]; spec: SampleRef; explanation: Block[]
+}
+```
+
+`SampleRef` points to a real `.tsx` file, so samples are type-checked and tested. Planned topics carry metadata only and have a separate type, so they can never be rendered as lessons.
+
+## 5. Code Playground
+
+### How it works
+
+```
+ editor ──► Sucrase (TSX → JS) ──► Acorn (add loop guards) ──► private message port
+                                                                     │
+ ┌── <iframe sandbox="allow-scripts"> ── opaque origin ──────────────▼──┐
+ │  CSP: default-src 'none'; scripts inline only; no network            │
+ │  React (development build) + module loader + Testing Library         │
+ └───────── rendered result · console · errors · check results ─────────┘
+```
+
+Everything loads on demand from our own files, so it works offline. The whole page is one generated `sandbox.html`.
+
+### What was tested
+
+A throwaway prototype in Chromium 159:
+
+| Attempt by learner code | Result |
+| --- | --- |
+| Read the app's page or storage | Blocked |
+| Use its own localStorage, IndexedDB, cookies | Blocked |
+| `fetch`, WebSocket, loading an image URL | Blocked |
+| Open a window, redirect the app | Blocked |
+| Navigate its own frame to another site | Blocked by the app's `frame-src 'self'` |
+| Multi-file TSX with generics and context | Rendered; compiled in about 15 ms |
+| Testing Library check, correct and incorrect | Passed and failed as expected |
+| Infinite loop **with** guard | Stopped after 1 s with a clear error |
+| Infinite loop **without** guard | App stayed responsive, but **a new sandbox could not start** |
+
+### Consequences
+
+- **Loop guards are required.** Every loop is instrumented before running.
+- **A watchdog** covers what guards cannot, such as a pathological regular expression. After 3 s without a heartbeat it saves the draft and offers a page reload.
+- **Not yet tested:** Firefox and Safari, and the single-file build of the page. Both are acceptance items for the playground phase.
+- **Results can be forged** by learner code, because checks share its frame. This only lets learners cheat themselves, so we accept it. A future multi-user version must re-run checks on a server.
+- **No type checking.** Sucrase strips types. Syntax and runtime errors are reported with line numbers.
+
+### Challenge checks
+
+A challenge's `spec` uses Testing Library to act like a user and inspect the result. It runs twice: in the sandbox for learners, and in our own test suite, where the solution must pass and the starter must fail.
+
+## 6. Visualization engine
+
+A visualization is data:
+
+```ts
+type Scene = {
+  nodes: { id: string; kind: 'component' | 'element' | 'state' | 'context' | 'function'
+           label: string; at: [col: number, row: number]; about: string }[]
+  edges: { id: string; from: string; to: string; kind: 'renders' | 'props' | 'context' | 'calls' | 'event' }[]
+  steps: {
+    id: string; title: string; caption: string
+    set?: Record<string, { status?: 'idle' | 'active' | 'rendering' | 'skipped'; value?: string }>
+    flow?: string[]                       // edges that carry a signal in this step
+    code?: { sample: SampleRef; lines: [number, number] }
+    renders?: string[]                    // claimed render order, verified by a test
+  }[]
+}
+```
+
+- **Any step is computable directly.** `resolveFrame(scene, step)` is a pure function, so previous, jump, reset and reduced motion all use one code path.
+- **The player** is a small reducer: play, pause, next, previous, replay, reset and speed (0.5×, 1×, 2×).
+- **SVG primitives** (node, edge, signal, state badge, annotation) are animated with Motion.
+- **Accessibility:** each step's caption is announced, and an equivalent text outline is available. Reduced motion shows each step as a still frame. Status always has an icon or label as well as colour.
+- **Accuracy:** a step's `renders` claim is compared with the log from a real component.
+
+## 7. Progress and persistence
+
+Store facts, calculate everything else:
+
+```ts
+type Evidence = { id: string; v: 1; at: string; localDay: string; lessonId: string } & (
+  | { type: 'section-opened' | 'section-completed'; section: SectionId }
+  | { type: 'assessment-submitted'; score: number; wrong: string[] }
+  | { type: 'challenge-run'; passed: number; total: number; assisted: boolean }
+  | { type: 'solution-revealed' })
+```
+
+- Mastery, streaks, achievements, weak areas and revision dates are **pure functions of the evidence list**. Changing a threshold needs no data migration, and the rules are easy to test.
+- **IndexedDB** holds evidence, code drafts and bookmarks. **Local Storage** holds theme and editor preferences, which are needed before first paint.
+- UI reads progress through `useSyncExternalStore`; there is no state library and no progress provider.
+- **Future sync:** the store sits behind a `ProgressRepository` interface. Records are append-only with unique ids, so merging two devices is a union.
+- **Bad data:** each record is validated on read. Invalid ones are set aside and counted in Settings. If storage is unavailable the app runs in memory and says so.
+
+## 8. Design notes for Phase 1
+
+Contrast of the official palette (WCAG AA needs 4.5:1 for text):
+
+| Colour | On Midnight | On white |
+| --- | --- | --- |
+| Electric Blue | 10.2 | **1.9** |
+| Neon Violet | 5.8 | **3.3** |
+| Success | 9.0 | **2.1** |
+| Warning | 10.8 | **1.8** |
+| Error | 6.6 | **2.9** |
+
+The palette works as specified in dark mode. In light mode every accent fails as text, so the light theme uses darker shades of the same hues.
+
+## 9. Performance budgets
+
+Targets, measured from Phase 2 onwards:
+
+| Item | Target | Evidence |
+| --- | --- | --- |
+| Reading and dashboard pages, initial JS | 200 KB gzip or less | To be baselined |
+| Playground, loaded on demand | 250 KB gzip or less | Editor 165 + compiler 80 measured |
+| Sandbox page, loaded on demand | 200 KB gzip or less | 185 measured |
+
+## 10. Risks
+
+| Risk | Likelihood | Impact | Response |
+| --- | --- | --- | --- |
+| Learner code hangs the sandbox | High | Medium | Loop guards, watchdog, saved drafts |
+| A visualization misrepresents React | Medium | High | Render-order tests |
+| Sandbox behaves differently in Firefox or Safari | Medium | Medium | Cross-browser tests in the playground phase |
+| Browser clears local progress | Medium | High | Export and import, request persistent storage |
+| Lesson quality takes longer than the engineering | High | High | Three lessons only; §5 checklist in CURRICULUM |
+| Very recent major versions (TypeScript 7, Motion 15, Vitest 5) | Medium | Low | TypeScript pinned to 6; exact versions in the lockfile |

@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* Dark is the default. Official palette, unchanged. */
+:root {
+  color-scheme: dark;
+  --bg: #0b1020; --surface: #111a2e; --elevated: #18233c; --inset: #080c19;
+  --border: #243150; --control: #64759f;
+  --text: #f4f7ff; --text-2: #b6c2de; --text-3: #8f9dbe;
+  --accent: #70c7ff; --accent-hover: #b9e7ff; --on-accent: #0b1020; --accent-soft: #70c7ff1f;
+  --violet: #8b7cff; --violet-text: #a99eff; --violet-soft: #8b7cff24;
+  --success: #35c99a; --warning: #f5b94c; --error: #ff647c; --info: #70c7ff;
+  --focus: #b9e7ff; --hover: #f4f7ff0d;
+  --code-bg: #080c19; --code-keyword: #a99eff; --code-string: #35c99a; --code-tag: #70c7ff; --code-comment: #8f9dbe;
+  --viz-node: #18233c; --viz-edge: #64759f; --viz-active: #70c7ff; --viz-state: #8b7cff;
+  --glow: 0 0 28px #70c7ff2e; --shadow: 0 16px 48px #00000080; --grid: #70c7ff0a;
+}
+/* Same hues, darkened until they pass AA as text on white. */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f7ff; --surface: #ffffff; --elevated: #ffffff; --inset: #e9eefb;
+  --border: #d3dcf0; --control: #6a7899;
+  --text: #0b1020; --text-2: #36435f; --text-3: #525f7d;
+  --accent: #0b5c9e; --accent-hover: #08487d; --on-accent: #ffffff; --accent-soft: #0b5c9e14;
+  --violet: #5546d6; --violet-text: #4a3bc9; --violet-soft: #5546d614;
+  --success: #0a6b4d; --warning: #7d5000; --error: #b51f3a; --info: #0b5c9e;
+  --focus: #0b5c9e; --hover: #0b10200a;
+  --code-bg: #e9eefb; --code-keyword: #4a3bc9; --code-string: #0a6b4d; --code-tag: #0b5c9e; --code-comment: #525f7d;
+  --viz-node: #ffffff; --viz-edge: #6a7899; --viz-active: #0b5c9e; --viz-state: #5546d6;
+  --glow: none; --shadow: 0 16px 40px #0b102024; --grid: #0b5c9e0a;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-elevated: var(--elevated); --color-inset: var(--inset);
+  --color-line: var(--border); --color-control: var(--control);
+  --color-fg: var(--text); --color-fg-2: var(--text-2); --color-fg-3: var(--text-3);
+  --color-accent: var(--accent); --color-accent-hover: var(--accent-hover); --color-on-accent: var(--on-accent); --color-accent-soft: var(--accent-soft);
+  --color-violet: var(--violet); --color-violet-text: var(--violet-text); --color-violet-soft: var(--violet-soft);
+  --color-success: var(--success); --color-warning: var(--warning); --color-error: var(--error); --color-info: var(--info);
+  --color-hover: var(--hover); --color-code: var(--code-bg);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-control: 8px; --radius-card: 14px;
+  --shadow-float: var(--shadow); --shadow-glow: var(--glow);
+}
+
+@layer base {
+  body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  /* Ligatures redraw code such as </ and =>, which misleads learners. */
+  code, pre, .font-mono { font-variant-ligatures: none; }
+  button:not(:disabled), [role='tab'], [role='option'] { cursor: pointer; }
+}
+@utility lab-grid {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(6px) } }
+@utility animate-rise { animation: rise 180ms cubic-bezier(0.2, 0, 0, 1); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
