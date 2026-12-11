@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { act, cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 import type { Check } from '@/content/challenge'
@@ -20,6 +20,7 @@ export async function failedChecks(checks: Check[]): Promise<string[]> {
       await check.run({
         render, screen, within, shown,
         user: userEvent.setup(),
+        settle: () => act(async () => { await new Promise((resolve) => setTimeout(resolve, 10)) }),
         errorFrom(ui) {
           try {
             render(ui)

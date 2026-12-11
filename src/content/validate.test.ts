@@ -29,9 +29,8 @@ describe('lists a readable problem for', () => {
     ['an edge to a node that does not exist', /edge "e".*"ghost"/, (c) => { c.lessons[0].scene.edges[0].to = 'ghost' }],
     ['a step that changes a node that does not exist', /step "s".*"ghost"/, (c) => { c.lessons[0].scene.steps[0].set = { ghost: { status: 'active' } } }],
     ['a step that uses an edge that does not exist', /step "s".*"ghost"/, (c) => { c.lessons[0].scene.steps[0].flow = ['ghost'] }],
-    ['a visualization for no topic', /"ghost".*no topic/, (c) => { c.scenes.ghost = c.scenes.two }],
-    ['a visualization that highlights code past the end of a file', /two.*line 90/, (c) => { c.scenes.two.steps[0].code.lines = [80, 90] }],
-    ['highlighted lines that run backwards', /two.*line 3 to 1/, (c) => { c.scenes.two.steps[0].code.lines = [3, 1] }],
+    ['a visualization that highlights code past the end of a file', /one.*line 90/, (c) => { c.lessons[0].scene.steps[0].code = { sample: 'basic.tsx', lines: [80, 90] } }],
+    ['highlighted lines that run backwards', /one.*line 3 to 1/, (c) => { c.lessons[0].scene.steps[0].code = { sample: 'basic.tsx', lines: [3, 1] } }],
     ['a playground entry that is not one of its files', /playground.*entry/, (c) => { c.lessons[0].playground.entry = 'ghost.tsx' }],
     ['a reference that is not a web address', /references/, (c) => { c.lessons[0].references[0].url = 'react docs' }],
   ])('%s', (_, message, change) => {

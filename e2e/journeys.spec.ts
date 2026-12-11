@@ -26,7 +26,7 @@ test('a new learner goes from the overview into a lesson, and can pick up where 
 test('opening a lesson changes its status everywhere', async ({ page }) => {
   await page.goto('/patterns/render-props/concept')
   await page.getByRole('link', { name: 'Pattern Library' }).first().click()
-  await expect(page.getByRole('listitem').filter({ hasText: 'Function' }).or(page.getByRole('listitem').filter({ hasText: 'Share behaviour' }))).toContainText('Exploring')
+  await expect(page.getByRole('main').getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Render Props' }) })).toContainText('Exploring')
   await page.goto('/mastery')
   await expect(page.getByRole('list', { name: 'Render Props levels' }).locator('[aria-current=step]')).toHaveText('Exploring')
   await expect(page.getByRole('list', { name: 'State Reducer levels' }).locator('[aria-current=step]')).toHaveText('Not Started')

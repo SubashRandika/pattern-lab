@@ -83,7 +83,7 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 **Accepted, 2026-12-11.** Render props and reducers are ordinary functions, and when they run is the point of those lessons. The field is called `runs`.
 
 ## D-24 Scenes live outside the lesson until Phase 5
-**Accepted, 2026-12-11.** `src/content/scenes.ts` holds them until full lessons exist.
+**Accepted, 2026-12-11. Done 2026-12-12:** every scene now lives in its lesson, and `src/content/scenes.ts` is gone.
 
 ## D-25 Reading sections are completed by the learner
 **Accepted, 2026-12-11.** An "I understand this" button, as the PRD requires an action. It is self-reported, so Proficient and Mastered still depend on the assessment and the challenge.

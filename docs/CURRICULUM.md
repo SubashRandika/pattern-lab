@@ -126,9 +126,9 @@ Prerequisites: functions as props, custom hooks helpful.
 - **Discover:** three lists share loading, empty and error logic but look different, and have been copy-pasted.
 - **Visual experiment:** execution trace. State lives in the provider, the function is called with it, and the returned elements come back.
 - **Verified behaviour:** a state change in the provider re-renders `Data` and calls the function. The **owner that wrote the function does not re-render**.
-- **Implementation:** duplicated → render prop → children function → generic TypeScript → the custom hook equivalent.
+- **Implementation:** render prop → children function → generic TypeScript → the custom hook, which is usually better → a virtual list, where a render prop is still right.
 - **Honest trade-off:** hooks replaced most uses. Render props still win when the component must control *where* or *how often* something renders, as in virtual lists.
-- **Challenge:** fix and generalise a broken `<DataList>`. Checks cover each state, type-generic items, and state that must survive a parent re-render.
+- **Challenge:** fix a broken `<DataList>`. Checks cover each state, calling the function only with items, typing that survives a parent re-render, and late answers. Generic types are asked for but cannot be checked by running code.
 
 ### 3.3 State Reducer (advanced, about 50 min)
 
@@ -138,8 +138,8 @@ Prerequisites: `useReducer`, custom hooks.
 - **Discover:** a `useToggle` hook accumulates `maxClicks`, `onBeforeToggle` and `disableWhen` flags, one per customer.
 - **Visual experiment:** state machine. A proposed change passes through the consumer's reducer, which accepts or overrides it.
 - **Verified behaviour:** after a dispatch the order is `component renders → consumer reducer → default reducer`.
-- **Implementation:** flags → `useReducer` → consumer `stateReducer` → typed actions → a dropdown that stays open on multi-select.
-- **Challenge:** add a state reducer to a `useSelect` hook. Checks cover default behaviour, an override, purity, and the previous state being passed in.
+- **Implementation:** one reducer → a reducer the caller can replace → typed actions → proposals with `changes` → a dropdown that stays open for several choices.
+- **Challenge:** add a state reducer to a `useQuantity` hook for a shop basket. Checks cover default behaviour, purity, two changes in one click, refusing and changing a result, the state the rule receives, and a rule that changes. (The dropdown example became the real-world implementation, so the challenge practises the idea on something new.)
 
 ## 4. Learning paths
 

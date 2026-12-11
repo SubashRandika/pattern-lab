@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const routes = ['/', '/library', '/library?view=list', '/library?q=zzz', '/patterns/compound-components', '/patterns/compound-components/discover', '/patterns/compound-components/concept', '/patterns/compound-components/visualize', '/patterns/compound-components/implementation', '/patterns/compound-components/applications', '/patterns/compound-components/mistakes', '/patterns/render-props/visualize', '/patterns/state-reducer/visualize', '/patterns/state-reducer/challenge', '/paths', '/paths/advanced-react-patterns', '/challenges', '/mastery', '/settings', '/design-system', '/missing']
+const routes = ['/', '/library', '/library?view=list', '/library?q=zzz', '/patterns/compound-components', '/patterns/compound-components/discover', '/patterns/compound-components/concept', '/patterns/compound-components/visualize', '/patterns/compound-components/implementation', '/patterns/compound-components/applications', '/patterns/compound-components/mistakes', '/patterns/render-props/visualize', '/patterns/render-props/discover', '/patterns/render-props/implementation', '/patterns/render-props/mistakes', '/patterns/state-reducer/visualize', '/patterns/state-reducer/concept', '/patterns/state-reducer/applications', '/patterns/state-reducer/mistakes', '/patterns/state-reducer/challenge', '/paths', '/paths/advanced-react-patterns', '/challenges', '/mastery', '/settings', '/design-system', '/missing']
 
 for (const theme of ['dark', 'light']) {
   for (const route of routes) {

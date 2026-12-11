@@ -6,13 +6,14 @@ import type { Scene } from '@/engines/viz/scene-schema'
 import type { CodeLine } from '@/lib/code'
 import { highlight } from './highlight'
 import { lesson as compoundComponents } from './lessons/compound-components/lesson'
+import { lesson as renderProps } from './lessons/render-props/lesson'
+import { lesson as stateReducer } from './lessons/state-reducer/lesson'
 import { paths } from './paths'
 import type { LearningPath, Lesson, Topic } from './schema'
-import { scenes } from './scenes'
 import { topics } from './topics'
 import { validateContent } from './validate'
 
-const lessons: Lesson[] = [compoundComponents]
+export const lessons: Lesson[] = [compoundComponents, renderProps, stateReducer]
 
 function readSample(lessonId: string, file: string): string | null {
   try {
@@ -23,7 +24,7 @@ function readSample(lessonId: string, file: string): string | null {
 }
 
 // Every page imports this file, so a mistake in any lesson stops the build.
-const problems = validateContent({ topics, paths, lessons, scenes }, readSample)
+const problems = validateContent({ topics, paths, lessons }, readSample)
 if (problems.length > 0) throw new Error(`Lesson content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`)
 
 export { paths, topics }
@@ -31,7 +32,7 @@ export { paths, topics }
 /** The full lesson, or undefined when it is not written yet. */
 export const lessonFor = (topicId: string): Lesson | undefined => lessons.find((l) => l.id === topicId)
 
-export const sceneFor = (topicId: string): Scene | undefined => lessonFor(topicId)?.scene ?? scenes[topicId]
+export const sceneFor = (topicId: string): Scene | undefined => lessonFor(topicId)?.scene
 
 /** A path's lessons, in order. Validation above guarantees they all exist. */
 export const lessonsIn = (path: LearningPath): Topic[] => path.lessons.map((id) => topics.find((t) => t.id === id)!)

@@ -8,6 +8,8 @@ export type CheckTools = {
   screen: typeof screen
   within: typeof within
   user: UserEvent
+  /** Waits for promises and effects to finish. */
+  settle: () => Promise<void>
   /** Whether this text is on the page and not hidden. */
   shown: (text: string) => boolean
   /** The message of the error thrown while rendering, or null when there is none. */

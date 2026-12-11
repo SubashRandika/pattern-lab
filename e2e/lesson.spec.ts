@@ -54,3 +54,16 @@ for (const section of ['playground', 'assessment', 'challenge']) {
     await expect(page.getByText('This section is not ready yet.')).toBeVisible()
   })
 }
+
+for (const [lesson, discover, mistake] of [['render-props', 'Why not one component?', 'Using the function as a component'], ['state-reducer', 'Why it gets harder', 'Changing the state in place']] as const) {
+  test(`${lesson} has its reading sections`, async ({ page }) => {
+    await page.goto(`/patterns/${lesson}/discover`)
+    await expect(page.getByRole('heading', { level: 3, name: discover })).toBeVisible()
+    await page.getByRole('group', { name: 'Versions' }).getByRole('button').last().click()
+    await expect(page.locator('figure mark').first()).toBeVisible()
+    await page.goto(`/patterns/${lesson}/mistakes`)
+    await expect(page.getByRole('heading', { level: 3, name: mistake })).toBeVisible()
+    await page.goto(`/patterns/${lesson}/implementation`)
+    await expect(page.getByRole('tab', { name: '5. Real world' })).toBeVisible()
+  })
+}

@@ -72,7 +72,7 @@ function lessonErrors(l: Lesson, topic: Topic | undefined, read: ReadSample): st
 export function validateContent(input: unknown, read: ReadSample): string[] {
   const parsed = contentSchema.safeParse(input)
   if (!parsed.success) return parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`)
-  const { topics, paths, lessons, scenes } = parsed.data
+  const { topics, paths, lessons } = parsed.data
   const byId = new Map(topics.map((t) => [t.id, t]))
   return [
     ...repeats(topics.map((t) => t.id)),
@@ -83,10 +83,6 @@ export function validateContent(input: unknown, read: ReadSample): string[] {
     ...repeats(lessons.map((l) => l.id)),
     ...topics.flatMap((t) => t.related.filter((id) => !byId.has(id)).map((id) => `topic ${t.id}: related topic "${id}" does not exist`)),
     ...paths.flatMap((p) => p.lessons.filter((id) => !byId.has(id)).map((id) => `path ${p.id}: lesson "${id}" does not exist`)),
-    ...Object.entries(scenes).flatMap(([id, scene]) => [
-      ...(byId.has(id) ? [] : [`visualization "${id}" has no topic`]),
-      ...sceneErrors(scene, (file) => read(id, file)).map((e) => `visualization ${id}: ${e}`),
-    ]),
     ...lessons.flatMap((l) => lessonErrors(l, byId.get(l.id), read)),
   ]
 }

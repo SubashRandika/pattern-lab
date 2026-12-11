@@ -12,7 +12,6 @@ export function validContent(): any {
   return {
     topics: [topic('one', 'One'), topic('two', 'Two')],
     paths: [{ id: 'path', slug: 'path', title: 'Path', summary: 'A path.', prerequisites: [], objectives: ['Learn'], lessons: ['one', 'two'] }],
-    scenes: { two: { nodes: [{ id: 'a', kind: 'component', label: 'A', at: [0, 0], about: 'A.' }, { id: 'b', kind: 'component', label: 'B', at: [0, 1], about: 'B.' }], edges: [], steps: [{ id: 's', title: 'S', caption: 'S.', code: { sample: 'basic.tsx', lines: [1, 2] } }, { id: 't', title: 'T', caption: 'T.' }] } },
     lessons: [{
       id: 'one', discover: prose, concept: prose,
       scene: {
