@@ -107,7 +107,7 @@ export const lesson: Lesson = {
   ],
 
   playground: {
-    files: ['search.tsx'], entry: 'search.tsx',
+    files: ['search.tsx'], entry: 'search.tsx', component: 'App',
     tryThis: [
       'Change `showResults` so that it says how many results there are.',
       'Draw the results as one line of text instead of a list. Did `Search` have to change?',

@@ -1,0 +1,117 @@
+'use client'
+import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
+import { basicSetup } from 'codemirror'
+import { javascript } from '@codemirror/lang-javascript'
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
+import { setDiagnostics } from '@codemirror/lint'
+import { EditorState, type Extension } from '@codemirror/state'
+import { EditorView, keymap } from '@codemirror/view'
+import { tags as t } from '@lezer/highlight'
+
+export type EditorHandle = { goTo: (line: number) => void }
+export type Problem = { line: number; message: string }
+
+const token = (name: string) => `var(--code-token-${name})`
+const highlight = HighlightStyle.define([
+  { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.definitionKeyword], color: token('keyword') },
+  { tag: [t.string, t.special(t.string), t.regexp], color: token('string') },
+  { tag: [t.function(t.variableName), t.function(t.propertyName), t.tagName, t.attributeName], color: token('function') },
+  { tag: [t.typeName, t.className, t.number, t.bool, t.null, t.atom], color: token('constant') },
+  { tag: [t.comment, t.lineComment, t.blockComment], color: token('comment'), fontStyle: 'italic' },
+  { tag: [t.punctuation, t.bracket, t.angleBracket], color: token('punctuation') },
+])
+
+const theme = EditorView.theme({
+  '&': { height: '100%', fontSize: '13px', backgroundColor: 'var(--code-bg)', color: 'var(--code-foreground)' },
+  '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.6', fontVariantLigatures: 'none' },
+  '.cm-content': { caretColor: 'var(--accent)' },
+  '&.cm-focused': { outline: 'none' },
+  '&.cm-focused .cm-cursor': { borderLeftColor: 'var(--accent)' },
+  '.cm-gutters': { backgroundColor: 'var(--code-bg)', color: 'var(--text-3)', border: 'none' },
+  '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'var(--hover)' },
+  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, .cm-content ::selection': { backgroundColor: 'var(--accent-soft) !important' },
+  '.cm-tooltip': { backgroundColor: 'var(--elevated)', border: '1px solid var(--border)', color: 'var(--text)' },
+  '.cm-tooltip-autocomplete ul li[aria-selected]': { backgroundColor: 'var(--accent-soft)', color: 'var(--text)' },
+  '.cm-diagnostic-error': { borderLeftColor: 'var(--error)' },
+  '.cm-lintRange-error': { backgroundImage: 'none', textDecoration: 'underline wavy var(--error)' },
+})
+
+type Props = {
+  file: string
+  value: string
+  onChange: (value: string) => void
+  onRun: () => void
+  problems: Problem[]
+  ref?: Ref<EditorHandle>
+}
+
+/** CodeMirror with the app's colours. Each file keeps its own undo history. */
+export function CodeEditor({ file, value, onChange, onRun, problems, ref }: Props) {
+  const host = useRef<HTMLDivElement>(null)
+  const view = useRef<EditorView | null>(null)
+  const states = useRef(new Map<string, EditorState>())
+  const shownFile = useRef(file)
+  const latest = useRef({ onChange, onRun })
+  useEffect(() => { latest.current = { onChange, onRun } })
+
+  useImperativeHandle(ref, () => ({
+    goTo(line) {
+      const editor = view.current
+      if (!editor) return
+      const target = editor.state.doc.line(Math.min(Math.max(line, 1), editor.state.doc.lines))
+      editor.dispatch({ selection: { anchor: target.from }, scrollIntoView: true })
+      editor.focus()
+    },
+  }))
+
+  const extensions = (name: string): Extension[] => [
+    basicSetup,
+    javascript({ jsx: true, typescript: /\.tsx?$/.test(name) }),
+    syntaxHighlighting(highlight),
+    theme,
+    keymap.of([{ key: 'Mod-Enter', run: () => { latest.current.onRun(); return true } }]),
+    EditorView.contentAttributes.of({ 'aria-label': `Code editor: ${name}` }),
+    EditorView.updateListener.of((update) => { if (update.docChanged) latest.current.onChange(update.state.doc.toString()) }),
+  ]
+  const stateFor = (name: string, doc: string) => {
+    const saved = states.current.get(name)
+    return saved && saved.doc.toString() === doc ? saved : EditorState.create({ doc, extensions: extensions(name) })
+  }
+
+  useEffect(() => {
+    const editor = new EditorView({ parent: host.current!, state: stateFor(file, value) })
+    view.current = editor
+    return () => {
+      editor.destroy()
+      view.current = null
+    }
+    // The editor is created once. Later changes are applied below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Switching files, or a reset from outside, brings in a different document.
+  useEffect(() => {
+    const editor = view.current
+    if (!editor) return
+    if (shownFile.current !== file) {
+      states.current.set(shownFile.current, editor.state)
+      editor.setState(stateFor(file, value))
+      shownFile.current = file
+    } else if (editor.state.doc.toString() !== value) {
+      editor.dispatch({ changes: { from: 0, to: editor.state.doc.length, insert: value } })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [file, value])
+
+  useEffect(() => {
+    const editor = view.current
+    if (!editor) return
+    const { doc } = editor.state
+    editor.dispatch(setDiagnostics(editor.state, problems.filter((p) => p.line <= doc.lines).map((p) => {
+      const line = doc.line(p.line)
+      return { from: line.from, to: Math.max(line.to, line.from), severity: 'error', message: p.message }
+    })))
+  }, [problems, file])
+
+  return <div ref={host} className="h-full min-h-0 overflow-hidden" />
+}

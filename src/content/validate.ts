@@ -62,6 +62,8 @@ function lessonErrors(l: Lesson, topic: Topic | undefined, read: ReadSample): st
     const count = source.get(file)?.split('\n').length
     if (count !== undefined && line > count) errors.push(`${where} points at line ${line} of ${file}, which has ${count}`)
   }
+  const entry = source.get(l.playground.entry)
+  if (entry && !new RegExp(`export (function|const|class) ${l.playground.component}\\b`).test(entry)) errors.push(`playground entry ${l.playground.entry} does not export ${l.playground.component}`)
   for (const q of l.assessment) if (q.kind === 'spot-bug') mustHaveLine(q.sample, q.line, `question ${q.id}`)
   for (const i of l.implementation) for (const n of i.notes) mustHaveLine(i.sample, n.lines[1], `a note in "${i.title}"`)
 

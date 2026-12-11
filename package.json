@@ -11,19 +11,32 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check:size": "node scripts/check-size.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:size && npm run test:e2e"
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:size && npm run test:e2e",
+    "build:sandbox": "node scripts/build-sandbox.mjs",
+    "predev": "npm run build:sandbox",
+    "prebuild": "npm run build:sandbox"
   },
   "dependencies": {
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/lint": "6.9.8",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@fontsource-variable/nunito": "5.3.1",
     "@fontsource-variable/space-grotesk": "5.3.1",
+    "@lezer/highlight": "1.2.5",
+    "acorn": "8.19.2",
+    "codemirror": "6.0.2",
     "idb": "8.0.4",
     "lucide-react": "1.90.0",
     "motion": "15.0.2",
     "next": "16.5.1",
     "radix-ui": "1.8.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-resizable-panels": "4.27.2",
+    "sucrase": "3.35.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -36,6 +49,7 @@
     "@types/node": "22.20.8",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
     "eslint": "10.16.0",
     "eslint-config-next": "16.5.1",
     "fake-indexeddb": "6.2.9",

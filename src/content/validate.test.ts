@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { brokenBy, validContent } from '@/test/content-fixture'
 import { validateContent } from './validate'
 
-const errors = (content: unknown, files = () => 'line 1\nline 2\nline 3') => validateContent(content, files)
+const errors = (content: unknown, files = () => 'export function App() {}\nline 2\nline 3') => validateContent(content, files)
 
 test('accepts complete, consistent content', () => expect(errors(validContent())).toEqual([]))
 
@@ -31,6 +31,7 @@ describe('lists a readable problem for', () => {
     ['a step that uses an edge that does not exist', /step "s".*"ghost"/, (c) => { c.lessons[0].scene.steps[0].flow = ['ghost'] }],
     ['a visualization that highlights code past the end of a file', /one.*line 90/, (c) => { c.lessons[0].scene.steps[0].code = { sample: 'basic.tsx', lines: [80, 90] } }],
     ['highlighted lines that run backwards', /one.*line 3 to 1/, (c) => { c.lessons[0].scene.steps[0].code = { sample: 'basic.tsx', lines: [3, 1] } }],
+    ['a playground component the entry does not export', /does not export Missing/, (c) => { c.lessons[0].playground.component = 'Missing' }],
     ['a playground entry that is not one of its files', /playground.*entry/, (c) => { c.lessons[0].playground.entry = 'ghost.tsx' }],
     ['a reference that is not a web address', /references/, (c) => { c.lessons[0].references[0].url = 'react docs' }],
   ])('%s', (_, message, change) => {

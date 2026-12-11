@@ -48,7 +48,7 @@ test('code is coloured, and the highlighter is not downloaded', async ({ page })
   expect(scripts.some((s) => /codeToTokens|oniguruma/i.test(s))).toBe(false)
 })
 
-for (const section of ['playground', 'assessment', 'challenge']) {
+for (const section of ['assessment', 'challenge']) {
   test(`${section} says it is coming`, async ({ page }) => {
     await page.goto(`${url}/${section}`)
     await expect(page.getByText('This section is not ready yet.')).toBeVisible()

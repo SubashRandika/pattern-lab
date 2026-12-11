@@ -1,4 +1,4 @@
-import { openDB, type DBSchema } from 'idb'
+import { openDatabase } from '@/lib/database'
 import { parseEvidence, type Evidence } from './evidence'
 
 /** Where evidence is kept. A future cloud version implements the same two methods. */
@@ -8,19 +8,9 @@ export interface ProgressRepository {
   add(evidence: Evidence): Promise<void>
 }
 
-interface Schema extends DBSchema {
-  evidence: { key: string; value: Evidence }
-}
-
 /** Rejects when the browser has no usable storage. */
 export async function createIndexedDbRepository(): Promise<ProgressRepository> {
-  const db = await openDB<Schema>('patternlab', 1, {
-    upgrade(db, oldVersion) {
-      if (oldVersion < 1) db.createObjectStore('evidence', { keyPath: 'id' })
-    },
-    // Another tab is running a newer version: let it upgrade the database.
-    blocking: () => db.close(),
-  })
+  const db = await openDatabase()
   return {
     async load() {
       const stored = await db.getAll('evidence')

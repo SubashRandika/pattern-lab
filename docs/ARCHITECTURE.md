@@ -152,11 +152,26 @@ A throwaway prototype in Chromium 159:
 | Infinite loop **with** guard | Stopped after 1 s with a clear error |
 | Infinite loop **without** guard | App stayed responsive, but **a new sandbox could not start** |
 
+### Built in Phase 6
+
+| File | Job |
+| --- | --- |
+| `src/engines/playground/compile.ts` | Sucrase strips types and JSX; Acorn adds a loop guard to every loop. Line numbers do not change. |
+| `sandbox/runtime.ts` | Runs inside the iframe: loads files, renders the component, reports console output and errors |
+| `scripts/build-sandbox.mjs` | Builds `public/sandbox.html` before `dev` and `build` |
+| `src/engines/playground/sandbox-host.ts` | Creates the iframe, connects a private channel, and watches for code that stops responding |
+| `src/engines/playground/editor.tsx` | CodeMirror in the app's colours |
+| `src/engines/playground/playground.tsx` | The screen: files, editor, preview, console, Run, Reset and drafts |
+
+Every row of the table above is an automated test in `e2e/sandbox.spec.ts`, run in Edge. Firefox and WebKit could not run on the development PC (D-16), so `CROSS_BROWSER=1` adds them where they are allowed.
+
+**Measured:** the sandbox page is 176 KB gzipped. The playground code is 283 KB gzipped, over the 250 KB target; this is left for Phase 9.
+
 ### Consequences
 
 - **Loop guards are required.** Every loop is instrumented before running.
-- **A watchdog** covers what guards cannot, such as a pathological regular expression. After 3 s without a heartbeat it saves the draft and offers a page reload.
-- **Not yet tested:** Firefox and Safari, and the single-file build of the page. Both are acceptance items for the playground phase.
+- **A watchdog** covers what guards cannot, such as a loop inside `eval`. After 5 s without a heartbeat it starts a fresh preview and pauses automatic running. In Chromium a new preview cannot start while the old one is stuck, so after a second silence it asks the learner to reload. The draft is already saved, and running stays paused after the reload.
+- **Not tested in Firefox or Safari.** Windows Smart App Control blocks both test browsers on the development PC. In those browsers the sandbox shares the page's process, so code that hangs freezes the tab; the loop guard is the only protection.
 - **Results can be forged** by learner code, because checks share its frame. This only lets learners cheat themselves, so we accept it. A future multi-user version must re-run checks on a server.
 - **No type checking.** Sucrase strips types. Syntax and runtime errors are reported with line numbers.
 

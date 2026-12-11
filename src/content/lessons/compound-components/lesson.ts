@@ -108,7 +108,7 @@ export const lesson: Lesson = {
   ],
 
   playground: {
-    files: ['tabs.tsx'], entry: 'tabs.tsx',
+    files: ['tabs.tsx'], entry: 'tabs.tsx', component: 'App',
     tryThis: [
       'Add a third tab and its panel. Which components did you have to change?',
       'Move both panels above the tab list.',

@@ -30,10 +30,20 @@ test('evidence is returned oldest first', async () => {
 test('a corrupt record is counted and kept, and the rest still load', async () => {
   const repo = await createIndexedDbRepository()
   await repo.add(record)
-  const db = await openDB('patternlab', 1)
+  const db = await openDB('patternlab')
   await db.put('evidence', { id: 'broken', type: 'nonsense' })
   expect(await repo.load()).toEqual({ evidence: [record], rejected: 1 })
   expect(await db.count('evidence')).toBe(2)
+})
+
+test('upgrading from the first version keeps the evidence and adds drafts', async () => {
+  const v1 = await openDB('patternlab', 1, { upgrade: (d) => { d.createObjectStore('evidence', { keyPath: 'id' }) } })
+  await v1.put('evidence', record)
+  v1.close()
+  expect(await (await createIndexedDbRepository()).load()).toEqual({ evidence: [record], rejected: 0 })
+  const now = await openDB('patternlab')
+  expect(now.version).toBe(2)
+  expect([...now.objectStoreNames]).toEqual(['drafts', 'evidence'])
 })
 
 test('a database from a newer app version is refused, not damaged', async () => {

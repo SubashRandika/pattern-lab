@@ -20,7 +20,7 @@ export function validContent(): any {
         steps: [{ id: 's', title: 'Start', caption: 'A renders B.', set: { a: { status: 'rendering' } }, flow: ['e'], runs: ['A'] }, { id: 's2', title: 'End', caption: 'Done.' }],
       },
       implementation: [{ stage: 'basic', title: 'Basic', sample: 'basic.tsx', notes: [{ lines: [1, 2], text: 'Note.' }] }],
-      playground: { files: ['app.tsx'], entry: 'app.tsx', tryThis: ['Change it.'] },
+      playground: { files: ['app.tsx'], entry: 'app.tsx', component: 'App', tryThis: ['Change it.'] },
       applications: [{ title: 'Tabs', why: 'Because.' }],
       mistakes: [{ title: 'Mistake', kind: 'implementation', wrong: 'wrong.tsx', right: 'right.tsx', why: 'Because.' }],
       assessment: [

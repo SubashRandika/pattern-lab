@@ -37,6 +37,13 @@ export const sceneFor = (topicId: string): Scene | undefined => lessonFor(topicI
 /** A path's lessons, in order. Validation above guarantees they all exist. */
 export const lessonsIn = (path: LearningPath): Topic[] => path.lessons.map((id) => topics.find((t) => t.id === id)!)
 
+/** A sample's source, as written. */
+export function sampleSource(topicId: string, file: string): string {
+  const source = readSample(topicId, file)
+  if (source === null) throw new Error(`${topicId} has no sample ${file}`)
+  return source
+}
+
 /** A sample's source, coloured and ready to show. */
 export const sampleCode = cache(async (topicId: string, file: string): Promise<CodeLine[]> => {
   const source = readSample(topicId, file)

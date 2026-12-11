@@ -93,3 +93,15 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-27 Nunito for body text
 **Decided by the product owner, 2026-12-12.** Nunito replaces Inter for body text, navigation, buttons and forms. Headings stay in Space Grotesk and code in JetBrains Mono. CLAUDE.md still names Inter; this decision overrides it.
+
+## D-28 The playground has no Strict Mode
+**Accepted, 2026-12-12.** Strict Mode renders and runs effects twice, which would double every `console.log` and confuse learners. Lessons that need Strict Mode can add it in their own code.
+
+## D-29 A playground names the component it shows
+**Accepted, 2026-12-12.** `playground.component` says which export of the entry file to render, and the build checks that it exists.
+
+## D-30 Two time limits for the sandbox
+**Accepted, 2026-12-12.** A new preview may take 20 seconds to start, but once it has started, 5 seconds of silence means the code is stuck. A single limit judged slow computers to be stuck.
+
+## D-31 Firefox and WebKit tests are opt-in
+**Accepted, 2026-12-12.** Smart App Control blocks unsigned files in both test browsers (Firefox: `lgpllibs.dll`; WebKit: `Playwright.exe`). We do not work around it. `CROSS_BROWSER=1` runs the sandbox tests in them on any computer that allows it.

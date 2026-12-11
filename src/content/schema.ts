@@ -53,7 +53,7 @@ export const lessonSchema = z.object({
     stage: z.enum(['basic', 'improved', 'recommended', 'typescript', 'real-world']), title: text, sample,
     notes: z.array(z.object({ lines, text })),
   })).min(1),
-  playground: z.object({ files: z.array(sample).min(1), entry: sample, tryThis: z.array(text).min(1) })
+  playground: z.object({ files: z.array(sample).min(1), entry: sample, component: z.string().regex(/^[A-Z]\w*$/, 'must be a component name'), tryThis: z.array(text).min(1) })
     .refine((p) => p.files.includes(p.entry), { message: 'entry must be one of the files', path: ['entry'] }),
   applications: z.array(z.object({ title: text, why: text, sample: sample.optional() })).min(1),
   mistakes: z.array(z.object({

@@ -104,7 +104,7 @@ export const lesson: Lesson = {
   ],
 
   playground: {
-    files: ['switch.tsx', 'use-toggle.ts'], entry: 'switch.tsx',
+    files: ['switch.tsx', 'use-toggle.ts'], entry: 'switch.tsx', component: 'Switch',
     tryThis: [
       'Change the limit from two clicks to four.',
       'Write a rule that lets the switch turn on but never off.',
