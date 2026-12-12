@@ -45,14 +45,14 @@ const sorters: Record<string, (a: Topic, b: Topic) => number> = {
   time: (a, b) => a.minutes - b.minutes,
 }
 
-export function applyFilters(topics: readonly Topic[], filters: Filters, levelOf: (topicId: string) => string): Topic[] {
+export function applyFilters(topics: readonly Topic[], filters: Filters, levelOf: (topic: Topic) => string): Topic[] {
   const words = filters.q.toLowerCase().split(/\s+/).filter(Boolean)
   const is = (key: Choice, value: string) => filters[key] === 'all' || filters[key] === value
   const found = topics.filter((t) => {
     const text = [t.title, t.summary, categoryLabels[t.category], ...t.aliases].join(' ').toLowerCase()
     return words.every((word) => text.includes(word))
-      && is('category', t.category) && is('difficulty', t.difficulty) && is('type', t.classification)
-      && is('time', t.minutes <= shortMinutes ? 'short' : 'long') && is('status', levelOf(t.id))
+      && is('category', t.category) && is('difficulty', t.difficulty) && (is('type', t.classification) || t.secondary.some((c) => c === filters.type))
+      && is('time', t.minutes <= shortMinutes ? 'short' : 'long') && is('status', levelOf(t))
   })
   const sorter = sorters[filters.sort]
   return sorter ? found.sort(sorter) : found

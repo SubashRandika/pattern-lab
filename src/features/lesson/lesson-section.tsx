@@ -35,10 +35,12 @@ function Implementation({ lesson, head }: { lesson: Lesson; head: ReactNode }) {
   )
 }
 
-function Applications({ lesson, head }: { lesson: Lesson; head: ReactNode }) {
-  const withCode = lesson.applications.filter((a) => a.sample)
-  const others = lesson.applications.filter((a) => !a.sample)
-  const words = (a: Lesson['applications'][number]) => <><h3 className="text-2xl">{a.title}</h3><p><Inline text={a.why} cast={lesson.cast} /></p></>
+type Application = NonNullable<Lesson['applications']>[number]
+
+function Applications({ lesson, applications, head }: { lesson: Lesson; applications: Application[]; head: ReactNode }) {
+  const withCode = applications.filter((a) => a.sample)
+  const others = applications.filter((a) => !a.sample)
+  const words = (a: Application) => <><h3 className="text-2xl">{a.title}</h3><p><Inline text={a.why} cast={lesson.cast} /></p></>
   return (
     <div className="divide-y-[3px] divide-fg">
       {withCode.length === 0 && <Row>{head}</Row>}
@@ -69,7 +71,7 @@ export function readingSection(lesson: Lesson, section: SectionId, head: ReactNo
     case 'discover': return <BlockRows topicId={lesson.id} blocks={lesson.discover} head={head} />
     case 'concept': return <BlockColumn topicId={lesson.id} blocks={lesson.concept} head={head} />
     case 'implementation': return <Implementation lesson={lesson} head={head} />
-    case 'applications': return <Applications lesson={lesson} head={head} />
+    case 'applications': return lesson.applications ? <Applications lesson={lesson} applications={lesson.applications} head={head} /> : null
     case 'mistakes': return <Mistakes lesson={lesson} head={head} />
     default: return null
   }

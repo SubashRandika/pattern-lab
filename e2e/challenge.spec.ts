@@ -3,12 +3,12 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { openSections } from './lesson-helpers'
 import { editor, preview, replaceCode } from './playground-helpers'
-import { check, checks, compound, lessons, openChallenge, sample, solutionOf, tryCode } from './prove-helpers'
+import { check, checks, challenges, compound, openChallenge, sample, solutionOf, tryCode } from './prove-helpers'
 
 const tries = (page: Page) => page.getByText(/So far: \d of 3 tries/)
 const wrong = (name: string) => sample(compound, `challenge/wrong/${name}.tsx`)
 
-for (const lesson of lessons) {
+for (const lesson of challenges) {
   test(`${lesson.id}: the starter fails, the solution passes, and the result is kept`, async ({ page }) => {
     await openChallenge(page, lesson)
     await check(page, /^[0-3] of 7 checks pass/)
@@ -165,8 +165,8 @@ for (const theme of ['dark', 'light']) {
 }
 
 test('checking gives the keyboard focus back', async ({ page }) => {
-  await openChallenge(page, lessons[1]!) // its checks type into a text box
-  await replaceCode(page, solutionOf(lessons[1]!))
+  await openChallenge(page, challenges[1]!) // its checks type into a text box
+  await replaceCode(page, solutionOf(challenges[1]!))
   const button = page.getByRole('button', { name: 'Check my code' })
   await button.focus()
   await page.keyboard.press('Enter')
@@ -175,7 +175,7 @@ test('checking gives the keyboard focus back', async ({ page }) => {
 })
 
 // Our unit tests run these in a simulated browser. Real browsers have their own rules, about focus for example.
-for (const lesson of lessons) {
+for (const lesson of challenges) {
   test(`${lesson.id}: typical wrong solutions also fail in a real browser`, async ({ page }) => {
     test.setTimeout(120_000)
     await openChallenge(page, lesson)

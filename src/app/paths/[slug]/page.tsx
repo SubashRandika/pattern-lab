@@ -22,7 +22,7 @@ export default async function PathPage({ params }: Props) {
       <div className="grid items-start gap-x-16 gap-y-4 lg:grid-cols-[3fr_2fr]">
         <Region><h2 className="mb-6 text-2xl">Lessons</h2><PathTrack lessons={lessonsIn(path)} /></Region>
         <div>
-          <Region><h2 className="mb-4 text-2xl">Progress</h2><PathProgress lessonIds={path.lessons} /></Region>
+          <Region><h2 className="mb-4 text-2xl">Progress</h2><PathProgress lessons={lessonsIn(path).map(({ id, sections }) => ({ id, sections }))} /></Region>
           <Region><h2 className="mb-3 text-2xl">You will be able to</h2><ul className="list-disc space-y-1.5 pl-5">{path.objectives.map((o) => <li key={o}>{o}</li>)}</ul></Region>
           <Region><h2 className="mb-3 text-2xl">Before you start</h2><ul className="list-disc space-y-1.5 pl-5">{path.prerequisites.map((p) => <li key={p}>{p}</li>)}</ul></Region>
         </div>

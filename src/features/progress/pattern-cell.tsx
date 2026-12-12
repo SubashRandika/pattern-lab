@@ -1,15 +1,14 @@
 'use client'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { Pips } from '@/components/ui/display'
+import { Pips, Status } from '@/components/ui/display'
 import { Level } from '@/components/ui/level'
 import { PatternFigure } from '@/components/ui/pattern-figure'
 import { categoryLabels, difficultyLabels } from '@/content/labels'
 import type { Topic } from '@/content/schema'
 import { levelOf } from '@/engines/progress/level'
-import { completedSections } from '@/engines/progress/summary'
+import { sectionsDone } from '@/engines/progress/summary'
 import { useProgress } from '@/engines/progress/use-progress'
-import { sections } from '@/lib/sections'
 
 /** Holds cells with thick rules between them, however many are in the last row. */
 export function Cells({ children }: { children: ReactNode }) {
@@ -21,11 +20,11 @@ export function PatternCell({ topic, row = false, children }: { topic: Topic; ro
   const { evidence, status } = useProgress()
   const progress = (
     <div className="space-y-3">
-      <Level level={levelOf(evidence, topic.id)} loading={status === 'loading'} />
-      <Pips done={completedSections(evidence, topic.id).size} total={sections.length} label="sections done" />
+      <Level level={levelOf(evidence, topic)} loading={status === 'loading'} />
+      <Pips done={sectionsDone(evidence, topic)} total={topic.sections.length} label="sections done" />
     </div>
   )
-  const facts = <p className="text-fg-2">{categoryLabels[topic.category]}. {difficultyLabels[topic.difficulty]}, {topic.minutes}&nbsp;minutes.</p>
+  const facts = <p className="text-fg-2">{categoryLabels[topic.category]}. {difficultyLabels[topic.difficulty]}, {topic.minutes}&nbsp;minutes.{topic.standing === 'legacy' && <> <Status tone="warning">Legacy</Status></>}</p>
   const title = <h2 className="text-2xl"><Link href={`/patterns/${topic.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{topic.title}</Link></h2>
   if (row) {
     return (

@@ -22,6 +22,7 @@ import { Summary as NestedRight } from './samples/mistake-nested-right'
 import { Summary as NestedWrong } from './samples/mistake-nested-wrong'
 import * as StaticRight from './samples/mistake-static-right'
 import * as StaticWrong from './samples/mistake-static-wrong'
+import { App as Recap } from './samples/recap'
 import { People as HookPeople } from './samples/use-list'
 import { Numbers } from './samples/virtual-list'
 
@@ -141,4 +142,12 @@ describe('mistakes', () => {
     expect(screen.getByText('Ships in two days.')).toBeVisible()
     expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'true')
   })
+})
+
+test('the recap works: the page draws what the search finds', async () => {
+  render(<Recap />)
+  await userEvent.type(screen.getByRole('textbox'), 'an')
+  expect(screen.getByText('Banana')).toBeVisible()
+  await userEvent.type(screen.getByRole('textbox'), 'x')
+  expect(screen.getByText('Nothing found')).toBeVisible()
 })

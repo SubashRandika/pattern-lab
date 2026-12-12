@@ -5,14 +5,15 @@ import { LessonNav } from '@/components/ui/lesson-nav'
 import { Popover } from '@/components/ui/popover'
 import { completedSections } from '@/engines/progress/summary'
 import { useProgress } from '@/engines/progress/use-progress'
-import { findSection, sections, type SectionId } from '@/lib/sections'
+import { findSection, sectionsIn, type LessonShape, type SectionId } from '@/lib/sections'
 
-type Lesson = { id: string; slug: string; title: string }
+type Lesson = LessonShape & { slug: string; title: string }
 
-/** All nine sections in a menu, with the finished ones marked. `titled` is for pages that show the section's title themselves. */
+/** The lesson's sections in a menu, with the finished ones marked. `titled` is for pages that show the section's title themselves. */
 export function SectionMenu({ lesson, current, titled = false }: { lesson: Lesson; current?: SectionId; titled?: boolean }) {
   const { evidence } = useProgress()
   const done = completedSections(evidence, lesson.id)
+  const sections = sectionsIn(lesson)
   const now = findSection(current)
   const items = sections.map((s) => ({ id: s.id, title: s.title, href: `/patterns/${lesson.slug}/${s.id}`, done: done.has(s.id) }))
   return (

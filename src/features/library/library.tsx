@@ -25,7 +25,7 @@ export function Library({ topics }: { topics: Topic[] }) {
   const { evidence } = useProgress()
   const filters = parseFilters(search)
   const change = (part: Partial<Record<keyof Filters, string>>) => setSearch(toSearch({ ...filters, ...part } as Filters))
-  const found = applyFilters(topics, filters, (id) => levelOf(evidence, id))
+  const found = applyFilters(topics, filters, (topic) => levelOf(evidence, topic))
   const isList = filters.view === 'list'
   const isFiltered = toSearch({ ...filters, sort: noFilters.sort, view: noFilters.view }) !== ''
   const clear = () => setSearch(toSearch({ ...noFilters, sort: filters.sort, view: filters.view }))
@@ -33,7 +33,7 @@ export function Library({ topics }: { topics: Topic[] }) {
   const categories = choicesFor('All', categoryLabels, topics.map((t) => t.category))
   const more: { key: keyof Filters; label: string; options: Option[] }[] = [
     { key: 'difficulty', label: 'Difficulty', options: choicesFor('All levels', difficultyLabels, topics.map((t) => t.difficulty)) },
-    { key: 'type', label: 'Topic type', options: choicesFor('All types', classificationLabels, topics.map((t) => t.classification)) },
+    { key: 'type', label: 'Topic type', options: choicesFor('All types', classificationLabels, topics.flatMap((t) => [t.classification, ...t.secondary])) },
     { key: 'time', label: 'Duration', options: [{ value: 'all', label: 'Any length' }, { value: 'short', label: `${shortMinutes} min or less` }, { value: 'long', label: `Over ${shortMinutes} min` }] },
     { key: 'status', label: 'Learning status', options: [{ value: 'all', label: 'Any status' }, ...levels.map((l) => ({ value: l, label: l }))] },
   ]

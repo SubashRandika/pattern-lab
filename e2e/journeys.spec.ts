@@ -148,7 +148,7 @@ for (const path of ['/patterns/nothing', '/patterns/render-props/nothing', '/pat
 
 test('a category button filters the library and lives in the address', async ({ page }) => {
   await page.goto('/library')
-  await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'State and logic' }).click()
+  await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'State', exact: true }).click()
   await expect(page).toHaveURL('/library?category=state')
   await expect(page.getByText('1 pattern', { exact: true })).toBeVisible()
 })

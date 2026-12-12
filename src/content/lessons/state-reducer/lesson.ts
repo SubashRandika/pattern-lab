@@ -5,6 +5,19 @@ export const lesson: Lesson = {
   id: 'state-reducer',
   cast: { frame: ['Switch'], square: ['useToggle'], circle: ['limitReducer'], triangle: ['toggleReducer'], ring: ['State'] },
 
+  recap: {
+    idea: '`useToggle` has its normal reducer. The caller can pass another, such as `limitReducer`, which sees every change first and decides.',
+    sample: 'recap.tsx',
+    use: ['Many pages share a hook, and a few need exceptions you cannot predict', 'You publish a library and cannot change it for each user'],
+    avoid: ['Every page needs the same rule. Make it an option', 'Callers only need to know that something changed. A callback is enough'],
+    remember: [
+      'Let the normal reducer handle every action you do not want to change.',
+      'Return a new object. React ignores a state that was changed in place.',
+      'A reducer only works out the next state. React may run it twice, so save and send elsewhere.',
+      'When a rule refuses a change, tell the user why.',
+    ],
+  },
+
   discover: [
     { type: 'prose', text: 'Your team shares a hook called `useToggle`. It turns something on and off, and it is used for switches, menus and panels all over the product. It is a few lines long.' },
     { type: 'prose', text: 'Then pages start asking for small exceptions.' },

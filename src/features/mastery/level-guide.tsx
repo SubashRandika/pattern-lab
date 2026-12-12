@@ -5,10 +5,10 @@ import { rules } from '@/engines/progress/rules'
 const meaning: Record<Level, string> = {
   'Not Started': 'You have not opened the lesson.',
   Exploring: 'You have opened a section.',
-  Learning: `You have completed ${rules.sectionsForLearning} of the first ${rules.learningSections} sections.`,
+  Learning: `You have completed ${rules.sectionsForLearning} of the sections before the assessment.`,
   Practicing: 'You have taken the assessment, or passed at least one check in the challenge.',
-  Proficient: `You have completed the first ${rules.learningSections} sections and scored ${rules.passScore}% or more.`,
-  Mastered: 'You are Proficient, and have passed every check of the challenge without the solution.',
+  Proficient: `You have completed every section before the assessment and scored ${rules.passScore}% or more.`,
+  Mastered: 'You are Proficient, and have passed every check of the challenge without the solution. Lessons with no challenge end at Proficient.',
 }
 const [first, second, third] = rules.revisionDays
 

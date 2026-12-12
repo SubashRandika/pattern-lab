@@ -23,9 +23,12 @@ export const today = (): string => toLocalDay(new Date())
 
 const near: Record<number, string> = { [-1]: 'Yesterday', 0: 'Today', 1: 'Tomorrow' }
 
-/** Turns a day into words. */
+/** A day as a date, such as 5 Jan 2026. */
+export const formatDay = (day: string): string => new Date(toTime(day)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+
+/** Turns a day into words, such as Yesterday when it is near. */
 export function describeDay(day: string, now = new Date()): string {
-  return near[daysBetween(toLocalDay(now), day)] ?? new Date(toTime(day)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  return near[daysBetween(toLocalDay(now), day)] ?? formatDay(day)
 }
 
 /** The short name of a day, such as Mon. */

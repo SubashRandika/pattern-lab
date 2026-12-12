@@ -1,13 +1,19 @@
-import type { SectionId } from '@/lib/sections'
+import type { LessonShape, SectionId } from '@/lib/sections'
 import type { Evidence } from './evidence'
 import { rules } from './rules'
 
-/** Learners complete sections 1 to 7 themselves. The last two are complete when their results are good enough. */
+/** Learners complete the sections before the assessment themselves. The last two are complete when their results are good enough. */
 export function completedSections(evidence: readonly Evidence[], lessonId: string): Set<SectionId> {
   const done = new Set(evidence.flatMap((e) => (e.type === 'section-completed' && e.lessonId === lessonId ? [e.section] : [])))
   if ((bestScore(evidence, lessonId) ?? 0) >= rules.passScore) done.add('assessment')
   if (challengeStatus(evidence, lessonId).passed) done.add('challenge')
   return done
+}
+
+/** How many of a lesson's own sections are complete. */
+export function sectionsDone(evidence: readonly Evidence[], lesson: LessonShape): number {
+  const done = completedSections(evidence, lesson.id)
+  return lesson.sections.filter((id) => done.has(id)).length
 }
 
 /** The best assessment score, in percent, or null before the first attempt. */

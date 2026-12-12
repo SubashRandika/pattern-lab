@@ -22,6 +22,7 @@ import { Switch } from './samples/switch'
 import { useToggle as basicToggle } from './samples/toggle-reducer'
 import { useToggle as typedToggle } from './samples/typed-toggle'
 import { Checkout } from './samples/wizard'
+import { Switch as Recap } from './samples/recap'
 
 const power = () => screen.getByRole('button', { name: /Power/ })
 const isOn = () => power().getAttribute('aria-pressed') === 'true'
@@ -144,4 +145,12 @@ describe('mistakes', () => {
     for (let i = 0; i < 3; i++) await click('Power')
     expect(screen.queryByText('Your trial has ended.') !== null).toBe(explains)
   })
+})
+
+test('the recap works: the rule stops the switch after two clicks', async () => {
+  render(<Recap />)
+  await click('Power')
+  expect(isOn()).toBe(true)
+  for (let i = 0; i < 2; i++) await click('Power')
+  expect(isOn()).toBe(false)
 })

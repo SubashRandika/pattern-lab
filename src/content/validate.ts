@@ -1,4 +1,5 @@
 import type { Scene } from '@/engines/viz/scene-schema'
+import { allSections, coreSections, type SectionId } from '@/lib/sections'
 import type { Cast } from '@/lib/shapes'
 import { contentSchema, type Block, type Lesson, type Topic } from './schema'
 
@@ -19,13 +20,14 @@ const blockSamples = (blocks: Block[]) =>
 
 function sampleFiles(l: Lesson): string[] {
   return [
-    ...blockSamples([...l.discover, ...l.concept, ...l.challenge.explanation]),
+    l.recap.sample,
+    ...blockSamples([...l.discover, ...l.concept, ...(l.challenge?.explanation ?? [])]),
     ...l.implementation.map((i) => i.sample),
-    ...l.playground.files,
-    ...l.applications.flatMap((a) => a.sample ?? []),
+    ...(l.playground?.files ?? []),
+    ...(l.applications ?? []).flatMap((a) => a.sample ?? []),
     ...l.mistakes.flatMap((m) => [m.wrong, m.right]),
     ...l.assessment.flatMap((q) => ('sample' in q ? q.sample : [])),
-    ...l.challenge.starter, ...l.challenge.solution, l.challenge.spec,
+    ...(l.challenge ? [...l.challenge.starter, ...l.challenge.solution, l.challenge.spec] : []),
   ]
 }
 
@@ -48,10 +50,10 @@ function sceneErrors(scene: Scene, read: (file: string) => string | null): strin
   return errors
 }
 
-function castErrors(cast: Cast, scene: Scene): string[] {
+function castErrors(cast: Cast, scene: Scene | undefined): string[] {
   return [
     ...repeats(Object.values(cast).flat()),
-    ...scene.nodes.flatMap((n) => {
+    ...(scene?.nodes ?? []).flatMap((n) => {
       if (!n.shape) return []
       const names = cast[n.shape]
       if (!names) return [`node "${n.id}" is a ${n.shape}, which is not in the cast`]
@@ -60,11 +62,27 @@ function castErrors(cast: Cast, scene: Scene): string[] {
   ]
 }
 
+/** The sections a lesson has content for. */
+const written = (l: Lesson): SectionId[] => {
+  const optional: Partial<Record<SectionId, unknown>> = { visualize: l.scene, playground: l.playground, applications: l.applications, challenge: l.challenge }
+  return allSections.filter((id) => coreSections.includes(id) || optional[id] !== undefined)
+}
+
+/** What the topic promises must be what the lesson has, in the usual order. */
+function sectionErrors(topic: Topic, has: SectionId[]): string[] {
+  const errors = [
+    ...has.filter((id) => !topic.sections.includes(id)).map((id) => `the topic does not list the section "${id}"`),
+    ...topic.sections.filter((id) => !has.includes(id)).map((id) => `the topic lists the section "${id}", which the lesson does not have`),
+  ]
+  return errors.length > 0 || topic.sections.join() === has.join() ? errors : [`the topic's sections must be in this order, each once: ${has.join(', ')}`]
+}
+
 function lessonErrors(l: Lesson, topic: Topic | undefined, read: ReadSample): string[] {
   const errors: string[] = []
   if (!topic) errors.push(`"${l.id}" has no topic`)
+  else errors.push(...sectionErrors(topic, written(l)))
 
-  errors.push(...castErrors(l.cast, l.scene), ...sceneErrors(l.scene, (file) => read(l.id, file)), ...repeats(l.assessment.map((q) => q.id)))
+  errors.push(...castErrors(l.cast, l.scene), ...(l.scene ? sceneErrors(l.scene, (file) => read(l.id, file)) : []), ...repeats(l.assessment.map((q) => q.id)))
 
   for (const q of l.assessment) {
     if ('options' in q && q.options.filter((o) => o.correct).length !== 1) errors.push(`question ${q.id} must have exactly one correct option`)
@@ -77,13 +95,18 @@ function lessonErrors(l: Lesson, topic: Topic | undefined, read: ReadSample): st
     const count = source.get(file)?.split('\n').length
     if (count !== undefined && line > count) errors.push(`${where} points at line ${line} of ${file}, which has ${count}`)
   }
-  if (topic && l.challenge.objective >= topic.objectives.length) errors.push('the challenge proves an objective the topic does not list')
-  const starters = l.challenge.starter.map(fileName)
-  errors.push(...repeats(starters))
-  // The learner replaces the first solution file, and the preview shows App from app.tsx.
-  for (const needed of [fileName(l.challenge.solution[0]!), 'app.tsx']) if (!starters.includes(needed)) errors.push(`the challenge's starter files have no ${needed}`)
-  const entry = source.get(l.playground.entry)
-  if (entry && !new RegExp(`export (function|const|class) ${l.playground.component}\\b`).test(entry)) errors.push(`playground entry ${l.playground.entry} does not export ${l.playground.component}`)
+  if (l.challenge) {
+    if (topic && l.challenge.objective >= topic.objectives.length) errors.push('the challenge proves an objective the topic does not list')
+    const starters = l.challenge.starter.map(fileName)
+    errors.push(...repeats(starters))
+    // The learner replaces the first solution file, and the preview shows App from app.tsx.
+    for (const needed of [fileName(l.challenge.solution[0]!), 'app.tsx']) if (!starters.includes(needed)) errors.push(`the challenge's starter files have no ${needed}`)
+  }
+  if (l.playground) {
+    const { entry, component } = l.playground
+    const code = source.get(entry)
+    if (code && !new RegExp(`export (function|const|class) ${component}\\b`).test(code)) errors.push(`playground entry ${entry} does not export ${component}`)
+  }
   for (const q of l.assessment) if (q.kind === 'spot-bug') mustHaveLine(q.sample, q.line, `question ${q.id}`)
   for (const i of l.implementation) for (const n of i.notes) mustHaveLine(i.sample, n.lines[1], `a note in "${i.title}"`)
 
@@ -103,6 +126,7 @@ export function validateContent(input: unknown, read: ReadSample): string[] {
     ...repeats(paths.map((p) => p.id)),
     ...repeats(paths.map((p) => p.slug)),
     ...repeats(lessons.map((l) => l.id)),
+    ...topics.filter((t) => t.secondary.includes(t.classification)).map((t) => `topic ${t.id}: "${t.classification}" is both the main and a secondary classification`),
     ...topics.flatMap((t) => t.related.filter((id) => !byId.has(id)).map((id) => `topic ${t.id}: related topic "${id}" does not exist`)),
     ...paths.flatMap((p) => p.lessons.filter((id) => !byId.has(id)).map((id) => `path ${p.id}: lesson "${id}" does not exist`)),
     ...lessons.flatMap((l) => lessonErrors(l, byId.get(l.id), read)),

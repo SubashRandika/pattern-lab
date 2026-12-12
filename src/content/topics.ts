@@ -1,4 +1,7 @@
+import { allSections } from '@/lib/sections'
 import type { Topic } from './schema'
+
+const full = [...allSections]
 
 export const topics: Topic[] = [
   {
@@ -11,6 +14,7 @@ export const topics: Topic[] = [
     ],
     aliases: ['Flexible Compound Components', 'Compound Component Architecture'],
     category: 'composition', classification: 'component-pattern', difficulty: 'intermediate', minutes: 45,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing children', 'useState', 'Basic context'],
     objectives: ['Spot a component that has outgrown its props', 'Share state between related components with context', 'Type the context and fail helpfully when it is misused'],
     related: ['render-props', 'state-reducer'],
@@ -25,6 +29,7 @@ export const topics: Topic[] = [
     ],
     aliases: ['Function as Children'],
     category: 'communication', classification: 'component-pattern', difficulty: 'intermediate', minutes: 40,
+    secondary: ['logic-reuse'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing functions as props'],
     objectives: ['Separate behaviour from rendering', 'Recognise function as children as the same idea', 'Choose between a render prop and a custom hook'],
     related: ['compound-components', 'state-reducer'],
@@ -39,6 +44,7 @@ export const topics: Topic[] = [
     ],
     aliases: ['State Reducer Pattern'],
     category: 'state', classification: 'component-pattern', difficulty: 'advanced', minutes: 50,
+    secondary: ['state-technique'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useReducer', 'Custom hooks'],
     objectives: ['Explain inversion of control', 'Let callers change state transitions without copying the hook', 'Design a typed set of actions'],
     related: ['render-props', 'compound-components'],

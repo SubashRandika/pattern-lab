@@ -4,12 +4,12 @@ import Link from 'next/link'
 import { Status } from '@/components/ui/display'
 import { PatternFigure } from '@/components/ui/pattern-figure'
 import { challengeLabels, difficultyLabels } from '@/content/labels'
-import type { Lesson, Topic } from '@/content/schema'
+import type { Challenge, Topic } from '@/content/schema'
 import { rules } from '@/engines/progress/rules'
 import { bestScore, challengeStatus } from '@/engines/progress/summary'
 import { useProgress } from '@/engines/progress/use-progress'
 
-export type ArenaItem = { topic: Topic; title: string; kind: Lesson['challenge']['kind']; goal: string; questions: number }
+export type ArenaItem = { topic: Topic; questions: number; challenge: { title: string; kind: Challenge['kind']; goal: string } | undefined }
 
 function Entry({ href, title, topic, children, result }: { href: string; title: string; topic: Topic; children: ReactNode; result: ReactNode }) {
   return (
@@ -35,7 +35,9 @@ export function Arena({ items }: { items: ArenaItem[] }) {
         <h2 id="coding" className="text-3xl">Coding challenges</h2>
         <p className="mb-5 mt-1 text-fg-2">Change real components. Your code is run, used like a visitor would use it, and checked.</p>
         <ul className="border-t-[3px] border-fg">
-          {items.map(({ topic, title, kind, goal }) => {
+          {items.map(({ topic, challenge }) => {
+            if (!challenge) return null
+            const { title, kind, goal } = challenge
             const { passed, passedAlone, best } = challengeStatus(evidence, topic.id)
             return (
               <Entry key={topic.id} topic={topic} title={title} href={`/patterns/${topic.slug}/challenge`}

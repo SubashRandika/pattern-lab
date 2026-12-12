@@ -1,14 +1,18 @@
 import { readFileSync } from 'node:fs'
 import { expect, type Page } from '@playwright/test'
 import { lessons } from '../src/content/lessons'
-import type { Lesson, Question } from '../src/content/schema'
+import type { Challenge, Lesson, Question } from '../src/content/schema'
 import { replaceCode } from './playground-helpers'
 
+type WithChallenge = Lesson & { challenge: Challenge }
+
 export { lessons }
-export const compound = lessons.find((l) => l.id === 'compound-components')!
+/** The lessons that end in a challenge. */
+export const challenges = lessons.filter((l): l is WithChallenge => l.challenge !== undefined)
+export const compound = challenges.find((l) => l.id === 'compound-components')!
 
 export const sample = (lesson: Lesson, file: string) => readFileSync(`src/content/lessons/${lesson.id}/samples/${file}`, 'utf8').replaceAll('\r\n', '\n')
-export const solutionOf = (lesson: Lesson) => sample(lesson, lesson.challenge.solution[0]!)
+export const solutionOf = (lesson: WithChallenge) => sample(lesson, lesson.challenge.solution[0]!)
 
 const plain = (text: string) => text.replaceAll('`', '').replaceAll('**', '')
 

@@ -5,6 +5,19 @@ export const lesson: Lesson = {
   id: 'compound-components',
   cast: { frame: ['App'], square: ['Tabs'], bar: ['TabList'], circle: ['Tab'], triangle: ['Panel'], ring: ['TabsContext', 'context'] },
 
+  recap: {
+    idea: '`Tabs` owns the state and shares it through `context`. Each part reads what it needs, and the page arranges the parts.',
+    sample: 'recap.tsx',
+    use: ['Several visible parts share one piece of state', 'Pages need to arrange the parts differently', 'You keep adding props for small pieces of markup'],
+    avoid: ['The component draws one thing, such as a price', 'Every page should look exactly the same', 'You share behaviour but no visible parts. Use a custom hook'],
+    remember: [
+      'Share through `context`. `cloneElement` breaks as soon as a part is wrapped.',
+      'Start the context with `null` and throw a clear error, so a misplaced part is noticed.',
+      'Every component that reads the context renders when its value changes.',
+      'Roles and keyboard support belong in the library, not in each page. This short example leaves them out.',
+    ],
+  },
+
   discover: [
     { type: 'prose', text: 'You look after the `Tabs` component in your company’s shared library. The first version was simple: pass in a list of items, and it draws the tabs. Every team liked it.' },
     { type: 'prose', text: 'Then the requests started. Each one was reasonable, and each one added a prop. Work through them below.' },

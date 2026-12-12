@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { threeTopics as topics } from '@/test/topics'
 import { applyFilters, noFilters, parseFilters, toSearch } from './filter'
 
-const titles = (search: string, level = () => 'Not Started') => applyFilters(topics, parseFilters(search), level).map((t) => t.title)
+const titles = (search: string, level: () => string = () => 'Not Started') => applyFilters(topics, parseFilters(search), level).map((t) => t.title)
 
 describe('finding patterns', () => {
   test('shows everything by default', () => expect(titles('')).toEqual(['Compound Components', 'Render Props', 'State Reducer']))
@@ -19,11 +19,12 @@ describe('finding patterns', () => {
     ['difficulty', '?difficulty=intermediate', ['Compound Components', 'Render Props']],
     ['duration', '?time=short', ['Render Props']],
     ['longer duration', '?time=long', ['Compound Components', 'State Reducer']],
+    ['a second type that also fits', '?type=logic-reuse', ['Render Props']],
     ['type with no matches', '?type=react-api', []],
     ['two filters together', '?difficulty=intermediate&category=composition', ['Compound Components']],
   ])('filters by %s', (_, search, found) => expect(titles(search)).toEqual(found))
   test('filters by learning status', () => {
-    const level = (id: string) => (id === 'render-props' ? 'Exploring' : 'Not Started')
+    const level = ({ id }: { id: string }) => (id === 'render-props' ? 'Exploring' : 'Not Started')
     expect(applyFilters(topics, parseFilters('?status=Exploring'), level).map((t) => t.id)).toEqual(['render-props'])
   })
   test.each([

@@ -1,14 +1,29 @@
 import { describe, expect, test } from 'vitest'
-import { brokenBy, validContent } from '@/test/content-fixture'
+import { brokenBy, shorten, validContent } from '@/test/content-fixture'
 import { validateContent } from './validate'
 
 const errors = (content: unknown, files = () => 'export function App() {}\nline 2\nline 3') => validateContent(content, files)
 
 test('accepts complete, consistent content', () => expect(errors(validContent())).toEqual([]))
+test('accepts a short lesson', () => expect(errors(brokenBy(shorten))).toEqual([]))
+test('accepts a short lesson with one extra section', () => expect(errors(brokenBy((c) => {
+  const { playground } = c.lessons[0]
+  shorten(c)
+  c.lessons[0].playground = playground
+  c.topics[0].sections.splice(3, 0, 'playground')
+}))).toEqual([]))
 
 describe('lists a readable problem for', () => {
   test.each<[string, RegExp, (c: ReturnType<typeof validContent>) => void]>([
     ['a missing title', /topics.*0.*title/, (c) => { c.topics[0].title = '' }],
+    ['a section the lesson does not have', /lists the section "challenge".*does not have/, (c) => { delete c.lessons[0].challenge }],
+    ['a section the topic does not mention', /does not list the section "challenge"/, (c) => { c.topics[0].sections.pop() }],
+    ['sections in another order', /must be in this order/, (c) => { c.topics[0].sections.reverse() }],
+    ['a short lesson without its mistakes', /lessons.*mistakes/, (c) => { shorten(c); delete c.lessons[0].mistakes }],
+    ['a lesson with no recap', /lessons.*recap/, (c) => { delete c.lessons[0].recap }],
+    ['three secondary classifications', /topics.*secondary/, (c) => { c.topics[0].secondary = ['react-api', 'architecture', 'logic-reuse'] }],
+    ['one classification twice', /"component-pattern" is both/, (c) => { c.topics[0].secondary = ['component-pattern'] }],
+    ['a review date that does not exist', /reviewed.*must be a day/, (c) => { c.topics[0].reviewed = '2026-02-30' }],
     ['an unknown difficulty', /difficulty/, (c) => { c.topics[0].difficulty = 'impossible' }],
     ['a duplicate topic id', /"one".*more than once/, (c) => { c.topics[1].id = 'one' }],
     ['a duplicate slug', /"one".*more than once/, (c) => { c.topics[1].slug = 'one' }],

@@ -17,7 +17,7 @@ export function RevisionNote({ topic, evidence, goals }: Props) {
     <div className="space-y-2">
       <p>
         {plan.due <= today()
-          ? <><Status tone="warning">Revision due</Status> <Link href={`/patterns/${topic.slug}/assessment`} className="ml-1 underline underline-offset-4 hover:no-underline">Take the assessment again</Link></>
+          ? <><Status tone="warning">Revision due</Status> <Link href={`/patterns/${topic.slug}/recap`} className="ml-1 underline underline-offset-4 hover:no-underline">Read the recap, then take the assessment</Link></>
           : <span className="text-fg-2">Next revision: {describeDay(plan.due)}</span>}
       </p>
       {weak.length > 0 && <div><p>You missed questions about:</p><ul className="list-disc space-y-1 pl-5">{weak.map((goal) => <li key={goal}>{goal}</li>)}</ul></div>}

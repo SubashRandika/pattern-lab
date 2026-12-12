@@ -1,8 +1,6 @@
 /** Every number behind levels and revision. Progress is calculated, so a change here applies to saved progress too. */
 export const rules = {
-  /** The sections a learner completes themselves: every one before the assessment and the challenge. */
-  learningSections: 7,
-  /** How many of those make a lesson Learning. */
+  /** How many sections before the assessment make a lesson Learning. Proficient needs all of them. */
   sectionsForLearning: 3,
   /** The assessment score, in percent, that passes. */
   passScore: 80,

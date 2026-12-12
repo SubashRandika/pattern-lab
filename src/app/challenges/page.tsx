@@ -7,8 +7,8 @@ export const metadata = { title: 'Challenge Arena' }
 const items: ArenaItem[] = topics.flatMap((topic) => {
   const lesson = lessonFor(topic.id)
   if (!lesson) return []
-  const { title, kind, objective } = lesson.challenge
-  return [{ topic, title, kind, goal: topic.objectives[objective]!, questions: lesson.assessment.length }]
+  const { challenge, assessment } = lesson
+  return [{ topic, questions: assessment.length, challenge: challenge && { title: challenge.title, kind: challenge.kind, goal: topic.objectives[challenge.objective]! } }]
 })
 
 export default function ChallengesPage() {
