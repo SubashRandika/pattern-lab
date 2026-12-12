@@ -1,4 +1,11 @@
 import { expect, type Page } from '@playwright/test'
+import { topics } from '../src/content/topics'
+
+/** What the library says about the number of lessons in a category. */
+export function countIn(category: string) {
+  const count = topics.filter((t) => t.category === category).length
+  return count === 1 ? '1 pattern' : `${count} patterns`
+}
 
 /** Opens the menu of lesson sections and returns its list. */
 export async function openSections(page: Page) {

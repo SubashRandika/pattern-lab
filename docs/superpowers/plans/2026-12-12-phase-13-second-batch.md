@@ -33,4 +33,4 @@ React Foundations is published with its five finished lessons: these four and Ru
 - [x] **3. Conditional Rendering**
 - [x] **4. Events**
 - [x] **5. The path** React Foundations
-- [ ] **6. Finish.** Every new screen looked at in both themes and at phone width, `npm run check`, documents.
+- [x] **6. Finish.** Every new screen looked at in both themes and at phone width, `npm run check`, documents.

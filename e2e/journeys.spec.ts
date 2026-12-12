@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { topics } from '../src/content/topics'
-import { openSections } from './lesson-helpers'
+import { countIn, openSections } from './lesson-helpers'
 
 const main = (page: Page) => page.getByRole('main')
 const nextStep = (page: Page) => page.getByRole('region', { name: 'Next step' })
@@ -150,5 +150,5 @@ test('a category button filters the library and lives in the address', async ({ 
   await page.goto('/library')
   await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'State', exact: true }).click()
   await expect(page).toHaveURL('/library?category=state')
-  await expect(page.getByText('1 pattern', { exact: true })).toBeVisible()
+  await expect(page.getByText(countIn('state'), { exact: true })).toBeVisible()
 })

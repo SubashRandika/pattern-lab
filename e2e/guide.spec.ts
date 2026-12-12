@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { countIn } from './lesson-helpers'
 
 const url = '/guides/compound-or-configuration'
 const title = 'Compound Components or configuration props?'
@@ -9,7 +10,7 @@ test('the library lists guides apart from lessons, and search and filters apply 
   await page.getByLabel('Search patterns').fill('configuration')
   await expect(guides.getByRole('link', { name: title })).toBeVisible()
   await page.goto('/library?category=state')
-  await expect(page.getByText('1 pattern', { exact: true })).toBeVisible()
+  await expect(page.getByText(countIn('state'), { exact: true })).toBeVisible()
   await expect(guides).toBeHidden()
   await page.goto('/library')
   await guides.getByRole('link', { name: title }).click()
