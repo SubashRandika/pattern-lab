@@ -80,6 +80,21 @@ export const topics: Topic[] = [
     related: ['how-react-renders', 'custom-hooks', 'state-reducer'],
   },
   {
+    id: 'where-state-lives', slug: 'where-state-lives', title: 'Where State Lives',
+    summary: 'Find the one component that should own a value, so that everyone agrees.',
+    pitch: '`List` and `Details` both need `chosen`. So it lives above them, in `Page`.',
+    figure: [
+      { shape: 'square', box: [64, 4, 72, 72] }, { shape: 'circle', box: [78, 18, 44, 44], cut: true }, { shape: 'ring', box: [83, 23, 34, 34] },
+      { arrow: [66, 80, 48, 92] }, { arrow: [134, 80, 152, 92] }, { shape: 'circle', box: [10, 84, 42, 42] }, { shape: 'triangle', box: [146, 86, 48, 40] },
+    ],
+    aliases: ['State Colocation', 'Lifting State Up', 'State Ownership', 'Single Source of Truth'],
+    category: 'state', classification: 'state-technique', difficulty: 'beginner', minutes: 35,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
+    prerequisites: ['useState', 'Event handlers', 'Components inside components'],
+    objectives: ['Find the owner of a value', 'Let components share a value without copies', 'Know how long a value lives, and choose an owner that stays'],
+    related: ['controlled-uncontrolled', 'how-react-renders', 'state-basics'],
+  },
+  {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
     summary: 'Let the page decide what goes inside a component.',
     pitch: '`Card` draws the frame. `App` fills it with `children`.',

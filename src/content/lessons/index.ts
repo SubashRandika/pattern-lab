@@ -10,6 +10,7 @@ import { lesson as renderProps } from './render-props/lesson'
 import { lesson as rulesOfReact } from './rules-of-react/lesson'
 import { lesson as stateBasics } from './state-basics/lesson'
 import { lesson as stateReducer } from './state-reducer/lesson'
+import { lesson as whereStateLives } from './where-state-lives/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, childrenComposition, controlledUncontrolled, customHooks, compoundComponents, renderProps, stateReducer]
+export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, childrenComposition, controlledUncontrolled, customHooks, compoundComponents, renderProps, stateReducer]
