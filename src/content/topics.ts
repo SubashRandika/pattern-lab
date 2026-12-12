@@ -35,6 +35,21 @@ export const topics: Topic[] = [
     related: ['state-basics', 'children-composition', 'rules-of-react'],
   },
   {
+    id: 'conditional-rendering', slug: 'conditional-rendering', title: 'Conditional Rendering',
+    summary: 'Show the right thing for every case: waiting, failed, empty or full.',
+    pitch: '`Inbox` looks at its `status`, and shows one thing: `Loading`, `NoMessages` or `MessageList`.',
+    figure: [
+      { shape: 'ring', box: [8, 42, 46, 46] }, { arrow: [62, 65, 92, 65] }, { shape: 'square', box: [100, 10, 94, 110] },
+      { shape: 'circle', box: [116, 34, 62, 62], cut: true }, { shape: 'triangle', box: [127, 46, 40, 34] },
+    ],
+    aliases: [],
+    category: 'performance', classification: 'rendering-technique', difficulty: 'beginner', minutes: 25,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['Components and props', 'useState'],
+    objectives: ['Write a condition that shows nothing when there is nothing', 'Handle loading, failure and empty in the right order', 'Know what is lost when a part leaves the page'],
+    related: ['how-react-renders', 'state-basics', 'children-composition'],
+  },
+  {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
     summary: 'Let the page decide what goes inside a component.',
     pitch: '`Card` draws the frame. `App` fills it with `children`.',
