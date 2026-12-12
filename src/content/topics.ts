@@ -5,6 +5,21 @@ const full = [...allSections]
 
 export const topics: Topic[] = [
   {
+    id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
+    summary: 'Let the page decide what goes inside a component.',
+    pitch: '`Card` draws the frame. `App` fills it with `children`.',
+    figure: [
+      { shape: 'square', box: [84, 10, 110, 110] }, { shape: 'circle', box: [108, 34, 62, 62], cut: true },
+      { shape: 'circle', box: [4, 38, 54, 54] }, { arrow: [64, 65, 82, 65] },
+    ],
+    aliases: ['Component Wrapping'],
+    category: 'composition', classification: 'component-pattern', difficulty: 'beginner', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
+    prerequisites: ['Components and props', 'useState'],
+    objectives: ['Notice when props describe content that the page could write itself', 'Build a component that takes any content', 'Use composition to pass less data and run less code'],
+    related: ['compound-components', 'render-props'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
