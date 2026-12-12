@@ -1,4 +1,5 @@
-import { EVIDENCE_VERSION, toLocalDay, type Evidence, type EvidenceInput } from './evidence'
+import { toLocalDay } from '@/lib/day'
+import { EVIDENCE_VERSION, type Evidence, type EvidenceInput } from './evidence'
 import type { ProgressRepository } from './repository'
 
 export type ProgressSnapshot = {
@@ -63,11 +64,24 @@ export function createProgressStore(open: () => Promise<ProgressRepository>, now
       update({ evidence: [...snapshot.evidence, evidence] })
       if (!repository) return
       try {
-        await repository.add(evidence)
+        await repository.save([evidence])
         if (snapshot.storage === 'failed') update({ storage: 'saved' })
       } catch {
         update({ storage: 'failed' })
       }
+    },
+    /** Adds records from another browser, leaving out those already here. Rejects, changing nothing, when they cannot be saved. */
+    async merge(incoming: readonly Evidence[]): Promise<{ added: number }> {
+      await load()
+      const newIn = (existing: readonly Evidence[]) => {
+        const known = new Set(existing.map((e) => e.id))
+        return incoming.filter(({ id }) => !known.has(id) && known.add(id))
+      }
+      await repository?.save(newIn(snapshot.evidence))
+      // Something may have been recorded while saving.
+      const added = newIn(snapshot.evidence)
+      if (added.length > 0) update({ evidence: [...snapshot.evidence, ...added].sort((a, b) => a.at.localeCompare(b.at)) })
+      return { added: added.length }
     },
   }
 }

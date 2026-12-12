@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12
 
-**Current phase:** 7, Challenge Arena and assessments. Built and tested 2026-12-12; waiting for approval. Next: Phase 8, Mastery Tracker and gamification.
+**Current phase:** 8, Mastery Tracker and gamification. Built and tested 2026-12-12 on the branch `phase-8-mastery`; waiting for approval. Next: Phase 9, quality assurance and optimization.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -13,26 +13,27 @@ Last updated: 2026-12-12
 - **Phase 5, curriculum.** Approved 2026-12-12. Compound Components, Render Props and State Reducer, with every section's content written and tested.
 - **Phase 6, code playground.** Approved 2026-12-12. Editor, compiler, isolated sandbox, console, errors with line numbers, drafts, reset, resizable panels and a watchdog for stuck code.
 - **Redesign, Shape Language.** Approved 2026-12-12. New colours, type, logo, navigation and screens; one shape per part in text, diagram and code; code shown as in an editor. See D-32 to D-36.
+- **Phase 7, Challenge Arena and assessments.** Approved 2026-12-12. Assessments with six kinds of question, challenges checked by what the code does, hints, a solution that opens after real tries, and Challenge Arena.
 
 ## In progress
-- **Phase 7, Challenge Arena and assessments.** Assessments with six kinds of question, challenges checked by what the code does, hints, a solution that opens after real tries, and Challenge Arena. Waiting for approval.
+- **Phase 8, Mastery Tracker and gamification.** All six levels and what the next one needs, streaks, eight achievements, weak areas, revision dates, and export and import of progress. Waiting for approval.
 
 ## Remaining
-- Phases 8–10, in CLAUDE.md order; see [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
+- Phases 9 and 10, in CLAUDE.md order; see [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
 - The links in "Further reading" have not been opened to check them.
-- Levels stop at Exploring until the mastery rules exist (Phase 8).
-- Streaks, achievements and weak areas join Lab Overview in Phase 8. Results of challenges already show in recent activity.
+- An export holds progress only. Code drafts, the name and the theme are not in it, and Settings says so about the code.
+- Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
 - Browser tests run in Edge only. Smart App Control blocks Playwright's Firefox and WebKit (D-16, D-31). In those browsers, code that hangs in the playground would freeze the tab.
 - The playground downloads 283 KB gzipped when opened, over its 250 KB target.
-- Pages load up to 193 KB of JavaScript against a 200 KB budget. Anything large must load on demand, as the visualizations do.
+- Pages load up to 195 KB of JavaScript against a 200 KB budget. Anything large must load on demand, as the visualizations do.
 - Two open tabs each show their own new activity until reloaded. Nothing is lost.
 - npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
 
 ## Next actions
-1. Review Phase 7
-2. Phase 8: Mastery Tracker and gamification
+1. Review Phase 8, then push its branch and open a pull request
+2. Phase 9: quality assurance and optimization

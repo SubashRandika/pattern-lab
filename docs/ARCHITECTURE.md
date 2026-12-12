@@ -226,13 +226,25 @@ type Evidence = { id: string; v: 1; at: string; localDay: string; lessonId: stri
   | { type: 'section-opened' | 'section-completed'; section: SectionId }
   | { type: 'assessment-submitted'; score: number; wrong: string[] }
   | { type: 'challenge-run'; passed: number; total: number; assisted: boolean }
-  | { type: 'solution-revealed' })
+  | { type: 'challenge-started' | 'solution-revealed' })
 ```
+
+| File in `src/engines/progress/` | Job |
+| --- | --- |
+| `rules.ts` | Every threshold: sections, score, tries and revision days |
+| `level.ts` | What each level needs, the level reached, and what is left for the next one |
+| `study.ts` | Study days, streaks, missed questions and revision dates |
+| `summary.ts` | Completed sections, best score, challenge results |
+| `transfer.ts` | Writes and reads the export file |
+| `store.ts`, `repository.ts` | Records and merges evidence, and saves it |
+
+Achievements and weak areas need to know the lessons, so they are in `src/features/progress/`.
 
 - Mastery, streaks, achievements, weak areas and revision dates are **pure functions of the evidence list**. Changing a threshold needs no data migration, and the rules are easy to test.
 - **IndexedDB** holds evidence, code drafts and bookmarks. **Local Storage** holds small values: theme, name, editor preferences and the last section opened in each lesson (`src/lib/local-setting.ts`).
 - UI reads progress through `useSyncExternalStore`; there is no state library and no progress provider.
 - **Future sync:** the store sits behind a `ProgressRepository` interface. Records are append-only with unique ids, so merging two devices is a union.
+- **Export and import:** the file is a list of records. Import checks each one like stored data and merges by id, so nothing is replaced or doubled. After the first real study the app also asks the browser to keep its storage.
 - **Bad data:** each record is validated on read. Invalid ones are set aside and counted in Settings. If storage is unavailable the app runs in memory and says so.
 
 ## 8. Design

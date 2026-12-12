@@ -1,6 +1,6 @@
 import { categoryLabels, classificationLabels, difficultyLabels } from '@/content/labels'
 import type { Topic } from '@/content/schema'
-import { levels } from '@/engines/progress/summary'
+import { levels } from '@/engines/progress/level'
 
 /** The values each filter allows. The first is the default and stays out of the address. */
 const allowed = {

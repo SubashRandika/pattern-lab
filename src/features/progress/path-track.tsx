@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Level } from '@/components/ui/level'
 import { PatternFigure } from '@/components/ui/pattern-figure'
 import type { Topic } from '@/content/schema'
-import { levelOf } from '@/engines/progress/summary'
+import { levelOf } from '@/engines/progress/level'
 import { useProgress } from '@/engines/progress/use-progress'
 
 /** A learning path's lessons, in the order to take them. */

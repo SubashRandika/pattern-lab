@@ -1,3 +1,4 @@
+import { isDay } from '@/lib/day'
 import { sections, type SectionId } from '@/lib/sections'
 
 /** What the learner did. Everything else (levels, streaks, achievements) is calculated from these records. */
@@ -19,6 +20,8 @@ const currentUpgrades: Upgrades = {}
 
 const isRaw = (value: unknown): value is Raw => typeof value === 'object' && value !== null && !Array.isArray(value)
 const isText = (value: unknown): value is string => typeof value === 'string' && value !== ''
+/** Only the form we write, because records are put in order by comparing this as text. */
+const isMoment = (text: string) => !Number.isNaN(Date.parse(text)) && new Date(text).toISOString() === text
 const isCount = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0
 
 function hasValidDetails(r: Raw): boolean {
@@ -59,13 +62,6 @@ export function parseEvidence(value: unknown, upgrades: Upgrades = currentUpgrad
   if (!isRaw(value)) return null
   const record = upgrade(value, upgrades)
   if (!record || !isText(record.id) || !isText(record.lessonId)) return null
-  if (!isText(record.at) || Number.isNaN(Date.parse(record.at))) return null
-  if (!isText(record.localDay) || !/^\d{4}-\d{2}-\d{2}$/.test(record.localDay)) return null
+  if (!isText(record.at) || !isMoment(record.at) || !isText(record.localDay) || !isDay(record.localDay)) return null
   return hasValidDetails(record) ? (record as Evidence) : null
-}
-
-/** The learner's calendar day as YYYY-MM-DD. Streaks use this rather than UTC. */
-export function toLocalDay(date: Date): string {
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 }

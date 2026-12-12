@@ -6,11 +6,13 @@ import { checkCode, type CheckOutcome } from '@/engines/playground/checker'
 import { Playground, type PlaygroundHandle } from '@/engines/playground/playground'
 import { challengeStatus } from '@/engines/progress/summary'
 import { recordEvidence, useProgress } from '@/engines/progress/use-progress'
+import { LevelNow } from '@/features/progress/next-level'
 import type { Cast } from '@/lib/shapes'
 import { CheckReport } from './check-report'
 
 export type ChallengeCodeProps = {
   lessonId: string
+  slug: string
   /** The starter files, by name. */
   files: Record<string, string>
   /** The file the learner changes, whose exports are checked. */
@@ -23,7 +25,7 @@ export type ChallengeCodeProps = {
 const same = (a: Record<string, string>, b: Record<string, string>) => Object.keys(b).every((name) => a[name] === b[name])
 
 /** The editor for a challenge. Checks run in their own sandbox, and every real try is recorded. */
-export function ChallengeCode({ lessonId, files: starter, target, spec, cast }: ChallengeCodeProps) {
+export function ChallengeCode({ lessonId, slug, files: starter, target, spec, cast }: ChallengeCodeProps) {
   const { evidence } = useProgress()
   const { assisted } = challengeStatus(evidence, lessonId)
   const [outcome, setOutcome] = useState<CheckOutcome | null>(null)
@@ -66,7 +68,7 @@ export function ChallengeCode({ lessonId, files: starter, target, spec, cast }: 
       )}
       panel={{
         title: 'Checks', shown: showReport, onShow: setShowReport,
-        content: <CheckReport outcome={outcome} checking={checking} changed={changed} assisted={assisted} onGoTo={(file, line) => playground.current?.goTo(file, line)} />,
+        content: <CheckReport outcome={outcome} checking={checking} changed={changed} assisted={assisted} level={<LevelNow lessonId={lessonId} slug={slug} />} onGoTo={(file, line) => playground.current?.goTo(file, line)} />,
       }} />
   )
 }

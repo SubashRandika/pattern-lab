@@ -61,3 +61,9 @@ export async function sceneCode(topicId: string): Promise<Record<string, CodeLin
   const files = new Set(sceneFor(topicId)?.steps.flatMap((s) => s.code?.sample ?? []))
   return Object.fromEntries(await Promise.all([...files].map(async (file) => [file, await sampleCode(topicId, file)] as const)))
 }
+
+/** The objective each question tests, by lesson id and question id. */
+export const questionGoals: Record<string, Record<string, string>> = Object.fromEntries(lessons.map((lesson) => {
+  const { objectives } = topics.find((t) => t.id === lesson.id)!
+  return [lesson.id, Object.fromEntries(lesson.assessment.map((q) => [q.id, objectives[q.objective]!]))]
+}))

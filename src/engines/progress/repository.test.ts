@@ -16,20 +16,20 @@ test('a new learner has no evidence', async () => {
 })
 
 test('evidence is still there after reopening', async () => {
-  await (await createIndexedDbRepository()).add(record)
+  await (await createIndexedDbRepository()).save([record])
   expect(await (await createIndexedDbRepository()).load()).toEqual({ evidence: [record], rejected: 0 })
 })
 
 test('evidence is returned oldest first', async () => {
   const repo = await createIndexedDbRepository()
-  await repo.add({ ...record, id: 'a', at: '2026-12-12T10:00:00.000Z' })
-  await repo.add({ ...record, id: 'b', at: '2026-12-11T10:00:00.000Z' })
+  await repo.save([{ ...record, id: 'a', at: '2026-12-12T10:00:00.000Z' }])
+  await repo.save([{ ...record, id: 'b', at: '2026-12-11T10:00:00.000Z' }])
   expect((await repo.load()).evidence.map((e) => e.id)).toEqual(['b', 'a'])
 })
 
 test('a corrupt record is counted and kept, and the rest still load', async () => {
   const repo = await createIndexedDbRepository()
-  await repo.add(record)
+  await repo.save([record])
   const db = await openDB('patternlab')
   await db.put('evidence', { id: 'broken', type: 'nonsense' })
   expect(await repo.load()).toEqual({ evidence: [record], rejected: 1 })
@@ -57,4 +57,11 @@ test('a database from a newer app version is refused, not damaged', async () => 
 test('missing IndexedDB is refused', async () => {
   vi.stubGlobal('indexedDB', undefined)
   await expect(createIndexedDbRepository()).rejects.toThrow()
+})
+
+test('several records are saved together, and saving one again changes nothing', async () => {
+  const repo = await createIndexedDbRepository()
+  await repo.save([record])
+  await repo.save([record, { ...record, id: 'b' }])
+  expect((await repo.load()).evidence).toHaveLength(2)
 })

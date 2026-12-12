@@ -4,25 +4,42 @@ import { buttonClass } from '@/components/ui/button'
 import { Progress, Skeleton } from '@/components/ui/display'
 import { Inline } from '@/components/ui/inline'
 import type { LearningPath, Topic } from '@/content/schema'
-import { levelOf, recentActivity } from '@/engines/progress/summary'
+import { levelOf } from '@/engines/progress/level'
+import { recentActivity } from '@/engines/progress/summary'
 import { useProgress } from '@/engines/progress/use-progress'
 import { position } from '@/features/explorer/position'
+import { achievements } from '@/features/progress/achievements'
 import { ActivityList } from '@/features/progress/activity-list'
+import type { Goals } from '@/features/progress/goals'
 import { Cells, PatternCell } from '@/features/progress/pattern-cell'
+import { RevisionList } from '@/features/progress/revision-note'
+import { StreakWeek } from '@/features/progress/streak-week'
 import { learnerName } from '@/features/settings/learner-name'
 import { useSetting } from '@/lib/local-setting'
 import type { Cast } from '@/lib/shapes'
 import { nextStep } from './next-step'
 
-type Props = { topics: Topic[]; path: LearningPath; lessons: Topic[]; casts: Record<string, Cast> }
+type Props = { topics: Topic[]; paths: LearningPath[]; path: LearningPath; lessons: Topic[]; goals: Goals; casts: Record<string, Cast> }
 
-export function Overview({ topics, path, lessons, casts }: Props) {
+/** The next step in words: what it is, and what the button says. */
+function describe(next: ReturnType<typeof nextStep>): { text: string; action: string } {
+  switch (next.kind) {
+    case 'start': return { text: `Start here. About ${next.topic.minutes} minutes.`, action: 'Open the lesson' }
+    case 'continue': return { text: `You were on “${next.section.title}”.`, action: 'Continue' }
+    case 'next': return { text: `You have mastered ${next.mastered.title}. This comes next, and takes about ${next.topic.minutes} minutes.`, action: 'Open the lesson' }
+    case 'done': return { text: 'You have mastered every pattern here. Come back when one is due for revision.', action: 'Open Mastery Tracker' }
+  }
+}
+
+export function Overview({ topics, paths, path, lessons, goals, casts }: Props) {
   const { evidence, status } = useProgress()
   const name = useSetting(learnerName).trim()
-  const next = nextStep(topics, useSetting(position))
+  const next = nextStep(topics, useSetting(position), evidence)
+  const { text, action } = describe(next)
   const loading = status === 'loading'
-  const explored = topics.filter((t) => levelOf(evidence, t.id) !== 'Not Started').length
-  const returning = next.kind === 'continue'
+  const reached = topics.map((t) => levelOf(evidence, t.id))
+  const awards = achievements(evidence, topics, paths)
+  const earned = awards.filter((a) => a.day !== null).sort((a, b) => b.day!.localeCompare(a.day!))
 
   return (
     <>
@@ -30,10 +47,10 @@ export function Overview({ topics, path, lessons, casts }: Props) {
       <section aria-label="Next step" className={`linked grid items-end gap-x-14 gap-y-8 px-5 py-12 md:px-8 lg:grid-cols-[minmax(0,1fr)_18rem] ${loading ? 'invisible' : ''}`}>
         <h1 className="text-[clamp(2.1rem,4.7vw,4.5rem)] tracking-[-0.02em]"><Inline text={next.topic.pitch} cast={casts[next.topic.id]} /></h1>
         <div>
-          {name && <p className="mb-3">Welcome{returning && ' back'}, {name}.</p>}
+          {name && <p className="mb-3">Welcome{next.kind !== 'start' && ' back'}, {name}.</p>}
           <p className="font-display text-xl font-bold">{next.topic.title}</p>
-          <p className="mb-5 text-fg-2">{returning ? `You were on “${next.section.title}”.` : `Start here. About ${next.topic.minutes} minutes.`}</p>
-          <Link href={next.href} className={buttonClass('primary')}>{returning ? 'Continue' : 'Open the lesson'}</Link>
+          <p className="mb-5 text-fg-2">{text}</p>
+          <Link href={next.href} className={buttonClass('primary')}>{action}</Link>
         </div>
       </section>
       <section aria-labelledby="path">
@@ -43,15 +60,26 @@ export function Overview({ topics, path, lessons, casts }: Props) {
         </div>
         <Cells>{lessons.map((t) => <PatternCell key={t.id} topic={t} />)}</Cells>
       </section>
-      <div className="grid gap-x-16 gap-y-10 px-5 py-10 md:px-8 lg:grid-cols-[1fr_2fr]">
-        <section>
-          <h2 className="mb-4 text-2xl">Your progress</h2>
-          {loading ? <Skeleton className="h-9" /> : <Progress label="Patterns explored" value={explored} max={topics.length} />}
+      <div className="grid gap-x-16 gap-y-10 px-5 py-10 md:grid-cols-2 md:px-8 xl:grid-cols-3">
+        <section aria-labelledby="progress">
+          <h2 id="progress" className="mb-4 text-2xl">Your progress</h2>
+          {loading ? <Skeleton className="h-52" /> : (
+            <div className="space-y-5">
+              <StreakWeek evidence={evidence} />
+              <Progress label="Patterns explored" value={reached.filter((level) => level !== 'Not Started').length} max={topics.length} />
+              <Progress label="Patterns mastered" value={reached.filter((level) => level === 'Mastered').length} max={topics.length} />
+              <p>{earned.length} of {awards.length} achievements{earned[0] && <>. Latest: <strong>{earned[0].title}</strong></>}</p>
+            </div>
+          )}
           <p className="mt-4"><Link href="/mastery" className="underline underline-offset-4 hover:no-underline">Open Mastery Tracker</Link></p>
         </section>
-        <section>
-          <h2 className="mb-2 text-2xl">Recent activity</h2>
-          {loading ? <Skeleton className="h-9" /> : <ActivityList evidence={recentActivity(evidence, 5)} topics={topics} />}
+        <section aria-labelledby="revise">
+          <h2 id="revise" className="mb-2 text-2xl">Worth revising</h2>
+          {loading ? <Skeleton className="h-52" /> : <RevisionList topics={topics} evidence={evidence} goals={goals} />}
+        </section>
+        <section aria-labelledby="recent">
+          <h2 id="recent" className="mb-2 text-2xl">Recent activity</h2>
+          {loading ? <Skeleton className="h-52" /> : <ActivityList evidence={recentActivity(evidence, 5)} topics={topics} />}
         </section>
       </div>
     </>

@@ -18,7 +18,7 @@ const icons = { success: CircleCheck, warning: TriangleAlert, error: CircleAlert
 /** A status in words. The icon differs as well, so colour is never the only signal. */
 export function Status({ tone, children }: { tone: Tone; children: ReactNode }) {
   const Icon = icons[tone]
-  return <span className={`inline-flex items-center gap-1.5 font-bold ${tones[tone]}`}><Icon aria-hidden className="size-4" />{children}</span>
+  return <span className={`inline-flex items-baseline gap-1.5 font-bold ${tones[tone]}`}><Icon aria-hidden className="size-4 shrink-0 self-center" />{children}</span>
 }
 
 export function Progress({ label, value, max = 100 }: { label: string; value: number; max?: number }) {

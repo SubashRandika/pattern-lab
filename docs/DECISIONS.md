@@ -139,3 +139,21 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-42 Challenge Arena links to the lesson
 **Accepted, 2026-12-12.** The planned `/challenges/[id]` page is not built. It would show the same workspace as the lesson's ninth section, at a second address.
+
+## D-43 The level is the highest one earned
+**Accepted, 2026-12-12.** Each level has its own conditions, and the learner has the highest one whose conditions are met. Someone who already knows a pattern can take the assessment first and be Practicing. Proficient still needs the seven sections. Every condition stays true once met, so a level cannot go down.
+
+## D-44 What counts as study
+**Accepted, 2026-12-12.** Completing a section, submitting an assessment, and having a challenge checked. Streaks and revision share this list. A streak is kept until the end of the next day, so it is not shown as lost in the morning.
+
+## D-45 How revision is timed
+**Accepted, 2026-12-12.** PRD section 5 gives the days: 7, 21 and 60. Revision starts once a lesson has been practised. Coming back when it is due moves on to the next interval, and 60 days then repeats. Studying earlier restarts the current interval. Questions missed in the latest assessment are due after 2 days, a number the PRD leaves open.
+
+## D-46 Weak areas name the objective
+**Accepted, 2026-12-12.** Missed questions are shown as the learning objective they test. Listing the questions would let learners memorise answers. Only the latest assessment counts, so a weak area goes away when the learner improves.
+
+## D-47 Achievements are calculated
+**Accepted, 2026-12-12.** They are worked out from the records, with the day they were earned, and not stored. Conditions use fixed numbers of patterns, so a new lesson does not take one away. The exception is completing a learning path. A challenge solved with help earns nothing.
+
+## D-48 Export holds progress only
+**Accepted, 2026-12-12.** Two drafts of the same code cannot be merged safely, but records can. Import therefore adds records and never replaces anything.

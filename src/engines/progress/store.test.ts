@@ -8,7 +8,7 @@ const open = (section: 'discover' | 'concept') => ({ type: 'section-opened', les
 
 function fakeRepository(over: Partial<ProgressRepository> = {}) {
   const added: Evidence[] = []
-  const repo: ProgressRepository = { load: async () => ({ evidence: [saved], rejected: 0 }), add: async (e) => { added.push(e) }, ...over }
+  const repo: ProgressRepository = { load: async () => ({ evidence: [saved], rejected: 0 }), save: async (list) => { added.push(...list) }, ...over }
   return { repo, added }
 }
 const make = (repo: ProgressRepository) => createProgressStore(async () => repo, () => new Date(2026, 11, 11, 9, 0))
@@ -112,7 +112,7 @@ test('works in memory when saved evidence cannot be read', async () => {
 })
 
 test('keeps going and says so when a save fails', async () => {
-  const store = make(fakeRepository({ add: () => Promise.reject(new Error('full')) }).repo)
+  const store = make(fakeRepository({ save: () => Promise.reject(new Error('full')) }).repo)
   await store.record(open('concept'))
   expect(store.getSnapshot().storage).toBe('failed')
   expect(store.getSnapshot().evidence).toHaveLength(2)
@@ -122,4 +122,30 @@ test('reports unreadable records', async () => {
   const store = make(fakeRepository({ load: async () => ({ evidence: [], rejected: 3 }) }).repo)
   await store.load()
   expect(store.getSnapshot().rejected).toBe(3)
+})
+
+const older: Evidence = { ...saved, id: 'older', at: '2026-12-01T10:00:00.000Z', localDay: '2026-12-01' }
+
+test('merging adds what is missing, in order, and saves only that', async () => {
+  const { repo, added } = fakeRepository()
+  const store = make(repo)
+  expect(await store.merge([saved, older, older])).toEqual({ added: 1 })
+  expect(store.getSnapshot().evidence).toEqual([older, saved])
+  expect(added).toEqual([older])
+  expect(await store.merge([saved, older])).toEqual({ added: 0 })
+  expect(store.getSnapshot().evidence).toHaveLength(2)
+})
+test('a merge that cannot be saved changes nothing', async () => {
+  const store = make(fakeRepository({ save: () => Promise.reject(new Error('full')) }).repo)
+  await expect(store.merge([older])).rejects.toThrow('full')
+  expect(store.getSnapshot()).toMatchObject({ evidence: [saved], storage: 'saved' })
+})
+test('merging works in memory when there is no storage', async () => {
+  const store = createProgressStore(() => Promise.reject(new Error('blocked')))
+  expect(await store.merge([older])).toEqual({ added: 1 })
+})
+test('something recorded while a merge is saving is kept', async () => {
+  const store = make(fakeRepository().repo)
+  await Promise.all([store.merge([older]), store.record(open('concept'))])
+  expect(store.getSnapshot().evidence).toHaveLength(3)
 })

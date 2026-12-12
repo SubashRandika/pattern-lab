@@ -2,14 +2,6 @@ import type { SectionId } from '@/lib/sections'
 import type { Evidence } from './evidence'
 import { rules } from './rules'
 
-export const levels = ['Not Started', 'Exploring', 'Learning', 'Practicing', 'Proficient', 'Mastered'] as const
-export type Level = (typeof levels)[number]
-
-/** The rules for Learning and above arrive with the mastery model in Phase 8. */
-export function levelOf(evidence: readonly Evidence[], lessonId: string): Level {
-  return evidence.some((e) => e.lessonId === lessonId) ? 'Exploring' : 'Not Started'
-}
-
 /** Learners complete sections 1 to 7 themselves. The last two are complete when their results are good enough. */
 export function completedSections(evidence: readonly Evidence[], lessonId: string): Set<SectionId> {
   const done = new Set(evidence.flatMap((e) => (e.type === 'section-completed' && e.lessonId === lessonId ? [e.section] : [])))
