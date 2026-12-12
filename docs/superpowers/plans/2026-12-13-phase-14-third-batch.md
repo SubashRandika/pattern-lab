@@ -31,6 +31,6 @@ All five are full lessons.
 - [x] **2. Where State Lives**
 - [x] **3. Derived State**
 - [x] **4. Refs**
-- [ ] **5. Effects**
+- [x] **5. Effects**
 - [ ] **6. Building Forms**
 - [ ] **7. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.

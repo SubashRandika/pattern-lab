@@ -122,7 +122,22 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers'],
     objectives: ['Choose between a ref and state', 'Reach an element, and leave the rest to React', 'Give every component a memory of its own'],
-    related: ['state-basics', 'events', 'controlled-uncontrolled'],
+    related: ['effects', 'state-basics', 'controlled-uncontrolled'],
+  },
+  {
+    id: 'effects', slug: 'effects', title: 'Effects',
+    summary: 'Keep something outside React in step with your component.',
+    pitch: 'While `Score` is on the page, it stays connected. `connect` begins it, and `stop` ends it.',
+    figure: [
+      { shape: 'square', box: [60, 6, 80, 80] }, { shape: 'circle', box: [4, 76, 48, 48] }, { shape: 'triangle', box: [146, 76, 50, 46] },
+      { arrow: [56, 56, 34, 72] }, { arrow: [144, 56, 166, 72] },
+    ],
+    aliases: ['useEffect', 'Effect Lifecycle', 'Effect Cleanup', 'Subscription Cleanup', 'Memory Leak Prevention'],
+    category: 'apis', classification: 'react-api', difficulty: 'beginner', minutes: 40,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
+    prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
+    objectives: ['Describe when an effect starts and stops', 'Write an effect that leaves nothing behind', 'Recognise when no effect is needed'],
+    related: ['refs', 'derived-state', 'custom-hooks', 'events'],
   },
   {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
@@ -167,7 +182,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useState', 'useEffect'],
     objectives: ['Explain what a hook shares, and what it does not', 'Tell when to write a hook, a function or a component', 'Write a hook that cleans up after itself'],
-    related: ['render-props', 'state-reducer', 'rules-of-react'],
+    related: ['effects', 'render-props', 'state-reducer'],
   },
   {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
