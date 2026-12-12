@@ -110,6 +110,21 @@ export const topics: Topic[] = [
     related: ['where-state-lives', 'state-basics', 'conditional-rendering'],
   },
   {
+    id: 'refs', slug: 'refs', title: 'Refs',
+    summary: 'Remember something without showing it, and reach an element on the page.',
+    pitch: '`Counter` keeps its `clicks` in a ref. The page shows only what is `shown`.',
+    figure: [
+      { shape: 'square', box: [4, 10, 110, 110] }, { shape: 'circle', box: [29, 35, 60, 60], cut: true }, { shape: 'ring', box: [35, 41, 48, 48] },
+      { arrow: [118, 65, 146, 65] }, { shape: 'bar', box: [150, 51, 46, 28] },
+    ],
+    aliases: ['useRef', 'Ref Lifecycle', 'createRef', 'flushSync', 'DOM Refs'],
+    category: 'apis', classification: 'react-api', difficulty: 'beginner', minutes: 35,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
+    prerequisites: ['useState', 'Event handlers'],
+    objectives: ['Choose between a ref and state', 'Reach an element, and leave the rest to React', 'Give every component a memory of its own'],
+    related: ['state-basics', 'events', 'controlled-uncontrolled'],
+  },
+  {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
     summary: 'Let the page decide what goes inside a component.',
     pitch: '`Card` draws the frame. `App` fills it with `children`.',

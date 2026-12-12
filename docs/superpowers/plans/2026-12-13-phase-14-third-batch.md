@@ -30,7 +30,7 @@ All five are full lessons.
 - [x] **1. Forms in the sandbox**, with a browser test for each way out
 - [x] **2. Where State Lives**
 - [x] **3. Derived State**
-- [ ] **4. Refs**
+- [x] **4. Refs**
 - [ ] **5. Effects**
 - [ ] **6. Building Forms**
 - [ ] **7. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.
