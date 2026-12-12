@@ -25,7 +25,7 @@ export function Progress({ label, value, max = 100 }: { label: string; value: nu
   return (
     <div>
       <div className="mb-2 flex justify-between gap-4"><span>{label}</span><span className="text-fg-2">{value} of {max}</span></div>
-      <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} className="h-2.5 bg-line">
+      <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} className="meaningful h-2.5 bg-line">
         <div className="h-full bg-accent" style={{ width: `${(value / max) * 100}%` }} />
       </div>
     </div>
@@ -36,7 +36,7 @@ export function Progress({ label, value, max = 100 }: { label: string; value: nu
 export function Pips({ done, total, label }: { done: number; total: number; label: string }) {
   return (
     <span role="img" aria-label={`${done} of ${total} ${label}`} className="flex gap-1">
-      {Array.from({ length: total }, (_, i) => <span key={i} className={`h-1.5 max-w-7 flex-1 ${i < done ? 'bg-accent' : 'bg-line'}`} />)}
+      {Array.from({ length: total }, (_, i) => <span key={i} className={`meaningful h-1.5 max-w-7 flex-1 ${i < done ? 'bg-accent' : 'bg-line'}`} />)}
     </span>
   )
 }

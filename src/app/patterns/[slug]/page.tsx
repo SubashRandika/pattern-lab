@@ -28,7 +28,7 @@ export default async function LessonIntro({ params }: Props) {
   return (
     <Page>
       <div className="grid items-center gap-10 pb-12 lg:grid-cols-[3fr_2fr]">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-5xl md:text-6xl">{topic.title}</h1>
           <p className="mt-5 max-w-2xl text-2xl leading-9"><Inline text={topic.pitch} cast={castFor(topic.id)} /></p>
           <p className="mt-4 text-fg-2">{categoryLabels[topic.category]}. {classificationLabels[topic.classification]}. {difficultyLabels[topic.difficulty]}, {topic.minutes} minutes.</p>

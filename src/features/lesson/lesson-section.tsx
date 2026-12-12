@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Inline } from '@/components/ui/inline'
-import { Tabs } from '@/components/ui/overlays'
+import { Tabs } from '@/components/ui/tabs'
 import { mistakeLabels, stageLabels } from '@/content/labels'
 import type { Lesson } from '@/content/schema'
 import type { LineRange } from '@/lib/code'

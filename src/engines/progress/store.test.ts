@@ -149,3 +149,48 @@ test('something recorded while a merge is saving is kept', async () => {
   await Promise.all([store.merge([older]), store.record(open('concept'))])
   expect(store.getSnapshot().evidence).toHaveLength(3)
 })
+
+test('a record that could not be saved is saved with the next one, and only then is the warning removed', async () => {
+  const added: Evidence[] = []
+  let full = true
+  const store = make(fakeRepository({ save: async (list) => { if (full) throw new Error('full'); added.push(...list) } }).repo)
+  await store.record(open('concept'))
+  expect(store.getSnapshot().storage).toBe('failed')
+  full = false
+  await store.record({ ...open('concept'), type: 'section-completed' })
+  expect(store.getSnapshot().storage).toBe('saved')
+  expect(added.map((e) => e.type)).toEqual(['section-opened', 'section-completed'])
+  await store.record(open('discover'))
+  expect(added).toHaveLength(3)
+})
+
+test('refreshing brings in what another tab saved, and keeps what is here', async () => {
+  let stored = [saved]
+  const store = make(fakeRepository({ load: async () => ({ evidence: stored, rejected: 0 }), save: () => Promise.reject(new Error('full')) }).repo)
+  await store.record(open('concept'))
+  stored = [older, saved]
+  await store.refresh()
+  expect(store.getSnapshot().evidence.map((e) => e.id).slice(0, 2)).toEqual(['older', 'old'])
+  expect(store.getSnapshot().evidence).toHaveLength(3)
+  const before = store.getSnapshot()
+  await store.refresh()
+  expect(store.getSnapshot()).toBe(before)
+})
+test('a refresh that fails changes nothing', async () => {
+  let broken = false
+  const store = make(fakeRepository({ load: async () => { if (broken) throw new Error('disk'); return { evidence: [saved], rejected: 0 } } }).repo)
+  await store.load()
+  broken = true
+  await store.refresh()
+  expect(store.getSnapshot()).toMatchObject({ evidence: [saved], storage: 'saved' })
+})
+test('other tabs are told after something is saved, and not when it could not be', async () => {
+  const saves = vi.fn()
+  const works = createProgressStore(async () => fakeRepository().repo, undefined, saves)
+  await works.record(open('concept'))
+  await works.merge([older])
+  expect(saves).toHaveBeenCalledTimes(2)
+  const fails = createProgressStore(async () => fakeRepository({ save: () => Promise.reject(new Error('full')) }).repo, undefined, saves)
+  await fails.record(open('concept'))
+  expect(saves).toHaveBeenCalledTimes(2)
+})

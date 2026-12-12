@@ -39,7 +39,7 @@ function Lesson({ topic, evidence, goals }: { topic: Topic; evidence: readonly E
           <ol aria-label={`${topic.title} levels`} className="my-3 grid grid-cols-3 gap-x-1 gap-y-3 md:grid-cols-6">
             {levels.map((level, i) => (
               <li key={level} aria-current={i === reached ? 'step' : undefined}
-                className={`border-t-10 pt-1.5 text-sm ${reached > 0 && i <= reached ? 'border-accent' : 'border-line'} ${i === reached ? 'font-extrabold' : 'text-fg-2'}`}>{level}</li>
+                className={`meaningful border-t-10 pt-1.5 text-sm ${reached > 0 && i <= reached ? 'border-accent' : 'border-line'} ${i === reached ? 'font-extrabold' : 'text-fg-2'}`}>{level}</li>
             ))}
           </ol>
           {reached > 0 && <p className="text-fg-2">{results(evidence, topic.id)}</p>}

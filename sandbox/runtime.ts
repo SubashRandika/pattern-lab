@@ -116,8 +116,11 @@ function run(message: RunMessage) {
 }
 
 // --- Connecting: the app sends a private channel once. Nothing else can talk to this page.
+// In a real sandbox the origin is "null". Anywhere else, such as in another site's plain iframe, this page would
+// run code with the app's own origin, so it refuses to connect.
+const isIsolated = self.origin === 'null'
 addEventListener('message', (event) => {
-  if (port || event.source !== parent || !event.ports[0]) return
+  if (!isIsolated || port || event.source !== parent || !event.ports[0]) return
   port = event.ports[0]
   port.onmessage = ({ data }: MessageEvent<RunMessage | CheckMessage>) => {
     if (data.type === 'run') run(data)

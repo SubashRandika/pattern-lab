@@ -1,4 +1,4 @@
-import type { CheckMessage, RunMessage, SandboxMessage } from './protocol'
+import { readMessage, type CheckMessage, type RunMessage, type SandboxMessage } from './protocol'
 
 export type SandboxEvent = SandboxMessage | { type: 'stuck' }
 
@@ -48,13 +48,15 @@ export function createSandbox(container: HTMLElement, onEvent: (event: SandboxEv
       ready = false
       const channel = new MessageChannel()
       port = channel.port1
-      port.onmessage = ({ data }: MessageEvent<SandboxMessage>) => {
+      port.onmessage = ({ data }: MessageEvent<unknown>) => {
         lastHeard = Date.now()
-        if (data.type === 'ready') {
+        const message = readMessage(data)
+        if (!message) return
+        if (message.type === 'ready') {
           ready = true
           send()
         }
-        onEvent(data)
+        onEvent(message)
       }
       next.contentWindow?.postMessage('connect', '*', [channel.port2])
     })

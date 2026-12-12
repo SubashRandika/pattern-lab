@@ -1,15 +1,4 @@
-import { openDatabase, type Schema } from '@/lib/database'
-import type { IDBPDatabase } from 'idb'
-
-/** Opens the database for one task, then closes it. */
-async function withDatabase<T>(task: (db: IDBPDatabase<Schema>) => Promise<T>): Promise<T> {
-  const db = await openDatabase()
-  try {
-    return await task(db)
-  } finally {
-    db.close()
-  }
-}
+import { withDatabase } from '@/lib/database'
 
 const isFiles = (value: unknown): value is Record<string, string> =>
   typeof value === 'object' && value !== null && Object.values(value).every((v) => typeof v === 'string')

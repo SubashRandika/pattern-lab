@@ -5,7 +5,8 @@ import { Button } from './button'
 import { Message, Progress } from './display'
 import { Input } from './input'
 import { LessonNav } from './lesson-nav'
-import { Dialog, Tabs } from './overlays'
+import { Dialog } from './dialog'
+import { Tabs } from './tabs'
 
 test('a button does not submit forms unless asked', () => {
   render(<Button>Save</Button>)

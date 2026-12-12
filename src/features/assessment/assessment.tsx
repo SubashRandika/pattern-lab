@@ -54,12 +54,12 @@ function QuestionView({ question, index, count, seed, checked, code, cast, head,
 
   return (
     <Row tall code={code && (question.kind === 'spot-bug'
-      ? <LinePicker title={file} code={code} value={choice} disabled={checked !== null} right={feedback?.right ?? null} onChange={setPicked} />
+      ? <LinePicker form="question" title={file} code={code} value={choice} disabled={checked !== null} right={feedback?.right ?? null} onChange={setPicked} />
       : <CodeBlock fill title={file} code={code} />)}>
       {head}
       <h2 id="section-title" className="sr-only">{title}</h2>
       <div className="max-w-sm space-y-2"><p className="text-fg-2">Question {index + 1} of {count}</p><Pips done={index + (checked === null ? 0 : 1)} total={count} label="questions answered" /></div>
-      <form className="space-y-5" onSubmit={(event) => { event.preventDefault(); if (checked !== null) onNext(); else if (picked !== null) onCheck(picked) }}>
+      <form id="question" className="space-y-5" onSubmit={(event) => { event.preventDefault(); if (checked !== null) onNext(); else if (picked !== null) onCheck(picked) }}>
         <div>
           <h3 ref={prompt} id="prompt" tabIndex={-1} className="text-2xl leading-8 outline-none"><Inline text={question.prompt} cast={cast} /></h3>
           <p className="mt-2 text-fg-2">{questionLabels[question.kind]}</p>

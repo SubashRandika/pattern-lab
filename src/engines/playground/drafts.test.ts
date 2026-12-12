@@ -1,6 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb'
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { withDatabase } from '@/lib/database'
 import { deleteDraft, loadDraft, saveDraft } from './drafts'
 
 beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()))
@@ -23,7 +24,6 @@ test('without storage, saving says so and loading finds nothing', async () => {
   expect(await loadDraft('a')).toBeNull()
 })
 test('a damaged draft is ignored', async () => {
-  const { openDatabase } = await import('@/lib/database')
-  await (await openDatabase()).put('drafts', { key: 'a', files: { 'x.tsx': 42 } as unknown as Record<string, string>, savedAt: '' })
+  await withDatabase((db) => db.put('drafts', { key: 'a', files: { 'x.tsx': 42 } as unknown as Record<string, string>, savedAt: '' }))
   expect(await loadDraft('a')).toBeNull()
 })

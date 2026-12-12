@@ -73,6 +73,9 @@ Gabarito for headings, Nunito for everything else, JetBrains Mono for code only.
 - Nothing loops except loading indicators.
 - `prefers-reduced-motion` reduces every animation to an instant change.
 
+## Contrast themes
+Windows and other systems can replace our colours with the reader's own. Text, links and borders adapt by themselves. If an element's background or border colour says something, such as progress, give it the class `meaningful`.
+
 ## Writing
 - No small label above a heading, and no badges. Write facts as text: "Intermediate, 45 minutes."
 - Put a part's name in backticks to give it its shape.
@@ -97,4 +100,4 @@ Lesson sections have three layouts:
 Button, Input, Select, Tabs, Tooltip, Dialog, Popover, Page, Region, Status, Level, Progress, Pips, CodeBlock, LessonNav, Message (empty, error, success), Skeleton, PageHeader, Note, ShapeIcon, ShapeName, PatternFigure, Inline, Logo. Interactive ones use Radix UI for keyboard and screen-reader behaviour.
 
 ## Checks
-`npm run build`, then `npm run test:e2e`, tests every screen in both themes at four widths for accessibility, sideways scrolling and console errors. `e2e/shapes.spec.ts` tests the links between text, diagram and code.
+`npm run build`, then `npm run test:e2e`, tests every screen in both themes at four widths for accessibility, sideways scrolling and console errors. `e2e/shapes.spec.ts` tests the links between text, diagram and code. `e2e/keyboard.spec.ts` learns and masters a whole lesson without the mouse.

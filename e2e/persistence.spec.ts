@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openPlayground, preview, replaceCode } from './playground-helpers'
 
 const card = (page: Page) => page.getByRole('main').getByRole('status')
 
@@ -45,4 +46,22 @@ test('the app works without storage, and says so', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(window, 'indexedDB', { value: undefined }))
   await page.goto('/settings')
   await expect(card(page)).toContainText('not allowing storage')
+})
+
+test('two tabs see each other’s progress', async ({ page, context }) => {
+  await page.goto('/settings')
+  await expect(card(page)).toHaveText('Nothing saved yet.')
+  const other = await context.newPage()
+  await other.goto('/patterns/render-props/discover')
+  await other.getByRole('button', { name: 'I understand this' }).click()
+  await expect(card(page)).toHaveText('2 activities saved in this browser.')
+})
+
+test('the last change to the code is kept when the page is closed at once', async ({ page, context }) => {
+  await openPlayground(page)
+  await replaceCode(page, 'export function App() { return <p>Just pasted</p> }')
+  await page.close()
+  const again = await context.newPage()
+  await openPlayground(again)
+  await expect(preview(again).getByText('Just pasted')).toBeVisible()
 })

@@ -4,7 +4,10 @@ import type { EvidenceInput } from './evidence'
 import { createIndexedDbRepository } from './repository'
 import { createProgressStore, loadingSnapshot } from './store'
 
-const store = createProgressStore(createIndexedDbRepository)
+/** Connects the tabs that have PatternLab open, so each sees what the others save. */
+const tabs = typeof window !== 'undefined' && 'BroadcastChannel' in window ? new BroadcastChannel('pl-progress') : null
+const store = createProgressStore(createIndexedDbRepository, undefined, () => tabs?.postMessage('saved'))
+tabs?.addEventListener('message', () => void store.refresh())
 
 export const mergeEvidence = store.merge
 

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose } from '@/components/ui/overlays'
+import { Dialog, DialogClose } from '@/components/ui/dialog'
 import { Logo } from '@/components/ui/logo'
 import { ThemeToggle } from './theme-toggle'
 

@@ -3,8 +3,9 @@ import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNo
 import { Group, Panel, Separator } from 'react-resizable-panels'
 import { CircleAlert, Info, Play, RotateCcw, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose } from '@/components/ui/overlays'
+import { Dialog, DialogClose } from '@/components/ui/dialog'
 import type { Cast } from '@/lib/shapes'
+import { moveBetweenTabs } from '@/lib/tab-keys'
 import { compileProject, type CodeError } from './compile'
 import { deleteDraft, loadDraft, saveDraft } from './drafts'
 import { CodeEditor, type EditorHandle } from './editor'
@@ -96,7 +97,8 @@ export function Playground({ storageKey, files: original, entry, component, cast
     let ignore = false
     void loadDraft(storageKey).then((draft) => {
       if (ignore) return
-      setFiles(draft ?? original)
+      // The lesson may have gained or lost files since the draft was saved.
+      setFiles(Object.fromEntries(Object.entries(original).map(([name, code]) => [name, draft?.[name] ?? code])))
       if (sessionStorage.getItem(pausedKey(storageKey))) setStatus('paused')
     })
     return () => { ignore = true }
@@ -143,19 +145,16 @@ export function Playground({ storageKey, files: original, entry, component, cast
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [files])
 
-  // Save a draft shortly after each change, and straight away when leaving.
+  // Save a draft on every change. Waiting would lose the last one when the tab is closed.
   useEffect(() => {
     if (!files) return
     if (same(files, original)) {
       void deleteDraft(storageKey)
       return
     }
-    const save = () => saveDraft(storageKey, files).then((ok) => setSaved(ok ? 'saved' : 'blocked'))
-    const timer = setTimeout(save, 600)
-    return () => {
-      clearTimeout(timer)
-      void saveDraft(storageKey, files)
-    }
+    let ignore = false
+    void saveDraft(storageKey, files).then((ok) => { if (!ignore) setSaved(ok ? 'saved' : 'blocked') })
+    return () => { ignore = true }
   }, [files, storageKey, original])
 
   function runNow() {
@@ -186,9 +185,9 @@ export function Playground({ storageKey, files: original, entry, component, cast
   const editorPanel = (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
       <div className="flex flex-wrap items-center justify-end bg-code-bar">
-        <div role="tablist" aria-label="Files" className="mr-auto flex max-w-full overflow-x-auto">
+        <div role="tablist" aria-label="Files" onKeyDown={moveBetweenTabs} className="mr-auto flex max-w-full overflow-x-auto">
           {names.map((name) => (
-            <button key={name} type="button" role="tab" aria-selected={name === active} onClick={() => setActive(name)}
+            <button key={name} type="button" role="tab" aria-selected={name === active} tabIndex={name === active ? 0 : -1} onClick={() => setActive(name)}
               className="whitespace-nowrap border-t-2 border-transparent px-4 py-2.5 font-mono text-[13px] text-code-number hover:text-fg aria-selected:border-square aria-selected:bg-code aria-selected:text-fg">{name}</button>
           ))}
         </div>
@@ -241,25 +240,17 @@ export function Playground({ storageKey, files: original, entry, component, cast
   )
 
   const outputTab = 'border-b-2 border-transparent py-1.5 text-fg-2 hover:text-fg aria-selected:border-accent aria-selected:font-bold aria-selected:text-fg'
-  const consolePanel = panel?.shown ? (
+  const tab = (title: string, shown: boolean) => (
+    <button type="button" role="tab" aria-selected={panel?.shown === shown} tabIndex={panel?.shown === shown ? 0 : -1} className={outputTab} onClick={() => panel?.onShow(shown)}>{title}</button>
+  )
+  const consolePanel = (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <div role="tablist" aria-label="Results" className="flex items-center gap-5 px-4 text-sm">
-        <button type="button" role="tab" aria-selected className={outputTab}>{panel.title}</button>
-        <button type="button" role="tab" aria-selected={false} className={outputTab} onClick={() => panel.onShow(false)}>Console ({logs.length})</button>
+      <div className="flex min-h-9 items-center gap-2 px-4 py-1 text-sm">
+        {panel ? <div role="tablist" aria-label="Results" onKeyDown={moveBetweenTabs} className="flex gap-5">{tab(panel.title, true)}{tab(`Console (${logs.length})`, false)}</div>
+          : <><span className="font-bold">Console</span><span className="text-fg-2">{logs.length}</span></>}
+        {!panel?.shown && <Button size="sm" variant="ghost" className="ml-auto h-7" onClick={() => setLogs([])}>Clear</Button>}
       </div>
-      <div role="tabpanel" aria-label={panel.title} tabIndex={0} className="min-h-0 flex-1 overflow-auto px-4 py-3">{panel.content}</div>
-    </div>
-  ) : (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-1 text-sm">
-        {panel ? (
-          <div role="tablist" aria-label="Results" className="flex gap-5">
-            <button type="button" role="tab" aria-selected={false} className={outputTab} onClick={() => panel.onShow(true)}>{panel.title}</button>
-            <button type="button" role="tab" aria-selected className={outputTab}>Console ({logs.length})</button>
-          </div>
-        ) : <><span className="font-bold">Console</span><span className="text-fg-2">{logs.length}</span></>}
-        <Button size="sm" variant="ghost" className="ml-auto h-7" onClick={() => setLogs([])}>Clear</Button>
-      </div>
+      {panel?.shown ? <div role="tabpanel" aria-label={panel.title} tabIndex={0} className="min-h-0 flex-1 overflow-auto px-4 py-3">{panel.content}</div> : (
       <div role="log" aria-label="Console" tabIndex={0} className="min-h-0 flex-1 overflow-auto py-1 font-mono text-xs"><ol>
         {logs.length === 0 && <li className="px-4 py-1 font-sans text-sm text-fg-2">Output from console.log appears here.</li>}
         {logs.map((log) => {
@@ -273,6 +264,7 @@ export function Playground({ storageKey, files: original, entry, component, cast
           )
         })}
       </ol></div>
+      )}
     </div>
   )
 
