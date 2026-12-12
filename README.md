@@ -1,1 +1,76 @@
-**README FILE**
+# PatternLab
+
+**See the Pattern. Master the Craft.**
+
+PatternLab teaches React patterns by showing them at work. Each lesson starts with a real problem, animates what React does, lets you change the code, and then checks that you can build it yourself.
+
+It runs in your browser with no account and no server. Your progress stays on your computer.
+
+## Run it
+
+You need Node.js 22.22.2 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+For the finished version, which is faster:
+
+```bash
+npm run build
+npm start
+```
+
+## What is inside
+
+| Screen | What you do there |
+| --- | --- |
+| Lab Overview | Continue where you stopped, see your progress and what to revise |
+| Pattern Library | Search and filter the lessons |
+| Pattern Explorer | Learn a pattern in nine sections, with an animation and a code playground |
+| Challenge Arena | Take assessments and coding challenges |
+| Learning Paths | Follow lessons in a useful order |
+| Mastery Tracker | See your level in each pattern and what the next one needs |
+
+There are three lessons: Compound Components, Render Props and State Reducer.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Everything below, in order. Run it before you commit. Takes about 4 minutes. |
+| `npm run typecheck` | Checks types |
+| `npm run lint` | Checks style, and which folders may use which |
+| `npm test` | Unit and component tests |
+| `npm run build` | Builds the app, after checking every lesson |
+| `npm run check:size` | Fails if a page loads more than 200 KB of JavaScript. Needs a build. |
+| `npm run test:e2e` | Tests the built app in Microsoft Edge, which must be installed. Needs a build. |
+
+## Where things are
+
+| Folder | What it holds |
+| --- | --- |
+| `src/content/` | The lessons. Text, code samples, animations, questions and challenges. |
+| `src/engines/` | The visualization player, the playground and the progress rules |
+| `src/features/` | The screens |
+| `src/components/` | Buttons, dialogs and other shared parts |
+| `sandbox/` | The isolated page that runs learner code |
+| `e2e/` | Browser tests |
+
+## Documents
+
+- [Adding a lesson](docs/ADDING_A_LESSON.md)
+- [Architecture](docs/ARCHITECTURE.md): how it works, and how learner code is kept apart
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Decisions](docs/DECISIONS.md): why things are the way they are
+- [Curriculum](docs/CURRICULUM.md): the 39 planned lessons
+- [Delivery](docs/DELIVERY.md): what is finished, test results and known limits
+
+## Hosting it
+
+Use `npm start`, or a host that supports Next.js. Any other host must send the security headers in `next.config.ts`.
+
+Progress belongs to one browser and one address. To move it, use Export and Import in Settings.

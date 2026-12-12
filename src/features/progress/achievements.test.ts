@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest'
-import { paths } from '@/content/paths'
-import { topics } from '@/content/topics'
 import type { Evidence } from '@/engines/progress/evidence'
 import { completed, on, opened, ran, scored } from '@/test/evidence'
+import { threePath, threeTopics as topics } from '@/test/topics'
 import { achievements } from './achievements'
 
+const paths = [threePath]
 const day = '2026-01-01'
 const earned = (...evidence: Evidence[]) => achievements(evidence, topics, paths).filter((a) => a.day).map((a) => a.id)
 const proficient = (lesson: string, on = day) => [...completed(7, on, lesson), scored(80, on, [], lesson)]

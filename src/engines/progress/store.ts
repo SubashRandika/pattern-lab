@@ -1,5 +1,6 @@
 import { toLocalDay } from '@/lib/day'
 import { EVIDENCE_VERSION, type Evidence, type EvidenceInput } from './evidence'
+import { noPending, type Pending } from './pending'
 import type { ProgressRepository } from './repository'
 
 export type ProgressSnapshot = {
@@ -25,7 +26,7 @@ function isRepeat(input: EvidenceInput, localDay: string, existing: readonly Evi
 const inOrder = (evidence: readonly Evidence[]) => evidence.toSorted((a, b) => a.at.localeCompare(b.at))
 
 /** `onSaved` is called after anything is saved, so that other tabs can be told. */
-export function createProgressStore(open: () => Promise<ProgressRepository>, now = () => new Date(), onSaved = () => {}) {
+export function createProgressStore(open: () => Promise<ProgressRepository>, now = () => new Date(), onSaved = () => {}, pending: Pending = noPending) {
   let snapshot = loadingSnapshot
   let repository: ProgressRepository | null = null
   let loading: Promise<void> | null = null
@@ -42,10 +43,31 @@ export function createProgressStore(open: () => Promise<ProgressRepository>, now
     try {
       const opened = await open()
       const saved = await opened.load()
+      const known = new Set(saved.evidence.map((e) => e.id))
+      const left = pending.read()
+      pending.remove(left.filter((e) => known.has(e.id)))
+      unsaved = left.filter((e) => !known.has(e.id))
       repository = opened
-      update({ status: 'ready', ...saved })
+      update({ status: 'ready', ...saved, evidence: inOrder([...saved.evidence, ...unsaved]) })
     } catch {
       update({ status: 'ready', storage: 'memory' })
+      return
+    }
+    // Not awaited: what is on screen does not have to wait for it.
+    if (unsaved.length > 0) void save()
+  }
+
+  /** Saves everything that is not saved yet. */
+  async function save() {
+    const saving = unsaved
+    try {
+      await repository!.save(saving)
+      unsaved = unsaved.filter((e) => !saving.includes(e))
+      pending.remove(saving)
+      if (snapshot.storage === 'failed' && unsaved.length === 0) update({ storage: 'saved' })
+      onSaved()
+    } catch {
+      update({ storage: 'failed' })
     }
   }
   const load = () => (loading ??= start())
@@ -69,15 +91,8 @@ export function createProgressStore(open: () => Promise<ProgressRepository>, now
       update({ evidence: [...snapshot.evidence, evidence] })
       if (!repository) return
       unsaved = [...unsaved, evidence]
-      const saving = unsaved
-      try {
-        await repository.save(saving)
-        unsaved = unsaved.filter((e) => !saving.includes(e))
-        if (snapshot.storage === 'failed' && unsaved.length === 0) update({ storage: 'saved' })
-        onSaved()
-      } catch {
-        update({ storage: 'failed' })
-      }
+      pending.add(evidence)
+      await save()
     },
     /** Adds records from another browser, leaving out those already here. Rejects, changing nothing, when they cannot be saved. */
     async merge(incoming: readonly Evidence[]): Promise<{ added: number }> {

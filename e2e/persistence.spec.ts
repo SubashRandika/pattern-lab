@@ -65,3 +65,16 @@ test('the last change to the code is kept when the page is closed at once', asyn
   await openPlayground(again)
   await expect(preview(again).getByText('Just pasted')).toBeVisible()
 })
+
+test('progress is kept when the page is reloaded before a slow database has saved it', async ({ page }) => {
+  await page.goto('/patterns/render-props/discover')
+  const done = page.getByRole('button', { name: 'I understand this' })
+  await expect(done).toBeVisible()
+  await page.evaluate(() => { IDBFactory.prototype.open = () => new EventTarget() as IDBOpenDBRequest }) // never answers
+  await done.click()
+  await expect(page.getByText('Section completed')).toBeVisible()
+  await page.reload()
+  await expect(page.getByText('Section completed')).toBeVisible()
+  await page.goto('/settings')
+  await expect(card(page)).toHaveText('2 activities saved in this browser.')
+})

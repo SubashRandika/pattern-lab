@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
-import { topics } from '@/content/topics'
 import type { Evidence } from '@/engines/progress/evidence'
 import type { Position } from '@/features/explorer/position'
 import { completed, on, opened, ran, scored } from '@/test/evidence'
+import { threeTopics as topics } from '@/test/topics'
 import { nextStep } from './next-step'
 
 const nowhere: Position = { latest: null, sections: {} }

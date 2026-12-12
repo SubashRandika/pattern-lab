@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { topics } from '../src/content/topics'
 
 const routes = ['/', '/library', '/library?view=list', '/library?q=zzz', '/patterns/compound-components', '/patterns/compound-components/discover', '/patterns/compound-components/concept', '/patterns/compound-components/visualize', '/patterns/compound-components/implementation', '/patterns/compound-components/applications', '/patterns/compound-components/mistakes', '/patterns/render-props/visualize', '/patterns/render-props/discover', '/patterns/render-props/implementation', '/patterns/render-props/mistakes', '/patterns/state-reducer/visualize', '/patterns/state-reducer/concept', '/patterns/state-reducer/applications', '/patterns/state-reducer/mistakes', '/patterns/state-reducer/playground', '/patterns/state-reducer/assessment', '/patterns/state-reducer/challenge', '/patterns/compound-components/challenge', '/paths', '/paths/advanced-react-patterns', '/challenges', '/mastery', '/settings', '/design-system', '/missing']
 
@@ -50,7 +51,7 @@ test('the library can be searched, including by other names', async ({ page }) =
   await expect(page.getByRole('link', { name: /Render Props/ })).toBeVisible()
   await page.getByLabel('Search patterns').fill('zzz')
   await page.getByRole('button', { name: 'Clear filters' }).click()
-  await expect(page.getByText('3 patterns')).toBeVisible()
+  await expect(page.getByText(`${topics.length} patterns`)).toBeVisible()
 })
 
 // WCAG 1.4.10 and 1.4.12: a 320 px wide window, and text with more space around it.

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { topics } from '../src/content/topics'
 import { chooseFile, importProgress, learned, lessonIn, levelIn, progressFile, ran, saved, scored } from './progress-helpers'
 
 test('the tracker says what the next level needs, and links to it', async ({ page }) => {
@@ -57,7 +58,7 @@ test('after mastering a lesson, the overview moves on', async ({ page }) => {
   await page.goto('/')
   await expect(next).toContainText('You have mastered Compound Components.')
   await expect(next.getByRole('link', { name: 'Open the lesson' })).toHaveAttribute('href', '/patterns/render-props')
-  await importProgress(page, [...mastered('render-props'), ...mastered('state-reducer')])
+  await importProgress(page, topics.filter((t) => t.id !== 'compound-components').flatMap((t) => mastered(t.id)))
   await page.goto('/')
   await expect(next).toContainText('You have mastered every pattern here.')
   await page.goto('/paths/advanced-react-patterns')

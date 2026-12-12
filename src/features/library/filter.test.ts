@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { topics } from '@/content/topics'
+import { threeTopics as topics } from '@/test/topics'
 import { applyFilters, noFilters, parseFilters, toSearch } from './filter'
 
 const titles = (search: string, level = () => 'Not Started') => applyFilters(topics, parseFilters(search), level).map((t) => t.title)
