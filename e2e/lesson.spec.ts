@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { openSections } from './lesson-helpers'
 
 const url = '/patterns/compound-components'
 
@@ -20,7 +21,7 @@ test('each reading section has its content, and is completed by the learner', as
     await expect(page.getByRole('main').getByRole('status')).toContainText('Section completed')
   }
   await page.reload()
-  const nav = page.getByRole('navigation', { name: 'Lesson sections' })
+  const nav = await openSections(page)
   await expect(nav.getByRole('link', { name: /, completed/ })).toHaveCount(5)
   await expect(nav.getByRole('link', { name: /Discover the problem ?, completed/ })).toBeVisible()
 })
@@ -37,7 +38,7 @@ test('the implementation moves from a first attempt to a real product', async ({
 test('opening a reading section does not complete it', async ({ page }) => {
   await page.goto(`${url}/concept`)
   await expect(page.getByRole('button', { name: 'I understand this' })).toBeVisible()
-  await expect(page.getByRole('navigation', { name: 'Lesson sections' }).getByRole('link', { name: /, completed/ })).toHaveCount(0)
+  await expect((await openSections(page)).getByRole('link', { name: /, completed/ })).toHaveCount(0)
 })
 
 test('code is coloured, and the highlighter is not downloaded', async ({ page }) => {

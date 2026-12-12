@@ -1,13 +1,11 @@
-import { useEffect, useId, useRef } from 'react'
+import { Fragment, useEffect, useId, useRef, type CSSProperties } from 'react'
 import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
 import type { Frame, FrameNode } from './frame'
-import { boxOf, curveOf, nodeSize, pathOf, pointOn, viewBoxOf } from './layout'
+import { boxOf, centreOf, curveOf, pathOf, pointOn, sizeOf, viewBoxOf } from './layout'
 import type { NodeStatus, Scene, SceneEdge } from './scene-schema'
 
 const statusWords: Record<NodeStatus, string> = { idle: '', active: 'active', rendering: 'runs', skipped: 'skipped' }
-const statusColors: Record<NodeStatus, string> = { idle: 'var(--viz-edge)', active: 'var(--viz-state)', rendering: 'var(--viz-active)', skipped: 'var(--viz-edge)' }
-const statusText: Record<NodeStatus, string> = { idle: '', active: 'var(--violet-text)', rendering: 'var(--accent)', skipped: 'var(--text-2)' }
 
 /** Each kind of line has its own dashes, so colour is never the only difference. */
 const dashes: Record<SceneEdge['kind'], string | undefined> = { renders: undefined, props: '16 5', context: '8 4 1 4 1 4', calls: '5 4', returns: '10 4 1 4', event: '1 5' }
@@ -25,47 +23,71 @@ function Edge({ scene, edge, active, order, motion, arrows }: { scene: Scene; ed
   const transition = { duration: motion.seconds, delay: order * motion.seconds * 0.2, ease: 'easeInOut' } as const
   return (
     <g>
-      <path d={path} fill="none" stroke={active && still ? 'var(--viz-active)' : 'var(--viz-edge)'} strokeWidth={active && still ? 3 : 1.5} strokeDasharray={dashes[edge.kind]} strokeLinecap="round" markerEnd={`url(#${arrows}-${active ? 'on' : 'off'})`} opacity={active ? 1 : 0.65} />
+      <path d={path} fill="none" stroke={active && still ? 'var(--text)' : 'var(--control)'} strokeWidth={active && still ? 4 : 1.75} strokeDasharray={dashes[edge.kind]} strokeLinecap="round" markerEnd={`url(#${arrows}-${active ? 'on' : 'off'})`} />
       {active && !still && (
         <g key={motion.run}>
-          <m.path d={path} fill="none" stroke="var(--viz-active)" strokeWidth={2.5} strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={transition} />
-          <m.circle r={5} fill="var(--viz-active)" initial={{ cx: points[0]!.x, cy: points[0]!.y, opacity: 0 }} animate={{ cx: points.map((p) => p.x), cy: points.map((p) => p.y), opacity: [0, 1, 1, 0] }} transition={transition} />
+          <m.path d={path} fill="none" stroke="var(--text)" strokeWidth={4} strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={transition} />
+          <m.circle r={5} fill="var(--text)" initial={{ cx: points[0]!.x, cy: points[0]!.y, opacity: 0 }} animate={{ cx: points.map((p) => p.x), cy: points.map((p) => p.y), opacity: [0, 1, 1, 0] }} transition={transition} />
         </g>
       )}
     </g>
   )
 }
 
-function Node({ node, selected, onSelect, motion }: { node: FrameNode; selected: boolean; onSelect: () => void; motion: Motion }) {
-  const still = useReducedMotion()
-  const { x, y } = boxOf(node)
-  const { width, height } = nodeSize
-  const word = statusWords[node.status]
-  const skipped = node.status === 'skipped'
+/** Filled: React runs it. Thick outline: it takes part. Dotted: skipped. Thin outline: not involved. */
+function Outline({ node }: { node: FrameNode }) {
+  const { x, y } = centreOf(node)
+  const { width, height } = sizeOf(node)
+  const look = {
+    fill: node.status === 'rendering' ? 'var(--shape)' : 'var(--surface)',
+    stroke: 'var(--shape-line)',
+    strokeWidth: node.status === 'active' ? 8 : 3,
+    strokeDasharray: node.status === 'skipped' ? '3 7' : undefined,
+    strokeLinejoin: 'round' as const,
+  }
+  if (node.shape === 'circle' || node.shape === 'ring') return <ellipse cx={x} cy={y} rx={width / 2} ry={height / 2} {...look} />
+  if (node.shape === 'triangle') return <path d={`M${x} ${y - height / 2}L${x + width / 2} ${y + height / 2}H${x - width / 2}z`} {...look} />
+  return <rect x={x - width / 2} y={y - height / 2} width={width} height={height} {...look} />
+}
+
+/** Short lines, so a value fits inside its shape. */
+function valueLines(node: FrameNode): string[] {
+  if (node.status === 'skipped') return ['skipped']
+  if (!node.value) return []
+  return node.shape === 'square' || node.shape === 'circle' || node.shape === 'ring' ? node.value.split(/(?<=[:,]) /) : [node.value]
+}
+
+function Node({ node, selected, onSelect }: { node: FrameNode; selected: boolean; onSelect: () => void }) {
+  const { x, y } = centreOf(node)
+  const { width, height } = sizeOf(node)
+  const box = boxOf(node)
+  const lines = valueLines(node)
+  // Centred in the shape. A triangle is widest at the bottom, so its words sit there.
+  const top = node.shape === 'triangle' ? y + (lines.length ? 34 : 44) : y + 6 - lines.length * 9
+  const ink = node.status === 'rendering' ? 'var(--on-shape)' : 'var(--text)'
   return (
-    // The spaces between the texts keep the words apart in the button's spoken name.
-    <g role="button" tabIndex={0} aria-pressed={selected} className="cursor-pointer" opacity={skipped ? 0.75 : 1}
+    <g role="button" tabIndex={0} aria-pressed={selected} aria-label={node.status === 'skipped' ? `${node.label} skipped` : `${node.label} ${node.value ?? node.kind} ${statusWords[node.status]}`.trim()} data-shape={node.shape}
+      className="diagram-part cursor-pointer" style={node.shape ? undefined : { '--shape': 'var(--control)', '--shape-line': 'var(--control)', '--on-shape': 'var(--bg)' } as CSSProperties}
       onClick={onSelect}
       onKeyDown={(event) => {
         if (event.key !== 'Enter' && event.key !== ' ') return
         event.preventDefault()
         onSelect()
       }}>
-      {node.status === 'rendering' && !still && (
-        <m.rect key={motion.run} x={x} y={y} width={width} height={height} rx={12} fill="none" stroke="var(--viz-active)" initial={{ strokeWidth: 2, opacity: 0.8 }} animate={{ strokeWidth: 16, opacity: 0 }} transition={{ duration: motion.seconds }} />
-      )}
-      <rect x={x} y={y} width={width} height={height} rx={node.kind === 'function' ? height / 2 : 12} fill="var(--viz-node)" stroke={selected ? 'var(--focus)' : statusColors[node.status]} strokeWidth={selected || node.status === 'rendering' || node.status === 'active' ? 2.5 : 1.25} strokeDasharray={skipped ? '4 4' : undefined} className="transition-[stroke]" />
-      <text x={x + width / 2} y={y + 24} textAnchor="middle" fontFamily="var(--font-mono)" fontSize={13} fontWeight={600} fill="var(--text)">{node.label}</text>{' '}
-      <text x={x + width / 2} y={y + 42} textAnchor="middle" fontSize={12} fill={node.value ? 'var(--text)' : 'var(--text-2)'}>{node.value ?? node.kind}</text>{' '}
-      {word && (
-        <g>
-          <rect x={x + width - 62} y={y - 10} width={56} height={18} rx={9} fill="var(--surface)" stroke={statusColors[node.status]} />
-          <text x={x + width - 34} y={y + 3} textAnchor="middle" fontSize={11} fill={statusText[node.status]}>{word}</text>
-        </g>
-      )}
+      <Outline node={node} />
+      {selected && <rect x={box.x - 9} y={box.y - 9} width={width + 18} height={height + 18} fill="none" stroke="var(--text)" strokeWidth={1.5} />}
+      <text x={x} y={top} textAnchor="middle" fontSize={node.shape === 'triangle' || node.shape === 'ring' ? 16 : 17} fontWeight={800} fill={ink}>{node.label}</text>
+      {/* The spaces keep the lines apart when the visible words are compared with the spoken name. */}
+      {lines.map((line, i) => <Fragment key={i}>{' '}<text x={x} y={top + 18 * (i + 1)} textAnchor="middle" fontSize={15} fontWeight={600} fill={ink}>{line}</text></Fragment>)}
     </g>
   )
 }
+
+const looks = [
+  { word: 'React runs it', look: { fill: 'var(--text)', stroke: 'var(--text)', strokeWidth: 2 } },
+  { word: 'Takes part', look: { fill: 'none', stroke: 'var(--text)', strokeWidth: 4 } },
+  { word: 'Skipped', look: { fill: 'none', stroke: 'var(--text)', strokeWidth: 1.5, strokeDasharray: '1.5 3' } },
+]
 
 type Props = { scene: Scene; frame: Frame; selected: string | null; onSelect: (id: string) => void; motion: Motion }
 
@@ -81,31 +103,28 @@ export function SceneCanvas({ scene, frame, selected, onSelect, motion }: Props)
     const element = scroller.current
     if (!element || busy.length === 0) return
     const [left, , width] = viewBoxOf(scene)
-    const middle = busy.reduce((sum, n) => sum + boxOf(n).x + nodeSize.width / 2, 0) / busy.length
+    const middle = busy.reduce((sum, n) => sum + centreOf(n).x, 0) / busy.length
     element.scrollLeft = ((middle - left) / width) * element.scrollWidth - element.clientWidth / 2
   }, [scene, frame.nodes])
 
   const kinds = [...new Set(scene.edges.map((e) => e.kind))]
   return (
     <>
-      <p className="mb-2 text-xs text-fg-2 sm:hidden">Swipe sideways to see the whole diagram.</p>
-      <div ref={scroller} className="overflow-x-auto">
-        <svg viewBox={box.join(' ')} role="group" aria-label="Diagram. Select a part to read about it." className="mx-auto w-full" style={{ minWidth: Math.min(box[2], 620), maxWidth: box[2] }}>
+      <p className="mb-2 text-sm text-fg-2 sm:hidden">Swipe sideways to see the whole diagram.</p>
+      <div ref={scroller} className="min-h-0 flex-1 overflow-x-auto xl:overflow-hidden">
+        <svg viewBox={box.join(' ')} role="group" aria-label="Diagram. Select a part to read about it." className="mx-auto w-full min-w-[30rem] xl:h-full xl:min-w-0" style={{ maxWidth: box[2] * 1.15 }}>
           <defs>
-            {[['off', 'var(--viz-edge)'], ['on', 'var(--viz-active)']].map(([id, color]) => (
-              <marker key={id} id={`${arrows}-${id}`} viewBox="0 0 8 8" refX={1} refY={4} markerWidth={8} markerHeight={8} markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill={color} /></marker>
+            {[['off', 'var(--control)'], ['on', 'var(--text)']].map(([id, color]) => (
+              <marker key={id} id={`${arrows}-${id}`} viewBox="0 0 8 8" refX={1} refY={4} markerWidth={11} markerHeight={11} markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill={color} /></marker>
             ))}
           </defs>
           {scene.edges.map((e) => <Edge key={e.id} scene={scene} edge={e} active={frame.active.has(e.id)} order={flow.indexOf(e.id)} motion={motion} arrows={arrows} />)}
-          {frame.nodes.map((n) => <Node key={n.id} node={n} selected={n.id === selected} onSelect={() => onSelect(n.id)} motion={motion} />)}
+          {frame.nodes.map((n) => <Node key={n.id} node={n} selected={n.id === selected} onSelect={() => onSelect(n.id)} />)}
         </svg>
       </div>
-      <ul aria-label="What the lines mean" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-fg-2">
-        {kinds.map((kind) => (
-          <li key={kind} className="flex items-center gap-2">
-            <svg aria-hidden width={46} height={8}><line x1={1} y1={4} x2={45} y2={4} stroke="var(--viz-edge)" strokeWidth={2} strokeDasharray={dashes[kind]} strokeLinecap="round" /></svg>{edgeWords[kind]}
-          </li>
-        ))}
+      <ul aria-label="What the diagram means" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-fg-2">
+        {looks.map(({ word, look }) => <li key={word} className="flex items-center gap-2"><svg aria-hidden width={24} height={14}><rect x={2} y={2} width={20} height={10} {...look} /></svg>{word}</li>)}
+        {kinds.map((kind) => <li key={kind} className="flex items-center gap-2"><svg aria-hidden width={40} height={8}><line x1={1} y1={4} x2={39} y2={4} stroke="var(--control)" strokeWidth={2} strokeDasharray={dashes[kind]} strokeLinecap="round" /></svg>{edgeWords[kind]}</li>)}
       </ul>
     </>
   )

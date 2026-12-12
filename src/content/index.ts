@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { cache } from 'react'
 import type { Scene } from '@/engines/viz/scene-schema'
 import type { CodeLine } from '@/lib/code'
+import type { Cast } from '@/lib/shapes'
+import { annotate } from './annotate'
 import { highlight } from './highlight'
 import { lesson as compoundComponents } from './lessons/compound-components/lesson'
 import { lesson as renderProps } from './lessons/render-props/lesson'
@@ -32,6 +34,9 @@ export { paths, topics }
 /** The full lesson, or undefined when it is not written yet. */
 export const lessonFor = (topicId: string): Lesson | undefined => lessons.find((l) => l.id === topicId)
 
+/** The named parts of a lesson, and the shape of each. */
+export const castFor = (topicId: string): Cast => lessonFor(topicId)?.cast ?? {}
+
 export const sceneFor = (topicId: string): Scene | undefined => lessonFor(topicId)?.scene
 
 /** A path's lessons, in order. Validation above guarantees they all exist. */
@@ -48,7 +53,7 @@ export function sampleSource(topicId: string, file: string): string {
 export const sampleCode = cache(async (topicId: string, file: string): Promise<CodeLine[]> => {
   const source = readSample(topicId, file)
   if (source === null) throw new Error(`${topicId} has no sample ${file}`)
-  return highlight(source.trimEnd())
+  return annotate(await highlight(source.trimEnd()), castFor(topicId))
 })
 
 /** Every sample a visualization shows, by file name. */

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import '@fontsource-variable/nunito/index.css'
-import '@fontsource-variable/space-grotesk/index.css'
+import '@fontsource-variable/gabarito/index.css'
 import '@fontsource-variable/jetbrains-mono/index.css'
 import './globals.css'
 import { AppShell } from '@/components/shell/app-shell'

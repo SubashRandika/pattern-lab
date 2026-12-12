@@ -83,7 +83,7 @@ test('each part says its state in words, not only in colour', () => {
   show()
   expect(screen.getByRole('button', { name: 'Parent x = 1 runs' })).toBeInTheDocument()
   press('Next step')
-  expect(screen.getByRole('button', { name: 'Child component skipped' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Child skipped' })).toBeInTheDocument()
 })
 test('selecting a part explains it, and selecting it again closes the explanation', () => {
   show()
@@ -131,4 +131,10 @@ test('the whole sequence is available as text', () => {
   show()
   const items = within(screen.getByRole('list', { name: 'All steps as text' })).getAllByRole('listitem')
   expect(items.map((i) => i.textContent)).toEqual(['One. First caption. Code that runs: Parent, Child.', 'Two. Second caption.', 'Three. Third caption.'])
+})
+test('names in a caption get the shape of their part', () => {
+  const [first, ...rest] = fixtureScene.steps
+  show({ scene: { ...fixtureScene, steps: [{ ...first!, caption: '`Parent` renders `other`.' }, ...rest] }, cast: { square: ['Parent'] } })
+  expect(within(caption()).getByText('Parent', { selector: '[data-shape=square]' })).toBeVisible()
+  expect(within(caption()).getByText('other', { selector: 'code' })).toBeVisible()
 })

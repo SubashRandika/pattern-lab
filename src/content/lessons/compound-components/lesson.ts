@@ -3,6 +3,7 @@ import { scene } from './scene'
 
 export const lesson: Lesson = {
   id: 'compound-components',
+  cast: { frame: ['App'], square: ['Tabs'], bar: ['TabList'], circle: ['Tab'], triangle: ['Panel'], ring: ['TabsContext', 'context'] },
 
   discover: [
     { type: 'prose', text: 'You look after the `Tabs` component in your company’s shared library. The first version was simple: pass in a list of items, and it draws the tabs. Every team liked it.' },

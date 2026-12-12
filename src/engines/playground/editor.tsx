@@ -7,6 +7,8 @@ import { setDiagnostics } from '@codemirror/lint'
 import { EditorState, type Extension } from '@codemirror/state'
 import { EditorView, keymap } from '@codemirror/view'
 import { tags as t } from '@lezer/highlight'
+import type { Cast } from '@/lib/shapes'
+import { indentGuides, shapeGutter } from './decorations'
 
 export type EditorHandle = { goTo: (line: number) => void }
 export type Problem = { line: number; message: string }
@@ -23,15 +25,17 @@ const highlight = HighlightStyle.define([
 
 const theme = EditorView.theme({
   '&': { height: '100%', fontSize: '13px', backgroundColor: 'var(--code-bg)', color: 'var(--code-foreground)' },
-  '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.6', fontVariantLigatures: 'none' },
+  '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '22px', fontVariantLigatures: 'none' },
   '.cm-content': { caretColor: 'var(--accent)' },
   '&.cm-focused': { outline: 'none' },
   '&.cm-focused .cm-cursor': { borderLeftColor: 'var(--accent)' },
-  '.cm-gutters': { backgroundColor: 'var(--code-bg)', color: 'var(--text-3)', border: 'none' },
+  '.cm-gutters': { backgroundColor: 'var(--code-bg)', color: 'var(--code-number)', border: 'none' },
+  '.cm-shapes .cm-gutterElement': { width: '18px', display: 'grid', placeItems: 'center' },
   '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'var(--hover)' },
-  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, .cm-content ::selection': { backgroundColor: 'var(--accent-soft) !important' },
-  '.cm-tooltip': { backgroundColor: 'var(--elevated)', border: '1px solid var(--border)', color: 'var(--text)' },
-  '.cm-tooltip-autocomplete ul li[aria-selected]': { backgroundColor: 'var(--accent-soft)', color: 'var(--text)' },
+  '.cm-activeLineGutter': { color: 'var(--text)' },
+  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, .cm-content ::selection': { backgroundColor: 'var(--code-mark) !important' },
+  '.cm-tooltip': { backgroundColor: 'var(--bg)', border: '2px solid var(--text)', color: 'var(--text)' },
+  '.cm-tooltip-autocomplete ul li[aria-selected]': { backgroundColor: 'var(--hover)', color: 'var(--text)' },
   '.cm-diagnostic-error': { borderLeftColor: 'var(--error)' },
   '.cm-lintRange-error': { backgroundImage: 'none', textDecoration: 'underline wavy var(--error)' },
 })
@@ -39,6 +43,7 @@ const theme = EditorView.theme({
 type Props = {
   file: string
   value: string
+  cast: Cast
   onChange: (value: string) => void
   onRun: () => void
   problems: Problem[]
@@ -46,7 +51,7 @@ type Props = {
 }
 
 /** CodeMirror with the app's colours. Each file keeps its own undo history. */
-export function CodeEditor({ file, value, onChange, onRun, problems, ref }: Props) {
+export function CodeEditor({ file, value, cast, onChange, onRun, problems, ref }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const view = useRef<EditorView | null>(null)
   const states = useRef(new Map<string, EditorState>())
@@ -66,6 +71,8 @@ export function CodeEditor({ file, value, onChange, onRun, problems, ref }: Prop
 
   const extensions = (name: string): Extension[] => [
     basicSetup,
+    shapeGutter(cast),
+    indentGuides,
     javascript({ jsx: true, typescript: /\.tsx?$/.test(name) }),
     syntaxHighlighting(highlight),
     theme,

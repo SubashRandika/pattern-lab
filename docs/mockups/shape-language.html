@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatternLab: Shape language (throwaway mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark;--bg:#15181e;--ink:#f3f5f8;--mute:#aab2c0;--soft:#1f242d;--rule:#3a414e;--app:#8b94a3;--tabs:#6b9bf8;--list:#3cb68c;--tab:#f7796a;--panel:#f7c53a;--panel-line:#f7c53a;--on:#15181e;--focus:#8fb4ff;
+--ed:#0f1116;--edbar:#1b1f27;--edtext:#f3f5f8;--edmute:#8f98a8;--edline:#6b9bf824;--edhit:#f7c53a33;--guide:#2a303b;
+--code-foreground:var(--edtext);--code-token-keyword:#a99eff;--code-token-string:#5fd6b0;--code-token-string-expression:#5fd6b0;--code-token-function:#70c7ff;--code-token-constant:#f5b94c;--code-token-parameter:var(--edtext);--code-token-punctuation:#b6c2de;--code-token-comment:#8f9dbe;--code-token-link:#70c7ff}
+[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#15181e;--mute:#565d6b;--soft:#eef1f5;--rule:#cfd5de;--app:#7f8897;--tabs:#1f5fd6;--list:#14835f;--tab:#d5392a;--panel:#f3b70c;--panel-line:#9a6f00;--on:#fff;--focus:#1f5fd6;
+--ed:#fff;--edbar:#eef1f5;--edtext:#15181e;--edmute:#636b79;--edline:#1f5fd614;--edhit:#f3b70c4d;--guide:#e1e5eb;
+--code-token-keyword:#4a3bc9;--code-token-string:#0a5f45;--code-token-string-expression:#0a5f45;--code-token-function:#0b5394;--code-token-constant:#6e4600;--code-token-punctuation:#36435f;--code-token-comment:#4a5673;--code-token-link:#0b5394}
+body{font:400 16px/1.55 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink)}
+button,input{font:inherit;color:inherit;background:none;border:0;text-align:left}
+button:not(:disabled),summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3,.logo{font-family:Gabarito,Nunito,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance}
+svg{display:block;width:100%}
+svg text{font-family:Nunito,sans-serif}
+code,pre,.mono{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
+ul,ol{list-style:none;padding:0}
+#bar{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:#fff;color:#222;border-bottom:1px solid #bbb;padding:6px 14px;font-size:14px}
+#bar button{padding:5px 12px;border-radius:5px}
+#bar [aria-pressed=true]{background:#222;color:#fff}
+#bar span{margin-left:auto;color:#555}
+#app{min-height:calc(100dvh - 44px);display:flex;flex-direction:column}
+nav.top{display:flex;align-items:center;gap:28px;padding:0 32px;height:58px;flex:none;border-bottom:3px solid var(--ink);color:var(--mute)}
+.logo{display:flex;align-items:center;gap:9px;font-size:20px;margin-right:12px;color:var(--ink)}
+.logo svg{width:26px}
+nav.top [aria-current]{font-weight:800;color:var(--ink)}
+nav.top .r{margin-left:auto}
+.go{background:var(--ink);color:var(--bg);font-weight:800;padding:12px 24px;border-radius:999px;display:inline-block}
+.alt{padding:10px 20px;border:2px solid var(--ink);border-radius:999px;font-weight:700}
+.mini{padding:5px 10px;border-radius:6px;color:var(--mute);font-weight:600;font-size:15px}
+.mini:hover,.mini[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.mute{color:var(--mute)}
+.pips{display:flex;gap:4px}
+.pips i{height:6px;flex:1;max-width:26px;background:var(--rule)}
+.pips i.on{background:var(--ink)}
+.chip{white-space:nowrap;font-weight:700;border-radius:4px}
+.chip svg{display:inline-block;width:.82em;height:.82em;vertical-align:-.07em;margin-right:.18em}
+.chip.hit{background:var(--edhit)}
+.flow{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .75s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Editor */
+.ide{background:var(--ed);color:var(--edtext);display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.tabsrow{display:flex;background:var(--edbar);flex:none;font-size:13px;overflow:auto}
+.tabsrow button,.tabsrow span{padding:9px 16px;color:var(--edmute);white-space:nowrap;border-top:2px solid transparent}
+.tabsrow [aria-selected=true]{background:var(--ed);color:var(--edtext);border-top-color:var(--tabs)}
+.crumb{flex:none;padding:6px 16px;font-size:12.5px;color:var(--edmute);display:flex;gap:8px;align-items:center}
+.crumb .chip{color:var(--edtext);font-weight:600}
+.ide pre{flex:1;overflow:auto;font-size:13px;line-height:22px;padding:4px 0 20px;position:relative}
+.ln{display:flex;min-width:max-content;border-left:3px solid transparent}
+.ln.on{background:var(--edline);border-left-color:var(--tabs)}
+.no{flex:none;width:38px;text-align:right;color:var(--edmute);user-select:none}
+.ln.on .no{color:var(--edtext)}
+.gut{flex:none;width:28px;display:grid;place-items:center}
+.gut svg{width:11px;height:11px}
+.src{white-space:pre;padding-right:24px;background-image:repeating-linear-gradient(90deg,var(--guide) 0 1px,transparent 1px 2ch);background-size:calc(var(--in)*1ch) 100%;background-repeat:no-repeat}
+.w.hit{background:var(--edhit);outline:1px solid var(--panel);border-radius:2px}
+
+/* Overview */
+.say{padding:44px 64px 48px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:end}
+.say h1{font-size:clamp(34px,4.7vw,72px);letter-spacing:-.02em;line-height:1.14}
+.say p{margin-bottom:18px;color:var(--mute)}
+.say strong{color:var(--ink);display:block;font-size:20px}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.cells li{position:relative;padding:28px 32px 30px;display:flex;flex-direction:column}
+.cells li+li{border-left:3px solid var(--ink)}
+.cells li:hover{background:var(--soft)}
+.cells svg{height:190px;margin-bottom:20px}
+.cells h2{font-size:27px;margin-bottom:6px}
+.cells p{color:var(--mute);margin-bottom:14px}
+.cells .pips{margin-top:auto}
+.recent{padding:32px 64px 56px;display:grid;grid-template-columns:1fr 2fr;gap:48px}
+.recent li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule)}
+
+/* Library */
+.find{padding:34px 32px 24px}
+.find h1{font-size:44px;margin-bottom:20px}
+.find .box{display:flex;gap:12px;align-items:center}
+.find input{flex:1;font-size:20px;padding:12px 18px;border:2px solid var(--ink);border-radius:999px}
+.find input::placeholder{color:var(--mute);opacity:1}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.cats .mute{margin-left:auto}
+.find+.cells{flex:1}
+.cells .meta{color:var(--ink);font-weight:700;margin:0 0 4px;font-size:15px}
+
+/* Lesson */
+.work{flex:1;display:grid;min-height:0}
+.viz{grid-template-columns:330px minmax(0,1fr) minmax(0,37%)}
+.read{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.play{grid-template-columns:290px minmax(0,1.5fr) minmax(0,1fr)}
+.txt{padding:24px 32px 28px;display:flex;flex-direction:column;gap:18px}
+.txt h1{font-size:34px}
+.cap{font-size:19px;line-height:1.5;min-height:172px}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:auto}
+.dots{display:flex;gap:6px}
+.dots button{flex:1;height:28px;border-top:6px solid var(--rule)}
+.dots .past{border-color:var(--mute)}
+.dots [aria-current]{border-color:var(--ink)}
+.where{position:relative}
+.where summary{list-style:none;display:flex;justify-content:space-between;gap:8px;font-weight:700;padding:6px 0 10px}
+.where summary::after{content:'';width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);margin:5px 4px 0}
+.where summary small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.where ol{position:absolute;z-index:3;left:-12px;right:-12px;top:100%;background:var(--bg);border:3px solid var(--ink);padding:8px}
+.where ol button{width:100%;padding:7px 10px;border-radius:4px;display:flex;gap:10px}
+.where ol button:hover:not(:disabled),.where ol [aria-current]{background:var(--soft);font-weight:700}
+.where ol i{width:12px;height:12px;border:2px solid var(--mute);margin-top:6px;flex:none}
+.where ol i.on{background:var(--ink);border-color:var(--ink)}
+figure{display:flex;flex-direction:column;background:var(--soft);padding:12px 20px 14px;min-width:0}
+figure>svg{flex:1;min-height:0;max-height:640px}
+figure g[data-c]{transition:opacity .15s}
+figure.dim g[data-c]:not(.hit){opacity:.22}
+.trans{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+figcaption{display:flex;gap:6px 22px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mute);padding:8px 0 12px}
+figcaption span{display:flex;gap:7px;align-items:center}
+figcaption svg{width:22px;height:14px}
+.read .txt{max-width:720px;width:100%;margin-left:auto;gap:20px;font-size:18px;padding-right:48px}
+.read .txt h1{font-size:40px}
+.vers button{display:grid;grid-template-columns:30px 1fr;width:100%;padding:11px 14px;border-top:1px solid var(--rule)}
+.vers [aria-pressed=true]{background:var(--soft);border-left:6px solid var(--ink);padding-left:8px}
+.vers p{grid-column:2;color:var(--mute);font-size:16px}
+.vers code{font-size:.88em}
+.out{display:grid;grid-template-rows:auto 1fr auto;border-left:3px solid var(--ink);min-width:0}
+.out h2{font:700 14px Nunito;padding:11px 16px;display:flex;justify-content:space-between}
+.out h2 span{font-weight:400;color:var(--mute)}
+.pre{background:#fff;color:#15181e;padding:20px;font-family:system-ui}
+.pre button{border:1px solid #767676;background:#efefef;padding:2px 8px;border-radius:3px;margin-right:2px}
+.con{min-height:170px;border-top:3px solid var(--ink)}
+.con p{padding:0 16px;color:var(--mute);font-size:15px}
+.edtop{display:flex;align-items:center;background:var(--edbar)}
+.edtop .tabsrow{flex:1}
+.edtop .mini{margin-right:8px}
+.try li{padding:12px 0;border-top:1px solid var(--rule)}
+
+@media(min-width:1001px){.viz,.play{flex:none;height:max(640px,calc(100dvh - 103px));grid-template-rows:minmax(0,1fr)}}
+/* Mastery */
+.mas{padding:36px 64px;display:grid;grid-template-columns:minmax(0,2.4fr) minmax(240px,1fr);gap:64px}
+.mas h1{font-size:44px;margin-bottom:8px}
+.mas .row{display:grid;grid-template-columns:130px 1fr;gap:28px;align-items:center;padding:24px 0;border-top:3px solid var(--ink)}
+.mas .row h2{font-size:25px}
+.lv{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0 8px;font-size:14px;color:var(--mute)}
+.lv li{border-top:10px solid var(--rule);padding-top:6px}
+.lv .on{border-color:var(--ink)}
+.lv [aria-current]{color:var(--ink);font-weight:800}
+.mas aside li{padding:9px 0;border-top:1px solid var(--rule)}
+
+@media(max-width:1000px){
+.say,.cells,.recent,.viz,.read,.play,.mas{grid-template-columns:minmax(0,1fr)}
+.cells li+li{border-left:0;border-top:3px solid var(--ink)}
+.say,.recent,.mas{padding-left:20px;padding-right:20px}
+nav.top{overflow:auto;padding:0 20px;white-space:nowrap}
+.find .box{flex-wrap:wrap}
+.txt,.read .txt{padding:20px;margin:0}
+.cap{min-height:0}
+.ide pre{max-height:400px}
+.out{border-left:0}
+.lv{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.flow{animation:none;stroke-dashoffset:0}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="app"></div>
+<script>
+const SRC = {"tabs.tsx":[[{"text":"import","color":"var(--code-token-keyword)"},{"text":" { createContext"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" useContext"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" useState"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" "},{"text":"type","color":"var(--code-token-keyword)"},{"text":" ReactNode } "},{"text":"from","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'react'","color":"var(--code-token-string-expression)"}],[],[{"text":"type","color":"var(--code-token-keyword)"},{"text":" "},{"text":"TabsState","color":"var(--code-token-function)"},{"text":" "},{"text":"=","color":"var(--code-token-keyword)"},{"text":" { selected"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"string","color":"var(--code-token-constant)"},{"text":"; "},{"text":"select","color":"var(--code-token-function)"},{"text":":","color":"var(--code-token-keyword)"},{"text":" (id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"string","color":"var(--code-token-constant)"},{"text":") "},{"text":"=>","color":"var(--code-token-keyword)"},{"text":" "},{"text":"void","color":"var(--code-token-constant)"},{"text":" }"}],[{"text":"const","color":"var(--code-token-keyword)"},{"text":" "},{"text":"TabsContext","color":"var(--code-token-constant)"},{"text":" "},{"text":"=","color":"var(--code-token-keyword)"},{"text":" "},{"text":"createContext","color":"var(--code-token-function)"},{"text":"\u003c"},{"text":"TabsState","color":"var(--code-token-function)"},{"text":" "},{"text":"|","color":"var(--code-token-keyword)"},{"text":" "},{"text":"null","color":"var(--code-token-constant)"},{"text":">("},{"text":"null","color":"var(--code-token-constant)"},{"text":")"}],[],[{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"useTabs","color":"var(--code-token-function)"},{"text":"() {"}],[{"text":"  "},{"text":"const","color":"var(--code-token-keyword)"},{"text":" "},{"text":"tabs","color":"var(--code-token-constant)"},{"text":" "},{"text":"=","color":"var(--code-token-keyword)"},{"text":" "},{"text":"useContext","color":"var(--code-token-function)"},{"text":"(TabsContext)"}],[{"text":"  "},{"text":"if","color":"var(--code-token-keyword)"},{"text":" ("},{"text":"!","color":"var(--code-token-keyword)"},{"text":"tabs) "},{"text":"throw","color":"var(--code-token-keyword)"},{"text":" "},{"text":"new","color":"var(--code-token-keyword)"},{"text":" "},{"text":"Error","color":"var(--code-token-function)"},{"text":"("},{"text":"'Tab and Panel must be inside Tabs'","color":"var(--code-token-string-expression)"},{"text":")"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" tabs"}],[{"text":"}"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"Tabs","color":"var(--code-token-function)"},{"text":"({ start"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" children }"},{"text":":","color":"var(--code-token-keyword)"},{"text":" { start"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"string","color":"var(--code-token-constant)"},{"text":"; children"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"ReactNode","color":"var(--code-token-function)"},{"text":" }) {"}],[{"text":"  "},{"text":"const","color":"var(--code-token-keyword)"},{"text":" ["},{"text":"selected","color":"var(--code-token-constant)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" "},{"text":"select","color":"var(--code-token-constant)"},{"text":"] "},{"text":"=","color":"var(--code-token-keyword)"},{"text":" "},{"text":"useState","color":"var(--code-token-function)"},{"text":"(start)"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" \u003c"},{"text":"TabsContext","color":"var(--code-token-constant)"},{"text":" "},{"text":"value","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{{ selected"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" select }}>{children}\u003c/"},{"text":"TabsContext","color":"var(--code-token-constant)"},{"text":">"}],[{"text":"}"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"TabList","color":"var(--code-token-function)"},{"text":"({ children }"},{"text":":","color":"var(--code-token-keyword)"},{"text":" { children"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"ReactNode","color":"var(--code-token-function)"},{"text":" }) {"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" \u003c"},{"text":"div","color":"var(--code-token-string-expression)"},{"text":" "},{"text":"role","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"\"tablist\"","color":"var(--code-token-string-expression)"},{"text":">{children}\u003c/"},{"text":"div","color":"var(--code-token-string-expression)"},{"text":">"}],[{"text":"}"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"Tab","color":"var(--code-token-function)"},{"text":"({ id"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" children }"},{"text":":","color":"var(--code-token-keyword)"},{"text":" { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"string","color":"var(--code-token-constant)"},{"text":"; children"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"ReactNode","color":"var(--code-token-function)"},{"text":" }) {"}],[{"text":"  "},{"text":"const","color":"var(--code-token-keyword)"},{"text":" { "},{"text":"selected","color":"var(--code-token-constant)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" "},{"text":"select","color":"var(--code-token-constant)"},{"text":" } "},{"text":"=","color":"var(--code-token-keyword)"},{"text":" "},{"text":"useTabs","color":"var(--code-token-function)"},{"text":"()"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" \u003c"},{"text":"button","color":"var(--code-token-string-expression)"},{"text":" "},{"text":"role","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"\"tab\"","color":"var(--code-token-string-expression)"},{"text":" "},{"text":"aria-selected","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{selected "},{"text":"===","color":"var(--code-token-keyword)"},{"text":" id} "},{"text":"onClick","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{() "},{"text":"=>","color":"var(--code-token-keyword)"},{"text":" "},{"text":"select","color":"var(--code-token-function)"},{"text":"(id)}>{children}\u003c/"},{"text":"button","color":"var(--code-token-string-expression)"},{"text":">"}],[{"text":"}"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"Panel","color":"var(--code-token-function)"},{"text":"({ id"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" children }"},{"text":":","color":"var(--code-token-keyword)"},{"text":" { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"string","color":"var(--code-token-constant)"},{"text":"; children"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"ReactNode","color":"var(--code-token-function)"},{"text":" }) {"}],[{"text":"  "},{"text":"const","color":"var(--code-token-keyword)"},{"text":" { "},{"text":"selected","color":"var(--code-token-constant)"},{"text":" } "},{"text":"=","color":"var(--code-token-keyword)"},{"text":" "},{"text":"useTabs","color":"var(--code-token-function)"},{"text":"()"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" selected "},{"text":"===","color":"var(--code-token-keyword)"},{"text":" id "},{"text":"?","color":"var(--code-token-keyword)"},{"text":" \u003c"},{"text":"div","color":"var(--code-token-string-expression)"},{"text":" "},{"text":"role","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"\"tabpanel\"","color":"var(--code-token-string-expression)"},{"text":">{children}\u003c/"},{"text":"div","color":"var(--code-token-string-expression)"},{"text":"> "},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"null","color":"var(--code-token-constant)"}],[{"text":"}"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"App","color":"var(--code-token-function)"},{"text":"() {"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" ("}],[{"text":"    \u003c"},{"text":"Tabs","color":"var(--code-token-constant)"},{"text":" "},{"text":"start","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"\"preview\"","color":"var(--code-token-string-expression)"},{"text":">"}],[{"text":"      \u003c"},{"text":"TabList","color":"var(--code-token-constant)"},{"text":">"}],[{"text":"        \u003c"},{"text":"Tab","color":"var(--code-token-constant)"},{"text":" "},{"text":"id","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"\"preview\"","color":"var(--code-token-string-expression)"},{"text":">Preview\u003c/"},{"text":"Tab","color":"var(--code-token-constant)"},{"text":">"}],[{"text":"        \u003c"},{"text":"Tab","color":"var(--code-token-constant)"},{"text":" "},{"text":"id","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"\"code\"","color":"var(--code-token-string-expression)"},{"text":">Code\u003c/"},{"text":"Tab","color":"var(--code-token-constant)"},{"text":">"}],[{"text":"      \u003c/"},{"text":"TabList","color":"var(--code-token-constant)"},{"text":">"}],[{"text":"      \u003c"},{"text":"Panel","color":"var(--code-token-constant)"},{"text":" "},{"text":"id","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"\"preview\"","color":"var(--code-token-string-expression)"},{"text":">The finished page\u003c/"},{"text":"Panel","color":"var(--code-token-constant)"},{"text":">"}],[{"text":"      \u003c"},{"text":"Panel","color":"var(--code-token-constant)"},{"text":" "},{"text":"id","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"\"code\"","color":"var(--code-token-string-expression)"},{"text":">The source code\u003c/"},{"text":"Panel","color":"var(--code-token-constant)"},{"text":">"}],[{"text":"    \u003c/"},{"text":"Tabs","color":"var(--code-token-constant)"},{"text":">"}],[{"text":"  )"}],[{"text":"}"}]],"inbox-1.tsx":[[{"text":"import","color":"var(--code-token-keyword)"},{"text":" { Tabs } "},{"text":"from","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'./naive-tabs'","color":"var(--code-token-string-expression)"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"Inbox","color":"var(--code-token-function)"},{"text":"() {"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" ("}],[{"text":"    \u003c"},{"text":"Tabs","color":"var(--code-token-constant)"}],[{"text":"      "},{"text":"items","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{["}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Two new messages'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'all'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'All mail'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Every message'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"      ]}"}],[{"text":"    />"}],[{"text":"  )"}],[{"text":"}"}]],"inbox-2.tsx":[[{"text":"import","color":"var(--code-token-keyword)"},{"text":" { Tabs } "},{"text":"from","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'./naive-tabs'","color":"var(--code-token-string-expression)"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"Inbox","color":"var(--code-token-function)"},{"text":"() {"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" ("}],[{"text":"    \u003c"},{"text":"Tabs","color":"var(--code-token-constant)"}],[{"text":"      "},{"text":"items","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{["}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Two new messages'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'all'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'All mail'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Every message'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"      ]}"}],[{"text":"      "},{"text":"badges","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{{ unread"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"2","color":"var(--code-token-constant)"},{"text":" }}"}],[{"text":"    />"}],[{"text":"  )"}],[{"text":"}"}]],"inbox-3.tsx":[[{"text":"import","color":"var(--code-token-keyword)"},{"text":" { Tabs } "},{"text":"from","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'./naive-tabs'","color":"var(--code-token-string-expression)"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"Inbox","color":"var(--code-token-function)"},{"text":"() {"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" ("}],[{"text":"    \u003c"},{"text":"Tabs","color":"var(--code-token-constant)"}],[{"text":"      "},{"text":"items","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{["}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Two new messages'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'all'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'All mail'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Every message'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"      ]}"}],[{"text":"      "},{"text":"badges","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{{ unread"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"2","color":"var(--code-token-constant)"},{"text":" }}"}],[{"text":"      "},{"text":"icons","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{{ unread"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'●'","color":"var(--code-token-string-expression)"},{"text":" }}"}],[{"text":"      "},{"text":"tabsBelow","color":"var(--code-token-function)"}],[{"text":"    />"}],[{"text":"  )"}],[{"text":"}"}]],"inbox-4.tsx":[[{"text":"import","color":"var(--code-token-keyword)"},{"text":" { Tabs } "},{"text":"from","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'./naive-tabs'","color":"var(--code-token-string-expression)"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"Inbox","color":"var(--code-token-function)"},{"text":"() {"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" ("}],[{"text":"    \u003c"},{"text":"Tabs","color":"var(--code-token-constant)"}],[{"text":"      "},{"text":"items","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{["}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Two new messages'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'all'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'All mail'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Every message'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"      ]}"}],[{"text":"      "},{"text":"badges","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{{ unread"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"2","color":"var(--code-token-constant)"},{"text":" }}"}],[{"text":"      "},{"text":"icons","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{{ unread"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'●'","color":"var(--code-token-string-expression)"},{"text":" }}"}],[{"text":"      "},{"text":"tabsBelow","color":"var(--code-token-function)"}],[{"text":"      "},{"text":"renderLabel","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{(item) "},{"text":"=>","color":"var(--code-token-keyword)"},{"text":" \u003c"},{"text":"strong","color":"var(--code-token-string-expression)"},{"text":">{"},{"text":"item","color":"var(--code-token-constant)"},{"text":".label}\u003c/"},{"text":"strong","color":"var(--code-token-string-expression)"},{"text":">}"}],[{"text":"    />"}],[{"text":"  )"}],[{"text":"}"}]],"inbox-5.tsx":[[{"text":"import","color":"var(--code-token-keyword)"},{"text":" { Tabs } "},{"text":"from","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'./naive-tabs'","color":"var(--code-token-string-expression)"}],[],[{"text":"export","color":"var(--code-token-keyword)"},{"text":" "},{"text":"function","color":"var(--code-token-keyword)"},{"text":" "},{"text":"Inbox","color":"var(--code-token-function)"},{"text":"() {"}],[{"text":"  "},{"text":"return","color":"var(--code-token-keyword)"},{"text":" ("}],[{"text":"    \u003c"},{"text":"Tabs","color":"var(--code-token-constant)"}],[{"text":"      "},{"text":"items","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{["}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Unread'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Two new messages'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"        { id"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'all'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" label"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'All mail'","color":"var(--code-token-string-expression)"},{"text":",","color":"var(--code-token-punctuation)"},{"text":" content"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'Every message'","color":"var(--code-token-string-expression)"},{"text":" }"},{"text":",","color":"var(--code-token-punctuation)"}],[{"text":"      ]}"}],[{"text":"      "},{"text":"badges","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{{ unread"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"2","color":"var(--code-token-constant)"},{"text":" }}"}],[{"text":"      "},{"text":"icons","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{{ unread"},{"text":":","color":"var(--code-token-keyword)"},{"text":" "},{"text":"'●'","color":"var(--code-token-string-expression)"},{"text":" }}"}],[{"text":"      "},{"text":"tabsBelow","color":"var(--code-token-function)"}],[{"text":"      "},{"text":"renderLabel","color":"var(--code-token-function)"},{"text":"=","color":"var(--code-token-keyword)"},{"text":"{(item) "},{"text":"=>","color":"var(--code-token-keyword)"},{"text":" \u003c"},{"text":"strong","color":"var(--code-token-string-expression)"},{"text":">{"},{"text":"item","color":"var(--code-token-constant)"},{"text":".label}\u003c/"},{"text":"strong","color":"var(--code-token-string-expression)"},{"text":">}"}],[{"text":"      "},{"text":"// A settings link beside the tabs? There is no prop for that.","color":"var(--code-token-comment)"}],[{"text":"    />"}],[{"text":"  )"}],[{"text":"}"}]]}
+const screens = { overview: 'Overview', library: 'Library', discover: 'Lesson: Discover', visualize: 'Lesson: Visualize', playground: 'Lesson: Playground', mastery: 'Mastery' }
+const S = [
+  { t: 'First render', p: 'React starts at App and works down the tree, running every component once. Preview is the selected tab.', run: ['app', 'tabs', 'list', 't1', 't2', 'p1', 'p2'], skip: [], act: [], flow: ['app-tabs', 'tabs-list', 'list-t1', 'list-t2', 'tabs-p1', 'tabs-p2'], v: 0, fn: 'App' },
+  { t: 'Tabs shares its state', p: 'Tabs puts the selected tab into context. Each Tab and Panel reads it from there, so App never passes it to them.', run: [], skip: [], act: ['tabs', 'ctx'], flow: ['tabs-ctx', 'ctx-t1', 'ctx-t2', 'ctx-p1', 'ctx-p2'], v: 0, fn: 'Tabs' },
+  { t: 'The user clicks Code', p: 'The Code Tab calls select. It got that function from context, and it is really the state setter that belongs to Tabs.', run: [], skip: [], act: ['t2'], flow: ['t2-ctx', 'ctx-tabs'], v: 0, fn: 'Tab' },
+  { t: 'Tabs renders again', p: 'The state lives in Tabs, so React runs Tabs again. It puts the new value into context. App did not change, so it does not run.', run: ['tabs'], skip: ['app'], act: ['ctx'], flow: ['tabs-ctx'], v: 1, fn: 'Tabs' },
+  { t: 'Only the readers render', p: 'React runs the four components that read the context: each Tab and each Panel. It skips TabList, which reads no context.', run: ['t1', 't2', 'p1', 'p2'], skip: ['app', 'list'], act: [], flow: ['ctx-t1', 'ctx-t2', 'ctx-p1', 'ctx-p2'], v: 1, fn: 'Panel' },
+  { t: 'The Code panel appears', p: 'The parts agree on the selected tab without App connecting them. Rearrange them freely, as long as they stay inside Tabs.', run: [], skip: [], act: ['t2', 'p2'], flow: [], v: 1, fn: 'App' },
+]
+const V5 = [
+  ['First version', 'One prop. The page passes data, and Tabs draws everything.', [6, 9]],
+  ['Show a count', 'The inbox wants a number beside “Unread”. Tabs gets a <code>badges</code> prop.', [10, 10]],
+  ['Icons, tabs below', 'The mobile team wants icons, and the tabs under the content. Two more props.', [11, 12]],
+  ['A bold label', 'One page wants a bold label, so <code>renderLabel</code> arrives. It replaces the whole label, so <b>the icon and the count disappear</b>.', [13, 13]],
+  ['A link beside the tabs', 'Now a page wants a link next to the tabs. No prop can do that.', [14, 14]],
+]
+const secs = ['Discover the problem', 'Understand the concept', 'Visualize the pattern', 'Explore the implementation', 'Code Playground', 'Real-world applications', 'Common mistakes', 'Knowledge assessment', 'Mastery challenge']
+const go2 = { 0: 'discover', 2: 'visualize', 4: 'playground' }
+const pats = [
+  ['Compound Components', 'Let related components share state without passing it through props.', 45, 2, 'Composition', 'Intermediate'],
+  ['Render Props', 'Share behaviour while the caller decides what to render.', 40, 0, 'Communication', 'Intermediate'],
+  ['State Reducer', 'Let callers change how a hook updates its state.', 50, 0, 'State and logic', 'Advanced'],
+]
+const levels = ['Not Started', 'Exploring', 'Learning', 'Practicing', 'Proficient', 'Mastered']
+const q = new URLSearchParams(location.hash.slice(1))
+const st = { s: q.get('s') || 'overview', i: +(q.get('i') || 0), light: q.get('light') === '1', ver: 0, sp: 1, tab: 0, play: 0 }
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const kind = { TabsContext: 'context', TabList: 'list', Tabs: 'tabs', Tab: 'tab', Panel: 'panel', App: 'app', context: 'context' }
+const colour = { app: 'var(--app)', tabs: 'var(--tabs)', list: 'var(--list)', tab: 'var(--tab)', panel: 'var(--panel)', context: 'var(--ink)' }
+const glyphs = {
+  app: '<rect x="2" y="2" width="16" height="16" fill="none" stroke="var(--app)" stroke-width="4"/>',
+  tabs: '<rect width="20" height="20" fill="var(--tabs)"/>',
+  list: '<rect y="5" width="20" height="10" fill="var(--list)"/>',
+  tab: '<circle cx="10" cy="10" r="10" fill="var(--tab)"/>',
+  panel: '<path d="M10 1.5L18.8 18.5H1.2z" fill="var(--panel)" stroke="var(--panel-line)" stroke-width="1.6" stroke-linejoin="round"/>',
+  context: '<circle cx="10" cy="10" r="8" fill="none" stroke="var(--ink)" stroke-width="4"/>',
+}
+const glyph = (k) => `<svg viewBox="0 0 20 20" aria-hidden="true">${glyphs[k]}</svg>`
+const chip = (n) => `<span class="chip" data-c="${kind[n]}">${glyph(kind[n])}${n}</span>`
+const NAME = /\b(TabsContext|TabList|Tabs|Tab|Panel|App|context)\b/g
+const chips = (s) => s.replace(NAME, (m) => chip(m))
+const pips = (n) => `<span class="pips" role="img" aria-label="${n} of 9 sections done">${secs.map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`
+
+/* Editor: the app's own highlighting, plus line numbers, indent guides and a shape beside each declaration */
+const textOf = (line) => line.map((t) => t.text).join('')
+function rangeOf(file, fn) {
+  const rows = SRC[file].map(textOf)
+  const a = rows.findIndex((l) => l.includes('function ' + fn + '('))
+  return [a + 1, rows.findIndex((l, i) => i > a && l === '}') + 1]
+}
+function code(file, marks) {
+  return `<pre tabindex="0" role="region" aria-label="Code: ${file}">${SRC[file].map((line, i) => {
+    const text = textOf(line), declared = text.match(/(?:function|const) (TabsContext|TabList|Tabs|Tab|Panel|App)\b/)
+    const html = line.map((t) => {
+      const s = /string|comment/.test(t.color ?? '') ? esc(t.text) : esc(t.text).replace(/\b(TabsContext|TabList|Tabs|Tab|Panel|App)\b/g, (m) => `<span class="w" data-c="${kind[m]}">${m}</span>`)
+      return t.color ? `<span style="color:${t.color}">${s}</span>` : s
+    }).join('')
+    const on = marks && i + 1 >= marks[0] && i + 1 <= marks[1]
+    return `<div class="ln ${on ? 'on' : ''}"><span class="no" aria-hidden="true">${i + 1}</span><span class="gut">${declared ? glyph(kind[declared[1]]) : ''}</span><span class="src" style="--in:${text.match(/^ */)[0].length}">${html || ' '}</span></div>`
+  }).join('')}</pre>`
+}
+const ide = (file, marks, crumb) => `<div class="ide"><div class="tabsrow mono" role="tablist"><button role="tab" aria-selected="true">${file}</button></div>${crumb ? `<div class="crumb mono">${file}<span aria-hidden="true">›</span>${chip(crumb)}</div>` : ''}${code(file, marks)}</div>`
+
+const N = { app: [380, 40], tabs: [380, 185], ctx: [380, 375], list: [150, 350], t1: [75, 575], t2: [235, 575], p1: [480, 575], p2: [665, 575] }
+const H = { app: 28, tabs: 50, ctx: 50, list: 28, t1: 58, t2: 58, p1: 64, p2: 64 }
+const E = ['app-tabs', 'tabs-list', 'list-t1', 'list-t2', 'tabs-p1', 'tabs-p2', 'tabs-ctx', 'ctx-t1', 'ctx-t2', 'ctx-p1', 'ctx-p2']
+const label = { app: 'App', tabs: 'Tabs', ctx: 'context', list: 'TabList', t1: 'Tab', t2: 'Tab', p1: 'Panel', p2: 'Panel' }
+const val = (id, v) => ({ tabs: v ? 'selected: code' : 'selected: preview', t1: v ? 'Preview' : 'Preview, selected', t2: v ? 'Code, selected' : 'Code', p1: v ? 'Preview, empty' : 'Preview, shown', p2: v ? 'Code, shown' : 'Code, empty' })[id] || ''
+function curve(e) {
+  const [a, b] = e.split('-')
+  let [x, y] = N[a], [X, Y] = N[b]
+  const up = Y < y
+  y += (up ? -1 : 1) * H[a]
+  Y += (up ? 1 : -1) * H[b]
+  const m = (y + Y) / 2
+  return `M${x} ${y}C${x} ${m} ${X} ${m} ${X} ${Y}`
+}
+function figure(i) {
+  const s = S[i]
+  const shape = (id, x, y, mode, c) => {
+    const o = `fill="${mode === 'run' ? c : 'var(--soft)'}" stroke="${id[0] === 'p' ? 'var(--panel-line)' : c}" stroke-width="${mode === 'act' ? 11 : 3}" ${mode === 'skip' ? 'stroke-dasharray="4 7"' : ''}`
+    if (id === 'app') return `<rect x="${x - 62}" y="${y - 28}" width="124" height="56" ${o}/>`
+    if (id === 'tabs') return `<rect x="${x - 50}" y="${y - 50}" width="100" height="100" ${o}/>`
+    if (id === 'list') return `<rect x="${x - 82}" y="${y - 28}" width="164" height="56" ${o}/>`
+    if (id === 'ctx') return `<circle cx="${x}" cy="${y}" r="47" ${o}/>`
+    if (id[0] === 't') return `<circle cx="${x}" cy="${y}" r="57" ${o}/>`
+    return `<path d="M${x} ${y - 64}L${x + 82} ${y + 56}H${x - 82}z" ${o} stroke-linejoin="round"/>`
+  }
+  return `<svg viewBox="-20 0 800 690" role="img" aria-label="${s.t}">
+${E.map((e) => `<path d="${curve(e)}" fill="none" stroke="var(--app)" stroke-width="1.5" ${e.includes('ctx') ? 'stroke-dasharray="3 6"' : ''}/>`).join('')}
+${s.flow.map((e, n) => `<path class="flow" style="animation-delay:${n * 90}ms" pathLength="1" d="${curve(e)}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`).join('')}
+${Object.entries(N).map(([id, [x, y]]) => {
+    const k = { ctx: 'context', t1: 'tab', t2: 'tab', p1: 'panel', p2: 'panel' }[id] || id
+    const mode = s.run.includes(id) ? 'run' : s.act.includes(id) ? 'act' : s.skip.includes(id) ? 'skip' : ''
+    const ink = mode === 'run' ? (k === 'panel' || k === 'app' ? '#15181e' : 'var(--on)') : 'var(--ink)'
+    const right = id === 'tabs' || id === 'app' || id === 'list', v = mode === 'skip' ? 'skipped' : val(id, s.v)
+    const at = right ? [x + { app: 76, tabs: 68, list: 94 }[id], id === 'tabs' ? y - 20 : y + 7, 'start'] : [x, y + 88, 'middle']
+    return `<g data-c="${k}">${shape(id, x, y, mode, colour[k])}<text x="${x}" y="${y + (id[0] === 'p' ? 34 : 7)}" text-anchor="middle" font-size="21" font-weight="800" fill="${ink}">${label[id]}</text>${v ? `<text x="${at[0]}" y="${at[1]}" text-anchor="${at[2]}" font-size="19" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--soft)" stroke-width="6">${v}</text>` : ''}</g>`
+  }).join('')}</svg>`
+}
+/* Blue square: owns the state. Red circle and yellow triangle: the parts. Ring: a shared value. */
+const mini = (n) => `<svg viewBox="0 0 200 130" aria-hidden="true">${[
+  '<rect x="10" y="4" width="180" height="122" fill="var(--tabs)"/><circle cx="62" cy="38" r="22" fill="var(--tab)"/><circle cx="138" cy="38" r="22" fill="var(--tab)"/><path d="M62 72l32 42H30zM138 72l32 42h-64z" fill="var(--panel)"/>',
+  '<path d="M10 14h116v102H10z" fill="var(--tabs)"/><circle cx="68" cy="65" r="30" fill="var(--bg)"/><circle cx="170" cy="65" r="27" fill="var(--tab)"/><path d="M138 65H76m12-10-12 10 12 10" stroke="var(--ink)" stroke-width="5" fill="none"/>',
+  '<path d="M6 14h96v102H6z" fill="var(--tabs)"/><circle cx="102" cy="65" r="31" fill="var(--bg)"/><circle cx="102" cy="65" r="25" fill="var(--tab)"/><path d="M134 65h22m-9-9 9 9-9 9" stroke="var(--ink)" stroke-width="5" fill="none"/><circle cx="179" cy="65" r="15" fill="none" stroke="var(--ink)" stroke-width="7"/>',
+][n]}</svg>`
+
+const nav = () => {
+  const cur = st.s === 'overview' ? 0 : st.s === 'mastery' ? 4 : 1
+  return `<nav class="top"><span class="logo"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="12" height="12" fill="var(--tabs)"/><circle cx="20" cy="6" r="6" fill="var(--tab)"/><path d="M6 14l6 11H0z" fill="var(--panel)"/><circle cx="20" cy="20" r="4.5" fill="none" stroke="var(--ink)" stroke-width="3"/></svg>PatternLab</span>${['Overview', 'Library', 'Paths', 'Challenges', 'Mastery'].map((n, i) => `<span ${i === cur ? 'aria-current="page"' : ''}>${n}</span>`).join('')}<button class="r mini" data-light>${st.light ? 'Dark theme' : 'Light theme'}</button></nav>`
+}
+const cells = (meta) => `<ul class="cells">${pats.map(([a, b, m, n, cat, dif], i) => `<li>${mini(i)}${meta ? `<p class="meta">${cat}</p>` : ''}<h2>${a}</h2><p>${b}${meta ? `<br>${dif}, ${m}&nbsp;minutes` : ` ${m}&nbsp;minutes.`}</p>${pips(n)}</li>`).join('')}</ul>`
+const where = (n) => `<details class="where"><summary><span><small>Compound Components</small>${n + 1}. ${secs[n]}</span></summary><ol>${secs.map((s, i) => `<li><button ${go2[i] ? `data-s="${go2[i]}"` : 'disabled'} ${i === n ? 'aria-current="page"' : ''}><i class="${i < 2 ? 'on' : ''}"></i>${s}</button></li>`).join('')}</ol></details>`
+const legend = [['fill="var(--ink)"', 'React runs it'], ['fill="none" stroke="var(--ink)" stroke-width="5"', 'In use, not running'], ['fill="none" stroke="var(--ink)" stroke-dasharray="2 3"', 'Skipped']]
+const V = {
+  overview: () => `<section class="say"><h1>${chip('Tabs')} holds one value. Every ${chip('Tab')} and ${chip('Panel')} reads it from ${chip('context')}.</h1><div><p><strong>Compound Components</strong>You have done 2 of 9 sections.</p><button class="go" data-s="visualize">Continue lesson</button></div></section>${cells()}<section class="recent"><h2 style="font-size:27px">Recent activity</h2><ul><li><span>Finished Understand the concept</span><span class="mute">Today</span></li><li><span>Finished Discover the problem</span><span class="mute">Yesterday</span></li></ul></section>`,
+  library: () => `<section class="find"><h1>Pattern Library</h1><div class="box"><input type="search" aria-label="Search patterns" placeholder="Search by name or problem"><button class="alt">Filters</button><button class="alt">Suggested order</button></div><div class="cats"><button class="mini" aria-pressed="true">All</button><button class="mini">Composition</button><button class="mini">Communication</button><button class="mini">State and logic</button><span class="mute">3 patterns</span></div></section>${cells(1)}`,
+  discover: () => `<div class="work read"><div class="txt">${where(0)}<h1>Every request was reasonable</h1><p>You look after the ${chip('Tabs')} component in your company’s shared library. The first version was simple: pass in a list of items, and it draws the tabs. Every team liked it.</p><p>Then the requests started. Each one was reasonable, and each one added a prop.</p><div class="vers">${V5.map(([a, b], i) => `<button data-v="${i}" aria-pressed="${i === st.ver}"><b>${i + 1}</b><b>${a}</b>${i === st.ver ? `<p>${b}</p>` : ''}</button>`).join('')}</div></div>${ide(`inbox-${st.ver + 1}.tsx`, V5[st.ver][2])}</div>`,
+  visualize: () => {
+    const s = S[st.i]
+    return `<div class="work viz"><div class="txt">${where(2)}<h1>${s.t}</h1><p class="cap" aria-live="polite">${chips(s.p)}</p><div class="ctl"><button class="go" data-n="1">Next step</button><button class="alt" data-n="-1">Back</button></div><div class="dots">${S.map((x, i) => `<button class="${i < st.i ? 'past' : ''}" data-i="${i}" ${i === st.i ? 'aria-current="step"' : ''} aria-label="Step ${i + 1}: ${x.t}" title="${x.t}"></button>`).join('')}</div></div><figure>${figure(st.i)}<figcaption>${legend.map(([a, t]) => `<span><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="2.5" y="2.5" width="17" height="9" ${a}/></svg>${t}</span>`).join('')}</figcaption><div class="trans"><button class="mini" data-p>${st.play ? 'Pause' : 'Play all'}</button><button class="mini" data-i="${st.i}">Replay step</button><button class="mini" data-i="0">Start again</button>${[0.5, 1, 2].map((n) => `<button class="mini" data-sp="${n}" aria-pressed="${st.sp === n}">${n}×</button>`).join('')}</div></figure>${ide('tabs.tsx', rangeOf('tabs.tsx', s.fn), s.fn)}</div>`
+  },
+  playground: () => `<div class="work play"><div class="txt">${where(4)}<h1>Try this</h1><ul class="try"><li>Add a third tab and its panel. Which components did you have to change?</li><li>Move both panels above the tab list.</li><li>Put a ${chip('Tab')} inside a component of your own. Does it still work?</li><li>Move a ${chip('Tab')} outside ${chip('Tabs')} and read the error.</li></ul></div><div class="ide"><div class="edtop"><div class="tabsrow mono" role="tablist"><button role="tab" aria-selected="true">tabs.tsx</button></div><button class="mini">Reset</button><button class="mini" style="color:var(--ink)">Run</button></div>${code('tabs.tsx')}</div><div class="out"><h2>Preview<span>Up to date</span></h2><div class="pre"><button data-t="0">Preview</button><button data-t="1">Code</button><div>${st.tab ? 'The source code' : 'The finished page'}</div></div><div class="con"><h2>Console</h2><p>Nothing logged yet.</p></div></div></div>`,
+  mastery: () => `<section class="mas"><div><h1>Mastery Tracker</h1><p class="mute" style="margin-bottom:28px">What you have shown you can do, and what comes next.</p>${pats.map(([a], i) => { const at = i ? 0 : 1; return `<div class="row">${mini(i)}<div><h2>${a}</h2><ol class="lv">${levels.map((l, n) => `<li class="${n <= at && at ? 'on' : ''}" ${n === at ? 'aria-current="step"' : ''}>${l}</li>`).join('')}</ol><p class="mute">${i ? 'Open the lesson to begin.' : 'Next: finish Visualize the pattern.'}</p></div></div>` }).join('')}</div><aside><h2 style="font-size:25px;margin:60px 0 14px">Activity</h2><ul><li>Finished Understand the concept<br><span class="mute">Compound Components, today</span></li><li>Finished Discover the problem<br><span class="mute">Compound Components, yesterday</span></li><li>Opened Compound Components<br><span class="mute">Yesterday</span></li></ul></aside></section>`,
+}
+
+function draw() {
+  document.documentElement.dataset.theme = st.light ? 'light' : 'dark'
+  document.getElementById('bar').innerHTML = Object.entries(screens).map(([k, n]) => `<button data-s="${k}" aria-pressed="${st.s === k}">${n}</button>`).join('') + '<span>Mockup. This bar is not part of the design.</span>'
+  const app = document.getElementById('app')
+  app.innerHTML = nav() + V[st.s]()
+  const p = app.querySelector('.ide pre'), on = p && p.querySelector('.on')
+  if (on) p.scrollTop = on.offsetTop - 90
+  history.replaceState(0, '', `#s=${st.s}&i=${st.i}&light=${+st.light}`)
+}
+const last = S.length - 1
+const stop = () => { clearTimeout(st.play); st.play = 0 }
+const move = (n) => { stop(); st.i = Math.max(0, Math.min(last, st.i + n)) }
+const tick = () => { st.play = setTimeout(() => { st.i++; if (st.i >= last) stop(); else tick(); draw() }, 3600 / st.sp) }
+document.onclick = (e) => {
+  const b = e.target.closest('button')
+  if (!b) return
+  const d = b.dataset, name = Object.keys(d)[0]
+  if (!name) return
+  if (name === 's') { st.s = d.s; stop(); scrollTo(0, 0) }
+  else if (name === 'i') { stop(); st.i = +d.i }
+  else if (name === 'n') move(+d.n)
+  else if (name === 'v') st.ver = +d.v
+  else if (name === 't') st.tab = +d.t
+  else if (name === 'sp') st.sp = +d.sp
+  else if (name === 'light') st.light = !st.light
+  else if (name === 'p') { if (st.play) stop(); else { if (st.i === last) st.i = 0; tick() } }
+  draw()
+  document.querySelector(`[data-${name}="${d[name]}"]`)?.focus({ preventScroll: true })
+}
+document.onkeydown = (e) => {
+  if (st.s !== 'visualize' || e.target.closest('pre') || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return
+  move(e.key === 'ArrowRight' ? 1 : -1)
+  draw()
+}
+document.onmouseover = (e) => {
+  const c = e.target.closest('[data-c]')?.dataset.c
+  document.querySelectorAll('.hit').forEach((x) => x.classList.remove('hit'))
+  if (c) document.querySelectorAll(`[data-c=${c}]`).forEach((x) => x.classList.add('hit'))
+  document.querySelector('figure')?.classList.toggle('dim', !!c)
+}
+draw()
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@ import { Group, Panel, Separator } from 'react-resizable-panels'
 import { CircleAlert, Info, Play, RotateCcw, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose } from '@/components/ui/overlays'
+import type { Cast } from '@/lib/shapes'
 import { compileProject, type CodeError } from './compile'
 import { deleteDraft, loadDraft, saveDraft } from './drafts'
 import { CodeEditor, type EditorHandle } from './editor'
@@ -18,9 +19,13 @@ type Props = {
   entry: string
   /** The export of `entry` to show in the preview. */
   component: string
+  /** The lesson's parts, shown beside the lines that define them. */
+  cast?: Cast
   /** Called when the learner's own changes run without an error. */
   onEditedRun?: () => void
 }
+
+const noCast: Cast = {}
 
 type Status = 'starting' | 'running' | 'ok' | 'error' | 'stuck' | 'paused'
 type LogEntry = { id: number; level: ConsoleLevel; text: string; error?: CodeError }
@@ -41,7 +46,7 @@ function useWide() {
   return wide
 }
 
-export function Playground({ storageKey, files: original, entry, component, onEditedRun }: Props) {
+export function Playground({ storageKey, files: original, entry, component, cast = noCast, onEditedRun }: Props) {
   const [files, setFiles] = useState<Record<string, string> | null>(null)
   const [active, setActive] = useState(entry)
   const [status, setStatus] = useState<Status>('starting')
@@ -163,38 +168,42 @@ export function Playground({ storageKey, files: original, entry, component, onEd
 
   const editorPanel = (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="flex flex-wrap items-center gap-2 border-b border-line px-2 py-1.5">
-        <div role="tablist" aria-label="Files" className="flex gap-1">
+      <div className="flex flex-wrap items-center gap-x-1 bg-code-bar pr-2">
+        <div role="tablist" aria-label="Files" className="flex">
           {names.map((name) => (
             <button key={name} type="button" role="tab" aria-selected={name === active} onClick={() => setActive(name)}
-              className="rounded-control px-2.5 py-1 font-mono text-xs text-fg-2 hover:bg-hover aria-selected:bg-accent-soft aria-selected:text-fg">{name}</button>
+              className="border-t-2 border-transparent px-4 py-2.5 font-mono text-[13px] text-code-number hover:text-fg aria-selected:border-square aria-selected:bg-code aria-selected:text-fg">{name}</button>
           ))}
         </div>
-        <p role="status" className={`ml-auto text-xs ${!isOriginal && saved === 'blocked' ? 'text-warning' : 'text-fg-2'}`}>{isOriginal ? 'Original code' : savedText[saved]}</p>
+        <p role="status" className={`ml-auto px-2 text-sm ${!isOriginal && saved === 'blocked' ? 'text-warning' : 'text-fg-2'}`}>{isOriginal ? 'Original code' : savedText[saved]}</p>
+        <Dialog title="Reset this code?" description="Your changes will be replaced with the original code. This cannot be undone." trigger={<Button size="sm" variant="ghost" disabled={isOriginal}><RotateCcw aria-hidden className="size-4" />Reset</Button>}>
+          <div className="flex justify-end gap-2"><DialogClose asChild><Button>Keep my code</Button></DialogClose><DialogClose asChild><Button variant="danger" onClick={reset}>Reset</Button></DialogClose></div>
+        </Dialog>
+        <Button size="sm" variant="primary" onClick={runNow} title="Ctrl + Enter"><Play aria-hidden className="size-4" />Run</Button>
       </div>
-      <div role="tabpanel" aria-label={active} className="min-h-0 flex-1">
-        {files ? <CodeEditor ref={editor} file={active} value={files[active] ?? ''} problems={problems} onRun={runNow} onChange={(value) => { setSaved('saving'); setFiles((all) => ({ ...all!, [active]: value })) }} /> : <p className="p-4 text-sm text-fg-2">Loading your code…</p>}
+      <div role="tabpanel" aria-label={active} className="min-h-0 flex-1 bg-code">
+        {files ? <CodeEditor ref={editor} cast={cast} file={active} value={files[active] ?? ''} problems={problems} onRun={runNow} onChange={(value) => { setSaved('saving'); setFiles((all) => ({ ...all!, [active]: value })) }} /> : <p className="p-4 text-sm text-fg-2">Loading your code…</p>}
       </div>
     </div>
   )
 
   const previewPanel = (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="flex items-center gap-2 border-b border-line px-3 py-1.5 text-xs">
-        <span className="font-semibold">Preview</span>
-        <span role="status" className={`ml-auto font-mono ${status === 'error' || status === 'stuck' ? 'text-error' : 'text-fg-2'}`}>{statusText[status]}</span>
+      <div className="flex items-center gap-2 px-4 py-2.5 text-sm">
+        <span className="font-bold">Preview</span>
+        <span role="status" className={`ml-auto ${status === 'error' || status === 'stuck' ? 'text-error' : 'text-fg-2'}`}>{statusText[status]}</span>
       </div>
       <div className="relative min-h-0 flex-1 bg-white">
         <div ref={preview} className="size-full" />
         {compileError && (
-          <div role="alert" className="absolute inset-x-0 bottom-0 border-t-2 border-error bg-surface p-3 text-sm">
-            <p className="font-semibold text-error">Your code could not be read</p>
+          <div role="alert" className="absolute inset-x-0 bottom-0 border-t-[3px] border-error bg-bg p-4 text-sm">
+            <p className="font-bold text-error">Your code could not be read</p>
             <p className="mt-1 font-mono text-xs">{compileError.message}</p>
-            {compileError.line && <button type="button" className="mt-1 text-xs text-accent underline" onClick={() => { setActive(compileError.file); setTimeout(() => editor.current?.goTo(compileError.line!), 0) }}>Go to {where(compileError)}</button>}
+            {compileError.line && <button type="button" className="mt-1 text-sm underline underline-offset-4" onClick={() => { setActive(compileError.file); setTimeout(() => editor.current?.goTo(compileError.line!), 0) }}>Go to {where(compileError)}</button>}
           </div>
         )}
         {(status === 'stuck' || status === 'paused') && (
-          <div role="alert" className="absolute inset-0 grid place-items-center bg-surface/95 p-6 text-center text-sm">
+          <div role="alert" className="absolute inset-0 grid place-items-center bg-bg/95 p-6 text-center text-sm">
             <div className="max-w-sm">
               <TriangleAlert aria-hidden className="mx-auto mb-2 size-6 text-warning" />
               {status === 'stuck' && stuckTwice ? (
@@ -213,20 +222,20 @@ export function Playground({ storageKey, files: original, entry, component, onEd
 
   const consolePanel = (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="flex items-center gap-2 border-b border-line px-3 py-1 text-xs">
-        <span className="font-semibold">Console</span>
-        <span className="font-mono text-fg-2">{logs.length}</span>
+      <div className="flex items-center gap-2 px-4 py-1 text-sm">
+        <span className="font-bold">Console</span>
+        <span className="text-fg-2">{logs.length}</span>
         <Button size="sm" variant="ghost" className="ml-auto h-7" onClick={() => setLogs([])}>Clear</Button>
       </div>
-      <div role="log" aria-label="Console" tabIndex={0} className="min-h-0 flex-1 overflow-auto bg-code py-1 font-mono text-xs"><ol>
-        {logs.length === 0 && <li className="px-3 py-1 text-fg-3">Output from console.log appears here.</li>}
+      <div role="log" aria-label="Console" tabIndex={0} className="min-h-0 flex-1 overflow-auto py-1 font-mono text-xs"><ol>
+        {logs.length === 0 && <li className="px-4 py-1 font-sans text-sm text-fg-2">Output from console.log appears here.</li>}
         {logs.map((log) => {
           const Icon = log.level === 'error' ? CircleAlert : log.level === 'warn' ? TriangleAlert : log.level === 'info' ? Info : null
           return (
-            <li key={log.id} className={`flex gap-2 border-b border-line/60 px-3 py-1 ${log.level === 'error' ? 'text-error' : log.level === 'warn' ? 'text-warning' : 'text-fg'}`}>
+            <li key={log.id} className={`flex gap-2 border-b border-line px-4 py-1 ${log.level === 'error' ? 'text-error' : log.level === 'warn' ? 'text-warning' : 'text-fg'}`}>
               <span className="w-3.5 shrink-0">{Icon && <Icon aria-label={log.level} role="img" className="mt-0.5 size-3.5" />}</span>
               <span className="min-w-0 whitespace-pre-wrap break-words">{log.text}</span>
-              {log.error?.line && <button type="button" className="ml-auto shrink-0 text-accent underline" onClick={() => { setActive(log.error!.file); setTimeout(() => editor.current?.goTo(log.error!.line!), 0) }}>{where(log.error)}</button>}
+              {log.error?.line && <button type="button" className="ml-auto shrink-0 underline" onClick={() => { setActive(log.error!.file); setTimeout(() => editor.current?.goTo(log.error!.line!), 0) }}>{where(log.error)}</button>}
             </li>
           )
         })}
@@ -234,18 +243,11 @@ export function Playground({ storageKey, files: original, entry, component, onEd
     </div>
   )
 
-  const handle = (vertical: boolean) => <Separator className={`group flex items-center justify-center bg-line outline-none data-[separator=active]:bg-accent focus-visible:bg-accent ${vertical ? 'h-1.5' : 'w-1.5'}`}><span className="sr-only">Resize</span></Separator>
+  const handle = (vertical: boolean) => <Separator className={`group flex items-center justify-center bg-accent outline-none data-[separator=active]:bg-square focus-visible:bg-square ${vertical ? 'h-[3px]' : 'w-[3px]'}`}><span className="sr-only">Resize</span></Separator>
 
   return (
-    <div className="overflow-hidden rounded-card border border-line bg-surface">
-      <div className="flex flex-wrap items-center gap-2 border-b border-line p-2">
-        <Button size="sm" variant="primary" onClick={runNow} title="Ctrl + Enter"><Play aria-hidden className="size-4" />Run</Button>
-        <Dialog title="Reset this code?" description="Your changes will be replaced with the original code. This cannot be undone." trigger={<Button size="sm" variant="ghost" disabled={isOriginal}><RotateCcw aria-hidden className="size-4" />Reset</Button>}>
-          <div className="flex justify-end gap-2"><DialogClose asChild><Button>Keep my code</Button></DialogClose><DialogClose asChild><Button variant="danger" onClick={reset}>Reset</Button></DialogClose></div>
-        </Dialog>
-        <p className="ml-auto hidden text-xs text-fg-2 sm:block">Runs as you type. Press Ctrl + Enter to run now.</p>
-      </div>
-      <Group orientation={wide ? 'horizontal' : 'vertical'} className={wide ? 'h-[min(78vh,720px)] min-h-[520px]' : 'h-[900px]'}>
+    <div className={wide ? 'h-full min-h-0' : 'h-[900px]'}>
+      <Group orientation={wide ? 'horizontal' : 'vertical'}>
         <Panel id="code" className="overflow-hidden" defaultSize="55" minSize="25">{editorPanel}</Panel>
         {handle(!wide)}
         <Panel id="output" className="overflow-hidden" defaultSize="45" minSize="20">

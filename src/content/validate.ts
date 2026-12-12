@@ -1,4 +1,5 @@
 import type { Scene } from '@/engines/viz/scene-schema'
+import type { Cast } from '@/lib/shapes'
 import { contentSchema, type Block, type Lesson, type Topic } from './schema'
 
 /** Returns a sample's source, or null when the file does not exist. */
@@ -45,11 +46,23 @@ function sceneErrors(scene: Scene, read: (file: string) => string | null): strin
   return errors
 }
 
+function castErrors(cast: Cast, scene: Scene): string[] {
+  return [
+    ...repeats(Object.values(cast).flat()),
+    ...scene.nodes.flatMap((n) => {
+      if (!n.shape) return []
+      const names = cast[n.shape]
+      if (!names) return [`node "${n.id}" is a ${n.shape}, which is not in the cast`]
+      return names.includes(n.label) ? [] : [`node "${n.id}" is a ${n.shape}, but the cast has no ${n.shape} called "${n.label}"`]
+    }),
+  ]
+}
+
 function lessonErrors(l: Lesson, topic: Topic | undefined, read: ReadSample): string[] {
   const errors: string[] = []
   if (!topic) errors.push(`"${l.id}" has no topic`)
 
-  errors.push(...sceneErrors(l.scene, (file) => read(l.id, file)), ...repeats(l.assessment.map((q) => q.id)))
+  errors.push(...castErrors(l.cast, l.scene), ...sceneErrors(l.scene, (file) => read(l.id, file)), ...repeats(l.assessment.map((q) => q.id)))
 
   for (const q of l.assessment) {
     if ('options' in q && q.options.filter((o) => o.correct).length !== 1) errors.push(`question ${q.id} must have exactly one correct option`)

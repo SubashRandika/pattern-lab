@@ -1,37 +1,55 @@
 'use client'
 import { useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
-import { Badge, Card, Message, Progress, Skeleton } from '@/components/ui/display'
 import { CodeBlock } from '@/components/ui/code-block'
+import { Message, Pips, Progress, Region, Skeleton, Status } from '@/components/ui/display'
+import { Inline } from '@/components/ui/inline'
 import { Input } from '@/components/ui/input'
 import { LessonNav } from '@/components/ui/lesson-nav'
+import { Level } from '@/components/ui/level'
 import { Logo } from '@/components/ui/logo'
-import { plainLines } from '@/lib/code'
 import { Dialog, DialogClose, Popover, Select, Tabs, Tooltip } from '@/components/ui/overlays'
+import { ShapeName } from '@/components/ui/shape'
+import type { CodeLine } from '@/lib/code'
+import { shapes, type Shape } from '@/lib/shapes'
 
-const colors = ['bg', 'surface', 'elevated', 'inset', 'border', 'control', 'text', 'text-2', 'text-3', 'accent', 'violet', 'success', 'warning', 'error']
+const colors = ['bg', 'surface', 'border', 'control', 'text', 'text-2', 'text-3', 'success', 'warning', 'error']
+const uses: Record<Shape, string> = {
+  square: 'The part that owns the behaviour', circle: 'The main part the caller supplies', triangle: 'The second part',
+  bar: 'A supporting part', ring: 'A shared or stored value', frame: 'The caller',
+}
+const keyword = 'var(--code-token-keyword)'
+const example: CodeLine[] = [
+  [{ text: 'export function ', color: keyword }, { text: 'Hello', shape: 'square', declares: true }, { text: '() {' }],
+  [{ text: '  return ', color: keyword }, { text: '<p>Hello</p>' }],
+  [{ text: '}' }],
+]
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
-  return <section className="mb-10"><h2 className="mb-4 text-xl font-semibold">{title}</h2>{children}</section>
+  return <section><Region><h2 className="mb-5 text-2xl">{title}</h2>{children}</Region></section>
 }
 
 export function Showcase() {
   const [level, setLevel] = useState('all')
   return (
     <>
-      <Group title="Logo"><div className="flex items-end gap-6"><Logo className="size-6" /><Logo /><Logo className="size-20" /></div></Group>
-      <Group title="Color">
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">{colors.map((c) => <li key={c}><div className="h-14 rounded-control border border-control" style={{ background: `var(--${c})` }} /><code className="font-mono text-xs text-fg-2">{c}</code></li>)}</ul>
+      <Group title="Logo"><div className="flex items-end gap-6"><Logo className="size-5" /><Logo /><Logo className="size-20" /></div></Group>
+      <Group title="Shapes">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{shapes.map((s) => <li key={s}><p className="text-2xl"><ShapeName shape={s}>{s}</ShapeName></p><p className="text-fg-2">{uses[s]}</p></li>)}</ul>
+        <p className="mt-6 text-lg">In a sentence: <Inline text="`Hello` is a part of this lesson, and `other` is ordinary code." cast={{ square: ['Hello'] }} /></p>
+      </Group>
+      <Group title="Colour">
+        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">{colors.map((c) => <li key={c}><div className="h-14 border border-control" style={{ background: `var(--${c})` }} /><code className="text-sm text-fg-2">{c}</code></li>)}</ul>
       </Group>
       <Group title="Type">
-        <p className="font-display text-4xl font-semibold">Space Grotesk display</p><p className="font-display text-xl font-semibold">Space Grotesk heading</p><p>Nunito body text, sized for long reading.</p><p className="font-mono text-sm text-fg-2">JetBrains Mono for code and metadata</p>
+        <p className="font-display text-5xl font-bold">Gabarito display</p><p className="mt-2 font-display text-2xl font-bold">Gabarito heading</p><p className="mt-2">Nunito body text, sized for long reading.</p><p className="mt-2 font-mono text-[13px]">JetBrains Mono for code</p>
       </Group>
       <Group title="Buttons">
         <div className="flex flex-wrap gap-3"><Button variant="primary">Primary</Button><Button>Secondary</Button><Button variant="ghost">Ghost</Button><Button variant="danger">Danger</Button><Button size="sm">Small</Button><Button disabled>Disabled</Button><Button variant="primary" loading>Loading</Button></div>
       </Group>
       <Group title="Forms">
         <div className="grid gap-4 md:grid-cols-2"><Input label="Name" hint="Shown on your overview." /><Input label="Name with error" error="Enter a name." /><Input label="Disabled" disabled /></div>
-        <div className="mt-4 flex gap-3"><Select label="Level" value={level} onChange={setLevel} options={[{ value: 'all', label: 'All levels' }, { value: 'b', label: 'Beginner' }]} /><Select label="Disabled level" disabled value="all" onChange={setLevel} options={[{ value: 'all', label: 'Disabled' }]} /></div>
+        <div className="mt-4 flex flex-wrap gap-3"><Select label="Level" value={level} onChange={setLevel} options={[{ value: 'all', label: 'All levels' }, { value: 'b', label: 'Beginner' }]} /><Select label="Disabled level" disabled value="all" onChange={setLevel} options={[{ value: 'all', label: 'Disabled' }]} /></div>
       </Group>
       <Group title="Overlays">
         <div className="flex flex-wrap gap-3">
@@ -40,11 +58,21 @@ export function Showcase() {
           <Tooltip label="Restart the animation"><Button>Hover or focus</Button></Tooltip>
         </div>
       </Group>
-      <Group title="Tabs"><Tabs label="Example" items={[{ id: 'p', label: 'Preview', content: 'Preview content' }, { id: 'c', label: 'Code', content: 'Code content' }]} /></Group>
-      <Group title="Status"><div className="mb-4 flex flex-wrap gap-2"><Badge>Neutral</Badge><Badge tone="accent">Accent</Badge><Badge tone="violet">Category</Badge><Badge tone="success">Passed</Badge><Badge tone="warning">Due</Badge><Badge tone="error">Failed</Badge><Badge tone="info">Info</Badge></div><Card><Progress label="Sections completed" value={4} max={9} /></Card></Group>
-      <Group title="Lesson navigation"><Card className="max-w-xs"><LessonNav current="a" sections={[{ id: 'a', title: 'Discover the problem', href: '/patterns/compound-components/discover', done: true }, { id: 'b', title: 'Understand the concept', href: '/patterns/compound-components/concept', done: false }]} /></Card></Group>
-      <Group title="Code"><CodeBlock title="example.tsx" code={plainLines('export function Hello() {\n  return <p>Hello</p>\n}')} /></Group>
-      <Group title="Empty, error, success and loading"><div className="grid gap-4 md:grid-cols-2"><Message kind="empty" title="Nothing here yet">Finish a section to see it here.</Message><Message kind="error" title="Progress could not be saved">Your browser blocked storage.</Message><Message kind="success" title="Challenge passed">All five checks passed.</Message><Card className="space-y-3"><span className="sr-only">Loading</span><Skeleton className="h-6 w-1/2" /><Skeleton /><Skeleton className="h-4 w-3/4" /></Card></div></Group>
+      <Group title="Tabs"><Tabs label="Example" items={[{ id: 'p', label: 'Preview', content: <p className="pt-4">Preview content</p> }, { id: 'c', label: 'Code', content: <p className="pt-4">Code content</p> }]} /></Group>
+      <Group title="Status and progress">
+        <div className="mb-6 flex flex-wrap gap-6"><Status tone="success">Passed</Status><Status tone="warning">Due</Status><Status tone="error">Failed</Status><Status tone="info">Info</Status><Level level="Not Started" /><Level level="Exploring" /></div>
+        <div className="max-w-md space-y-6"><Progress label="Sections completed" value={4} max={9} /><Pips done={4} total={9} label="sections done" /></div>
+      </Group>
+      <Group title="Lesson navigation"><div className="max-w-sm"><LessonNav current="a" sections={[{ id: 'a', title: 'Discover the problem', href: '/patterns/compound-components/discover', done: true }, { id: 'b', title: 'Understand the concept', href: '/patterns/compound-components/concept', done: false }]} /></div></Group>
+      <Group title="Code"><CodeBlock title="example.tsx" code={example} marks={[[2, 2]]} /></Group>
+      <Group title="Empty, error, success and loading">
+        <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+          <Message kind="empty" title="Nothing here yet">Finish a section to see it here.</Message>
+          <Message kind="error" title="Progress could not be saved">Your browser blocked storage.</Message>
+          <Message kind="success" title="Challenge passed">All five checks passed.</Message>
+          <div className="space-y-3 py-10"><span className="sr-only">Loading</span><Skeleton className="h-6 w-1/2" /><Skeleton /><Skeleton className="h-4 w-3/4" /></div>
+        </div>
+      </Group>
     </>
   )
 }

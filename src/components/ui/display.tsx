@@ -1,59 +1,67 @@
 import type { ReactNode } from 'react'
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from 'lucide-react'
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-card border border-line bg-surface p-5 ${className}`}>{children}</div>
+/** The space around a page that does not fill the window. */
+export function Page({ children }: { children: ReactNode }) {
+  return <div className="mx-auto max-w-[90rem] px-5 py-10 md:px-8">{children}</div>
 }
 
-type Tone = 'neutral' | 'accent' | 'violet' | 'success' | 'warning' | 'error' | 'info'
-const tones: Record<Tone, string> = {
-  neutral: 'text-fg-2', accent: 'text-accent', violet: 'text-violet-text', success: 'text-success', warning: 'text-warning', error: 'text-error', info: 'text-info',
+/** A part of a page. A thick rule separates it from what comes before. */
+export function Region({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`border-t-[3px] border-fg py-6 ${className}`}>{children}</div>
 }
+
+type Tone = 'success' | 'warning' | 'error' | 'info'
+const tones: Record<Tone, string> = { success: 'text-success', warning: 'text-warning', error: 'text-error', info: 'text-fg' }
 const icons = { success: CircleCheck, warning: TriangleAlert, error: CircleAlert, info: Info }
 
-/** Status tones carry an icon, so colour is never the only signal. */
-export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
-  const Icon = tone in icons ? icons[tone as keyof typeof icons] : null
-  return (
-    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-2.5 py-0.5 font-mono text-xs ${tones[tone]}`}>
-      {Icon && <Icon aria-hidden className="size-3.5" />}{children}
-    </span>
-  )
+/** A status in words. The icon differs as well, so colour is never the only signal. */
+export function Status({ tone, children }: { tone: Tone; children: ReactNode }) {
+  const Icon = icons[tone]
+  return <span className={`inline-flex items-center gap-1.5 font-bold ${tones[tone]}`}><Icon aria-hidden className="size-4" />{children}</span>
 }
 
 export function Progress({ label, value, max = 100 }: { label: string; value: number; max?: number }) {
   return (
     <div>
-      <div className="mb-1.5 flex justify-between gap-4 text-sm"><span>{label}</span><span className="font-mono text-fg-2">{value}/{max}</span></div>
-      <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} className="h-2 overflow-hidden rounded-full bg-inset">
-        <div className="h-full rounded-full bg-accent" style={{ width: `${(value / max) * 100}%` }} />
+      <div className="mb-2 flex justify-between gap-4"><span>{label}</span><span className="text-fg-2">{value} of {max}</span></div>
+      <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} className="h-2.5 bg-line">
+        <div className="h-full bg-accent" style={{ width: `${(value / max) * 100}%` }} />
       </div>
     </div>
   )
 }
 
+/** A short row of marks, one per section, filled when done. */
+export function Pips({ done, total, label }: { done: number; total: number; label: string }) {
+  return (
+    <span role="img" aria-label={`${done} of ${total} ${label}`} className="flex gap-1">
+      {Array.from({ length: total }, (_, i) => <span key={i} className={`h-1.5 max-w-7 flex-1 ${i < done ? 'bg-accent' : 'bg-line'}`} />)}
+    </span>
+  )
+}
+
 export function Message({ kind, title, children, action }: { kind: 'empty' | 'error' | 'success'; title: string; children: ReactNode; action?: ReactNode }) {
   const Icon = kind === 'error' ? CircleAlert : kind === 'success' ? CircleCheck : Info
-  const color = kind === 'error' ? 'text-error' : kind === 'success' ? 'text-success' : 'text-accent'
+  const color = kind === 'error' ? 'text-error' : kind === 'success' ? 'text-success' : 'text-fg'
   return (
-    <div role={kind === 'error' ? 'alert' : 'status'} className="rounded-card border border-dashed border-line p-8 text-center">
-      <Icon aria-hidden className={`mx-auto mb-3 size-6 ${color}`} />
-      <p className="font-display text-lg font-semibold">{title}</p>
-      <p className="mx-auto mt-1 max-w-md text-fg-2">{children}</p>
-      {action && <div className="mt-4">{action}</div>}
+    <div role={kind === 'error' ? 'alert' : 'status'} className="border-y-[3px] border-fg py-10">
+      <p className="flex items-center gap-3 font-display text-2xl font-bold"><Icon aria-hidden className={`size-6 shrink-0 ${color}`} />{title}</p>
+      <p className="mt-2 max-w-xl text-fg-2">{children}</p>
+      {action && <div className="mt-5">{action}</div>}
     </div>
   )
 }
 
 export function Skeleton({ className = 'h-4 w-full' }: { className?: string }) {
-  return <div aria-hidden className={`animate-pulse rounded-control bg-line ${className}`} />
+  return <div aria-hidden className={`animate-pulse bg-line ${className}`} />
 }
 
 /** Says plainly that something is not finished. */
 export function Note({ label, children }: { label: string; children: ReactNode }) {
-  return <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-2"><Badge tone="info">{label}</Badge>{children}</p>
+  return <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-fg-2"><Status tone="info">{label}</Status>{children}</p>
 }
 
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
-  return <header className="mb-8"><h1 className="text-3xl font-semibold md:text-4xl">{title}</h1><p className="mt-2 max-w-2xl text-fg-2">{children}</p></header>
+  return <header className="mb-8"><h1 className="text-4xl md:text-5xl">{title}</h1><p className="mt-3 max-w-2xl text-lg text-fg-2">{children}</p></header>
 }

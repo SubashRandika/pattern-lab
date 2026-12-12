@@ -1,18 +1,22 @@
 'use client'
 import Link from 'next/link'
 import { buttonClass } from '@/components/ui/button'
-import { Card, PageHeader, Progress, Skeleton } from '@/components/ui/display'
+import { Progress, Skeleton } from '@/components/ui/display'
+import { Inline } from '@/components/ui/inline'
 import type { LearningPath, Topic } from '@/content/schema'
 import { levelOf, recentActivity } from '@/engines/progress/summary'
 import { useProgress } from '@/engines/progress/use-progress'
 import { position } from '@/features/explorer/position'
 import { ActivityList } from '@/features/progress/activity-list'
-import { PathTrack } from '@/features/progress/path-track'
+import { Cells, PatternCell } from '@/features/progress/pattern-cell'
 import { learnerName } from '@/features/settings/learner-name'
 import { useSetting } from '@/lib/local-setting'
+import type { Cast } from '@/lib/shapes'
 import { nextStep } from './next-step'
 
-export function Overview({ topics, path, lessons }: { topics: Topic[]; path: LearningPath; lessons: Topic[] }) {
+type Props = { topics: Topic[]; path: LearningPath; lessons: Topic[]; casts: Record<string, Cast> }
+
+export function Overview({ topics, path, lessons, casts }: Props) {
   const { evidence, status } = useProgress()
   const name = useSetting(learnerName).trim()
   const next = nextStep(topics, useSetting(position))
@@ -22,29 +26,33 @@ export function Overview({ topics, path, lessons }: { topics: Topic[]; path: Lea
 
   return (
     <>
-      <PageHeader title={name ? `Welcome${returning ? ' back' : ''}, ${name}` : 'See the pattern. Master the craft.'}>Pick a React pattern, watch how it works, then build it yourself.</PageHeader>
-      <section aria-label="Next step" className="rounded-card border border-line bg-surface p-6 shadow-glow md:p-8">
-        {loading ? (
-          <div className="space-y-4"><span className="sr-only">Loading your progress</span><Skeleton className="h-4 w-32" /><Skeleton className="h-8 w-72 max-w-full" /><Skeleton className="h-4 w-96 max-w-full" /><Skeleton className="h-10 w-40" /></div>
-        ) : (
-          <div>
-            <p className="font-mono text-xs text-violet-text">{returning ? 'Continue learning' : 'Start here'}</p>
-            <h2 className="mt-2 text-3xl font-semibold">{next.topic.title}</h2>
-            <p className="mb-6 mt-2 text-fg-2">{returning ? `You were on “${next.section.title}”.` : `${next.topic.summary} About ${next.topic.minutes} minutes.`}</p>
-            <Link href={next.href} className={buttonClass('primary')}>{returning ? 'Continue' : 'Open the lesson'}</Link>
-          </div>
-        )}
-      </section>
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <Card className="md:p-7">
-          <p className="font-mono text-xs text-violet-text">Learning path</p>
-          <h2 className="mb-5 mt-1 text-xl font-semibold"><Link href={`/paths/${path.slug}`} className="underline-offset-4 hover:underline">{path.title}</Link></h2>
-          <PathTrack lessons={lessons} />
-        </Card>
-        <div className="space-y-6">
-          <Card><h2 className="mb-4 text-xl font-semibold">Your progress</h2>{loading ? <Skeleton className="h-9" /> : <Progress label="Patterns explored" value={explored} max={topics.length} />}<p className="mt-4"><Link href="/mastery" className="text-accent underline underline-offset-4">Open Mastery Tracker</Link></p></Card>
-          <Card><h2 className="mb-2 text-xl font-semibold">Recent activity</h2>{loading ? <Skeleton className="h-9" /> : <ActivityList evidence={recentActivity(evidence, 5)} topics={topics} />}</Card>
+      {/* Hidden, but holding its space, until the learner's own next lesson is known. */}
+      <section aria-label="Next step" className={`linked grid items-end gap-x-14 gap-y-8 px-5 py-12 md:px-8 lg:grid-cols-[minmax(0,1fr)_18rem] ${loading ? 'invisible' : ''}`}>
+        <h1 className="text-[clamp(2.1rem,4.7vw,4.5rem)] tracking-[-0.02em]"><Inline text={next.topic.pitch} cast={casts[next.topic.id]} /></h1>
+        <div>
+          {name && <p className="mb-3">Welcome{returning && ' back'}, {name}.</p>}
+          <p className="font-display text-xl font-bold">{next.topic.title}</p>
+          <p className="mb-5 text-fg-2">{returning ? `You were on “${next.section.title}”.` : `Start here. About ${next.topic.minutes} minutes.`}</p>
+          <Link href={next.href} className={buttonClass('primary')}>{returning ? 'Continue' : 'Open the lesson'}</Link>
         </div>
+      </section>
+      <section aria-labelledby="path">
+        <div className="flex flex-wrap items-baseline gap-x-4 border-t-[3px] border-fg px-5 py-4 md:px-8">
+          <h2 id="path" className="text-2xl">Your learning path</h2>
+          <Link href={`/paths/${path.slug}`} className="underline underline-offset-4 hover:no-underline">{path.title}</Link>
+        </div>
+        <Cells>{lessons.map((t) => <PatternCell key={t.id} topic={t} />)}</Cells>
+      </section>
+      <div className="grid gap-x-16 gap-y-10 px-5 py-10 md:px-8 lg:grid-cols-[1fr_2fr]">
+        <section>
+          <h2 className="mb-4 text-2xl">Your progress</h2>
+          {loading ? <Skeleton className="h-9" /> : <Progress label="Patterns explored" value={explored} max={topics.length} />}
+          <p className="mt-4"><Link href="/mastery" className="underline underline-offset-4 hover:no-underline">Open Mastery Tracker</Link></p>
+        </section>
+        <section>
+          <h2 className="mb-2 text-2xl">Recent activity</h2>
+          {loading ? <Skeleton className="h-9" /> : <ActivityList evidence={recentActivity(evidence, 5)} topics={topics} />}
+        </section>
       </div>
     </>
   )

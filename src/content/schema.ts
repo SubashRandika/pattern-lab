@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { sceneSchema } from '@/engines/viz/scene-schema'
+import { shapes } from '@/lib/shapes'
 
 // Lesson contracts. Zod runs during builds and tests only; nothing here reaches the browser.
 
@@ -9,8 +10,18 @@ const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lowercase wor
 const sample = z.string().regex(/^[\w./-]+\.tsx?$/, 'must be a .ts or .tsx file')
 const lines = z.tuple([z.number().int().positive(), z.number().int().positive()])
 
+const size = z.number()
+/** A pattern's picture. */
+const figure = z.array(z.union([
+  z.object({ shape: z.enum(shapes), box: z.tuple([size, size, size, size]), cut: z.boolean().optional() }),
+  z.object({ arrow: z.tuple([size, size, size, size]) }),
+])).min(1)
+
 export const topicSchema = z.object({
   id: slug, slug, title: text, summary: text,
+  /** The whole idea in a sentence or two, with the parts' names in backticks. */
+  pitch: text,
+  figure,
   aliases: z.array(text),
   category: z.enum(['composition', 'communication', 'state', 'architecture', 'advanced', 'performance', 'scale']),
   classification: z.enum(['design-pattern', 'component-pattern', 'react-api', 'state-technique', 'performance-practice', 'architecture']),
@@ -47,6 +58,8 @@ const question = z.discriminatedUnion('kind', [
 
 export const lessonSchema = z.object({
   id: slug,
+  /** The parts this lesson talks about: each shape, and the names it stands for. */
+  cast: z.partialRecord(z.enum(shapes), z.array(text).min(1)),
   discover: blocks, concept: blocks,
   scene: sceneSchema,
   implementation: z.array(z.object({
