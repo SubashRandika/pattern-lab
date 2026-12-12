@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-13
 
-**Current phase:** Phase 13, Second Batch of Lessons. Approved 2026-12-13. Phase 14 has not started.
+**Current phase:** Phase 14, Third Batch of Lessons, on the branch `phase-14-third-batch`.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -28,7 +28,6 @@ Last updated: 2026-12-13
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The sandbox blocks sent forms, so `onSubmit` never runs in the playground or in a challenge (D-66).
 - The lesson map, Rules of React and the lessons of Phases 12 and 13 were not checked against react.dev (D-63, D-64). Their reading links were not opened either.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -37,7 +36,6 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. The product owner merges the pull request for Phase 13, and decides about forms in the sandbox (D-66).
-2. Then Phase 14, the third batch: Where State Lives, Derived State, Refs, Effects, and Building Forms. Building Forms needs that decision.
+1. Finish Phase 14: Where State Lives, Derived State, Refs, Effects, and Building Forms. See the [plan](superpowers/plans/2026-12-13-phase-14-third-batch.md).
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

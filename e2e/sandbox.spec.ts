@@ -56,6 +56,67 @@ test('learner code cannot send the preview to another site', async ({ page }) =>
   expect(page.url()).toMatch(/\/playground$/)
 })
 
+test('learner code can handle a form', async ({ page }) => {
+  await openPlayground(page)
+  await replaceCode(page, `import { useState } from 'react'
+export function App() {
+  const [sent, setSent] = useState('nothing')
+  const [saved, save] = useState('nothing')
+  return (
+    <>
+      <form onSubmit={(event) => { event.preventDefault(); setSent(String(new FormData(event.currentTarget).get('city'))) }}><input aria-label="City" name="city" /><button>Send</button></form>
+      <form action={(data) => save(String(data.get('street')))}><input aria-label="Street" name="street" /><button>Save</button></form>
+      <p>Sent: {sent}. Saved: {saved}.</p>
+    </>
+  )
+}`)
+  await preview(page).getByLabel('City').fill('Galle')
+  await preview(page).getByLabel('City').press('Enter')
+  await preview(page).getByLabel('Street').fill('Main Street')
+  await preview(page).getByRole('button', { name: 'Save' }).click()
+  await expect(preview(page).getByText('Sent: Galle. Saved: Main Street.')).toBeVisible()
+})
+
+test('a form that nobody handles is not sent, and the learner is told why', async ({ page }) => {
+  await openPlayground(page)
+  await replaceCode(page, 'export function App() { return <form><input name="secret" defaultValue="1" /><button>Send</button></form> }')
+  await preview(page).getByRole('button', { name: 'Send' }).click()
+  await expect(output(page).getByRole('listitem').filter({ hasText: 'event.preventDefault()' })).toHaveCount(1)
+  await expect(preview(page).getByRole('button', { name: 'Send' })).toBeVisible()
+})
+
+// `form-action` stops the first two, and the app's `frame-src` the others too. Each is a way to send data out.
+for (const [name, form] of Object.entries({
+  'to the app': '<form action="/settings"><input name="secret" defaultValue="1" /><button>Send</button></form>',
+  'to the app, by POST': '<form method="post" action="/settings?secret=1"><button>Send</button></form>',
+  'to another site': '<form method="post" action="SITE"><input name="secret" defaultValue="1" /><button>Send</button></form>',
+  'to another site, by its button': '<form><button formAction="SITE" formMethod="post">Send</button></form>',
+  'to a new window': '<form method="post" action="SITE" target="_blank"><button>Send</button></form>',
+  'to the whole page': '<form action="/settings" target="_top"><input name="secret" defaultValue="1" /><button>Send</button></form>',
+  'by a script': `<button onClick={() => { const f = document.createElement('form'); f.method = 'post'; f.action = 'SITE'; document.body.append(f); f.submit() }}>Send</button>`,
+})) {
+  test(`learner code cannot send a form ${name}`, async ({ page }) => {
+    const received: string[] = []
+    const server = createServer((request, response) => { received.push(`${request.method} ${request.url}`); response.end('received') }).listen(0)
+    const site = `http://localhost:${(server.address() as AddressInfo).port}`
+    const toApp: string[] = []
+    page.on('request', (request) => { if (request.url().includes('secret')) toApp.push(request.url()) })
+    try {
+      // The server answers, so an empty list later means that nothing was sent.
+      await page.request.get(`${site}/ready`)
+      expect(received.splice(0)).toEqual(['GET /ready'])
+      await openPlayground(page)
+      await replaceCode(page, `export function App() { return ${form.replaceAll('SITE', `${site}/secret`)} }`)
+      await preview(page).getByRole('button', { name: 'Send' }).click()
+      await page.waitForTimeout(1000)
+      expect(received).toEqual([])
+      expect(toApp.filter((url) => !url.startsWith(site))).toEqual([])
+      expect(page.url()).toMatch(/\/patterns\/compound-components\/playground$/)
+      expect(page.context().pages()).toHaveLength(1)
+    } finally { server.close() }
+  })
+}
+
 test('an endless loop is stopped with an explanation', async ({ page }) => {
   await openPlayground(page)
   await replaceCode(page, 'export function App() {\n  let n = 0\n  while (true) n++\n  return <p>{n}</p>\n}')

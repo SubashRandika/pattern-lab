@@ -141,12 +141,11 @@ describe('implementations', () => {
     await userEvent.click(container.firstElementChild!)
     expect(close).toHaveBeenCalledOnce()
   })
-  test('the challenge starts with a field that sends the form on Enter', async () => {
-    const restore = noLoading()
+  test('the challenge starts with a field that saves the photo too often', async () => {
     render(<Starter />)
+    await click('Remove sea')
     await userEvent.type(screen.getByRole('textbox'), 'sun{Enter}')
-    restore()
-    expect(screen.getByText('Times a browser would have sent this form: 1')).toBeVisible()
+    expect(screen.getByText('Saved 2 times')).toBeVisible()
   })
 })
 

@@ -68,6 +68,11 @@ export function report(thrown: unknown) {
 addEventListener('error', (event) => { event.preventDefault(); report(event.error ?? event.message) })
 addEventListener('unhandledrejection', (event) => { event.preventDefault(); report(event.reason) })
 
+// A form that nobody handles. On a real page the browser would leave now, and here the policy stops it, so say what happened.
+addEventListener('securitypolicyviolation', (event) => {
+  if (event.effectiveDirective === 'form-action') console.warn('The browser tried to send this form and load a new page. The preview does not allow that. To handle the form yourself, call event.preventDefault() in onSubmit.')
+})
+
 // --- Modules: each file is wrapped and evaluated with a name, so stacks point at the learner's file.
 export function load(compiled: Record<string, string>, entry: string): Record<string, unknown> {
   const cache = new Map<string, { exports: Record<string, unknown> }>()

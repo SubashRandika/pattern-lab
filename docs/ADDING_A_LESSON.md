@@ -44,7 +44,7 @@ Copy these tests from an existing lesson and adapt them. A short lesson needs on
 | `samples.test.tsx` | The samples work, and the mistakes really go wrong |
 | `challenge.test.tsx` | The solution passes, the starter does not, and each wrong solution fails for its own reason |
 
-The sandbox blocks sent forms, so `onSubmit` never runs in a playground or a challenge (D-66). Unit tests do not show this, but the browser tests do.
+Forms work in the playground and in challenges, but nothing is ever sent (D-66).
 
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 

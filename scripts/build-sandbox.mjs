@@ -3,8 +3,8 @@
 import { build } from 'esbuild'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
-// No network, no other origins. Scripts must be inline, and eval is how learner modules are loaded.
-const policy = "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:"
+// No network, no other origins, and no form is ever sent. `default-src` does not cover forms, so they need their own rule. Scripts must be inline, and eval is how learner modules are loaded.
+const policy = "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; form-action 'none'"
 
 async function buildPage(source, page) {
   const { outputFiles } = await build({
