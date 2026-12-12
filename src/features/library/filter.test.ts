@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { threeTopics as topics } from '@/test/topics'
-import { applyFilters, noFilters, parseFilters, toSearch } from './filter'
+import { applyFilters, findGuides, noFilters, parseFilters, toSearch } from './filter'
 
 const titles = (search: string, level: () => string = () => 'Not Started') => applyFilters(topics, parseFilters(search), level).map((t) => t.title)
 
@@ -37,6 +37,22 @@ describe('finding patterns', () => {
     titles('?sort=time')
     expect(topics.map((t) => t.id)).toEqual(before)
   })
+})
+
+describe('finding guides', () => {
+  const guides = [{ title: 'Tabs or data?', summary: 'Choose one.', lessons: ['compound-components'] }, { title: 'Rules or options?', summary: 'Who decides.', lessons: ['state-reducer', 'not-published'] }]
+  const found = (search: string) => findGuides(guides, topics, parseFilters(search), () => 'Not Started').map((g) => g.title)
+  test('shows all of them by default', () => expect(found('')).toHaveLength(2))
+  test('searches their words and the lessons they compare', () => {
+    expect(found('?q=choose')).toEqual(['Tabs or data?'])
+    expect(found('?q=reducer')).toEqual(['Rules or options?'])
+    expect(found('?q=zzz')).toEqual([])
+  })
+  test('a filter keeps the guides about the lessons it leaves', () => {
+    expect(found('?category=state')).toEqual(['Rules or options?'])
+    expect(found('?type=react-api')).toEqual([])
+  })
+  test('the search does not have to match the lessons left by a filter', () => expect(found('?q=who&category=state')).toEqual(['Rules or options?']))
 })
 
 describe('filters in the address', () => {

@@ -1,10 +1,10 @@
 import type { Scene } from '@/engines/viz/scene-schema'
 import { allSections, coreSections, type SectionId } from '@/lib/sections'
 import type { Cast } from '@/lib/shapes'
-import { contentSchema, type Block, type Lesson, type Topic } from './schema'
+import { contentSchema, type Block, type Guide, type Lesson, type Topic } from './schema'
 
-/** Returns a sample's source, or null when the file does not exist. */
-export type ReadSample = (lessonId: string, file: string) => string | null
+/** Returns a sample's source, or null when the file does not exist. The owner is a lesson or a guide. */
+export type ReadSample = (ownerId: string, file: string) => string | null
 
 function repeats(values: string[]): string[] {
   const seen = new Set<string>()
@@ -113,11 +113,47 @@ function lessonErrors(l: Lesson, topic: Topic | undefined, read: ReadSample): st
   return errors.map((e) => `lesson ${l.id}: ${e}`)
 }
 
+/** Every question must be reachable, every way through must end, and each approach must be an answer somewhere. */
+function decisionErrors(guide: Guide): string[] {
+  const errors: string[] = []
+  const questions = new Map(guide.decide.map((q) => [q.id, q]))
+  const seen = new Set<string>()
+  const follow = (id: string, before: string[]) => {
+    const question = questions.get(id)
+    if (!question) return void errors.push(`question "${before.at(-1)}" leads to "${id}", which does not exist`)
+    if (before.includes(id)) return void errors.push(`the questions go round in circles at "${id}"`)
+    if (seen.has(id)) return
+    for (const a of question.answers) if ('to' in a) follow(a.to, [...before, id])
+    seen.add(id)
+  }
+  follow(guide.decide[0]!.id, [])
+  for (const id of questions.keys()) if (!seen.has(id) && errors.length === 0) errors.push(`no answer leads to the question "${id}"`)
+  const names = guide.approaches.map((a) => a.name)
+  const chosen = guide.decide.flatMap((q) => q.answers).flatMap((a) => ('approaches' in a ? a.approaches : []))
+  for (const name of new Set(chosen)) if (!names.includes(name)) errors.push(`an answer chooses "${name}", which is not an approach`)
+  for (const name of names) if (!chosen.includes(name)) errors.push(`no answer chooses "${name}"`)
+  return errors
+}
+
+function guideErrors(g: Guide, topics: ReadonlyMap<string, Topic>, read: ReadSample): string[] {
+  const lessons = g.approaches.flatMap((a) => a.lesson ?? [])
+  const samples = [...blockSamples([...g.scenario, ...g.recommendation]), ...g.approaches.map((a) => a.sample)]
+  const errors = [
+    ...repeats(Object.values(g.cast).flat()), ...repeats(g.approaches.map((a) => a.name)), ...repeats(g.decide.map((q) => q.id)),
+    ...(lessons.length === 0 ? ['no approach names the lesson that teaches it'] : []),
+    ...lessons.filter((id) => !topics.has(id)).map((id) => `lesson "${id}" does not exist`),
+    ...g.differences.filter((d) => d.values.length !== g.approaches.length).map((d) => `the difference "${d.about}" must have one value for each approach`),
+    ...[...new Set(samples)].filter((file) => read(g.id, file) === null).map((file) => `sample ${file} does not exist`),
+    ...decisionErrors(g),
+  ]
+  return errors.map((e) => `guide ${g.id}: ${e}`)
+}
+
 /** Every problem with the content, in words. Empty when there are none. */
 export function validateContent(input: unknown, read: ReadSample): string[] {
   const parsed = contentSchema.safeParse(input)
   if (!parsed.success) return parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`)
-  const { topics, paths, lessons } = parsed.data
+  const { topics, paths, lessons, guides } = parsed.data
   const byId = new Map(topics.map((t) => [t.id, t]))
   return [
     ...repeats(topics.map((t) => t.id)),
@@ -125,10 +161,13 @@ export function validateContent(input: unknown, read: ReadSample): string[] {
     ...repeats(topics.flatMap((t) => [t.title, ...t.aliases]).map((name) => name.toLowerCase())),
     ...repeats(paths.map((p) => p.id)),
     ...repeats(paths.map((p) => p.slug)),
-    ...repeats(lessons.map((l) => l.id)),
+    // Lessons and guides share one set of ids, because code is looked up by them.
+    ...repeats([...lessons, ...guides].map((x) => x.id)),
+    ...repeats(guides.map((g) => g.slug)),
     ...topics.filter((t) => t.secondary.includes(t.classification)).map((t) => `topic ${t.id}: "${t.classification}" is both the main and a secondary classification`),
     ...topics.flatMap((t) => t.related.filter((id) => !byId.has(id)).map((id) => `topic ${t.id}: related topic "${id}" does not exist`)),
     ...paths.flatMap((p) => p.lessons.filter((id) => !byId.has(id)).map((id) => `path ${p.id}: lesson "${id}" does not exist`)),
     ...lessons.flatMap((l) => lessonErrors(l, byId.get(l.id), read)),
+    ...guides.flatMap((g) => guideErrors(g, byId, read)),
   ]
 }

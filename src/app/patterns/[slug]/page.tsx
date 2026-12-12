@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { Page, Region } from '@/components/ui/display'
 import { Inline } from '@/components/ui/inline'
 import { PatternFigure } from '@/components/ui/pattern-figure'
-import { castFor, lessonFor, topics } from '@/content'
+import { castFor, guidesAbout, lessonFor, topics } from '@/content'
 import { categoryLabels, classificationLabels, difficultyLabels, sourceLabels, standingLabels } from '@/content/labels'
 import { SectionMenu } from '@/features/explorer/lesson-head'
 import { StartLink } from '@/features/explorer/start-link'
@@ -28,6 +28,7 @@ export default async function LessonIntro({ params }: Props) {
   if (!topic) notFound()
   const references = lessonFor(topic.id)?.references
   const isShort = topic.sections.length < allSections.length
+  const guides = guidesAbout(topic.id)
   const related = topics.filter((t) => topic.related.includes(t.id))
   return (
     <Page>
@@ -47,6 +48,7 @@ export default async function LessonIntro({ params }: Props) {
         <Region><h2 className="mb-3 text-2xl">Before you start</h2><p className="mb-1.5">You should be comfortable with:</p><ul className={list}>{topic.prerequisites.map((p) => <li key={p}>{p}</li>)}</ul></Region>
         <Region><h2 className="mb-3 text-2xl">About this topic</h2><ul className={list}><li>{standingLabels[topic.standing]}</li><li>Comes from {sourceLabels[topic.source.from]}{topic.source.since && `, since version ${topic.source.since}`}</li><li>Last checked for accuracy on {formatDay(topic.reviewed)}</li></ul></Region>
         {related.length > 0 && <Region><h2 className="mb-3 text-2xl">Related patterns</h2><ul className={list}>{related.map((r) => <li key={r.id}><Link href={`/patterns/${r.slug}`} className={link}>{r.title}</Link></li>)}</ul></Region>}
+        {guides.length > 0 && <Region><h2 className="mb-3 text-2xl">Compare approaches</h2><ul className={list}>{guides.map((g) => <li key={g.id}><Link href={`/guides/${g.slug}`} className={link}>{g.title}</Link></li>)}</ul></Region>}
         {references && <Region><h2 className="mb-3 text-2xl">Further reading</h2><ul className={list}>{references.map((r) => <li key={r.url}><a href={r.url} className={link}>{r.title}</a></li>)}</ul></Region>}
       </div>
     </Page>

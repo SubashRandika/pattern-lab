@@ -56,12 +56,24 @@ describe('lists a readable problem for', () => {
     ['a topic with no picture', /figure/, (c) => { c.topics[0].figure = [] }],
     ['a playground component the entry does not export', /does not export Missing/, (c) => { c.lessons[0].playground.component = 'Missing' }],
     ['a playground entry that is not one of its files', /playground.*entry/, (c) => { c.lessons[0].playground.entry = 'ghost.tsx' }],
+    ['a guide with the id of a lesson', /"one".*more than once/, (c) => { c.guides[0].id = 'one' }],
+    ['a guide about a lesson that does not exist', /guide a-or-b.*"ghost"/, (c) => { c.guides[0].approaches[0].lesson = 'ghost' }],
+    ['a guide that links to no lesson', /guide a-or-b.*no approach names/, (c) => { delete c.guides[0].approaches[0].lesson }],
+    ['a difference with a value missing', /"Speed".*one value for each/, (c) => { c.guides[0].differences[0].values.pop() }],
+    ['an answer that leads nowhere', /"first" leads to "ghost"/, (c) => { c.guides[0].decide[0].answers[1].to = 'ghost' }],
+    ['questions that never end', /in circles at "first"/, (c) => { c.guides[0].decide[1].answers[1] = { text: 'No', to: 'first' } }],
+    ['a question nobody is asked', /no answer leads to.*"second"/, (c) => { c.guides[0].decide[0].answers[1] = { text: 'Yes', choose: 'B', because: 'So.', approaches: ['B'] } }],
+    ['an approach that is never the answer', /no answer chooses "B"/, (c) => { c.guides[0].decide[1].answers[0].approaches = ['A'] }],
+    ['a choice that is not an approach', /chooses "C"/, (c) => { c.guides[0].decide[1].answers[0].approaches = ['B', 'C'] }],
     ['a reference that is not a web address', /references/, (c) => { c.lessons[0].references[0].url = 'react docs' }],
   ])('%s', (_, message, change) => {
     const found = errors(brokenBy(change))
     expect(found.join('\n')).toMatch(message)
   })
 
+  test('a guide’s sample that does not exist', () => {
+    expect(validateContent(validContent(), (id) => (id === 'a-or-b' ? null : 'export function App() {}\n\n')).join('\n')).toMatch(/guide a-or-b.*a\.tsx/)
+  })
   test('a sample file that does not exist', () => {
     expect(validateContent(validContent(), (_, file) => (file === 'basic.tsx' ? null : 'code')).join('\n')).toMatch(/one.*basic\.tsx/)
   })

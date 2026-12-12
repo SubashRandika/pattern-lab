@@ -103,7 +103,30 @@ export const lessonSchema = z.object({
   references: z.array(z.object({ title: text, url: z.url({ protocol: /^https$/ }) })).min(1),
 })
 
-export const contentSchema = z.object({ topics: z.array(topicSchema), paths: z.array(pathSchema), lessons: z.array(lessonSchema) })
+/** An answer in a guide leads to another question, or to a choice. */
+const answer = z.union([
+  z.object({ text, to: text }),
+  /** `approaches` names what to use: one, several together, or none of them. */
+  z.object({ text, choose: text, because: text, approaches: z.array(text) }),
+])
+
+/** Helps the learner choose between approaches. It records no progress. */
+export const guideSchema = z.object({
+  id: slug, slug, title: text, summary: text, figure, reviewed: day,
+  cast: z.partialRecord(z.enum(shapes), z.array(text).min(1)),
+  scenario: blocks,
+  approaches: z.array(z.object({ name: text, solves: text, sample, marks: lines.optional(), limits: z.array(text).min(1), /** The lesson that teaches it. */ lesson: slug.optional() })).min(2).max(3),
+  /** One value for each approach, in the same order. */
+  differences: z.array(z.object({ about: text, values: z.array(text) })).min(3),
+  /** Questions that lead to a choice. The first one starts. */
+  decide: z.array(z.object({ id: text, ask: text, answers: z.array(answer).min(2) })).min(1),
+  recommendation: blocks,
+  /** When the recommendation would be different. */
+  unless: z.array(text).min(1),
+  references: z.array(z.object({ title: text, url: z.url({ protocol: /^https$/ }) })).min(1),
+})
+
+export const contentSchema = z.object({ topics: z.array(topicSchema), paths: z.array(pathSchema), lessons: z.array(lessonSchema), guides: z.array(guideSchema) })
 
 export type Topic = z.infer<typeof topicSchema>
 export type LearningPath = z.infer<typeof pathSchema>
@@ -111,4 +134,5 @@ export type Lesson = z.infer<typeof lessonSchema>
 export type Challenge = NonNullable<Lesson['challenge']>
 export type Block = z.infer<typeof block>
 export type Question = z.infer<typeof question>
+export type Guide = z.infer<typeof guideSchema>
 export type Content = z.infer<typeof contentSchema>

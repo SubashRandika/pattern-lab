@@ -34,6 +34,16 @@ export function validContent(): any {
       challenge: { title: 'Build', kind: 'build', objective: 1, brief: 'Build it.', instructions: ['Do it.'], hints: ['1', '2', '3'], starter: ['starter/part.tsx', 'starter/app.tsx'], solution: ['solution/part.tsx'], spec: 'spec.tsx', explanation: prose },
       references: [{ title: 'React', url: 'https://react.dev' }],
     }],
+    guides: [{
+      id: 'a-or-b', slug: 'a-or-b', title: 'A or B', summary: 'Which?', figure: [{ shape: 'square', box: [0, 0, 10, 10] }], reviewed: '2026-01-31', cast: { square: ['A'] }, scenario: prose,
+      approaches: [{ name: 'A', solves: 'This.', sample: 'a.tsx', limits: ['Slow.'], lesson: 'one' }, { name: 'B', solves: 'That.', sample: 'b.tsx', limits: ['Long.'] }],
+      differences: ['Speed', 'Size', 'Work'].map((about) => ({ about, values: ['Low', 'High'] })),
+      decide: [
+        { id: 'first', ask: 'Big?', answers: [{ text: 'No', choose: 'A', because: 'It is small.', approaches: ['A'] }, { text: 'Yes', to: 'second' }] },
+        { id: 'second', ask: 'Shared?', answers: [{ text: 'Yes', choose: 'B', because: 'It is shared.', approaches: ['B'] }, { text: 'No', choose: 'Neither', because: 'No need.', approaches: [] }] },
+      ],
+      recommendation: prose, unless: ['It is tiny.'], references: [{ title: 'React', url: 'https://react.dev' }],
+    }],
   }
 }
 

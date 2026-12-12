@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { Region } from '@/components/ui/display'
-import { lessonsIn, paths, topics } from '@/content'
+import { guidesAbout, lessonsIn, paths, topics } from '@/content'
 import type { Topic } from '@/content/schema'
 
 const link = 'underline underline-offset-4 hover:no-underline'
@@ -22,6 +22,7 @@ const following = (topic: Topic) => paths.flatMap((path) => {
 /** Where to go after the last section. It is not a section itself, and records nothing. */
 export function WhatsNext({ topic }: { topic: Topic }) {
   const steps = following(topic)
+  const guides = guidesAbout(topic.id)
   const related = topics.filter((t) => topic.related.includes(t.id) && !steps.some(({ next }) => next.id === t.id))
   return (
     <section aria-labelledby="whats-next" className="px-5 md:px-8">
@@ -30,6 +31,7 @@ export function WhatsNext({ topic }: { topic: Topic }) {
         <div className="grid gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
           {steps.map(({ path, next }) => <Group key={path.id} title={`Next in ${path.title}`}><Choice href={`/patterns/${next.slug}`} title={next.title} about={next.summary} /></Group>)}
           {related.length > 0 && <Group title="Related lessons">{related.map((t) => <Choice key={t.id} href={`/patterns/${t.slug}`} title={t.title} about={t.summary} />)}</Group>}
+          {guides.length > 0 && <Group title="Compare approaches">{guides.map((g) => <Choice key={g.id} href={`/guides/${g.slug}`} title={g.title} about={g.summary} />)}</Group>}
           <Group title="More"><Choice href="/library" title="Pattern Library" about="Every lesson and comparison guide." /></Group>
         </div>
       </Region>
