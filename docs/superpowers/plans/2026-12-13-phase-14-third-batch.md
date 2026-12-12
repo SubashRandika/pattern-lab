@@ -33,4 +33,4 @@ All five are full lessons.
 - [x] **4. Refs**
 - [x] **5. Effects**
 - [x] **6. Building Forms**
-- [ ] **7. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.
+- [x] **7. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.

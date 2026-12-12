@@ -85,7 +85,7 @@ export const topics: Topic[] = [
     pitch: '`List` and `Details` both need `chosen`. So it lives above them, in `Page`.',
     figure: [
       { shape: 'square', box: [64, 4, 72, 72] }, { shape: 'circle', box: [78, 18, 44, 44], cut: true }, { shape: 'ring', box: [83, 23, 34, 34] },
-      { arrow: [66, 80, 48, 92] }, { arrow: [134, 80, 152, 92] }, { shape: 'circle', box: [10, 84, 42, 42] }, { shape: 'triangle', box: [146, 86, 48, 40] },
+      { arrow: [60, 60, 40, 76] }, { arrow: [140, 60, 160, 76] }, { shape: 'circle', box: [8, 84, 42, 42] }, { shape: 'triangle', box: [146, 84, 48, 42] },
     ],
     aliases: ['State Colocation', 'Lifting State Up', 'State Ownership', 'Single Source of Truth'],
     category: 'state', classification: 'state-technique', difficulty: 'beginner', minutes: 35,
@@ -144,7 +144,7 @@ export const topics: Topic[] = [
     summary: 'Build a form that people can trust, from the first letter to the answer.',
     pitch: '`Signup` has one `status`. It says what the `<button>` does while `save` is on its way.',
     figure: [
-      { shape: 'square', box: [6, 8, 100, 114] }, { shape: 'ring', box: [34, 22, 44, 44] }, { shape: 'bar', box: [24, 84, 64, 24] },
+      { shape: 'square', box: [6, 8, 100, 114] }, { shape: 'circle', box: [30, 18, 52, 52], cut: true }, { shape: 'ring', box: [36, 24, 40, 40] }, { shape: 'bar', box: [20, 80, 72, 32], cut: true }, { shape: 'bar', box: [26, 86, 60, 20] },
       { arrow: [112, 50, 142, 50] }, { arrow: [142, 80, 112, 80] }, { shape: 'circle', box: [148, 41, 48, 48] },
     ],
     aliases: ['Controlled Forms', 'Uncontrolled Forms', 'Form State Management', 'FormData'],

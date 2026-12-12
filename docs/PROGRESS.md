@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-13
 
-**Current phase:** Phase 14, Third Batch of Lessons, on the branch `phase-14-third-batch`.
+**Current phase:** Phase 14, Third Batch of Lessons. Finished 2026-12-13 on the branch `phase-14-third-batch`, and waiting for approval.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -20,15 +20,16 @@ Last updated: 2026-12-13
 - **Phase 11, curriculum foundation.** Approved 2026-12-12. Short lessons, a recap for every lesson, comparison guides, 12 categories, and a lesson map of 98 lessons. Trial content: the short lesson Rules of React, and one guide. See D-58 to D-63.
 - **Phase 12, first batch.** Approved 2026-12-12. Three full beginner lessons: Children Composition, Controlled and Uncontrolled Components, and Custom Hooks. With them, the path React Design Patterns Foundations is complete. It comes first, so new learners now start with Children Composition. See D-64.
 - **Phase 13, second batch.** Approved 2026-12-13. State Basics, How React Renders and Events as full lessons, and Conditional Rendering as a short one. With Rules of React they open the path React Foundations, which now comes first. See D-65 and D-66.
+- **Phase 14, third batch.** Waiting for approval. Five full lessons: Where State Lives, Derived State, Refs, Effects, and Building Forms. They complete the path React Foundations. Learner code can now handle forms in the playground and in challenges, and can never send one (D-66).
 
 ## Remaining
-- **Phase 14 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 15 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 and 13 were not checked against react.dev (D-63, D-64). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 14 were not checked against react.dev (D-63, D-64). Their reading links were not opened either.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
 - npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
@@ -36,6 +37,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. Finish Phase 14: Where State Lives, Derived State, Refs, Effects, and Building Forms. See the [plan](superpowers/plans/2026-12-13-phase-14-third-batch.md).
+1. The product owner reviews Phase 14.
+2. Then Phase 15. The suggestion is to begin React State Architecture with Structuring State, Reducers with `useReducer`, and Context Provider, together with the guide “`useState` or `useReducer`”.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

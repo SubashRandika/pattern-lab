@@ -9,7 +9,7 @@ export const lesson: Lesson = {
     idea: 'Let the browser do what it can, with a real form, labels and names. You add the rest: one `status`, and an answer for every outcome.',
     sample: 'recap.tsx',
     use: ['People fill in something and send it', 'You want to know what a form needs before it is finished'],
-    avoid: ['A single switch or filter that works at once. It needs no form', 'Rules between fields and many error messages. Form Validation goes into that'],
+    avoid: ['A single switch or filter that works at once. It needs no form', 'Many rules between fields. A form library saves you work there'],
     remember: [
       'One `<form>` with `onSubmit`. Then Enter works too.',
       'A `<label>` for every field. A placeholder is not a label.',
@@ -63,9 +63,9 @@ export const lesson: Lesson = {
       ['Done', 'A clear yes', 'There is nothing left to click, or a fresh form'],
       ['Failed', 'What went wrong, **and everything they typed**', 'Tries again'],
     ] },
-    { type: 'callout', title: 'Why not simply disable the button?', text: 'You can. But a disabled button loses the focus, and in some browsers it disappears for people who use a keyboard. If the handler ignores the second click, the button can stay as it is and only change its text.' },
+    { type: 'callout', title: 'Why not simply disable the button?', text: 'You can. But a disabled button can lose the focus, and Tab skips it, so people who use a keyboard lose their place. If the handler ignores the second click, the button can stay as it is and only change its text.' },
     { type: 'heading', text: 'Functions as actions' },
-    { type: 'prose', text: 'Since React 19, a form also takes a function in `action`. React calls it with the data, prevents the page from loading, and empties the fields afterwards. It is the start of a larger family: `useActionState`, `useFormStatus` and Server Functions. Those have lessons of their own.' },
+    { type: 'prose', text: 'Since React 19, a form also takes a function in `action`. React calls it with the data, prevents the page from loading, and empties the fields afterwards. It is the start of a larger family: `useActionState`, `useFormStatus` and Server Functions. You can build good forms without them.' },
     { type: 'callout', title: 'Pattern or API?', text: 'The form and its events come from the browser, and reach you through **React DOM**. The way of thinking, one status and an answer for each outcome, is a **state technique**. Libraries such as React Hook Form help with large forms, and build on the same ideas.' },
     { type: 'heading', text: 'What you gain and what you give up' },
     { type: 'table', head: ['You gain', 'You give up'], rows: [
