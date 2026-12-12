@@ -7,7 +7,7 @@ import { castFor, guidesAbout, lessonFor, topics } from '@/content'
 import { categoryLabels, classificationLabels, difficultyLabels, sourceLabels, standingLabels } from '@/content/labels'
 import { SectionMenu } from '@/features/explorer/lesson-head'
 import { StartLink } from '@/features/explorer/start-link'
-import { noChallenge } from '@/features/progress/next-level'
+import { noChallenge } from '@/features/progress/no-challenge'
 import { allSections } from '@/lib/sections'
 import { formatDay } from '@/lib/day'
 

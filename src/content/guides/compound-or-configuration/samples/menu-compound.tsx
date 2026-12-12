@@ -1,5 +1,18 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 
+export function ProjectMenu({ onArchive }: { onArchive: () => void }) {
+  return (
+    <Menu>
+      <MenuButton>Project</MenuButton>
+      <MenuList>
+        <li><a href="/site">Open the website</a></li>
+        <li><hr /></li>
+        <MenuItem onSelect={onArchive}>Archive <small>You can undo this</small></MenuItem>
+      </MenuList>
+    </Menu>
+  )
+}
+
 type MenuState = { open: boolean; setOpen: (open: boolean) => void }
 const MenuContext = createContext<MenuState | null>(null)
 
@@ -26,17 +39,4 @@ export function MenuList({ children }: { children: ReactNode }) {
 export function MenuItem({ onSelect, children }: { onSelect: () => void; children: ReactNode }) {
   const { setOpen } = useMenu()
   return <li><button onClick={() => { onSelect(); setOpen(false) }}>{children}</button></li>
-}
-
-export function ProjectMenu({ onArchive }: { onArchive: () => void }) {
-  return (
-    <Menu>
-      <MenuButton>Project</MenuButton>
-      <MenuList>
-        <li><a href="/site">Open the website</a></li>
-        <li><hr /></li>
-        <MenuItem onSelect={onArchive}>Archive <small>You can undo this</small></MenuItem>
-      </MenuList>
-    </Menu>
-  )
 }

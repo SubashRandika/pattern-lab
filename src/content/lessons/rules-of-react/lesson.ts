@@ -7,8 +7,8 @@ export const lesson: Lesson = {
   recap: {
     idea: 'React decides when `OrderList` runs, and how often. With the same `orders` it must always give the same result, and change nothing outside itself.',
     sample: 'recap.tsx',
-    use: ['Always, in every component and every hook', 'Strict Mode and the lint rules are on, so mistakes show early'],
-    avoid: ['You can change whatever the component made in this render', 'Event handlers and effects may change things. That is their job'],
+    use: ['You write any component or hook, without exception', 'Something goes wrong only after a second render'],
+    avoid: ['The code is in an event handler or an effect. Changes belong there', 'The component made the value in this render. Then it may change it'],
     remember: [
       'Props and state are read only. Copy before you sort or change.',
       'Call hooks at the top, before any early return.',

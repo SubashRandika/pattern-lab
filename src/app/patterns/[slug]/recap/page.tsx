@@ -25,13 +25,13 @@ export default async function RecapPage({ params }: Props) {
   return (
     <div className="linked">
       <Row tall code={<Sample fill topicId={topic.id} sample={recap.sample} />}>
-        <h1 className="text-4xl">{topic.title}: the recap</h1>
-        <p className="text-xl leading-8"><Inline text={recap.idea} cast={cast} /></p>
-        <div className="grid gap-x-8 gap-y-4 text-base sm:grid-cols-2">
+        <h1 className="text-3xl">{topic.title}: the recap</h1>
+        <p className="text-lg"><Inline text={recap.idea} cast={cast} /></p>
+        <div className="grid gap-x-8 gap-y-4 text-base leading-6 sm:grid-cols-2">
           <section aria-labelledby="use"><h2 id="use" className="mb-1.5 text-xl">Use it when</h2>{list(recap.use)}</section>
           <section aria-labelledby="avoid"><h2 id="avoid" className="mb-1.5 text-xl">Leave it when</h2>{list(recap.avoid)}</section>
         </div>
-        <section aria-labelledby="remember" className="text-base"><h2 id="remember" className="mb-1.5 text-xl">Remember</h2>{list(recap.remember)}</section>
+        <section aria-labelledby="remember" className="text-base leading-6"><h2 id="remember" className="mb-1.5 text-xl">Remember</h2>{list(recap.remember)}</section>
         <div className="flex flex-wrap gap-3">
           <Link href={`/patterns/${slug}/assessment`} className={buttonClass('primary')}>Take the assessment</Link>
           <Link href={`/patterns/${slug}`} className={buttonClass()}>Open the lesson</Link>

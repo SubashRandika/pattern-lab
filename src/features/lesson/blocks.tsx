@@ -74,8 +74,8 @@ async function CodeRow({ topicId, block, tall, children }: { topicId: string; bl
   }
 }
 
-/** Each piece of code goes beside the words that lead up to it. `head` opens the first row. */
-export function BlockRows({ topicId, blocks, head }: { topicId: string; blocks: Block[]; head: ReactNode }) {
+/** Each piece of code goes beside the words that lead up to it. `head` opens the first row, which fills the window when the page starts with it. */
+export function BlockRows({ topicId, blocks, head, tall = true }: { topicId: string; blocks: Block[]; head: ReactNode; tall?: boolean }) {
   const rows: { text: TextKind[]; code?: CodeKind }[] = [{ text: [] }]
   for (const block of blocks) {
     if (!isCode(block)) rows.at(-1)!.text.push(block)
@@ -85,7 +85,7 @@ export function BlockRows({ topicId, blocks, head }: { topicId: string; blocks: 
     <div className="divide-y-[3px] divide-fg">
       {rows.filter((row) => row.code || row.text.length > 0).map(({ text, code }, i) => {
         const words = <>{i === 0 && head}<Texts topicId={topicId} blocks={text} /></>
-        return code ? <CodeRow key={i} tall={i === 0} topicId={topicId} block={code}>{words}</CodeRow> : <Row key={i}>{words}</Row>
+        return code ? <CodeRow key={i} tall={tall && i === 0} topicId={topicId} block={code}>{words}</CodeRow> : <Row key={i}>{words}</Row>
       })}
     </div>
   )

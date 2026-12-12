@@ -31,7 +31,7 @@ export const guide: Guide = {
       ],
     },
     {
-      name: compound, sample: 'menu-compound.tsx', marks: [31, 42], lesson: 'compound-components',
+      name: compound, sample: 'menu-compound.tsx', marks: [3, 14], lesson: 'compound-components',
       solves: 'The page writes the parts, and they share their state through `context`. The line, the link and the hint are ordinary JSX on the page that wants them, so `Menu` does not change.',
       limits: [
         'The simplest menu takes more lines, on every page.',

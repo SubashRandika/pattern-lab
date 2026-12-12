@@ -9,12 +9,12 @@ export const lesson: Lesson = {
     idea: '`Tabs` owns the state and shares it through `context`. Each part reads what it needs, and the page arranges the parts.',
     sample: 'recap.tsx',
     use: ['Several visible parts share one piece of state', 'Pages need to arrange the parts differently', 'You keep adding props for small pieces of markup'],
-    avoid: ['The component draws one thing, such as a price', 'Every page should look exactly the same', 'You share behaviour but no visible parts. Use a custom hook'],
+    avoid: ['The component draws one thing, such as a price', 'Every page should look exactly the same', 'There are no visible parts to share. Use a custom hook'],
     remember: [
-      'Share through `context`. `cloneElement` breaks as soon as a part is wrapped.',
-      'Start the context with `null` and throw a clear error, so a misplaced part is noticed.',
-      'Every component that reads the context renders when its value changes.',
-      'Roles and keyboard support belong in the library, not in each page. This short example leaves them out.',
+      'Share through `context`. `cloneElement` breaks when a part is wrapped.',
+      'Start with `null` and throw, so a misplaced part is noticed.',
+      'Everything that reads the context renders when its value changes.',
+      'Add roles and arrow keys to the parts. This short example has none.',
     ],
   },
 

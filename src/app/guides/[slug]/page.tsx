@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Region } from '@/components/ui/display'
 import { Inline } from '@/components/ui/inline'
 import { castFor, guides, topics } from '@/content'
 import { Decide } from '@/features/guide/decide'
@@ -54,14 +53,14 @@ export default async function GuidePage({ params }: Props) {
         <p className="mb-6 text-fg-2">Think of one you are working on, and answer for that.</p>
         <Decide questions={guide.decide} cast={cast} />
       </section>
-      <BlockRows topicId={guide.id} blocks={guide.recommendation} head={<h2 className="text-3xl">What we would do</h2>} />
-      <div className="grid gap-x-12 px-5 md:grid-cols-2 md:px-8">
-        <Region className="border-t-0"><h2 className="mb-3 text-2xl">When we would choose differently</h2><ul className="list-disc space-y-2 pl-5">{guide.unless.map((u) => <li key={u}><Inline text={u} cast={cast} /></li>)}</ul></Region>
-        <Region className="border-t-0">
+      <BlockRows tall={false} topicId={guide.id} blocks={guide.recommendation} head={<h2 className="text-3xl">What we would do</h2>} />
+      <div className="grid gap-x-12 gap-y-8 px-5 py-8 md:grid-cols-2 md:px-8">
+        <div><h2 className="mb-3 text-2xl">When we would choose differently</h2><ul className="list-disc space-y-2 pl-5">{guide.unless.map((u) => <li key={u}><Inline text={u} cast={cast} /></li>)}</ul></div>
+        <div>
           <h2 className="mb-3 text-2xl">Further reading</h2>
           <ul className="list-disc space-y-1.5 pl-5">{guide.references.map((r) => <li key={r.url}><a href={r.url} className={link}>{r.title}</a></li>)}</ul>
           <p className="mt-4 text-fg-2">Last checked for accuracy on {formatDay(guide.reviewed)}. <Link href="/library" className={link}>Back to the library</Link></p>
-        </Region>
+        </div>
       </div>
     </div>
   )

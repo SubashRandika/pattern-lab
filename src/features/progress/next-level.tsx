@@ -6,11 +6,9 @@ import { levelOf, nextLevel, topLevel, type Need } from '@/engines/progress/leve
 import { rules } from '@/engines/progress/rules'
 import { useProgress } from '@/engines/progress/use-progress'
 import type { LessonShape } from '@/lib/sections'
+import { noChallenge } from './no-challenge'
 
 export type LessonRef = LessonShape & { slug: string }
-
-/** Why a lesson stops before Mastered. */
-export const noChallenge = 'Proficient is the highest level here. Mastered has to be proven in a coding challenge, and this lesson has none.'
 
 /** A need in words, and the section where the learner can meet it. */
 function describe(need: Need, hasChallenge: boolean): { text: string; section: string } {
