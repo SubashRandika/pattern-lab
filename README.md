@@ -29,13 +29,13 @@ npm start
 | Screen | What you do there |
 | --- | --- |
 | Lab Overview | Continue where you stopped, see your progress and what to revise |
-| Pattern Library | Search and filter the lessons |
+| Pattern Library | Search and filter the lessons, and compare approaches |
 | Pattern Explorer | Learn a pattern in nine sections, with an animation and a code playground |
 | Challenge Arena | Take assessments and coding challenges |
 | Learning Paths | Follow lessons in a useful order |
 | Mastery Tracker | See your level in each pattern and what the next one needs |
 
-There are three lessons: Compound Components, Render Props and State Reducer.
+There are four lessons: Compound Components, Render Props, State Reducer, and the shorter Rules of React. One comparison guide helps you choose between compound components and configuration props.
 
 ## Commands
 
@@ -53,7 +53,7 @@ There are three lessons: Compound Components, Render Props and State Reducer.
 
 | Folder | What it holds |
 | --- | --- |
-| `src/content/` | The lessons. Text, code samples, animations, questions and challenges. |
+| `src/content/` | The lessons and guides. Text, code samples, animations, questions and challenges. |
 | `src/engines/` | The visualization player, the playground and the progress rules |
 | `src/features/` | The screens |
 | `src/components/` | Buttons, dialogs and other shared parts |
@@ -62,11 +62,11 @@ There are three lessons: Compound Components, Render Props and State Reducer.
 
 ## Documents
 
-- [Adding a lesson](docs/ADDING_A_LESSON.md)
+- [Adding a lesson or a guide](docs/ADDING_A_LESSON.md)
 - [Architecture](docs/ARCHITECTURE.md): how it works, and how learner code is kept apart
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Decisions](docs/DECISIONS.md): why things are the way they are
-- [Curriculum](docs/CURRICULUM.md): the 39 planned lessons
+- [Curriculum](docs/CURRICULUM.md): the 98 lessons, and which are published
 - [Delivery](docs/DELIVERY.md): what is finished, test results and known limits
 
 ## Hosting it

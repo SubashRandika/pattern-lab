@@ -34,11 +34,11 @@
 
 ## Tasks
 
-- [ ] **1. Content model.** `schema.ts`, `labels.ts`, `topics.ts`, `validate.ts`: 12 categories, 9 classifications plus `secondary` (at most 2), `standing`, `source`, `reviewed`, `sections`; optional `scene`, `playground`, `applications` and `challenge`; `recap` required. Tests in `validate.test.ts` for each new rule.
-- [ ] **2. Progress rules.** `level.ts` and its callers: needs counted from the lesson's own sections, `topLevel`, next step, achievements, level guide. Tests in `level.test.ts`, `next-step.test.ts`, `achievements.test.ts` for a short lesson with and without a challenge.
-- [ ] **3. Short lessons in the app.** Routes, section menu, links, start link, Challenge Arena, Mastery Tracker, library cells. Standing, source and review date on the lesson page. What comes next after the last section.
-- [ ] **4. Recaps.** The page, a recap for each of the three lessons with a tested sample, and revision reminders that open it.
-- [ ] **5. Comparison guides.** Schema, validation, page, decision questions, library group, links from lessons.
-- [ ] **6. Trial content.** The short lesson Rules of React, and the guide "Compound Components or configuration props", with tests of every sample.
-- [ ] **7. Curriculum check.** The map against the React and Next.js installed here and their bundled documentation. Correct CURRICULUM.md.
-- [ ] **8. Finish.** Browser tests, every screen looked at, `npm run check`, documents.
+- [x] **1. Content model.** `schema.ts`, `labels.ts`, `topics.ts`, `validate.ts`: 12 categories, 9 classifications plus `secondary` (at most 2), `standing`, `source`, `reviewed`, `sections`; optional `scene`, `playground`, `applications` and `challenge`; `recap` required. Tests in `validate.test.ts` for each new rule.
+- [x] **2. Progress rules.** `level.ts` and its callers: needs counted from the lesson's own sections, `topLevel`, next step, achievements, level guide. Tests in `level.test.ts`, `next-step.test.ts`, `achievements.test.ts` for a short lesson with and without a challenge.
+- [x] **3. Short lessons in the app.** Routes, section menu, links, start link, Challenge Arena, Mastery Tracker, library cells. Standing, source and review date on the lesson page. What comes next after the last section.
+- [x] **4. Recaps.** The page, a recap for each of the three lessons with a tested sample, and revision reminders that open it.
+- [x] **5. Comparison guides.** Schema, validation, page, decision questions, library group, links from lessons.
+- [x] **6. Trial content.** The short lesson Rules of React, and the guide "Compound Components or configuration props", with tests of every sample.
+- [x] **7. Curriculum check.** The map against the React and Next.js installed here and their bundled documentation. Correct CURRICULUM.md.
+- [x] **8. Finish.** Browser tests, every screen looked at, `npm run check`, documents.

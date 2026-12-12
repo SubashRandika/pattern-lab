@@ -39,7 +39,7 @@ export default async function GuidePage({ params }: Props) {
       })}
       <section aria-labelledby="differences" className="px-5 py-8 md:px-8">
         <h2 id="differences" className="mb-5 text-3xl">The differences that matter</h2>
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-labelledby="differences">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table of differences">
           <table className="w-full min-w-[40rem] table-fixed text-left">
             <thead className="border-b-[3px] border-fg font-display text-lg"><tr><td className="w-1/5" />{guide.approaches.map((a) => <th key={a.name} scope="col" className="py-2 pr-6">{a.name}</th>)}</tr></thead>
             <tbody className="divide-y divide-line">
