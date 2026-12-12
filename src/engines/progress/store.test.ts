@@ -1,5 +1,6 @@
 import { expect, test, vi } from 'vitest'
 import type { Evidence } from './evidence'
+import type { Pending } from './pending'
 import type { ProgressRepository } from './repository'
 import { createProgressStore } from './store'
 
@@ -193,4 +194,36 @@ test('other tabs are told after something is saved, and not when it could not be
   const fails = createProgressStore(async () => fakeRepository({ save: () => Promise.reject(new Error('full')) }).repo, undefined, saves)
   await fails.record(open('concept'))
   expect(saves).toHaveBeenCalledTimes(2)
+})
+
+function fakePending(...list: Evidence[]): Pending & { list: Evidence[] } {
+  const kept = { list, add: (e: Evidence) => { kept.list = [...kept.list, e] }, remove: (gone: readonly Evidence[]) => { kept.list = kept.list.filter((e) => !gone.some((g) => g.id === e.id)) }, read: () => kept.list }
+  return kept
+}
+test('a record is kept aside until the database has it', async () => {
+  const pending = fakePending()
+  let finish = () => {}
+  const store = createProgressStore(async () => fakeRepository({ save: () => new Promise((done) => { finish = done }) }).repo, undefined, undefined, pending)
+  await store.load()
+  const recorded = store.record(open('concept'))
+  await vi.waitFor(() => expect(pending.list).toHaveLength(1))
+  finish()
+  await recorded
+  expect(pending.list).toEqual([])
+})
+test('records left over from an earlier visit are shown and saved at the next start', async () => {
+  const { repo, added } = fakeRepository()
+  const pending = fakePending(older, saved) // `saved` reached the database after all
+  const store = createProgressStore(async () => repo, undefined, undefined, pending)
+  await store.load()
+  expect(store.getSnapshot().evidence).toEqual([older, saved])
+  await vi.waitFor(() => expect(added).toEqual([older]))
+  expect(pending.list).toEqual([])
+})
+test('records that cannot be saved stay aside for the next visit', async () => {
+  const pending = fakePending()
+  const store = createProgressStore(async () => fakeRepository({ save: () => Promise.reject(new Error('full')) }).repo, undefined, undefined, pending)
+  await store.record(open('concept'))
+  expect(store.getSnapshot().storage).toBe('failed')
+  expect(pending.list).toHaveLength(1)
 })

@@ -1,15 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { expect, type Page } from '@playwright/test'
-import { lesson as compoundComponents } from '../src/content/lessons/compound-components/lesson'
-import { lesson as renderProps } from '../src/content/lessons/render-props/lesson'
-import { lesson as stateReducer } from '../src/content/lessons/state-reducer/lesson'
+import { lessons } from '../src/content/lessons'
 import type { Lesson, Question } from '../src/content/schema'
 import { replaceCode } from './playground-helpers'
 
-export const lessons = [compoundComponents, renderProps, stateReducer]
-export const compound = compoundComponents
+export { lessons }
+export const compound = lessons.find((l) => l.id === 'compound-components')!
 
-export const sample = (lesson: Lesson, file: string) => readFileSync(`src/content/lessons/${lesson.id}/samples/${file}`, 'utf8')
+export const sample = (lesson: Lesson, file: string) => readFileSync(`src/content/lessons/${lesson.id}/samples/${file}`, 'utf8').replaceAll('\r\n', '\n')
 export const solutionOf = (lesson: Lesson) => sample(lesson, lesson.challenge.solution[0]!)
 
 const plain = (text: string) => text.replaceAll('`', '').replaceAll('**', '')

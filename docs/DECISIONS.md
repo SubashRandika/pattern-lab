@@ -175,3 +175,12 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-54 Contrast themes
 **Accepted, 2026-12-12.** When the system forces its own colours, our tokens become system colours. Marks whose colour carries meaning have the class `meaningful`, which keeps their background.
+
+## D-55 The same line endings everywhere
+**Accepted, 2026-12-12.** Git on Windows can give files other line endings. The editor changes them back, so untouched code counted as edited: opening a playground completed the section, and checking the starter code was a try. `.gitattributes` now fixes the endings, and samples are read with Unix endings in any case. A fresh copy of the project showed this; the working copy did not.
+
+## D-56 Records wait in Local Storage until they are saved
+**Accepted, 2026-12-12.** Saving to the database takes a moment. A page closed in that moment lost the record, for example the result of an assessment. Each record is now written to Local Storage first, which is immediate, and removed when the database has it. The next visit saves whatever is left.
+
+## D-57 Tests do not count lessons
+**Accepted, 2026-12-12.** Tests about lists use three named topics, and browser tests read the list of published lessons. Publishing a lesson therefore breaks no test, and the new lesson is tested from start to Mastered by itself.

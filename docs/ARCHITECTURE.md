@@ -1,6 +1,6 @@
 # PatternLab: Architecture
 
-Status: **approved 2026-12-11**. Reasons and rejected alternatives are in [DECISIONS.md](DECISIONS.md).
+Status: **approved 2026-12-11**, brought up to date for delivery on 2026-12-12. Reasons and rejected alternatives are in [DECISIONS.md](DECISIONS.md).
 
 ## 1. Overview
 
@@ -103,8 +103,8 @@ type Lesson = {
 
 type Block =
   | { type: 'prose' | 'callout'; text: string }
-  | { type: 'list' | 'table' | 'code' | 'compare'; /* … */ }
-  | { type: 'demo'; id: string }          // escape hatch for a bespoke interactive demo
+  | { type: 'heading' | 'list' | 'table' | 'code' | 'compare'; /* … */ }
+  | { type: 'evolution'; steps: Step[] }  // code that changes as requests arrive
 
 type Question = { id: string; prompt: string; objective: number } & (
   | { kind: 'single' | 'identify' | 'scenario'; options: Option[] }   // each option explains itself
@@ -122,7 +122,9 @@ The current contract is `src/content/schema.ts`. A lesson lives in `src/content/
 
 A challenge's `spec.tsx` exports a list of checks (`src/content/challenge.ts`). Its tests prove that the solution passes, the starter fails, and typical wrong solutions fail for the right reason.
 
-`SampleRef` points to a real `.tsx` file, so samples are type-checked and tested. Planned topics carry metadata only and have a separate type, so they can never be rendered as lessons.
+`SampleRef` points to a real `.tsx` file, so samples are type-checked and tested. Planned lessons are listed in [CURRICULUM.md](CURRICULUM.md) and are not in the app.
+
+To write a new one, follow [ADDING_A_LESSON.md](ADDING_A_LESSON.md).
 
 ## 5. Code Playground
 
@@ -137,7 +139,7 @@ A challenge's `spec.tsx` exports a list of checks (`src/content/challenge.ts`). 
  └───────── rendered result · console · errors · check results ─────────┘
 ```
 
-Everything loads on demand from our own files, so it works offline. The whole page is one generated `sandbox.html`.
+Everything loads on demand from our own files, never from another site. The whole page is one generated `sandbox.html`.
 
 ### What was tested
 
@@ -249,11 +251,12 @@ type Evidence = { id: string; v: 1; at: string; localDay: string; lessonId: stri
 | `summary.ts` | Completed sections, best score, challenge results |
 | `transfer.ts` | Writes and reads the export file |
 | `store.ts`, `repository.ts` | Records and merges evidence, and saves it |
+| `pending.ts` | Keeps each record safe until the database has it |
 
 Achievements and weak areas need to know the lessons, so they are in `src/features/progress/`.
 
 - Mastery, streaks, achievements, weak areas and revision dates are **pure functions of the evidence list**. Changing a threshold needs no data migration, and the rules are easy to test.
-- **IndexedDB** holds evidence, code drafts and bookmarks. **Local Storage** holds small values: theme, name, editor preferences and the last section opened in each lesson (`src/lib/local-setting.ts`).
+- **IndexedDB** holds evidence and code drafts. **Local Storage** holds small values: theme, name, whether the code panel is shown, open hints, unfinished assessments and the last section opened in each lesson (`src/lib/local-setting.ts`).
 - UI reads progress through `useSyncExternalStore`; there is no state library and no progress provider.
 - **Future sync:** the store sits behind a `ProgressRepository` interface. Records are append-only with unique ids, so merging two devices is a union.
 - **Export and import:** the file is a list of records. Import checks each one like stored data and merges by id, so nothing is replaced or doubled. Open tabs tell each other when something is saved, and records that fail to save are tried again. After the first real study the app also asks the browser to keep its storage.
@@ -269,7 +272,7 @@ Targets, measured from Phase 2 onwards:
 
 | Item | Target | Evidence |
 | --- | --- | --- |
-| Reading and dashboard pages, initial JS | 200 KB gzip or less | 157 to 190 measured in Phase 9; checked by `npm run check:size` |
+| Reading and dashboard pages, initial JS | 200 KB gzip or less | 157 to 191 measured for delivery; checked by `npm run check:size` |
 | Playground, loaded on demand | 250 KB gzip or less | 271 measured: editor, compiler and panels (D-53) |
 | Sandbox page, loaded on demand | 200 KB gzip or less | 185 measured |
 

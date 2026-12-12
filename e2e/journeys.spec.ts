@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { topics } from '../src/content/topics'
 import { openSections } from './lesson-helpers'
 
 const main = (page: Page) => page.getByRole('main')
@@ -73,7 +74,7 @@ test('the menu link clears library filters', async ({ page }) => {
   await page.goto('/library?q=reducer')
   await expect(page.getByText('1 pattern', { exact: true })).toBeVisible()
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Pattern Library' }).click()
-  await expect(page.getByText('3 patterns')).toBeVisible()
+  await expect(page.getByText(`${topics.length} patterns`)).toBeVisible()
   await expect(page.getByLabel('Search patterns')).toHaveValue('')
 })
 
