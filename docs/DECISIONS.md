@@ -216,5 +216,5 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 ## D-65 React Foundations opens with five lessons
 **Accepted, 2026-12-12.** The path is published before its second half exists, because beginners should find it first. The next batch adds five lessons. Learners who have completed the path by then will have more to do.
 
-## D-66 The sandbox does not send forms
-**Open, for the product owner, 2026-12-12.** The sandbox allows scripts and nothing else, so a browser never fires `submit` in it. Our simulated browser does, which hid this until a wrong solution passed in Edge. The challenge in Events now asks whether Enter or a button was prevented from sending, so it needs no change. Building Forms will need real forms. The proposal is to add `allow-forms` to the sandbox, together with `form-action 'none'` in its policy, so that learner code can handle a form and still cannot send data anywhere.
+## D-66 Learner code may handle forms, and can never send one
+**Decided by the product owner, 2026-12-13.** The sandbox allowed scripts and nothing else, so a browser never fired `submit` in it. Our simulated browser did, which hid this until a wrong solution passed in Edge. The sandbox now has `allow-forms`, and its own policy has `form-action 'none'`, because `default-src` does not cover forms. Forms to other sites were already stopped by the app's `frame-src`. The browser tests try each way out, and three of them fail without the new rule. When nobody handles a form, the console says what a real browser would have done.

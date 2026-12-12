@@ -20,7 +20,7 @@ const app = [
 ].join('; ')
 
 /** Pages that run learner code are isolated however they are opened. Their own rules are inside them; see scripts/build-sandbox.mjs. */
-const sandbox = "sandbox allow-scripts; frame-ancestors 'self'"
+const sandbox = "sandbox allow-scripts allow-forms; frame-ancestors 'self'"
 
 const policy = (source: string, value: string) => ({ source, headers: [{ key: 'Content-Security-Policy', value }, { key: 'X-Content-Type-Options', value: 'nosniff' }] })
 

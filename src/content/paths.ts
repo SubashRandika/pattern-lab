@@ -3,10 +3,10 @@ import type { LearningPath } from './schema'
 export const paths: LearningPath[] = [
   {
     id: 'react-foundations', slug: 'react-foundations', title: 'React Foundations',
-    summary: 'How a component remembers, renders, chooses and responds. Everything else in React uses this.',
+    summary: 'How a component remembers, renders, responds, and connects to the world outside. Everything else in React uses this.',
     prerequisites: ['JavaScript functions, arrays and objects', 'Components and props'],
-    objectives: ['Give a component state, and change it without surprises', 'Say what React runs, and what changes on the screen', 'Show the right thing for every case', 'Respond to people, with the mouse and the keyboard'],
-    lessons: ['state-basics', 'how-react-renders', 'conditional-rendering', 'events', 'rules-of-react'],
+    objectives: ['Give a component state, and find the right place for it', 'Say what React runs, and what changes on the screen', 'Respond to people, with the mouse and the keyboard', 'Connect to things outside React, and leave nothing behind', 'Build a form from the first field to the answer'],
+    lessons: ['state-basics', 'how-react-renders', 'conditional-rendering', 'events', 'rules-of-react', 'where-state-lives', 'derived-state', 'refs', 'effects', 'building-forms'],
   },
   {
     id: 'react-design-patterns-foundations', slug: 'react-design-patterns-foundations', title: 'React Design Patterns Foundations',

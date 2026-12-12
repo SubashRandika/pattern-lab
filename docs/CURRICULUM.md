@@ -51,8 +51,8 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
 | **State Basics** | ST | Beginner | Full | `useState`, Local Component State, State Initialization, Immutable State Updates |
-| Where State Lives | ST | Beginner | Full | State Colocation, Lifting State Up, State Ownership |
-| Derived State | ST | Beginner | Full | State Synchronization |
+| **Where State Lives** | ST | Beginner | Full | State Colocation, Lifting State Up, State Ownership |
+| **Derived State** | ST | Beginner | Full | State Synchronization |
 | Structuring State | ST | Intermediate | Full | State Normalization, State Partitioning |
 | Reducers with `useReducer` | ST | Intermediate | Full | `useReducer`, Reducer Composition |
 | Server State and Client State | ST | Intermediate | Short | Shared State versus Server State, Server State and Client State Separation, Server and Client State Boundaries, Data Fetching Libraries |
@@ -67,8 +67,8 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
 | **Rules of React** | EP | Beginner | Short | `<StrictMode>`, Render Purity |
-| Refs | API | Beginner | Full | `useRef`, Ref Lifecycle, `createRef`, `flushSync` |
-| Effects | API | Beginner | Full | `useEffect`, Effect Lifecycle, Effect Cleanup, Subscription Cleanup, Memory Leak Prevention |
+| **Refs** | API | Beginner | Full | `useRef`, Ref Lifecycle, `createRef`, `flushSync` |
+| **Effects** | API | Beginner | Full | `useEffect`, Effect Lifecycle, Effect Cleanup, Subscription Cleanup, Memory Leak Prevention |
 | Removing Unnecessary Effects | API | Intermediate | Full | Avoiding Unnecessary Effects |
 | Refs as Props | API | Intermediate | Short | Ref Forwarding, Legacy Ref APIs |
 | Portals | API | Intermediate | Full | Portal-Based UI Architecture, `createPortal` |
@@ -126,7 +126,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
 | **Events** | API | Beginner | Full | Event Propagation, Event Delegation, Reusable Event Handling |
-| Building Forms | ST | Beginner | Full | Controlled Forms, Uncontrolled Forms, Form State Management |
+| **Building Forms** | ST | Beginner | Full | Controlled Forms, Uncontrolled Forms, Form State Management |
 | Form Validation | ST | Intermediate | Full | Form Validation Architecture, Field-Level Validation, Cross-Field Validation, Error and Success State Management |
 | Form Actions | API | Intermediate | Full | `useFormStatus`, React DOM form APIs, Pending Form States, `requestFormReset` |
 | Keyboard and Focus | EP | Intermediate | Full | Keyboard Interaction Patterns, Focus Management, Accessible Interaction Patterns, Accessible Component Architecture, `useId` |
@@ -231,23 +231,23 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 
 | Path | Lessons in order |
 | --- | --- |
-| React Foundations | **State Basics** → **How React Renders** → **Conditional Rendering** → **Events** → **Rules of React** → Where State Lives → Derived State → Refs → Effects → Building Forms |
+| React Foundations | **State Basics** → **How React Renders** → **Conditional Rendering** → **Events** → **Rules of React** → **Where State Lives** → **Derived State** → **Refs** → **Effects** → **Building Forms** |
 | React Design Patterns Foundations | **Children Composition** → **Controlled and Uncontrolled Components** → **Custom Hooks** → **Compound Components** → **Render Props** |
 | Component Composition Mastery | **Children Composition** → Composition over Configuration → Slot Pattern → Recursive Components → **Compound Components** → Polymorphic Components → Headless Components → Dynamic Component Composition → Component API Design |
 | Reusable Logic and Custom Hooks | **Custom Hooks** → Removing Unnecessary Effects → Composing Hooks → Context Provider → **Render Props** → Prop Getters → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
 | Advanced React Patterns | **Compound Components** → **Render Props** → Prop Getters → **State Reducer** → Headless Components |
-| React State Architecture | Where State Lives → Derived State → Structuring State → Reducers with `useReducer` → Context Provider → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
+| React State Architecture | **Where State Lives** → **Derived State** → Structuring State → Reducers with `useReducer` → Context Provider → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
 | Rendering and Performance | **How React Renders** → Keys and Identity → Measuring Performance → Code Splitting → Bundles and Assets → Avoiding Unnecessary Re-renders → Memoization → The React Compiler → Efficient Context → List Virtualization → Web Workers |
 | Async UI and Resilience | Suspense → Error Boundaries → Actions → Cancelling Requests → Transitions → Deferred Values → Reading Resources with `use` → Optimistic Updates → Recovering from Failure → View Transitions → Activity → Coordinating Async UI |
-| Forms and Interactive UI | **Events** → Building Forms → Form Validation → Keyboard and Focus → Form Actions → Optimistic Updates → Dynamic and Multi-Step Forms |
-| Advanced React APIs | Refs → Effects → Refs as Props → Portals → Browser APIs → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
+| Forms and Interactive UI | **Events** → **Building Forms** → Form Validation → Keyboard and Focus → Form Actions → Optimistic Updates → Dynamic and Multi-Step Forms |
+| Advanced React APIs | **Refs** → **Effects** → Refs as Props → Portals → Browser APIs → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
 | Server and Client Rendering | Rendering Strategies → Server and Client Components → The Server-Client Boundary → Fetching Data → Server Functions → Hydration → Streaming |
 | Component Libraries and Design Systems | Component Variants → Tokens and Theming → Slot Pattern → Keyboard and Focus → Polymorphic Components → Headless Components → Component API Design → Component Library Architecture → Design System Architecture |
 | Scalable React Architecture | Feature-Based Architecture → Layers and Data Access → Routes and App Shell → Provider Composition → Dependency Injection → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
 | Testing React | Testing Components → Testing Hooks, Context and Reducers → Testing Async UI → Visual and Accessibility Testing → Testing Strategy |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations is published with its first five lessons, and batch 3 adds the other five. Advanced React Patterns is published with its first three finished lessons. Adding the other two makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations and React Design Patterns Foundations are complete. Advanced React Patterns is published with its first three finished lessons. Adding the other two makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -270,7 +270,7 @@ Guides in **bold** are published.
 | --- | --- |
 | Custom Hooks, Render Props or Higher-Order Components | **Custom Hooks**, **Render Props**, Higher-Order Components |
 | **Compound Components or configuration props** | **Compound Components**, Composition over Configuration |
-| Controlled or uncontrolled components | **Controlled and Uncontrolled Components**, Building Forms |
+| Controlled or uncontrolled components | **Controlled and Uncontrolled Components**, **Building Forms** |
 | `useState` or `useReducer` | **State Basics**, Reducers with `useReducer` |
 | State Reducer or state machine | **State Reducer**, State Machines |
 | Context or an external store | Context Provider, Efficient Context, External Stores |
@@ -290,7 +290,7 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | Trial, in Phase 11 | Rules of React, and the guide "Compound Components or configuration props" | Done: proves the short lesson and the guide |
 | 1, in Phase 12 | Children Composition, Controlled and Uncontrolled Components, Custom Hooks | Done: completes React Design Patterns Foundations |
 | 2, in Phase 13 | State Basics, How React Renders, Conditional Rendering, Events | Done: the first half of React Foundations |
-| 3 | Where State Lives, Derived State, Refs, Effects, Building Forms | Completes React Foundations |
+| 3, in Phase 14 | Where State Lives, Derived State, Refs, Effects, Building Forms | Done: completes React Foundations |
 
 After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order of paths is React State Architecture, Rendering and Performance, Component Composition Mastery, Reusable Logic and Custom Hooks, Async UI and Resilience, then the rest.
 

@@ -186,8 +186,9 @@ Every row of the table above is an automated test in `e2e/sandbox.spec.ts`, run 
 
 | Layer | Where | Stops |
 | --- | --- | --- |
-| `sandbox="allow-scripts"` on the iframe | `sandbox-host.ts` | Reading the app, its storage and its cookies |
-| Policy inside the page | `build-sandbox.mjs` | Any network use |
+| `sandbox="allow-scripts allow-forms"` on the iframe | `sandbox-host.ts` | Reading the app, its storage and its cookies |
+| Policy inside the page | `build-sandbox.mjs` | Any network use, and sending a form |
+| `frame-src` of the app | `next.config.ts` | Taking the preview to another site, also with a form |
 | `sandbox` and `frame-ancestors` headers | `next.config.ts` | Other sites using the page, or opening it without isolation |
 | The page refuses to connect unless its origin is opaque | `sandbox/runtime.ts` | The same, on a host that does not send our headers |
 | Every message is checked | `protocol.ts` | Breaking the app with messages in the wrong form |

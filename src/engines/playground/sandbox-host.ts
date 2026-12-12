@@ -33,7 +33,8 @@ export function createSandbox(container: HTMLElement, onEvent: (event: SandboxEv
     startedAt = Date.now()
     lastHeard = startedAt
     const next = document.createElement('iframe')
-    next.setAttribute('sandbox', 'allow-scripts')
+    // Forms may be handled by the learner's code. The page's own policy keeps them from being sent.
+    next.setAttribute('sandbox', 'allow-scripts allow-forms')
     next.title = title
     if (hidden) {
       next.tabIndex = -1

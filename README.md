@@ -35,7 +35,7 @@ npm start
 | Learning Paths | Follow lessons in a useful order |
 | Mastery Tracker | See your level in each pattern and what the next one needs |
 
-There are eleven lessons: State Basics, How React Renders, Conditional Rendering, Events, Rules of React, Children Composition, Controlled and Uncontrolled Components, Custom Hooks, Compound Components, Render Props and State Reducer. Conditional Rendering and Rules of React are shorter than the others. One comparison guide helps you choose between compound components and configuration props.
+There are sixteen lessons. Ten of them make the path React Foundations: State Basics, How React Renders, Conditional Rendering, Events, Rules of React, Where State Lives, Derived State, Refs, Effects and Building Forms. The others are about patterns: Children Composition, Controlled and Uncontrolled Components, Custom Hooks, Compound Components, Render Props and State Reducer. Conditional Rendering and Rules of React are shorter than the others. One comparison guide helps you choose between compound components and configuration props.
 
 ## Commands
 
