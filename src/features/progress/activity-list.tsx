@@ -10,6 +10,7 @@ function describe(e: Evidence): string {
     case 'section-completed': return `Completed ${findSection(e.section)?.title}`
     case 'assessment-submitted': return `Scored ${Math.round(e.score)}% in the assessment`
     case 'challenge-run': return `Passed ${e.passed} of ${e.total} challenge checks`
+    case 'challenge-started': return 'Started the challenge'
     case 'solution-revealed': return 'Viewed the challenge solution'
   }
 }

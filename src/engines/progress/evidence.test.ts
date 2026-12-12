@@ -9,6 +9,7 @@ describe('parseEvidence', () => {
     ['section completed', { ...opened, type: 'section-completed' }],
     ['assessment', { ...opened, section: undefined, type: 'assessment-submitted', score: 80, wrong: ['q1'] }],
     ['challenge run', { ...opened, section: undefined, type: 'challenge-run', passed: 3, total: 5, assisted: false }],
+    ['challenge started', { ...opened, section: undefined, type: 'challenge-started' }],
     ['solution revealed', { ...opened, section: undefined, type: 'solution-revealed' }],
   ])('accepts a valid record: %s', (_, record) => expect(parseEvidence(record)).toEqual(record))
 

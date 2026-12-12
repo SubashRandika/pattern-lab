@@ -121,3 +121,21 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-36 Code looks like an editor
 **Decided by the product owner, 2026-12-12.** Code has a file tab, line numbers, indent guides and the same syntax colours as before. Shapes stay out of the code itself: each sits beside the line that defines its part.
+
+## D-37 Answers are final, then explained
+**Accepted, 2026-12-12.** Each question is answered once. A wrong answer says why it is wrong, without showing the right one. The learner can take the whole assessment again, and the options change order. A true or false question gives its answer away, because there are only two.
+
+## D-38 Checks run in their own hidden sandbox
+**Accepted, 2026-12-12.** Checks look at the whole page, so they must not share it with the preview. Every check run gets a new frame, from a separate page that includes Testing Library, so the playground does not download it. The frame is allowed to take the keyboard focus (`focus-without-user-activation`). Without that, browsers block typing in it, and a correct Render Props solution failed. The focus is given back afterwards.
+
+## D-39 What counts as a try
+**Accepted, 2026-12-12.** A try is a check run on changed code that compiles and loads. The starter code, the same code again, a syntax error and code that hangs do not count, because the solution opens after three failed tries and every hint.
+
+## D-40 Passing after seeing the solution
+**Accepted, 2026-12-12.** The pass is saved as assisted until the learner starts again from the starter code on a later day. A `challenge-started` record notes the first change to the starter code each day. Pasting in a saved solution cannot be detected, and only misleads the learner.
+
+## D-41 Sections 8 and 9 are calculated
+**Accepted, 2026-12-12.** They are complete at a score of 80%, and when every check has passed. Storing this as well could contradict the results.
+
+## D-42 Challenge Arena links to the lesson
+**Accepted, 2026-12-12.** The planned `/challenges/[id]` page is not built. It would show the same workspace as the lesson's ninth section, at a second address.

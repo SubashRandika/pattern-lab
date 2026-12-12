@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react'
 import { Group, Panel, Separator } from 'react-resizable-panels'
 import { CircleAlert, Info, Play, RotateCcw, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -10,6 +10,8 @@ import { deleteDraft, loadDraft, saveDraft } from './drafts'
 import { CodeEditor, type EditorHandle } from './editor'
 import type { ConsoleLevel } from './protocol'
 import { createSandbox, type Sandbox, type SandboxEvent } from './sandbox-host'
+
+export type PlaygroundHandle = { goTo: (file: string, line: number) => void }
 
 type Props = {
   /** Where the learner's draft is saved. */
@@ -23,6 +25,15 @@ type Props = {
   cast?: Cast
   /** Called when the learner's own changes run without an error. */
   onEditedRun?: () => void
+  /** The file to open first. Otherwise `entry`. */
+  open?: string
+  /** Called on every change. `first` means the code was the original until now. */
+  onEdit?: (first: boolean) => void
+  /** More buttons beside Run. They receive the learner's current files. */
+  tools?: (files: Record<string, string> | null) => ReactNode
+  /** A panel that shares its place with the console. */
+  panel?: { title: string; content: ReactNode; shown: boolean; onShow: (shown: boolean) => void }
+  ref?: Ref<PlaygroundHandle>
 }
 
 const noCast: Cast = {}
@@ -46,9 +57,9 @@ function useWide() {
   return wide
 }
 
-export function Playground({ storageKey, files: original, entry, component, cast = noCast, onEditedRun }: Props) {
+export function Playground({ storageKey, files: original, entry, component, cast = noCast, onEditedRun, open = entry, onEdit, tools, panel, ref }: Props) {
   const [files, setFiles] = useState<Record<string, string> | null>(null)
-  const [active, setActive] = useState(entry)
+  const [active, setActive] = useState(open)
   const [status, setStatus] = useState<Status>('starting')
   const [compileError, setCompileError] = useState<CodeError | null>(null)
   const [logs, setLogs] = useState<LogEntry[]>([])
@@ -155,9 +166,15 @@ export function Playground({ storageKey, files: original, entry, component, cast
   }
   function reset() {
     sessionStorage.removeItem(pausedKey(storageKey))
-    setActive(entry)
+    setActive(open)
     setFiles({ ...original })
   }
+
+  const goTo = (file: string, line: number) => {
+    setActive(file)
+    setTimeout(() => editor.current?.goTo(line), 0)
+  }
+  useImperativeHandle(ref, () => ({ goTo }))
 
   const runtimeError = logs.findLast((l) => l.error)?.error
   const problem = compileError ?? (status === 'error' ? runtimeError : undefined)
@@ -168,21 +185,24 @@ export function Playground({ storageKey, files: original, entry, component, cast
 
   const editorPanel = (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="flex flex-wrap items-center gap-x-1 bg-code-bar pr-2">
-        <div role="tablist" aria-label="Files" className="flex">
+      <div className="flex flex-wrap items-center justify-end bg-code-bar">
+        <div role="tablist" aria-label="Files" className="mr-auto flex max-w-full overflow-x-auto">
           {names.map((name) => (
             <button key={name} type="button" role="tab" aria-selected={name === active} onClick={() => setActive(name)}
-              className="border-t-2 border-transparent px-4 py-2.5 font-mono text-[13px] text-code-number hover:text-fg aria-selected:border-square aria-selected:bg-code aria-selected:text-fg">{name}</button>
+              className="whitespace-nowrap border-t-2 border-transparent px-4 py-2.5 font-mono text-[13px] text-code-number hover:text-fg aria-selected:border-square aria-selected:bg-code aria-selected:text-fg">{name}</button>
           ))}
         </div>
-        <p role="status" className={`ml-auto px-2 text-sm ${!isOriginal && saved === 'blocked' ? 'text-warning' : 'text-fg-2'}`}>{isOriginal ? 'Original code' : savedText[saved]}</p>
-        <Dialog title="Reset this code?" description="Your changes will be replaced with the original code. This cannot be undone." trigger={<Button size="sm" variant="ghost" disabled={isOriginal}><RotateCcw aria-hidden className="size-4" />Reset</Button>}>
-          <div className="flex justify-end gap-2"><DialogClose asChild><Button>Keep my code</Button></DialogClose><DialogClose asChild><Button variant="danger" onClick={reset}>Reset</Button></DialogClose></div>
-        </Dialog>
-        <Button size="sm" variant="primary" onClick={runNow} title="Ctrl + Enter"><Play aria-hidden className="size-4" />Run</Button>
+        <div className="flex flex-wrap items-center justify-end gap-1 px-2 py-1">
+          <p role="status" className={`px-2 text-sm ${!isOriginal && saved === 'blocked' ? 'text-warning' : 'text-fg-2'}`}>{isOriginal ? 'Original code' : savedText[saved]}</p>
+          <Dialog title="Reset this code?" description="Your changes will be replaced with the original code. This cannot be undone." trigger={<Button size="sm" variant="ghost" disabled={isOriginal}><RotateCcw aria-hidden className="size-4" />Reset</Button>}>
+            <div className="flex justify-end gap-2"><DialogClose asChild><Button>Keep my code</Button></DialogClose><DialogClose asChild><Button variant="danger" onClick={reset}>Reset</Button></DialogClose></div>
+          </Dialog>
+          <Button size="sm" variant={tools ? 'secondary' : 'primary'} onClick={runNow} title="Ctrl + Enter"><Play aria-hidden className="size-4" />Run</Button>
+          {tools?.(files)}
+        </div>
       </div>
       <div role="tabpanel" aria-label={active} className="min-h-0 flex-1 bg-code">
-        {files ? <CodeEditor ref={editor} cast={cast} file={active} value={files[active] ?? ''} problems={problems} onRun={runNow} onChange={(value) => { setSaved('saving'); setFiles((all) => ({ ...all!, [active]: value })) }} /> : <p className="p-4 text-sm text-fg-2">Loading your code…</p>}
+        {files ? <CodeEditor ref={editor} cast={cast} file={active} value={files[active] ?? ''} problems={problems} onRun={runNow} onChange={(value) => { onEdit?.(same(files, original)); setSaved('saving'); setFiles((all) => ({ ...all!, [active]: value })) }} /> : <p className="p-4 text-sm text-fg-2">Loading your code…</p>}
       </div>
     </div>
   )
@@ -199,7 +219,7 @@ export function Playground({ storageKey, files: original, entry, component, cast
           <div role="alert" className="absolute inset-x-0 bottom-0 border-t-[3px] border-error bg-bg p-4 text-sm">
             <p className="font-bold text-error">Your code could not be read</p>
             <p className="mt-1 font-mono text-xs">{compileError.message}</p>
-            {compileError.line && <button type="button" className="mt-1 text-sm underline underline-offset-4" onClick={() => { setActive(compileError.file); setTimeout(() => editor.current?.goTo(compileError.line!), 0) }}>Go to {where(compileError)}</button>}
+            {compileError.line && <button type="button" className="mt-1 text-sm underline underline-offset-4" onClick={() => goTo(compileError.file, compileError.line!)}>Go to {where(compileError)}</button>}
           </div>
         )}
         {(status === 'stuck' || status === 'paused') && (
@@ -220,11 +240,24 @@ export function Playground({ storageKey, files: original, entry, component, cast
     </div>
   )
 
-  const consolePanel = (
+  const outputTab = 'border-b-2 border-transparent py-1.5 text-fg-2 hover:text-fg aria-selected:border-accent aria-selected:font-bold aria-selected:text-fg'
+  const consolePanel = panel?.shown ? (
+    <div className="flex h-full min-h-0 flex-col overflow-hidden">
+      <div role="tablist" aria-label="Results" className="flex items-center gap-5 px-4 text-sm">
+        <button type="button" role="tab" aria-selected className={outputTab}>{panel.title}</button>
+        <button type="button" role="tab" aria-selected={false} className={outputTab} onClick={() => panel.onShow(false)}>Console ({logs.length})</button>
+      </div>
+      <div role="tabpanel" aria-label={panel.title} tabIndex={0} className="min-h-0 flex-1 overflow-auto px-4 py-3">{panel.content}</div>
+    </div>
+  ) : (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-1 text-sm">
-        <span className="font-bold">Console</span>
-        <span className="text-fg-2">{logs.length}</span>
+        {panel ? (
+          <div role="tablist" aria-label="Results" className="flex gap-5">
+            <button type="button" role="tab" aria-selected={false} className={outputTab} onClick={() => panel.onShow(true)}>{panel.title}</button>
+            <button type="button" role="tab" aria-selected className={outputTab}>Console ({logs.length})</button>
+          </div>
+        ) : <><span className="font-bold">Console</span><span className="text-fg-2">{logs.length}</span></>}
         <Button size="sm" variant="ghost" className="ml-auto h-7" onClick={() => setLogs([])}>Clear</Button>
       </div>
       <div role="log" aria-label="Console" tabIndex={0} className="min-h-0 flex-1 overflow-auto py-1 font-mono text-xs"><ol>
@@ -235,7 +268,7 @@ export function Playground({ storageKey, files: original, entry, component, cast
             <li key={log.id} className={`flex gap-2 border-b border-line px-4 py-1 ${log.level === 'error' ? 'text-error' : log.level === 'warn' ? 'text-warning' : 'text-fg'}`}>
               <span className="w-3.5 shrink-0">{Icon && <Icon aria-label={log.level} role="img" className="mt-0.5 size-3.5" />}</span>
               <span className="min-w-0 whitespace-pre-wrap break-words">{log.text}</span>
-              {log.error?.line && <button type="button" className="ml-auto shrink-0 underline" onClick={() => { setActive(log.error!.file); setTimeout(() => editor.current?.goTo(log.error!.line!), 0) }}>{where(log.error)}</button>}
+              {log.error?.line && <button type="button" className="ml-auto shrink-0 underline" onClick={() => goTo(log.error!.file, log.error!.line!)}>{where(log.error)}</button>}
             </li>
           )
         })}
@@ -252,9 +285,9 @@ export function Playground({ storageKey, files: original, entry, component, cast
         {handle(!wide)}
         <Panel id="output" className="overflow-hidden" defaultSize="45" minSize="20">
           <Group orientation="vertical">
-            <Panel id="preview" className="overflow-hidden" defaultSize="65" minSize="15">{previewPanel}</Panel>
+            <Panel id="preview" className="overflow-hidden" defaultSize={panel ? '45' : '65'} minSize="15">{previewPanel}</Panel>
             {handle(true)}
-            <Panel id="console" className="overflow-hidden" defaultSize="35" minSize="10">{consolePanel}</Panel>
+            <Panel id="console" className="overflow-hidden" defaultSize={panel ? '55' : '35'} minSize="10">{consolePanel}</Panel>
           </Group>
         </Panel>
       </Group>

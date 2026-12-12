@@ -6,7 +6,7 @@ import * as JsxDevRuntime from 'react/jsx-dev-runtime'
 import * as JsxRuntime from 'react/jsx-runtime'
 import { loopGuard, type CodeError } from '../src/engines/playground/compile'
 import { findLocation, formatArgs } from '../src/engines/playground/format'
-import type { ConsoleLevel, RunMessage, SandboxMessage } from '../src/engines/playground/protocol'
+import type { CheckMessage, ConsoleLevel, RunMessage, SandboxMessage } from '../src/engines/playground/protocol'
 
 const packages: Record<string, unknown> = {
   react: React, 'react-dom': ReactDOM, 'react-dom/client': ReactDOMClient,
@@ -16,18 +16,32 @@ const packages: Record<string, unknown> = {
 let port: MessagePort | null = null
 let runId = 0
 let files: string[] = []
-const send = (message: SandboxMessage) => port?.postMessage(message)
+let silent = false
+/** What else this page can do. The challenge page adds `check`. */
+export const handlers: { check?: (message: CheckMessage) => Promise<void> } = {}
 
-// --- Endless loops: every loop body calls this. One burst of work may last a second.
+/** Says which run and which files the next messages and errors are about. */
+export function begin(id: number, code: Record<string, string>) {
+  runId = id
+  files = Object.keys(code)
+  silent = false
+}
+/** Stops passing on console output and errors. */
+export const quiet = () => { silent = true }
+export const send = (message: SandboxMessage) => port?.postMessage(message)
+
+// --- Endless loops: every loop body calls this. One burst of work may last a second, or less while checking.
 let burstStart = 0
+let burstLimit = 1000
+export const limitLoops = (milliseconds: number) => { burstLimit = milliseconds }
 ;(globalThis as Record<string, unknown>)[loopGuard] = () => {
   const now = performance.now()
   if (burstStart === 0) {
     burstStart = now
     setTimeout(() => { burstStart = 0 }, 0)
-  } else if (now - burstStart > 1000) {
+  } else if (now - burstStart > burstLimit) {
     burstStart = 0
-    throw new Error('A loop ran for more than a second, so it was stopped. Check that its condition can become false.')
+    throw new Error('A loop ran for too long, so it was stopped. Check that its condition can become false.')
   }
 }
 
@@ -36,7 +50,7 @@ const original = { ...console }
 for (const level of ['log', 'info', 'warn', 'error'] as ConsoleLevel[]) {
   console[level] = (...args: unknown[]) => {
     original[level](...args)
-    send({ type: 'console', runId, level, text: formatArgs(args) })
+    if (!silent) send({ type: 'console', runId, level, text: formatArgs(args) })
   }
 }
 console.debug = console.log
@@ -44,7 +58,8 @@ console.debug = console.log
 // --- Errors
 const wrapperStart = '(function (require, module, exports) {'
 
-function report(thrown: unknown) {
+export function report(thrown: unknown) {
+  if (silent) return
   const error = thrown instanceof Error ? thrown : new Error(String(thrown))
   const where = findLocation(error.stack ?? '', files, wrapperStart.length)
   const result: CodeError = { file: where?.file ?? '', line: where?.line ?? null, column: where?.column ?? null, message: `${error.name}: ${error.message}` }
@@ -54,7 +69,7 @@ addEventListener('error', (event) => { event.preventDefault(); report(event.erro
 addEventListener('unhandledrejection', (event) => { event.preventDefault(); report(event.reason) })
 
 // --- Modules: each file is wrapped and evaluated with a name, so stacks point at the learner's file.
-function load(compiled: Record<string, string>, entry: string): Record<string, unknown> {
+export function load(compiled: Record<string, string>, entry: string): Record<string, unknown> {
   const cache = new Map<string, { exports: Record<string, unknown> }>()
   const resolve = (from: string, name: string) => {
     if (!name.startsWith('.')) return name
@@ -82,8 +97,7 @@ function load(compiled: Record<string, string>, entry: string): Record<string, u
 let root: ReactDOMClient.Root | null = null
 
 function run(message: RunMessage) {
-  runId = message.runId
-  files = Object.keys(message.files)
+  begin(message.runId, message.files)
   root?.unmount()
   document.body.innerHTML = '<div id="root"></div>'
   root = ReactDOMClient.createRoot(document.getElementById('root')!, {
@@ -105,7 +119,10 @@ function run(message: RunMessage) {
 addEventListener('message', (event) => {
   if (port || event.source !== parent || !event.ports[0]) return
   port = event.ports[0]
-  port.onmessage = ({ data }: MessageEvent<RunMessage>) => { if (data.type === 'run') run(data) }
+  port.onmessage = ({ data }: MessageEvent<RunMessage | CheckMessage>) => {
+    if (data.type === 'run') run(data)
+    else void handlers.check?.(data)
+  }
   send({ type: 'ready' })
   setInterval(() => send({ type: 'alive' }), 500)
 })

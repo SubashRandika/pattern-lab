@@ -1,4 +1,4 @@
-import type { Lesson, Topic } from './schema'
+import type { Lesson, Question, Topic } from './schema'
 
 export const categoryLabels: Record<Topic['category'], string> = {
   composition: 'Composition', communication: 'Communication', state: 'State and logic', architecture: 'Architecture',
@@ -16,4 +16,8 @@ export const stageLabels: Record<Lesson['implementation'][number]['stage'], stri
 export const mistakeLabels: Record<Lesson['mistakes'][number]['kind'], string> = {
   implementation: 'Implementation', assumption: 'Wrong assumption', overengineering: 'Overengineering',
   performance: 'Performance', accessibility: 'Accessibility', maintainability: 'Maintainability',
+}
+export const challengeLabels: Record<Lesson['challenge']['kind'], string> = { build: 'Build', fix: 'Fix', refactor: 'Refactor' }
+export const questionLabels: Record<Question['kind'], string> = {
+  single: 'Choose one answer', identify: 'Identify the pattern', scenario: 'Choose the best approach', predict: 'Predict what happens', boolean: 'True or false', 'spot-bug': 'Find the line that causes it',
 }

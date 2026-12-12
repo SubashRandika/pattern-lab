@@ -15,6 +15,7 @@ test.each<[Evidence, string]>([
   [{ ...base, type: 'section-completed', section: 'concept' }, 'Completed Understand the concept in Render Props'],
   [{ ...base, type: 'assessment-submitted', score: 83.3, wrong: [] }, 'Scored 83% in the assessment in Render Props'],
   [{ ...base, type: 'challenge-run', passed: 3, total: 5, assisted: false }, 'Passed 3 of 5 challenge checks in Render Props'],
+  [{ ...base, type: 'challenge-started' }, 'Started the challenge in Render Props'],
   [{ ...base, type: 'solution-revealed' }, 'Viewed the challenge solution in Render Props'],
 ])('describes activity: %#', (evidence, words) => {
   render(<ActivityList evidence={[evidence]} topics={topics} />)

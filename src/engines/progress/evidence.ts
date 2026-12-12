@@ -5,7 +5,8 @@ export type EvidenceInput = { lessonId: string } & (
   | { type: 'section-opened' | 'section-completed'; section: SectionId }
   | { type: 'assessment-submitted'; score: number; wrong: readonly string[] }
   | { type: 'challenge-run'; passed: number; total: number; assisted: boolean }
-  | { type: 'solution-revealed' }
+  /** `challenge-started`: the learner changed the starter code for the first time that day. */
+  | { type: 'challenge-started' | 'solution-revealed' }
 )
 export type Evidence = EvidenceInput & { id: string; v: typeof EVIDENCE_VERSION; at: string; localDay: string }
 
@@ -29,6 +30,7 @@ function hasValidDetails(r: Raw): boolean {
       return typeof r.score === 'number' && r.score >= 0 && r.score <= 100 && Array.isArray(r.wrong) && r.wrong.every(isText)
     case 'challenge-run':
       return isCount(r.passed) && isCount(r.total) && r.total > 0 && r.passed <= r.total && typeof r.assisted === 'boolean'
+    case 'challenge-started':
     case 'solution-revealed':
       return true
     default:

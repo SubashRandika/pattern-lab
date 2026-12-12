@@ -28,7 +28,7 @@ export function validContent(): any {
         ask('q4', 'boolean', { answer: true, because: 'Yes.' }), ask('q5', 'predict', { sample: 'basic.tsx', options: options() }),
         ask('q6', 'spot-bug', { sample: 'wrong.tsx', line: 2, because: 'There.' }),
       ],
-      challenge: { brief: 'Build it.', instructions: ['Do it.'], hints: ['1', '2', '3'], starter: ['starter.tsx'], solution: ['solution.tsx'], spec: 'spec.tsx', explanation: prose },
+      challenge: { title: 'Build', kind: 'build', objective: 1, brief: 'Build it.', instructions: ['Do it.'], hints: ['1', '2', '3'], starter: ['starter/part.tsx', 'starter/app.tsx'], solution: ['solution/part.tsx'], spec: 'spec.tsx', explanation: prose },
       references: [{ title: 'React', url: 'https://react.dev' }],
     }],
   }

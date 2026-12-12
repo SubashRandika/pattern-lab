@@ -54,7 +54,7 @@ test('learner code cannot send the preview to another site', async ({ page }) =>
 test('an endless loop is stopped with an explanation', async ({ page }) => {
   await openPlayground(page)
   await replaceCode(page, 'export function App() {\n  let n = 0\n  while (true) n++\n  return <p>{n}</p>\n}')
-  await expect(output(page)).toContainText('A loop ran for more than a second', { timeout: 15_000 })
+  await expect(output(page)).toContainText('A loop ran for too long', { timeout: 15_000 })
   await replaceCode(page, 'export function App() { return <p>Recovered</p> }')
   await expect(preview(page).getByText('Recovered')).toBeVisible({ timeout: 10_000 })
 })

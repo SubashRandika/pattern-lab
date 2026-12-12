@@ -77,6 +77,9 @@ export const lessonSchema = z.object({
   assessment: z.array(question).min(6)
     .refine((list) => new Set(list.map((q) => q.kind)).size >= 4, 'needs at least 4 question formats'),
   challenge: z.object({
+    title: text, kind: z.enum(['build', 'fix', 'refactor']),
+    /** The topic objective it proves, counted from 0. */
+    objective: z.number().int().nonnegative(),
     brief: text, instructions: z.array(text).min(1), hints: z.array(text).min(3),
     starter: z.array(sample).min(1), solution: z.array(sample).min(1), spec: sample, explanation: blocks,
   }),
