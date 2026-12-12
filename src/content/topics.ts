@@ -62,7 +62,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Components and props', 'useState'],
     objectives: ['Pass a handler, and give your own components events', 'Follow an event from where it began to the top of the page', 'Decide what the browser may do, and what the page should hear'],
-    related: ['state-basics', 'controlled-uncontrolled', 'rules-of-react'],
+    related: ['building-forms', 'state-basics', 'controlled-uncontrolled'],
   },
   {
     id: 'rules-of-react', slug: 'rules-of-react', title: 'Rules of React',
@@ -138,6 +138,21 @@ export const topics: Topic[] = [
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Describe when an effect starts and stops', 'Write an effect that leaves nothing behind', 'Recognise when no effect is needed'],
     related: ['refs', 'derived-state', 'custom-hooks', 'events'],
+  },
+  {
+    id: 'building-forms', slug: 'building-forms', title: 'Building Forms',
+    summary: 'Build a form that people can trust, from the first letter to the answer.',
+    pitch: '`Signup` has one `status`. It says what the `<button>` does while `save` is on its way.',
+    figure: [
+      { shape: 'square', box: [6, 8, 100, 114] }, { shape: 'ring', box: [34, 22, 44, 44] }, { shape: 'bar', box: [24, 84, 64, 24] },
+      { arrow: [112, 50, 142, 50] }, { arrow: [142, 80, 112, 80] }, { shape: 'circle', box: [148, 41, 48, 48] },
+    ],
+    aliases: ['Controlled Forms', 'Uncontrolled Forms', 'Form State Management', 'FormData'],
+    category: 'forms', classification: 'state-technique', difficulty: 'beginner', minutes: 40,
+    secondary: [], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-13', sections: full,
+    prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
+    objectives: ['Use what the browser gives you: forms, labels and names', 'Decide where the values live, and turn them into what you need', 'Give an answer for waiting, success and failure'],
+    related: ['events', 'controlled-uncontrolled', 'conditional-rendering'],
   },
   {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
