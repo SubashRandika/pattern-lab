@@ -212,3 +212,9 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-64 New learners start with Children Composition
 **Accepted, 2026-12-12.** React Design Patterns Foundations is the first path, and its lessons come first in the suggested order, because they are the easiest. Advanced React Patterns did not change, so nobody loses a completed path. Claims in the three lessons are tested against the installed React 19. Reading react.dev in bulk was blocked by the permission check of the development session, so comparing the lessons with its pages is still to do.
+
+## D-65 React Foundations opens with five lessons
+**Accepted, 2026-12-12.** The path is published before its second half exists, because beginners should find it first. The next batch adds five lessons. Learners who have completed the path by then will have more to do.
+
+## D-66 The sandbox does not send forms
+**Open, for the product owner, 2026-12-12.** The sandbox allows scripts and nothing else, so a browser never fires `submit` in it. Our simulated browser does, which hid this until a wrong solution passed in Edge. The challenge in Events now asks whether Enter or a button was prevented from sending, so it needs no change. Building Forms will need real forms. The proposal is to add `allow-forms` to the sandbox, together with `form-action 'none'` in its policy, so that learner code can handle a form and still cannot send data anywhere.

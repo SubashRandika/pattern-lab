@@ -49,7 +49,7 @@ test('a whole lesson can be learned and mastered with the keyboard alone', async
   await expect(page.getByText('Up to date')).toBeVisible({ timeout: 15_000 })
   await tabTo(page, editor(page))
   await page.keyboard.press('ControlOrMeta+A')
-  await page.keyboard.insertText('export function App() { return <p>By keyboard</p> }')
+  await page.keyboard.insertText(`export function ${lesson.playground!.component}() { return <p>By keyboard</p> }`)
   await expect(preview(page).getByText('By keyboard')).toBeVisible({ timeout: 10_000 })
   // Tab leaves the editor instead of being typed into it.
   await press(page, next)
