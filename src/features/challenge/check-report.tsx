@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { CircleAlert, CircleCheck } from 'lucide-react'
 import { Status } from '@/components/ui/display'
 import type { CheckOutcome } from '@/engines/playground/checker'
@@ -9,6 +10,8 @@ type Props = {
   /** The code has changed since these results. */
   changed: boolean
   assisted: boolean
+  /** The learner's level, shown once every check passes. */
+  level: ReactNode
   onGoTo: (file: string, line: number) => void
 }
 
@@ -25,7 +28,7 @@ function ResultItem({ result }: { result: CheckResult }) {
 }
 
 /** What the last check run found, in words. */
-export function CheckReport({ outcome, checking, changed, assisted, onGoTo }: Props) {
+export function CheckReport({ outcome, checking, changed, assisted, level, onGoTo }: Props) {
   if (checking) return <p role="status" className="text-fg-2">Using your components the way a visitor would…</p>
   if (!outcome) return <p className="text-fg-2">When you are ready, press “Check my code”. The checks use your components and tell you what works.</p>
 
@@ -51,6 +54,7 @@ export function CheckReport({ outcome, checking, changed, assisted, onGoTo }: Pr
         <p>{all ? <Status tone="success">All {results.length} checks pass</Status> : <Status tone="warning">{passed} of {results.length} checks pass</Status>}{changed && <span className="text-fg-2"> before your latest changes</span>}</p>
         {all && <p className="mt-1">{assisted ? 'Well done. You had seen the solution, so start again from the beginning on another day to show that you can do it alone.' : 'Well done. You built it yourself. Our solution is below, so you can compare.'}</p>}
       </div>
+      {all && <div className="mt-3">{level}</div>}
       {/* What still fails comes first. */}
       <ul aria-label="Results of each check" className="mt-3 border-t border-line">{results.toSorted((a, b) => Number(a.passed) - Number(b.passed)).map((r) => <ResultItem key={r.name} result={r} />)}</ul>
     </>

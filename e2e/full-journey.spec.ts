@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { openSections } from './lesson-helpers'
 import { openPlayground, preview, replaceCode } from './playground-helpers'
-import { lessons, openChallenge, solutionOf, takeAssessment, tryCode } from './prove-helpers'
+import { topics } from '../src/content/topics'
+import { levelIn } from './progress-helpers'
+import { checks, lessons, openChallenge, solutionOf, takeAssessment, tryCode } from './prove-helpers'
 
 // The learner journey in CLAUDE.md section 13.3, for every lesson.
 for (const lesson of lessons) {
@@ -30,12 +32,17 @@ for (const lesson of lessons) {
     await page.goto(`/patterns/${lesson.id}/assessment`)
     await page.getByRole('button', { name: 'Start the assessment' }).click()
     await takeAssessment(page, lesson)
+    await expect(page.getByText('Your level in this lesson: Proficient')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Pass every check of the challenge on your own' })).toBeVisible()
 
     await openChallenge(page, lesson)
     await tryCode(page, solutionOf(lesson), 'All 7 checks pass')
+    await expect(checks(page).getByText('Your level in this lesson: Mastered')).toBeVisible()
     await expect((await openSections(page)).getByRole('link', { name: /, completed/ })).toHaveCount(9)
 
     await page.goto('/mastery')
+    await expect(levelIn(page, topics.find((t) => t.id === lesson.id)!.title)).toHaveText('Mastered')
+    await expect(page.getByRole('region', { name: 'Achievements' }).getByRole('listitem').filter({ hasText: 'Pattern master' })).toContainText('Earned: Today')
     const activity = page.getByRole('region', { name: 'Activity' })
     await expect(activity.getByText('Passed 7 of 7 challenge checks')).toBeVisible()
     await expect(activity.getByText('Scored 100% in the assessment')).toBeVisible()

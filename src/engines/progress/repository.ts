@@ -5,7 +5,8 @@ import { parseEvidence, type Evidence } from './evidence'
 export interface ProgressRepository {
   /** `rejected` counts stored records that could not be read. They are left in place, not deleted. */
   load(): Promise<{ evidence: Evidence[]; rejected: number }>
-  add(evidence: Evidence): Promise<void>
+  /** Saves all of the records or none of them. Saving one again changes nothing. */
+  save(evidence: readonly Evidence[]): Promise<void>
 }
 
 /** Rejects when the browser has no usable storage. */
@@ -18,8 +19,9 @@ export async function createIndexedDbRepository(): Promise<ProgressRepository> {
       evidence.sort((a, b) => a.at.localeCompare(b.at))
       return { evidence, rejected: stored.length - evidence.length }
     },
-    async add(evidence) {
-      await db.add('evidence', evidence)
+    async save(evidence) {
+      const tx = db.transaction('evidence', 'readwrite')
+      await Promise.all([...evidence.map((record) => tx.store.put(record)), tx.done])
     },
   }
 }

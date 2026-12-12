@@ -88,7 +88,7 @@ export default async function SectionPage({ params }: Props) {
             <ChallengeHelp lessonId={lesson.id} hints={hints} cast={cast} />
           </div>
           <div className="ws-main min-h-0 min-w-0 border-line lg:border-l">
-            <ChallengeSection lessonId={lesson.id} target={fileName(solution[0]!)} spec={sampleSource(lesson.id, spec)} cast={cast}
+            <ChallengeSection lessonId={lesson.id} slug={slug} target={fileName(solution[0]!)} spec={sampleSource(lesson.id, spec)} cast={cast}
               files={Object.fromEntries(starter.map((file) => [fileName(file), sampleSource(lesson.id, file)]))} />
           </div>
           <div className="ws-foot border-t border-line px-3 py-3 md:px-5">{links}</div>
@@ -103,7 +103,7 @@ export default async function SectionPage({ params }: Props) {
     return (
       <section aria-labelledby="section-title" className="linked">
         {track}
-        <Assessment lessonId={lesson.id} title={section.title} about={section.about} head={head} questions={lesson.assessment} objectives={topic.objectives} cast={cast}
+        <Assessment lessonId={lesson.id} slug={slug} title={section.title} about={section.about} head={head} questions={lesson.assessment} objectives={topic.objectives} cast={cast}
           code={Object.fromEntries(await Promise.all([...files].map(async (file) => [file, await sampleCode(lesson.id, file)] as const)))} />
         <div className="border-t-[3px] border-fg px-5 py-6 md:px-8">{links}</div>
       </section>
