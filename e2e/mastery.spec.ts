@@ -60,7 +60,7 @@ test('after mastering a lesson, the overview moves on', async ({ page }) => {
   const next = page.getByRole('region', { name: 'Next step' })
   await page.goto('/')
   await expect(next).toContainText('You have mastered Compound Components.')
-  await expect(next.getByRole('link', { name: 'Open the lesson' })).toHaveAttribute('href', '/patterns/children-composition')
+  await expect(next.getByRole('link', { name: 'Open the lesson' })).toHaveAttribute('href', `/patterns/${topics[0]!.slug}`)
   await importProgress(page, topics.filter((t) => t.id !== 'compound-components').flatMap((t) => mastered(t.id)))
   await page.goto('/')
   await expect(next).toContainText('You have finished every lesson here.')
