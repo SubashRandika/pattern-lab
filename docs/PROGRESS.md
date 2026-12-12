@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12
 
-**Current phase:** Phase 12, First Batch of Lessons. Finished 2026-12-12 on the branch `phase-12-first-batch`, and waiting for approval.
+**Current phase:** Phase 12, First Batch of Lessons. Approved 2026-12-12. Phase 13 has not started.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -18,7 +18,7 @@ Last updated: 2026-12-12
 - **Phase 9, quality.** Approved 2026-12-12. Twelve problems found and fixed, in security, data, accessibility, layout, speed and errors. The list is in the [plan](superpowers/plans/2026-12-12-phase-9-quality.md).
 - **Phase 10, final delivery.** Approved 2026-12-12. README, a guide for adding lessons and the [delivery report](DELIVERY.md). Trying the project from a fresh copy found two more faults, both fixed: line endings on Windows (D-55), and records lost when the page closes while saving (D-56).
 - **Phase 11, curriculum foundation.** Approved 2026-12-12. Short lessons, a recap for every lesson, comparison guides, 12 categories, and a lesson map of 98 lessons. Trial content: the short lesson Rules of React, and one guide. See D-58 to D-63.
-- **Phase 12, first batch.** Waiting for approval. Three full beginner lessons: Children Composition, Controlled and Uncontrolled Components, and Custom Hooks. With them, the path React Design Patterns Foundations is complete. It comes first, so new learners now start with Children Composition. See D-64.
+- **Phase 12, first batch.** Approved 2026-12-12. Three full beginner lessons: Children Composition, Controlled and Uncontrolled Components, and Custom Hooks. With them, the path React Design Patterns Foundations is complete. It comes first, so new learners now start with Children Composition. See D-64.
 
 ## Remaining
 - **Phase 13 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -35,7 +35,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. The product owner reviews Phase 12.
+1. The product owner merges the pull request for Phase 12.
 2. Then Phase 13, the second batch: State Basics, How React Renders, Conditional Rendering, and Events.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
