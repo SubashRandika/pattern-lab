@@ -5,6 +5,21 @@ const full = [...allSections]
 
 export const topics: Topic[] = [
   {
+    id: 'state-basics', slug: 'state-basics', title: 'State Basics',
+    summary: 'Let a component remember something, and show it when it changes.',
+    pitch: '`Tickets` shows `count`. `setCount` asks React for a new one.',
+    figure: [
+      { shape: 'square', box: [6, 14, 102, 102] }, { shape: 'circle', box: [29, 37, 56, 56], cut: true }, { shape: 'ring', box: [35, 43, 44, 44] },
+      { shape: 'circle', box: [146, 41, 48, 48] }, { arrow: [142, 65, 112, 65] },
+    ],
+    aliases: ['useState', 'Local Component State', 'State Initialization', 'Immutable State Updates'],
+    category: 'state', classification: 'state-technique', difficulty: 'beginner', minutes: 35,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
+    prerequisites: ['Components and props', 'Arrays and objects in JavaScript'],
+    objectives: ['Tell what belongs in state, and what a component does with it', 'Build a new value on the latest one', 'Change objects and lists without touching the old ones'],
+    related: ['controlled-uncontrolled', 'custom-hooks'],
+  },
+  {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
     summary: 'Let the page decide what goes inside a component.',
     pitch: '`Card` draws the frame. `App` fills it with `children`.',

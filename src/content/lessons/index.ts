@@ -5,7 +5,8 @@ import { lesson as controlledUncontrolled } from './controlled-uncontrolled/less
 import { lesson as customHooks } from './custom-hooks/lesson'
 import { lesson as renderProps } from './render-props/lesson'
 import { lesson as rulesOfReact } from './rules-of-react/lesson'
+import { lesson as stateBasics } from './state-basics/lesson'
 import { lesson as stateReducer } from './state-reducer/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [childrenComposition, controlledUncontrolled, customHooks, compoundComponents, renderProps, stateReducer, rulesOfReact]
+export const lessons: Lesson[] = [stateBasics, childrenComposition, controlledUncontrolled, customHooks, compoundComponents, renderProps, stateReducer, rulesOfReact]
