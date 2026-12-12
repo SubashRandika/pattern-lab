@@ -64,15 +64,16 @@ The platform should help learners move from theoretical understanding to practic
 
 ## Target Audience
 
-Developers who want to understand React beyond basic component development.
+Developers at every level, from a first component to large-scale React architecture.
 
 The platform should accommodate:
 
-- Beginners who understand basic React concepts and want to learn better development practices.
+- Beginners who know JavaScript and basic JSX, and want a correct understanding of how React works. PatternLab does not teach JavaScript, HTML, CSS or project setup.
 - Intermediate developers who want to write reusable, maintainable components.
 - Senior frontend engineers who want to understand advanced composition and architecture techniques.
 - Experienced developers preparing for senior React interviews.
 - Developers building design systems, component libraries, dashboards, and complex frontend applications.
+- Developers who learned a topic before and need a quick, accurate refresher.
 
 ---
 
@@ -150,18 +151,18 @@ Mastery must be based on evidence that the learner understands the concept and c
 
 Maintain technical accuracy throughout the platform.
 
-Clearly distinguish between:
+Label every topic with the classifications in section 6.2, and follow the accuracy rules in section 6.6.
 
-- Established software design patterns.
-- React-specific component patterns.
-- React APIs and built-in capabilities.
-- State management techniques.
-- Performance optimization practices.
-- Frontend architecture approaches.
+### 3.6 Learn, practice, master, refresh
 
-Do not incorrectly describe every React technique as a formal design pattern.
+PatternLab stays useful after the first visit. Each need has its own place in the product:
 
-Use accurate terminology and explain when a technique is a pattern, practice, API, or architectural approach.
+| Need     | Where it is met                                                                |
+| -------- | ------------------------------------------------------------------------------ |
+| Learn    | Learning paths, and the lesson sections from the problem to the common mistakes |
+| Practice | Code Playground, assessments and Challenge Arena                               |
+| Master   | The mastery challenge, checked by what the learner's code does                 |
+| Refresh  | Lesson recaps, revision reminders and comparison guides                        |
 
 ---
 
@@ -172,7 +173,7 @@ Use accurate terminology and explain when a technique is a pattern, practice, AP
 PatternLab should feel:
 
 - Premium
-- Futuristic
+- Distinctive
 - Intelligent
 - Technical
 - Creative
@@ -184,86 +185,70 @@ It should feel like an advanced interactive laboratory for learning React engine
 
 Avoid making it look like a generic online course platform or a conventional SaaS administration dashboard.
 
-## 4.2 Visual Direction: Neon Laboratory
+## 4.2 Visual Direction: Shape Language
 
-Use a premium dark-first developer workspace inspired by modern technical laboratories.
+The look comes from how PatternLab teaches. Every named part of a lesson has one shape and one color, and keeps them in the text, in the diagram and beside its code.
 
-The visual experience should combine:
+| Shape    | Color       | Use it for                              |
+| -------- | ----------- | --------------------------------------- |
+| Square   | Blue        | The part that owns the behavior         |
+| Circle   | Red         | The main part that the caller supplies  |
+| Triangle | Yellow      | The second part                         |
+| Bar      | Green       | A supporting part                       |
+| Ring     | Text color  | A shared or stored value                |
+| Frame    | Grey        | The caller                              |
 
-- Deep midnight backgrounds.
-- Layered dark surfaces.
-- Restrained neon lighting.
-- Electric blue and violet accents.
-- Geometric diagrams.
-- Connected component nodes.
-- Animated data connections.
-- Subtle gradients.
-- Carefully selected 3D elements.
-- Clean typography.
-- Strong visual hierarchy.
+- A lesson uses each shape at most once, so the shape identifies the part. Any other part of a diagram is a plain labeled box.
+- A shape always has its name beside it, except in a pattern's picture.
+- Color belongs to shapes, code and statuses. Buttons, links and text are light on dark, or dark on light.
+- Thick rules separate regions, which have square corners. Shadows are only for floating layers, such as menus and dialogs.
+- Code looks like code in an editor, with a file tab, line numbers and syntax colors.
+- Facts are written as text, such as "Intermediate, 45 minutes".
+- Motion shows what changed. Only loading indicators loop.
 
-Use glow effects selectively. Avoid excessive neon, excessive glassmorphism, distracting gradients, and unnecessary decorative animations.
+Keep the interface free of glow, gradients, glass effects, background patterns, cards, badges and small labels above headings. The product owner replaced the first design because these made it look generic.
+
+The complete rules are in `docs/DESIGN_SYSTEM.md`. Read it before changing the UI. The page `/design-system` shows every component and state.
 
 ## 4.3 Official Color Palette
 
-Use the following colors as the starting design tokens.
+Dark is the default theme. The light theme has the same identity and accessibility.
 
-| Token         | Color               | Hex     |
-| ------------- | ------------------- | ------- |
-| Midnight      | Primary background  | #0B1020 |
-| Deep Surface  | Secondary surface   | #111A2E |
-| Electric Blue | Primary accent      | #70C7FF |
-| Neon Violet   | Secondary accent    | #8B7CFF |
-| Ice Blue      | Highlight accent    | #B9E7FF |
-| Cloud White   | Primary light text  | #F4F7FF |
-| Success       | Success state       | #35C99A |
-| Warning       | Warning state       | #F5B94C |
-| Error         | Error state         | #FF647C |
-| Info          | Informational state | #70C7FF |
+| Role             | Token         | Dark    | Light   |
+| ---------------- | ------------- | ------- | ------- |
+| Background       | `--bg`        | #15181E | #FFFFFF |
+| Second surface   | `--surface`   | #1F242D | #EEF1F5 |
+| Text and buttons | `--text`      | #F3F5F8 | #15181E |
+| Secondary text   | `--text-2`    | #AAB2C0 | #565D6B |
+| Code background  | `--code-bg`   | #0F1116 | #FFFFFF |
+| Square           | `--square`    | #6B9BF8 | #1F5FD6 |
+| Circle           | `--circle`    | #F7796A | #D5392A |
+| Triangle         | `--triangle`  | #F7C53A | #F3B70C |
+| Bar              | `--bar`       | #3CB68C | #14835F |
+| Frame            | `--frame`     | #8B94A3 | #7F8897 |
+| Success          | `--success`   | #35C99A | #0A6B4D |
+| Warning          | `--warning`   | #F5B94C | #7D5000 |
+| Error            | `--error`     | #FF7D90 | #B51F3A |
 
-Create semantic design tokens rather than scattering raw color values throughout the application.
+In the light theme, the triangle has a darker edge, because yellow has too little contrast on white.
 
-Define colors for:
-
-- Backgrounds
-- Surfaces
-- Elevated surfaces
-- Borders
-- Text hierarchy
-- Interactive states
-- Focus states
-- Status indicators
-- Code syntax highlighting
-- Visualization elements
-- Charts and progress indicators
-
-Provide a light theme as well, maintaining the same brand identity and accessibility.
+The tokens are defined in `src/app/globals.css`, together with those for lines, interaction, focus and code. If a value here differs, that file is right. Use semantic names such as `bg-surface` and `text-fg-2` in components, never raw color values.
 
 ## 4.4 Typography
 
 Use:
 
-- **Space Grotesk** for headings and prominent display text.
-- **Inter** for body text, navigation, and general UI.
-- **JetBrains Mono** for code, technical labels, and developer-oriented metadata.
+- **Gabarito** for headings and prominent display text.
+- **Nunito** for body text, navigation, and general UI.
+- **JetBrains Mono** for code only.
 
-Typography must have a consistent hierarchy and comfortable readability.
+Typography must have a consistent hierarchy and comfortable readability. Fonts are bundled with the application.
 
-## 4.5 Logo Direction
+## 4.5 Logo
 
-Create a geometric logo inspired by connected React component nodes.
+The logo is a square, a circle, a triangle and a ring in a two-by-two block: the shapes that tell every lesson. It uses the shape colors, with the ring in the text color.
 
-The logo should communicate:
-
-- Component composition.
-- Relationships between elements.
-- Structured engineering.
-- Connected systems.
-- Experimentation.
-
-Do not use a literal laboratory flask as the primary logo concept.
-
-Use a clean, recognizable symbol that works in:
+Use the same symbol in:
 
 - Application navigation.
 - Favicon.
@@ -295,7 +280,7 @@ Every pattern should provide a consistent, high-quality learning experience.
 
 ## 5.1 Standard Lesson Structure
 
-Each Pattern Explorer lesson must contain the following sections.
+A full lesson contains all nine sections below. Section 5.2 says when a lesson may be shorter.
 
 ### Section 1: Discover the Problem
 
@@ -467,161 +452,206 @@ The challenge should validate actual implementation behavior.
 
 Only mark the pattern as mastered when the learner satisfies the defined mastery criteria.
 
+## 5.2 Lesson Formats
+
+Choose the format by what the topic needs. Most patterns need all nine sections. Many APIs and practices do not.
+
+- **Full lesson:** all nine sections. For patterns and techniques that the learner can build in the playground.
+- **Short lesson:** sections 1, 2, 4, 7 and 8, and any of 3, 5, 6 and 9 that teach something. For APIs, practices and architecture, and for topics the playground cannot run, such as Server Components, npm packages and test tools.
+- **Comparison guide:** for choosing between approaches. Section 6.5 describes it.
+
+Rules for both lesson formats:
+
+- Sections keep the same names, order and addresses. A short lesson leaves out the sections it does not have, rather than showing them empty.
+- Mastered always requires a passed challenge. A short lesson without a challenge ends at Proficient, and says so.
+
+## 5.3 Recap and Next Steps
+
+Every lesson also has a recap: one screen for someone who learned the topic before. It holds the idea in one sentence, the smallest correct example, when to use it and when not to, and the mistakes to remember. A revision reminder opens the recap first, then the assessment.
+
+After the last section, show where to go next: related lessons, alternatives and the next lesson in the path. This is not a numbered section and does not count toward progress.
+
 ---
 
 # 6. React Curriculum and Pattern Library
 
-Build an extensible React curriculum.
+The curriculum takes a developer from their first component to expert architecture, and gives them a place to come back to. It covers established patterns, modern React, state, rendering, performance, testing and architecture, and it teaches how to choose between them.
 
-Do not treat the following list as the final limit. Research and identify other important patterns, techniques, and architectural concepts that should be included.
+The lesson map is in `docs/CURRICULUM.md`: every lesson, its level and format, the topic names it covers, the order of each learning path, and what to write next. Read it before adding, renaming or ordering a lesson.
 
-Organize the curriculum into meaningful categories.
+## 6.1 One Lesson per Subject
 
-## Category A: Component Composition and Design Patterns
+- Each subject has one lesson. Its other names are aliases that search finds.
+- A topic gets its own lesson when it solves a problem that no existing lesson solves. Otherwise it becomes a section, an alias or a comparison guide.
+- A lesson can belong to several learning paths. Its content exists once.
+- The list in 6.4 is a baseline and can grow. Research a new topic (6.6) and add it to the lesson map first. Where the two lists differ, the lesson map is right.
+- Quality comes before the number of lessons.
 
-Include:
+## 6.2 Classification
 
-- Compound Components
-- Flexible Compound Components
-- Slot Pattern
-- Children Composition
-- Polymorphic Components
-- Controlled Components
-- Uncontrolled Components
-- Headless Components
-- Composition over Configuration
-- Component Delegation
-- Component API Design
+Every lesson has one primary classification, and at most two secondary ones.
 
-## Category B: Component Communication Patterns
+| Classification       | What it means                                                         | Example                    |
+| -------------------- | --------------------------------------------------------------------- | -------------------------- |
+| Design pattern       | A reusable solution known beyond React                                | Dependency Injection       |
+| Component pattern    | A way to structure and compose React components                       | Compound Components        |
+| Logic reuse pattern  | A way to share behavior between components                            | Custom Hooks               |
+| State technique      | A way to organize, update or share state                              | Derived State              |
+| React API            | A capability built into React or React DOM                            | Portals                    |
+| Rendering technique  | A way to control when and where UI renders                            | Suspense                   |
+| Performance practice | A way to make an application faster, proven by measuring              | List Virtualization        |
+| Architecture         | A way to organize a larger application                                | Feature-Based Architecture |
+| Engineering practice | A way of working that keeps an application correct and usable         | Testing Components         |
 
-Include:
+Hooks such as `useMemo` and `useCallback` are React APIs used for performance. Never present an API as a design pattern.
 
-- Render Props
-- Higher-Order Components (HOCs)
-- Function as Children
-- Context Provider Pattern
-- Provider Composition
-- Props Getters Pattern
-- Component Injection
-- Dependency Passing through Context
+Every lesson also has a standing, separate from its classification:
 
-## Category C: State and Logic Patterns
+- **Recommended:** use it in new code.
+- **Situational:** right in specific cases, which the lesson names.
+- **Legacy:** found in existing code. The lesson explains why it existed and what replaced it. The app labels it clearly and never recommends it for new code.
 
-Include:
+## 6.3 Difficulty
 
-- Custom Hooks Pattern
-- State Reducer Pattern
-- State Colocation
-- Lifting State Up
-- Derived State
-- Reducer Pattern with useReducer
-- External Store Integration
-- Separation of Concerns
-- Dependency Injection through Context
-- State Management Composition
+- **Beginner:** one idea, a direct implementation. Needs JavaScript and basic JSX.
+- **Intermediate:** composition, reusable logic and state shared by several components.
+- **Advanced:** flexible component APIs, state architecture, rendering behavior and integration.
+- **Expert:** application and library design, where the trade-offs matter more than the code.
 
-## Category D: Component and Application Architecture
+## 6.4 Scope
 
-Include:
+Each category has its lessons, from the easiest to the hardest, and what its teaching must do.
 
-- Container and Presentational Components
-- Feature-Based Architecture
-- Compound Component Architecture
-- Reusable Component Architecture
-- Modular Component Architecture
-- Provider Composition Architecture
-- Composition over Configuration
-- Error Boundary Composition
-- Suspense Composition
-- Shared Component Library Architecture
-- Design System Architecture
+**Composition**
 
-## Category E: Advanced React Techniques
+- Lessons: Children Composition · Controlled and Uncontrolled Components · Compound Components · Slot Pattern · Composition over Configuration · Recursive Components · Polymorphic Components · Headless Components · Dynamic Component Composition · Component API Design
+- Teaching: Show what the caller gains: flexibility, reuse and a clear API. Use Tabs, Select, Accordion, Menu, Modal and Data Table.
 
-Include:
+**Communication and logic reuse**
 
-- useSyncExternalStore
-- useImperativeHandle
-- Ref Forwarding
-- Lazy Component Loading
-- Dynamic Component Composition
-- React Portals
-- Server and Client Component Composition
-- Dynamic Imports
-- Suspense-Based Loading
-- Error Boundary Strategies
+- Lessons: Custom Hooks · Composing Hooks · Context Provider · Render Props · Higher-Order Components · Container and Presentational Components · Prop Getters · Dependency Injection · Provider Composition · Observer and Pub/Sub
+- Teaching: Show how behavior moves through the component tree, where the technique stops working well, and the modern alternative.
 
-## Category F: Performance and Rendering Patterns
+**State**
 
-Include:
+- Lessons: State Basics · Where State Lives · Derived State · Structuring State · Reducers with `useReducer` · Server State and Client State · Persisting State · State Reducer · State Machines · External Stores · Composing State Management
+- Teaching: Ask who owns the state and who needs it. Use React alone first, then explain when a library is worth adding.
 
-- React.memo
-- useMemo
-- useCallback
-- Code Splitting
-- Lazy Loading
-- List Virtualization
-- State Management Optimization
-- Rendering Optimization
-- Component Isolation
-- Avoiding Unnecessary Re-renders
-- Stable References
-- Efficient Context Usage
+**Hooks and React APIs**
 
-Explain the difference between performance APIs and architectural patterns. Do not present hooks such as useMemo or useCallback as standalone design patterns.
+- Lessons: Rules of React · Refs · Effects · Removing Unnecessary Effects · Refs as Props · Portals · Imperative Handles · Layout and Insertion Effects · Effect Events · Activity · View Transitions
+- Teaching: Start from the problem, not the signature. Rules of React also covers the Rules of Hooks.
 
-## Category G: Scalable Frontend Architecture
+**Async UI and resilience**
 
-Include:
+- Lessons: Suspense · Error Boundaries · Actions · Cancelling Requests · Optimistic Updates · Transitions · Deferred Values · Reading Resources with `use` · Recovering from Failure · Coordinating Async UI
+- Teaching: Show the features working together, such as a form with pending, optimistic and error states. Say which errors React catches and which the application must handle.
 
-- Feature-Based Architecture
-- Module Composition
-- Dependency Injection
-- Micro-Frontend Integration
-- Scalable Frontend Architecture
-- Shared Component Libraries
-- Design System Architecture
-- Application-Level Provider Architecture
-- Domain-Oriented Component Organization
+**Server and client rendering**
 
-## Curriculum Requirements
+- Lessons: Rendering Strategies · Server and Client Components · The Server-Client Boundary · Server Functions · Fetching Data · Hydration · Streaming
+- Teaching: Show what runs on the server, what runs in the browser and what is sent between them. Cover security and serialization. Use Next.js App Router examples.
 
-For every topic:
+**Rendering and performance**
 
-- Define its category and classification.
-- Define its difficulty level.
-- Identify prerequisites.
-- Explain its learning objectives.
-- Provide accurate React and TypeScript examples.
-- Include practical use cases.
-- Include an appropriate visualization.
-- Include exercises and assessment.
-- Explain common mistakes.
-- Include relevant references.
+- Lessons: How React Renders · Conditional Rendering · Keys and Identity · Measuring Performance · Code Splitting · Bundles and Assets · Avoiding Unnecessary Re-renders · Memoization · The React Compiler · Efficient Context · List Virtualization
+- Teaching: Show rendering and identity with visual experiments that match what React does. For performance, show the slow version first and measure it with the React Profiler and browser tools. Never recommend memoization by default.
 
-Difficulty levels:
+**Forms and interaction**
 
-- Beginner
-- Intermediate
-- Advanced
-- Expert
+- Lessons: Events · Building Forms · Form Validation · Form Actions · Keyboard and Focus · Dynamic and Multi-Step Forms
+- Teaching: Use registration, settings, search and form builder examples. Keep React DOM features and form libraries apart.
 
-Also support learning duration estimates and learning status.
+**Architecture and integration**
 
-Do not create low-quality lessons simply to fill the library.
+- Lessons: Browser APIs · Feature-Based Architecture · Layers and Data Access · Routes and App Shell · Third-Party Widgets · Real-Time UI · Plugin Architecture · Modular Frontend Architecture · Monorepos and Packages · Micro-Frontends · Web Workers
+- Teaching: Use realistic medium and large applications. Show where components, hooks, services, API clients and state belong, and compare the alternatives.
 
-Prioritize excellent learning experiences over the number of lessons.
+**Component libraries and design systems**
 
-Initially develop three representative, high-quality lessons:
+- Lessons: Component Variants · Tokens and Theming · Component Library Architecture · Design System Architecture
+- Teaching: Build parts that a professional design system could use.
 
-1. Compound Components.
-2. Render Props.
-3. State Reducer Pattern.
+**Testing**
 
-Use these lessons to validate the content structure, visualization engine, playground, and assessment system before expanding the curriculum.
+- Lessons: Testing Components · Testing Hooks, Context and Reducers · Testing Async UI · Visual and Accessibility Testing · Testing Strategy
+- Teaching: Test what the user observes, not the implementation. Use Vitest, Testing Library, MSW, Playwright and Storybook.
 
-The content architecture must make it easy to add future lessons without rebuilding the UI.
+**Legacy React**
+
+- Lessons: Class Components · Reading Old React Code
+- Teaching: Keep it apart from recommended practice. Explain the original problem, the limits and the migration.
+
+## 6.5 Comparison Guides
+
+A comparison guide helps the learner choose between related approaches. The planned guides are:
+
+- Custom Hooks, Render Props or Higher-Order Components
+- Compound Components or configuration props
+- Controlled or uncontrolled components
+- `useState` or `useReducer`
+- State Reducer or state machine
+- Context or an external store
+- `useTransition` or `useDeferredValue`
+- Suspense or conditional loading
+- Manual memoization or the React Compiler
+- Server or Client Components
+- Headless or pre-styled components
+- Feature-based or layered architecture
+
+Each guide contains:
+
+- A realistic scenario that needs a decision.
+- What each approach solves, and the differences that matter.
+- The limits of each, including performance and maintenance.
+- A few questions that lead the learner to an answer, as an interactive decision tree where that helps.
+- A recommendation with its reasons, and when it would change.
+
+Guides link to their lessons and do not count toward mastery.
+
+## 6.6 Research and Accuracy
+
+Before writing a lesson:
+
+1. Name the problem it solves, and check that no existing lesson solves it.
+2. Set its classification, standing, level, format and prerequisites.
+3. Check every API against the React and Next.js versions installed in this project, and against the official documentation.
+4. Choose a realistic example, and decide whether a visualization would teach something.
+
+Use sources in this order: react.dev and the React blog, nextjs.org for Next.js behavior, the official documentation of a library, then well-known engineering articles and open-source code.
+
+Rules for accuracy:
+
+- Teach stable APIs only. Experimental and Canary features get no lesson until they are stable.
+- Say where each feature comes from: React, React DOM, Next.js or another library. Give the React version when an API is newer than React 18.
+- Teach a concept with React first. Zustand, Redux Toolkit and XState appear as examples of the concept, never as a requirement.
+- `"use server"` marks Server Functions. It does not make a component a Server Component.
+- Server Components need a framework or bundler that supports them.
+- The React Compiler memoizes automatically. It does not fix slow calculations, state kept in the wrong place or long lists.
+- Selective hydration is a React feature. "Partial hydration" is a term from other frameworks.
+- APIs that the installed React has removed, such as `ReactDOM.render`, `findDOMNode`, string refs and legacy context, appear in legacy lessons as code to read, not to run.
+
+## 6.7 Order of Work
+
+The first three lessons (Compound Components, Render Props and State Reducer) are published and set the standard for the rest.
+
+Expand in batches of three to six lessons. A batch completes a learning path or brings one clearly closer. Choose the next batch by:
+
+1. Whether other lessons depend on it. Beginner lessons come first.
+2. How often professional React work needs it.
+3. How much a visualization or a challenge can teach.
+4. Its value in senior interviews.
+
+## 6.8 When a Lesson Is Finished
+
+| Status    | Reached when                                                                           |
+| --------- | -------------------------------------------------------------------------------------- |
+| Planned   | It is in the lesson map with a level, classification and format                        |
+| Outlined  | The research in 6.6 is done, and its problem, objectives and prerequisites are written |
+| Written   | All its content exists and passes validation and tests                                 |
+| Published | It meets the definition of done in `docs/CURRICULUM.md`, and its batch is approved     |
+
+Track the status in `docs/CURRICULUM.md`. The application shows published lessons only.
 
 ---
 
@@ -649,7 +679,7 @@ Include:
 - Learning streak.
 - Mastery summary.
 
-Use meaningful visualizations for progress rather than relying entirely on numbers and cards.
+Use meaningful visualizations for progress rather than relying entirely on numbers.
 
 Keep the dashboard focused and useful.
 
@@ -659,7 +689,7 @@ Avoid unnecessary dashboard widgets.
 
 Provide a searchable and filterable library.
 
-Each pattern card should display:
+Each pattern should display:
 
 - Pattern name.
 - Short description.
@@ -668,14 +698,17 @@ Each pattern card should display:
 - Estimated learning duration.
 - Learning status.
 - Relevant visual identifier.
+- A clear label when the topic is legacy.
 
 Support filters for:
 
 - Category.
 - Difficulty.
 - Learning status.
-- Topic type.
+- Topic type, which is the classification in section 6.2.
 - Estimated duration.
+
+Show comparison guides as their own group, apart from lessons.
 
 Support:
 
@@ -812,16 +845,25 @@ Use progressive hints to encourage problem solving.
 
 ## 7.7 Learning Paths
 
-Provide structured learning journeys.
+Provide structured learning journeys, from the easiest to the hardest lesson:
 
-Examples:
-
+- React Foundations.
 - React Design Patterns Foundations.
 - Component Composition Mastery.
+- Reusable Logic and Custom Hooks.
 - Advanced React Patterns.
 - React State Architecture.
+- Rendering and Performance.
+- Async UI and Resilience.
+- Forms and Interactive UI.
+- Advanced React APIs.
+- Server and Client Rendering.
+- Component Libraries and Design Systems.
 - Scalable React Architecture.
-- Performance and Rendering Optimization.
+- Testing React.
+- Working with Existing Code.
+
+The lessons of each path and their order are in `docs/CURRICULUM.md`.
 
 Each path should contain:
 
@@ -989,10 +1031,9 @@ Create reusable components for:
 - Tooltips.
 - Dialogs.
 - Popovers.
-- Cards.
 - Navigation.
 - Progress indicators.
-- Badges.
+- Shapes, shape names and pattern pictures.
 - Code containers.
 - Lesson navigation.
 - Empty states.
@@ -1164,6 +1205,14 @@ A lesson definition should support:
 - Solutions.
 - References.
 - Completion criteria.
+- Format: full or short.
+- Secondary classifications.
+- Standing: recommended, situational or legacy.
+- Source and version: React, React DOM, Next.js or a library, and the version that introduced it.
+- Recap.
+- Date of the last accuracy review.
+
+Comparison guides have their own content type, with the parts listed in section 6.5.
 
 Use TypeScript types or schemas to validate content definitions.
 
@@ -1379,7 +1428,7 @@ Do not begin major implementation until the product specification is reviewed an
 
 Objectives:
 
-- Establish the Neon Laboratory visual direction.
+- Establish the visual direction in section 4.2.
 - Define design tokens.
 - Define typography and spacing.
 - Establish component design rules.
@@ -1574,6 +1623,35 @@ Deliver:
 
 Do not describe unimplemented functionality as complete.
 
+## Phase 11 — Curriculum Foundation
+
+Prepare the application for the full curriculum before writing more lessons.
+
+Objectives:
+
+- Check the lesson map in `docs/CURRICULUM.md` against the official React and Next.js documentation, and correct or add topics.
+- Extend the content model with the fields in section 10.3.
+- Support short lessons in the Pattern Explorer, progress and mastery rules.
+- Add recaps, comparison guides and the new categories.
+- Publish one short lesson and one comparison guide as a trial.
+
+Acceptance criteria:
+
+- The three published lessons, their addresses and saved progress keep working.
+- A short lesson and a comparison guide can be added by changing content only.
+- A lesson without a challenge cannot reach Mastered, and the app explains why.
+- Every lesson has a recap, and revision reminders open it.
+
+## Phase 12 and later — Curriculum Batches
+
+Each batch is a phase of its own, with its own report and approval. Section 6.7 says how to choose it.
+
+Acceptance criteria:
+
+- Every lesson in the batch is Published, as defined in section 6.8.
+- The batch changes content only. If a lesson needs a change to the application, report it first.
+- Learning paths, aliases and related lessons include the new lessons.
+
 ---
 
 # 15. AI Development Workflow and Communication Rules
@@ -1724,7 +1802,7 @@ Do not expand into a large curriculum before validating the core experience.
 
 The first three lessons should demonstrate that PatternLab can teach a concept from problem discovery through visual understanding and practical mastery.
 
-After the core experience is validated, expand the curriculum systematically.
+The first release is delivered. Expand the curriculum as described in section 6.7, from Phase 11 onward.
 
 Avoid unnecessary features that do not directly improve learning.
 
@@ -1751,7 +1829,7 @@ The final product must satisfy the following conditions.
 
 ## Visual Experience
 
-- The application follows the Neon Laboratory brand.
+- The application follows the Shape Language brand in section 4.
 - The interface feels premium and cohesive.
 - Visualizations are meaningful and interactive.
 - Animations improve comprehension.
@@ -1790,42 +1868,18 @@ The final product must satisfy the following conditions.
 
 ---
 
-# 18. Your First Task
+# 18. Starting a Session
 
-Begin with **Phase 0 — Product Discovery and Specification**.
-
-Do not immediately start building the application.
-
-First:
-
-1. Inspect the existing project repository and environment.
-2. Review this entire master prompt.
-3. Identify any essential product or technical decisions that remain unresolved.
-4. Research current official React, Next.js, and relevant library documentation where necessary.
-5. Define the MVP boundaries.
-6. Design the initial curriculum structure.
-7. Define the lesson content model.
-8. Propose the application architecture.
-9. Identify major technical risks, particularly around interactive visualization and isolated code execution.
-10. Prepare the Phase 0 documentation.
-
-Produce the initial documents:
-
-- `PRD.md`
-- `CURRICULUM.md`
-- `ARCHITECTURE.md`
-- `IMPLEMENTATION_PLAN.md`
-- `DECISIONS.md`
-
-When Phase 0 is ready, present the results and ask for my approval.
-
-Do not begin Phase 1 until I approve the specification.
+1. Read `docs/PROGRESS.md` for the current phase and the next action.
+2. Read `docs/DECISIONS.md`. Where a decision and this document differ, the decision is right.
+3. Read the documents for the task: `docs/CURRICULUM.md` and `docs/ADDING_A_LESSON.md` for content, `docs/ARCHITECTURE.md` for code, `docs/DESIGN_SYSTEM.md` for UI.
+4. Continue from the next action. Start a new phase only after the product owner has approved it.
 
 ---
 
 # FINAL PRODUCT VISION
 
-Build PatternLab as a premium, futuristic React learning laboratory where developers do not simply read about design patterns — they see how patterns work, experiment with their implementations, solve real engineering problems, and demonstrate that they have mastered the concepts.
+Build PatternLab as a premium, distinctive React learning laboratory where developers do not simply read about design patterns — they see how patterns work, experiment with their implementations, solve real engineering problems, demonstrate that they have mastered the concepts, and come back to refresh what they know.
 
 The quality of the educational experience, technical accuracy, visual storytelling, and practical application must take priority over the quantity of features.
 

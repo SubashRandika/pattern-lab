@@ -1,94 +1,176 @@
 # PatternLab: Curriculum
 
-Status: **approved 2026-12-11**
+Status: **approved 2026-12-12**. Sections 2 and 3 have not changed since their approval on 2026-12-11.
 
-## 1. From 71 names to 39 lessons
+The rules for the curriculum are in [CLAUDE.md](../CLAUDE.md), section 6. This document holds the lessons themselves.
 
-The master prompt lists 71 topics in seven categories. Many are the same subject in two places: Feature-Based Architecture is in D and G, and code splitting appears under four names. Teaching each name would produce thin, repetitive lessons.
+## 1. The lesson map
 
-Each subject therefore gets **one canonical lesson**. Other names become **aliases**, so searching "Flexible Compound Components" finds Compound Components. All 71 names are covered.
+The master prompt and its curriculum update name about 350 topics. Many are the same subject under another name: compound components alone appear under eight. Teaching each name would produce thin, repetitive lessons.
 
-**Type key:** DP design pattern · CP React component pattern · API React API · ST state technique · PF performance practice · AR architecture approach
+Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-**Level key:** B beginner · I intermediate · A advanced · E expert
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned.
 
-### A. Component Composition
+**Type key:** DP design pattern · CP component pattern · LR logic reuse pattern · ST state technique · API React API · RT rendering technique · PF performance practice · AR architecture · EP engineering practice
 
-| # | Lesson | Type | Level | Also covers |
+### Composition
+
+| Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| 1 | **Compound Components** (first release) | CP | I | Flexible Compound Components, Compound Component Architecture |
-| 2 | Children Composition | CP | B | |
-| 3 | Slot Pattern | CP | I | |
-| 4 | Polymorphic Components | CP | A | |
-| 5 | Controlled and Uncontrolled Components | CP | B | Controlled Components, Uncontrolled Components |
-| 6 | Headless Components | CP | A | |
-| 7 | Composition over Configuration | DP | I | Listed in A and D |
-| 8 | Component API Design | AR | A | Component Delegation |
+| Children Composition | CP | Beginner | Full | Component Wrapping |
+| Controlled and Uncontrolled Components | CP | Beginner | Full | Controlled Components, Uncontrolled Components, Controlled State, Uncontrolled State, State Initializer |
+| **Compound Components** | CP | Intermediate | Full | Flexible Compound Components, Compound Components with Context, Controlled Compound Components, Uncontrolled Compound Components, Compound Component Architecture, Compound Component Libraries |
+| Slot Pattern | CP | Intermediate | Full | Slot-Based Composition, Component Substitution |
+| Composition over Configuration | DP | Intermediate | Full | Component Extension, Declarative Component APIs |
+| Recursive Components | CP | Intermediate | Full |  |
+| Polymorphic Components | CP | Advanced | Full | Polymorphic Component APIs |
+| Headless Components | CP | Advanced | Full | Headless UI Architecture, Reusable Interaction Primitives |
+| Dynamic Component Composition | CP | Advanced | Full | Component Factories |
+| Component API Design | AR | Advanced | Short | Component Delegation, Component Contracts, Component Extensibility |
 
-### B. Component Communication
+### Communication and logic reuse
 
-| # | Lesson | Type | Level | Also covers |
+| Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| 9 | **Render Props** (first release) | CP | I | Function as Children |
-| 10 | Higher-Order Components | CP | I | |
-| 11 | Context Provider | CP | I | |
-| 12 | Provider Composition | AR | A | Provider Composition Architecture, Application-Level Provider Architecture |
-| 13 | Prop Getters | CP | A | |
-| 14 | Dependency Injection | DP | A | Component Injection, Dependency Passing through Context, Dependency Injection through Context |
+| Custom Hooks | LR | Beginner | Full | Logic Encapsulation, State Management through Custom Hooks, `useDebugValue` |
+| Composing Hooks | LR | Intermediate | Full | Custom Hook Composition, Behavior Composition |
+| Context Provider | CP | Intermediate | Full | Provider Pattern, Sharing State through Context, `useContext`, `createContext` |
+| **Render Props** | CP | Intermediate | Full | Function as Children |
+| Higher-Order Components (legacy) | LR | Intermediate | Full | HOCs |
+| Container and Presentational Components (legacy) | CP | Intermediate | Short | Container and Presentational Architecture, Controller Components, Separation of Concerns |
+| Prop Getters | CP | Advanced | Full | Prop Getters with State Management |
+| Dependency Injection | DP | Advanced | Full | Dependency Injection through Context, Dependency Passing through Context, Component Injection |
+| Provider Composition | AR | Advanced | Short | Provider Architecture, Provider Composition Architecture, Application-Level Provider Architecture |
+| Observer and Pub/Sub | DP | Advanced | Full | Observer Pattern in React Integrations, Observer Pattern Integrations, Pub/Sub Integrations, Subscription-Based Component Communication, Event-Driven UI Architecture, Cross-Boundary Communication |
 
-### C. State and Logic
+### State
 
-| # | Lesson | Type | Level | Also covers |
+| Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| 15 | Custom Hooks | CP | B | |
-| 16 | **State Reducer** (first release) | CP | A | |
-| 17 | Where State Lives | ST | B | State Colocation, Lifting State Up |
-| 18 | Derived State | ST | B | |
-| 19 | Reducers with useReducer | ST | I | |
-| 20 | External Stores | ST | A | External Store Integration, useSyncExternalStore |
-| 21 | Container and Presentational Components | CP | I | Separation of Concerns |
-| 22 | Composing State Management | ST | A | State Management Composition |
+| State Basics | ST | Beginner | Full | `useState`, Local Component State, State Initialization, Immutable State Updates |
+| Where State Lives | ST | Beginner | Full | State Colocation, Lifting State Up, State Ownership |
+| Derived State | ST | Beginner | Full | State Synchronization |
+| Structuring State | ST | Intermediate | Full | State Normalization, State Partitioning |
+| Reducers with `useReducer` | ST | Intermediate | Full | `useReducer`, Reducer Composition |
+| Server State and Client State | ST | Intermediate | Short | Shared State versus Server State, Server State and Client State Separation, Server and Client State Boundaries |
+| Persisting State | ST | Intermediate | Full | State Persistence and Rehydration |
+| **State Reducer** | CP | Advanced | Full | Inversion of Control |
+| State Machines | ST | Advanced | Full | Finite State Machines, Statecharts, State Transition Modeling |
+| External Stores | ST | Advanced | Full | `useSyncExternalStore`, External Store Integration, Subscription-Based State, Selective Subscription, External Store Subscription Behavior, External Store Subscription Optimization, External Store Adapters |
+| Composing State Management | ST | Advanced | Short | State Management Composition, Context + Reducer, State Management Architecture, Shared State Across Application Modules |
 
-### D. Application Architecture
+### Hooks and React APIs
 
-| # | Lesson | Type | Level | Also covers |
+| Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| 23 | Feature-Based Architecture | AR | A | Domain-Oriented Component Organization; listed in D and G |
-| 24 | Component Library Architecture | AR | E | Shared Component Library Architecture, Reusable Component Architecture, Shared Component Libraries |
-| 25 | Design System Architecture | AR | E | Listed in D and G |
-| 26 | Modular Frontend Architecture | AR | E | Modular Component Architecture, Module Composition, Scalable Frontend Architecture |
-| 27 | Error Boundaries | API | I | Error Boundary Composition, Error Boundary Strategies |
-| 28 | Suspense Composition | API | A | Suspense-Based Loading |
+| Rules of React | EP | Beginner | Short | `<StrictMode>`, Render Purity |
+| Refs | API | Beginner | Full | `useRef`, Ref Lifecycle, `createRef` |
+| Effects | API | Beginner | Full | `useEffect`, Effect Lifecycle, Effect Cleanup, Subscription Cleanup, Memory Leak Prevention |
+| Removing Unnecessary Effects | API | Intermediate | Full | Avoiding Unnecessary Effects |
+| Refs as Props | API | Intermediate | Short | Ref Forwarding, Legacy Ref APIs |
+| Portals | API | Intermediate | Full | Portal-Based UI Architecture |
+| Imperative Handles | API | Advanced | Full | `useImperativeHandle`, Imperative Interaction through Refs |
+| Layout and Insertion Effects | API | Advanced | Short | `useLayoutEffect`, `useInsertionEffect` |
+| Effect Events | API | Advanced | Short | `useEffectEvent` |
+| Activity | API | Advanced | Short |  |
+| View Transitions | API | Advanced | Short |  |
 
-### E. Advanced React
+### Async UI and resilience
 
-| # | Lesson | Type | Level | Also covers |
+| Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| 29 | Imperative Handles | API | A | useImperativeHandle |
-| 30 | Refs as Props | API | I | Ref Forwarding |
-| 31 | Portals | API | I | |
-| 32 | Code Splitting | PF | I | Lazy Component Loading, Dynamic Imports, Lazy Loading |
-| 33 | Dynamic Component Composition | CP | A | |
-| 34 | Server and Client Composition | AR | E | |
+| Suspense | RT | Intermediate | Full | Suspense Boundaries, Nested Suspense Boundaries, Suspense Composition, Suspense-Based Loading, Suspense Rendering Behavior |
+| Error Boundaries | API | Intermediate | Full | Error Boundary Composition, Error Boundary Strategies, Nested Error Boundaries, Error Boundary Behavior, Error Handling with Error Boundaries, Route-Level Error Handling, Error Handling Architecture |
+| Actions | API | Intermediate | Full | Async Actions, `useActionState`, Pending UI States, Async UI State Management |
+| Cancelling Requests | ST | Intermediate | Full | Request Cancellation |
+| Optimistic Updates | ST | Advanced | Full | `useOptimistic`, Optimistic UI, Optimistic State Updates, Optimistic Form Submission |
+| Transitions | RT | Advanced | Full | `useTransition`, `startTransition`, Concurrent Rendering Concepts, Transition-Based UI Optimization |
+| Deferred Values | RT | Advanced | Full | `useDeferredValue`, Deferred Rendering |
+| Reading Resources with `use` | API | Advanced | Short |  |
+| Recovering from Failure | CP | Advanced | Full | Retry and Recovery Patterns, Fallback UI Design, Async Error Handling, Resource Loading and Failure States, Resilient Component Composition, Graceful Degradation |
+| Coordinating Async UI | RT | Expert | Full | Coordinating Asynchronous UI Updates, Suspense and Error Boundary Coordination, Lazy Loading and Suspense Composition |
 
-### F. Performance and Rendering
+### Server and client rendering
 
-| # | Lesson | Type | Level | Also covers |
+| Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| 35 | Memoization | PF | A | React.memo, useMemo, useCallback, Stable References |
-| 36 | Avoiding Unnecessary Re-renders | PF | A | Rendering Optimization, Component Isolation |
-| 37 | Efficient Context | PF | A | State Management Optimization |
-| 38 | List Virtualization | PF | A | |
+| Rendering Strategies | RT | Intermediate | Short | Client-Side Rendering (CSR), Server-Side Rendering (SSR), Static Site Generation (SSG), Incremental Static Regeneration (ISR), Hybrid Rendering, Server and Client Rendering Trade-offs |
+| Server and Client Components | AR | Advanced | Short | React Server Components, React Client Components, Server and Client Component Composition, `"use client"` |
+| The Server-Client Boundary | AR | Advanced | Short | Server-to-Client Component Boundaries, Serialization and Data Passing Boundaries, Code and Data Placement Decisions |
+| Server Functions | API | Advanced | Short | Server Actions, `"use server"`, Client-to-Server Integration, Progressive Enhancement |
+| Fetching Data | RT | Advanced | Short | Data Fetching and Component Composition, Suspense-Based Data Loading |
+| Hydration | RT | Advanced | Short | Hydration Behavior, Selective Hydration, Partial and Selective Hydration |
+| Streaming | RT | Expert | Short | Streaming Rendering, Streaming Server Rendering |
 
-### G. Scalable Frontend
+### Rendering and performance
 
-| # | Lesson | Type | Level | Also covers |
+| Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| 39 | Micro-Frontend Integration | AR | E | Other G topics map to 14, 23–26 and 12 |
+| How React Renders | RT | Beginner | Full | Render and Commit Phases, Component Re-rendering, Parent and Child Render Behavior, Component Mounting and Unmounting |
+| Conditional Rendering | RT | Beginner | Short |  |
+| Keys and Identity | RT | Intermediate | Full | Reconciliation, Component Identity, Keys and List Reconciliation, State Preservation, State Reset through Keys, State Reset, Component State and Identity |
+| Measuring Performance | PF | Intermediate | Short | `<Profiler>`, Profiling and Performance Measurement |
+| Code Splitting | PF | Intermediate | Full | `React.lazy`, Lazy Loading, Lazy Component Loading, Lazy Route Loading, Dynamic Imports, Dynamic Module Loading |
+| Bundles and Assets | PF | Intermediate | Short | Bundle Optimization, Image and Asset Optimization, Resource and metadata APIs, Reducing Unnecessary Client-Side JavaScript |
+| Avoiding Unnecessary Re-renders | PF | Advanced | Full | Rendering Optimization, Component Isolation, Rendering Isolation, State Colocation for Performance, State Splitting, Efficient Component Composition |
+| Memoization | PF | Advanced | Full | `React.memo`, `useMemo`, `useCallback`, Stable References, Expensive Computation Optimization, Manual memoization before the compiler |
+| The React Compiler | PF | Advanced | Short | Automatic memoization, Compiler configuration, Compiler limitations, Existing code and the compiler |
+| Efficient Context | PF | Advanced | Full | Efficient Context Usage, State Management Optimization, Context Splitting, Selective Context Subscription, Context-Driven Re-rendering |
+| List Virtualization | PF | Advanced | Full | Windowing, Virtualized Complex Interfaces, Large-Scale Data-Driven Component Architecture |
 
-### Suggested additions
+### Forms and interaction
 
-Important in current React but missing from the list: Effects and Synchronization, Concurrent Updates (`useTransition`, `useDeferredValue`), Optimistic Updates, Form Actions, The React Compiler, Effect Events, View Transitions and Activity. The APIs are confirmed exports of React 19.3.1.
+| Lesson | Type | Level | Format | Also covers |
+| --- | --- | --- | --- | --- |
+| Events | API | Beginner | Full | Event Propagation, Event Delegation, Reusable Event Handling |
+| Building Forms | ST | Beginner | Full | Controlled Forms, Uncontrolled Forms, Form State Management |
+| Form Validation | ST | Intermediate | Full | Form Validation Architecture, Field-Level Validation, Cross-Field Validation, Error and Success State Management |
+| Form Actions | API | Intermediate | Full | `useFormStatus`, React DOM form APIs, Pending Form States |
+| Keyboard and Focus | EP | Intermediate | Full | Keyboard Interaction Patterns, Focus Management, Accessible Interaction Patterns, Accessible Component Architecture, `useId` |
+| Dynamic and Multi-Step Forms | CP | Advanced | Full | Dynamic Forms, Multi-Step Forms, Form Composition, Compound Form Components |
+
+### Architecture and integration
+
+| Lesson | Type | Level | Format | Also covers |
+| --- | --- | --- | --- | --- |
+| Browser APIs | LR | Intermediate | Full | Browser API Integration |
+| Feature-Based Architecture | AR | Advanced | Short | Domain-Oriented Component Organization, Domain-Driven Frontend Organization, Feature Module Composition |
+| Layers and Data Access | AR | Advanced | Short | Layered Architecture, API and Data Access Layer Separation, Service Layer Architecture |
+| Routes and App Shell | AR | Advanced | Short | Route-Based Architecture, Application Shell Architecture |
+| Third-Party Widgets | AR | Advanced | Full | Third-Party Widget Integration, Imperative API Integration |
+| Real-Time UI | ST | Advanced | Full | Real-Time UI Updates, WebSocket Integration |
+| Plugin Architecture | AR | Expert | Full | Dynamic Plugin Systems, Runtime Component Registration |
+| Modular Frontend Architecture | AR | Expert | Short | Modular Component Architecture, Modular React Architecture, Module Composition, Scalable Frontend Architecture |
+| Monorepos and Packages | AR | Expert | Short | Monorepo Architecture, Package-Based Frontend Architecture, Shared Component Packages |
+| Micro-Frontends | AR | Expert | Short | Micro-Frontend Integration, Micro-Frontend Architecture, Module Federation Concepts |
+| Web Workers | PF | Expert | Short | Worker-Based Computation Integration |
+
+### Component libraries and design systems
+
+| Lesson | Type | Level | Format | Also covers |
+| --- | --- | --- | --- | --- |
+| Component Variants | CP | Intermediate | Full |  |
+| Tokens and Theming | AR | Intermediate | Full | Design Tokens, Theme Provider Architecture, Theming and Dynamic Themes |
+| Component Library Architecture | AR | Expert | Short | Shared Component Library Architecture, Reusable Component Architecture, Advanced React Library Design, API Compatibility, Component Versioning |
+| Design System Architecture | AR | Expert | Short | Design System Governance, Component Documentation Architecture, Storybook-Based Component Development |
+
+### Testing
+
+| Lesson | Type | Level | Format | Also covers |
+| --- | --- | --- | --- | --- |
+| Testing Components | EP | Beginner | Short | Component Testing, Testing Library Queries and User-Centric Testing, Testing User Interactions, Component Test Isolation, Testable Component Architecture |
+| Testing Hooks, Context and Reducers | EP | Intermediate | Short | Testing Custom Hooks, Testing Context Providers, Testing Reducers, Testing State Transitions |
+| Testing Async UI | EP | Advanced | Short | Testing Asynchronous Components, Testing Suspense Boundaries, Testing Error Boundaries, Mocking Network Requests |
+| Visual and Accessibility Testing | EP | Advanced | Short | Visual Regression Testing, Testing Accessibility, Storybook Interaction Testing |
+| Testing Strategy | EP | Advanced | Short | Integration Testing, End-to-End Testing, Frontend Testing Architecture, Contract Testing for Component APIs, Test Data Factories |
+
+### Legacy React
+
+| Lesson | Type | Level | Format | Also covers |
+| --- | --- | --- | --- | --- |
+| Class Components (legacy) | API | Intermediate | Full | Lifecycle Methods, Migration from class components to function components |
+| Reading Old React Code (legacy) | API | Intermediate | Short | Mixins, Legacy Context API, Legacy React DOM rendering APIs, Older data-fetching and component-loading approaches, Migration from HOCs and Render Props to Custom Hooks |
 
 ## 2. Teaching corrections
 
@@ -143,24 +225,69 @@ Prerequisites: `useReducer`, custom hooks.
 
 ## 4. Learning paths
 
-Paths are data. Progress counts published lessons only, and a path with none published is marked "Planned".
+Paths are data. Progress counts published lessons only, and a path with none published is marked "Planned". Every lesson is in at least one path, and no path goes back to an easier level.
 
 | Path | Lessons in order |
 | --- | --- |
-| React Design Patterns Foundations | 2 → 5 → **1** → 15 → **9** |
-| Component Composition Mastery | 2 → 7 → 3 → **1** → 4 → 6 → 8 |
-| Advanced React Patterns | **1** → **9** → 13 → **16** → 6 |
-| React State Architecture | 17 → 18 → 19 → **16** → 11 → 20 → 22 |
-| Performance and Rendering | 36 → 35 → 37 → 32 → 38 |
-| Scalable React Architecture | 23 → 12 → 14 → 24 → 25 → 26 → 39 |
+| React Foundations | State Basics → How React Renders → Conditional Rendering → Events → Rules of React → Where State Lives → Derived State → Refs → Effects → Building Forms |
+| React Design Patterns Foundations | Children Composition → Controlled and Uncontrolled Components → Custom Hooks → **Compound Components** → **Render Props** |
+| Component Composition Mastery | Children Composition → Composition over Configuration → Slot Pattern → Recursive Components → **Compound Components** → Polymorphic Components → Headless Components → Dynamic Component Composition → Component API Design |
+| Reusable Logic and Custom Hooks | Custom Hooks → Removing Unnecessary Effects → Composing Hooks → Context Provider → **Render Props** → Prop Getters → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
+| Advanced React Patterns | **Compound Components** → **Render Props** → Prop Getters → **State Reducer** → Headless Components |
+| React State Architecture | Where State Lives → Derived State → Structuring State → Reducers with `useReducer` → Context Provider → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
+| Rendering and Performance | How React Renders → Keys and Identity → Measuring Performance → Code Splitting → Bundles and Assets → Avoiding Unnecessary Re-renders → Memoization → The React Compiler → Efficient Context → List Virtualization → Web Workers |
+| Async UI and Resilience | Suspense → Error Boundaries → Actions → Cancelling Requests → Transitions → Deferred Values → Reading Resources with `use` → Optimistic Updates → Recovering from Failure → View Transitions → Activity → Coordinating Async UI |
+| Forms and Interactive UI | Events → Building Forms → Form Validation → Keyboard and Focus → Form Actions → Optimistic Updates → Dynamic and Multi-Step Forms |
+| Advanced React APIs | Refs → Effects → Refs as Props → Portals → Browser APIs → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
+| Server and Client Rendering | Rendering Strategies → Server and Client Components → The Server-Client Boundary → Fetching Data → Server Functions → Hydration → Streaming |
+| Component Libraries and Design Systems | Component Variants → Tokens and Theming → Slot Pattern → Keyboard and Focus → Polymorphic Components → Headless Components → Component API Design → Component Library Architecture → Design System Architecture |
+| Scalable React Architecture | Feature-Based Architecture → Layers and Data Access → Routes and App Shell → Provider Composition → Dependency Injection → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
+| Testing React | Testing Components → Testing Hooks, Context and Reducers → Testing Async UI → Visual and Accessibility Testing → Testing Strategy |
+| Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
+
+Advanced React Patterns is published with its first three finished lessons. Adding the other two makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
-- All nine sections present, and the content schema passes
+- Every section its format needs is present, and the content schema passes. A short lesson has sections 1, 2, 4, 7 and 8, and any others that teach something.
+- A recap that fits on one screen
+- Every API checked against the installed React and Next.js, with the date of the check
 - A cast of up to six parts with their shapes, a one or two sentence pitch, and a picture
-- Samples compile; visualization claims pass against real React
-- Reference solution passes the challenge and the starter fails, in our tests and in a real browser
+- Samples compile; visualization claims pass against real React, when the lesson has a visualization
+- Reference solution passes the challenge and the starter fails, in our tests and in a real browser, when the lesson has a challenge
 - Code in a question has no comment that gives the answer away
 - At least 6 assessment questions in 4 or more formats, each explaining every wrong answer
 - At least 3 hints, ordered from a nudge to nearly the answer
 - References point to primary sources
+
+## 6. Comparison guides
+
+| Guide | Lessons it compares |
+| --- | --- |
+| Custom Hooks, Render Props or Higher-Order Components | Custom Hooks, **Render Props**, Higher-Order Components |
+| Compound Components or configuration props | **Compound Components**, Composition over Configuration |
+| Controlled or uncontrolled components | Controlled and Uncontrolled Components, Building Forms |
+| `useState` or `useReducer` | State Basics, Reducers with `useReducer` |
+| State Reducer or state machine | **State Reducer**, State Machines |
+| Context or an external store | Context Provider, Efficient Context, External Stores |
+| `useTransition` or `useDeferredValue` | Transitions, Deferred Values |
+| Suspense or conditional loading | Suspense, Conditional Rendering |
+| Manual memoization or the React Compiler | Memoization, The React Compiler |
+| Server or Client Components | Server and Client Components, The Server-Client Boundary |
+| Headless or pre-styled components | Headless Components, Component Library Architecture |
+| Feature-based or layered architecture | Feature-Based Architecture, Layers and Data Access |
+
+Composition or inheritance is answered in Composition over Configuration, and local or server state in Server State and Client State. Neither needs a guide of its own.
+
+## 7. What to write next
+
+| Batch | Lessons | What it gives |
+| --- | --- | --- |
+| Trial, in Phase 11 | Rules of React, and the guide "Compound Components or configuration props" | Proves the short lesson and the guide |
+| 1 | Children Composition, Controlled and Uncontrolled Components, Custom Hooks | Completes React Design Patterns Foundations |
+| 2 | State Basics, How React Renders, Conditional Rendering, Events | The first half of React Foundations |
+| 3 | Where State Lives, Derived State, Refs, Effects, Building Forms | Completes React Foundations |
+
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order of paths is React State Architecture, Rendering and Performance, Component Composition Mastery, Reusable Logic and Custom Hooks, Async UI and Resilience, then the rest.
+
+The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.

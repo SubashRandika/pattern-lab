@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12
 
-**Current phase:** none. All ten phases are finished and approved, 2026-12-12.
+**Current phase:** Phase 11, Curriculum Foundation. Started 2026-12-12, on the branch `phase-11-curriculum-foundation`.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -19,7 +19,8 @@ Last updated: 2026-12-12
 - **Phase 10, final delivery.** Approved 2026-12-12. README, a guide for adding lessons and the [delivery report](DELIVERY.md). Trying the project from a fresh copy found two more faults, both fixed: line endings on Windows (D-55), and records lost when the page closes while saving (D-56).
 
 ## Remaining
-- Nothing in the plan. Recommendations are in [DELIVERY.md](DELIVERY.md#recommended-next).
+- **Phase 11, Curriculum Foundation:** prepare the app for short lessons, comparison guides and recaps. The scope is in CLAUDE.md section 14.
+- **Phase 12 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -31,4 +32,6 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-Decide what comes next. [DELIVERY.md](DELIVERY.md#recommended-next) has recommendations.
+Finish Phase 11, then report and ask for approval.
+
+[DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
