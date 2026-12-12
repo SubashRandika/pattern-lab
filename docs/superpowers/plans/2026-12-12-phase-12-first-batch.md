@@ -23,7 +23,7 @@
 ## Tasks
 
 - [x] **1. Children Composition**
-- [ ] **2. Controlled and Uncontrolled Components**
+- [x] **2. Controlled and Uncontrolled Components**
 - [ ] **3. Custom Hooks**
 - [ ] **4. The path** React Design Patterns Foundations
 - [ ] **5. Finish.** Every new screen looked at in both themes and at phone width, `npm run check`, documents.

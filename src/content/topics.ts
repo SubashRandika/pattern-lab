@@ -20,6 +20,21 @@ export const topics: Topic[] = [
     related: ['compound-components', 'render-props'],
   },
   {
+    id: 'controlled-uncontrolled', slug: 'controlled-uncontrolled', title: 'Controlled and Uncontrolled Components',
+    summary: 'Decide who looks after a value: the component, or the page that uses it.',
+    pitch: 'With a `value`, the page decides what `Rating` shows. Without one, `Rating` keeps its `own`.',
+    figure: [
+      { shape: 'square', box: [6, 38, 80, 80] }, { shape: 'circle', box: [22, 54, 48, 48], cut: true }, { shape: 'ring', box: [28, 60, 36, 36] },
+      { shape: 'square', box: [114, 38, 80, 80] }, { shape: 'circle', box: [130, 54, 48, 48], cut: true }, { shape: 'circle', box: [138, 2, 32, 32] }, { arrow: [154, 38, 154, 66] },
+    ],
+    aliases: ['Controlled Components', 'Uncontrolled Components', 'Controlled State', 'Uncontrolled State', 'State Initializer'],
+    category: 'composition', classification: 'component-pattern', difficulty: 'beginner', minutes: 35,
+    secondary: ['state-technique'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
+    prerequisites: ['Components and props', 'useState', 'Event handlers'],
+    objectives: ['Tell who decides what a component shows', 'Choose the right way for a field or a component', 'Build one component that works in both ways'],
+    related: ['children-composition', 'compound-components', 'state-reducer'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
