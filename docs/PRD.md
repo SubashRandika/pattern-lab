@@ -59,11 +59,12 @@ Levels are calculated from recorded evidence and are never set directly. The thr
 | --- | --- |
 | Not Started | Nothing recorded |
 | Exploring | Opened any section |
-| Learning | 3 or more of sections 1–7 completed |
+| Learning | 3 or more of the sections before the assessment completed |
 | Practicing | Submitted the assessment, or ran the challenge with at least one check passing |
-| Proficient | Sections 1–7 completed **and** best assessment score of 80% or more |
+| Proficient | Every section before the assessment completed **and** best assessment score of 80% or more |
 | Mastered | Proficient **and** passed every challenge check without having revealed the solution |
 
+- **Short lessons** count only the sections they have. Without a challenge, a lesson ends at Proficient (D-59).
 - **Completing a section** takes an action: confirming understanding, reaching the last step of a visual experiment, or running an edited playground. Opening it is not enough.
 - **Revealing the solution** unlocks after three failed submissions and all hints. Mastery then needs a pass from fresh starter code on a later day.
 - **Levels never go down.** Revision is suggested 7, 21 and 60 days after the last evidence, and sooner for questions answered wrongly.

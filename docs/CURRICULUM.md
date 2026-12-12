@@ -12,6 +12,8 @@ Each subject therefore gets **one lesson** (D-10). Its other names become **alia
 
 That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned.
 
+**Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
+
 **Type key:** DP design pattern · CP component pattern · LR logic reuse pattern · ST state technique · API React API · RT rendering technique · PF performance practice · AR architecture · EP engineering practice
 
 ### Composition
@@ -53,7 +55,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Derived State | ST | Beginner | Full | State Synchronization |
 | Structuring State | ST | Intermediate | Full | State Normalization, State Partitioning |
 | Reducers with `useReducer` | ST | Intermediate | Full | `useReducer`, Reducer Composition |
-| Server State and Client State | ST | Intermediate | Short | Shared State versus Server State, Server State and Client State Separation, Server and Client State Boundaries |
+| Server State and Client State | ST | Intermediate | Short | Shared State versus Server State, Server State and Client State Separation, Server and Client State Boundaries, Data Fetching Libraries |
 | Persisting State | ST | Intermediate | Full | State Persistence and Rehydration |
 | **State Reducer** | CP | Advanced | Full | Inversion of Control |
 | State Machines | ST | Advanced | Full | Finite State Machines, Statecharts, State Transition Modeling |
@@ -64,17 +66,17 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| Rules of React | EP | Beginner | Short | `<StrictMode>`, Render Purity |
-| Refs | API | Beginner | Full | `useRef`, Ref Lifecycle, `createRef` |
+| **Rules of React** | EP | Beginner | Short | `<StrictMode>`, Render Purity |
+| Refs | API | Beginner | Full | `useRef`, Ref Lifecycle, `createRef`, `flushSync` |
 | Effects | API | Beginner | Full | `useEffect`, Effect Lifecycle, Effect Cleanup, Subscription Cleanup, Memory Leak Prevention |
 | Removing Unnecessary Effects | API | Intermediate | Full | Avoiding Unnecessary Effects |
 | Refs as Props | API | Intermediate | Short | Ref Forwarding, Legacy Ref APIs |
-| Portals | API | Intermediate | Full | Portal-Based UI Architecture |
+| Portals | API | Intermediate | Full | Portal-Based UI Architecture, `createPortal` |
 | Imperative Handles | API | Advanced | Full | `useImperativeHandle`, Imperative Interaction through Refs |
 | Layout and Insertion Effects | API | Advanced | Short | `useLayoutEffect`, `useInsertionEffect` |
 | Effect Events | API | Advanced | Short | `useEffectEvent` |
 | Activity | API | Advanced | Short |  |
-| View Transitions | API | Advanced | Short |  |
+| View Transitions | API | Advanced | Short | `<ViewTransition>`, `addTransitionType` |
 
 ### Async UI and resilience
 
@@ -95,13 +97,13 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| Rendering Strategies | RT | Intermediate | Short | Client-Side Rendering (CSR), Server-Side Rendering (SSR), Static Site Generation (SSG), Incremental Static Regeneration (ISR), Hybrid Rendering, Server and Client Rendering Trade-offs |
-| Server and Client Components | AR | Advanced | Short | React Server Components, React Client Components, Server and Client Component Composition, `"use client"` |
+| Rendering Strategies | RT | Intermediate | Short | Client-Side Rendering (CSR), Server-Side Rendering (SSR), Static Site Generation (SSG), Incremental Static Regeneration (ISR), Hybrid Rendering, Server and Client Rendering Trade-offs, Partial Prerendering (Next.js) |
+| Server and Client Components | AR | Advanced | Short | React Server Components, React Client Components, Server and Client Component Composition, `"use client"`, RSC Payload |
 | The Server-Client Boundary | AR | Advanced | Short | Server-to-Client Component Boundaries, Serialization and Data Passing Boundaries, Code and Data Placement Decisions |
 | Server Functions | API | Advanced | Short | Server Actions, `"use server"`, Client-to-Server Integration, Progressive Enhancement |
-| Fetching Data | RT | Advanced | Short | Data Fetching and Component Composition, Suspense-Based Data Loading |
-| Hydration | RT | Advanced | Short | Hydration Behavior, Selective Hydration, Partial and Selective Hydration |
-| Streaming | RT | Expert | Short | Streaming Rendering, Streaming Server Rendering |
+| Fetching Data | RT | Advanced | Short | Data Fetching and Component Composition, Suspense-Based Data Loading, `cache`, `cacheSignal`, Caching and Revalidation, `"use cache"` (Next.js) |
+| Hydration | RT | Advanced | Short | Hydration Behavior, Selective Hydration, Partial and Selective Hydration, `hydrateRoot` |
+| Streaming | RT | Expert | Short | Streaming Rendering, Streaming Server Rendering, `renderToReadableStream`, `prerender`, `resume` |
 
 ### Rendering and performance
 
@@ -112,7 +114,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Keys and Identity | RT | Intermediate | Full | Reconciliation, Component Identity, Keys and List Reconciliation, State Preservation, State Reset through Keys, State Reset, Component State and Identity |
 | Measuring Performance | PF | Intermediate | Short | `<Profiler>`, Profiling and Performance Measurement |
 | Code Splitting | PF | Intermediate | Full | `React.lazy`, Lazy Loading, Lazy Component Loading, Lazy Route Loading, Dynamic Imports, Dynamic Module Loading |
-| Bundles and Assets | PF | Intermediate | Short | Bundle Optimization, Image and Asset Optimization, Resource and metadata APIs, Reducing Unnecessary Client-Side JavaScript |
+| Bundles and Assets | PF | Intermediate | Short | Bundle Optimization, Image and Asset Optimization, Resource and metadata APIs, Reducing Unnecessary Client-Side JavaScript, `preload`, `preconnect`, `preinit` |
 | Avoiding Unnecessary Re-renders | PF | Advanced | Full | Rendering Optimization, Component Isolation, Rendering Isolation, State Colocation for Performance, State Splitting, Efficient Component Composition |
 | Memoization | PF | Advanced | Full | `React.memo`, `useMemo`, `useCallback`, Stable References, Expensive Computation Optimization, Manual memoization before the compiler |
 | The React Compiler | PF | Advanced | Short | Automatic memoization, Compiler configuration, Compiler limitations, Existing code and the compiler |
@@ -126,7 +128,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Events | API | Beginner | Full | Event Propagation, Event Delegation, Reusable Event Handling |
 | Building Forms | ST | Beginner | Full | Controlled Forms, Uncontrolled Forms, Form State Management |
 | Form Validation | ST | Intermediate | Full | Form Validation Architecture, Field-Level Validation, Cross-Field Validation, Error and Success State Management |
-| Form Actions | API | Intermediate | Full | `useFormStatus`, React DOM form APIs, Pending Form States |
+| Form Actions | API | Intermediate | Full | `useFormStatus`, React DOM form APIs, Pending Form States, `requestFormReset` |
 | Keyboard and Focus | EP | Intermediate | Full | Keyboard Interaction Patterns, Focus Management, Accessible Interaction Patterns, Accessible Component Architecture, `useId` |
 | Dynamic and Multi-Step Forms | CP | Advanced | Full | Dynamic Forms, Multi-Step Forms, Form Composition, Compound Form Components |
 
@@ -159,7 +161,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| Testing Components | EP | Beginner | Short | Component Testing, Testing Library Queries and User-Centric Testing, Testing User Interactions, Component Test Isolation, Testable Component Architecture |
+| Testing Components | EP | Beginner | Short | Component Testing, Testing Library Queries and User-Centric Testing, Testing User Interactions, Component Test Isolation, Testable Component Architecture, `act` |
 | Testing Hooks, Context and Reducers | EP | Intermediate | Short | Testing Custom Hooks, Testing Context Providers, Testing Reducers, Testing State Transitions |
 | Testing Async UI | EP | Advanced | Short | Testing Asynchronous Components, Testing Suspense Boundaries, Testing Error Boundaries, Mocking Network Requests |
 | Visual and Accessibility Testing | EP | Advanced | Short | Visual Regression Testing, Testing Accessibility, Storybook Interaction Testing |
@@ -169,8 +171,8 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| Class Components (legacy) | API | Intermediate | Full | Lifecycle Methods, Migration from class components to function components |
-| Reading Old React Code (legacy) | API | Intermediate | Short | Mixins, Legacy Context API, Legacy React DOM rendering APIs, Older data-fetching and component-loading approaches, Migration from HOCs and Render Props to Custom Hooks |
+| Class Components (legacy) | API | Intermediate | Full | Lifecycle Methods, Migration from class components to function components, `PureComponent` |
+| Reading Old React Code (legacy) | API | Intermediate | Short | Mixins, Legacy Context API, Legacy React DOM rendering APIs, Older data-fetching and component-loading approaches, Migration from HOCs and Render Props to Custom Hooks, `useFormState` |
 
 ## 2. Teaching corrections
 
@@ -229,7 +231,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 
 | Path | Lessons in order |
 | --- | --- |
-| React Foundations | State Basics → How React Renders → Conditional Rendering → Events → Rules of React → Where State Lives → Derived State → Refs → Effects → Building Forms |
+| React Foundations | State Basics → How React Renders → Conditional Rendering → Events → **Rules of React** → Where State Lives → Derived State → Refs → Effects → Building Forms |
 | React Design Patterns Foundations | Children Composition → Controlled and Uncontrolled Components → Custom Hooks → **Compound Components** → **Render Props** |
 | Component Composition Mastery | Children Composition → Composition over Configuration → Slot Pattern → Recursive Components → **Compound Components** → Polymorphic Components → Headless Components → Dynamic Component Composition → Component API Design |
 | Reusable Logic and Custom Hooks | Custom Hooks → Removing Unnecessary Effects → Composing Hooks → Context Provider → **Render Props** → Prop Getters → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
@@ -262,10 +264,12 @@ Advanced React Patterns is published with its first three finished lessons. Addi
 
 ## 6. Comparison guides
 
+Guides in **bold** are published.
+
 | Guide | Lessons it compares |
 | --- | --- |
 | Custom Hooks, Render Props or Higher-Order Components | Custom Hooks, **Render Props**, Higher-Order Components |
-| Compound Components or configuration props | **Compound Components**, Composition over Configuration |
+| **Compound Components or configuration props** | **Compound Components**, Composition over Configuration |
 | Controlled or uncontrolled components | Controlled and Uncontrolled Components, Building Forms |
 | `useState` or `useReducer` | State Basics, Reducers with `useReducer` |
 | State Reducer or state machine | **State Reducer**, State Machines |
@@ -283,7 +287,7 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 
 | Batch | Lessons | What it gives |
 | --- | --- | --- |
-| Trial, in Phase 11 | Rules of React, and the guide "Compound Components or configuration props" | Proves the short lesson and the guide |
+| Trial, in Phase 11 | Rules of React, and the guide "Compound Components or configuration props" | Done: proves the short lesson and the guide |
 | 1 | Children Composition, Controlled and Uncontrolled Components, Custom Hooks | Completes React Design Patterns Foundations |
 | 2 | State Basics, How React Renders, Conditional Rendering, Events | The first half of React Foundations |
 | 3 | Where State Lives, Derived State, Refs, Effects, Building Forms | Completes React Foundations |

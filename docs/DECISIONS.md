@@ -200,3 +200,12 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-60 Every lesson has a recap
 **Approved by the product owner, 2026-12-12.** A revision reminder opens the assessment, and the only way to refresh first is to read a lesson of about 45 minutes again. A recap of one screen fills that gap. This was not in the curriculum update.
+
+## D-61 A topic lists its own sections
+**Accepted, 2026-12-12.** Screens and progress rules run in the browser, where the lesson's content is not available. `sections` on the topic tells them what the lesson has, and the build compares it with the content. The format is worked out from it, so the two cannot disagree. Saved records did not change.
+
+## D-62 Guides ask, then answer
+**Accepted, 2026-12-12.** A guide's questions are data, followed by one small component. An answer may also be "both" or "neither", because that is often the truth. Guides record nothing, so nobody can mistake reading one for learning.
+
+## D-63 The map was checked against what is installed
+**Accepted, 2026-12-12.** react.dev could not be opened from the development session. Instead, the lesson map was compared with everything React and React DOM export, and with the documentation inside the Next.js package. Claims in Rules of React are tested against real React, and the official lint plugin reports the mistakes it can see. Each later lesson still has to be checked against react.dev.

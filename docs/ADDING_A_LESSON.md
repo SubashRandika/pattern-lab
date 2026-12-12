@@ -1,4 +1,4 @@
-# Adding a Lesson
+# Adding a Lesson or a Guide
 
 A lesson is content. You add files under `src/content/`, and every screen picks it up: the library, the lesson pages, Challenge Arena, Mastery Tracker and Lab Overview. Nothing outside that folder changes.
 
@@ -8,13 +8,15 @@ The quickest way to learn the format is to read an existing lesson, such as `src
 
 Add the lesson to `src/content/topics.ts`: its title, summary, category, difficulty, objectives, and a picture made of shapes. Planned lessons and their categories are in [CURRICULUM.md](CURRICULUM.md).
 
+`sections` lists what the lesson has. All nine make a **full lesson**. A **short lesson** needs `discover`, `concept`, `implementation`, `mistakes` and `assessment`, and may have any of the others. Leave the parts it does not have out of `lesson.ts`. The build stops when the list and the lesson differ. Without a challenge, the lesson ends at Proficient.
+
 ## 2. Write it
 
 Create `src/content/lessons/<id>/`:
 
 | File | What it holds |
 | --- | --- |
-| `lesson.ts` | The text of all nine sections, the questions and the challenge |
+| `lesson.ts` | The recap, the text of each section, the questions and the challenge |
 | `scene.ts` | The visualization: parts, lines and steps |
 | `samples/` | Every piece of code the lesson shows, as real files |
 | `samples/challenge/` | `starter/`, `solution/`, `wrong/` and the checks in `spec.tsx` |
@@ -22,6 +24,7 @@ Create `src/content/lessons/<id>/`:
 The exact format, with comments, is `src/content/schema.ts`.
 
 - **Cast.** Give each part of the pattern a shape in `cast`. A part's name in backticks then gets its shape wherever it appears. A lesson has at most six.
+- **Recap.** It has to fit on one screen, 1280 by 760. Keep its code under 25 lines. A browser test checks this.
 - **Text.** Only `code` in backticks and `**bold**` are allowed.
 - **Right answers.** List the right option first. The app shuffles them.
 
@@ -33,7 +36,7 @@ Adding a lesson to a path means that learners who had completed the path have on
 
 ## 4. Prove it
 
-Copy these tests from an existing lesson and adapt them:
+Copy these tests from an existing lesson and adapt them. A short lesson needs only those for the parts it has:
 
 | Test | What it proves |
 | --- | --- |
@@ -42,6 +45,14 @@ Copy these tests from an existing lesson and adapt them:
 | `challenge.test.tsx` | The solution passes, the starter does not, and each wrong solution fails for its own reason |
 
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
+
+## Adding a comparison guide
+
+Create `src/content/guides/<id>/` with `guide.ts`, `samples/` and `samples.test.tsx`, and add it to `src/content/guides/index.ts`. The example to follow is `compound-or-configuration`. Its id must differ from every lesson's.
+
+`decide` holds the questions. Each answer leads to another question (`to`) or to a choice (`choose`). The build checks that every question can be reached, that no answers go round in circles, and that each approach is the choice somewhere.
+
+Give an approach its `lesson` once that lesson is published. The lesson then links to the guide by itself.
 
 ## Before you publish
 

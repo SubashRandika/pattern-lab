@@ -24,6 +24,7 @@ export function WhatsNext({ topic }: { topic: Topic }) {
   const steps = following(topic)
   const guides = guidesAbout(topic.id)
   const related = topics.filter((t) => topic.related.includes(t.id) && !steps.some(({ next }) => next.id === t.id))
+  if (steps.length + guides.length + related.length === 0) return null
   return (
     <section aria-labelledby="whats-next" className="px-5 md:px-8">
       <Region>
@@ -32,7 +33,6 @@ export function WhatsNext({ topic }: { topic: Topic }) {
           {steps.map(({ path, next }) => <Group key={path.id} title={`Next in ${path.title}`}><Choice href={`/patterns/${next.slug}`} title={next.title} about={next.summary} /></Group>)}
           {related.length > 0 && <Group title="Related lessons">{related.map((t) => <Choice key={t.id} href={`/patterns/${t.slug}`} title={t.title} about={t.summary} />)}</Group>}
           {guides.length > 0 && <Group title="Compare approaches">{guides.map((g) => <Choice key={g.id} href={`/guides/${g.slug}`} title={g.title} about={g.summary} />)}</Group>}
-          <Group title="More"><Choice href="/library" title="Pattern Library" about="Every lesson and comparison guide." /></Group>
         </div>
       </Region>
     </section>
