@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12
 
-**Current phase:** Phase 11, Curriculum Foundation. Finished 2026-12-12 on the branch `phase-11-curriculum-foundation`, and waiting for approval.
+**Current phase:** Phase 12, First Batch of Lessons. Finished 2026-12-12 on the branch `phase-12-first-batch`, and waiting for approval.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -17,23 +17,25 @@ Last updated: 2026-12-12
 - **Phase 8, Mastery Tracker and gamification.** Approved 2026-12-12. All six levels and what the next one needs, streaks, eight achievements, weak areas, revision dates, and export and import of progress.
 - **Phase 9, quality.** Approved 2026-12-12. Twelve problems found and fixed, in security, data, accessibility, layout, speed and errors. The list is in the [plan](superpowers/plans/2026-12-12-phase-9-quality.md).
 - **Phase 10, final delivery.** Approved 2026-12-12. README, a guide for adding lessons and the [delivery report](DELIVERY.md). Trying the project from a fresh copy found two more faults, both fixed: line endings on Windows (D-55), and records lost when the page closes while saving (D-56).
-- **Phase 11, curriculum foundation.** Waiting for approval. Short lessons, a recap for every lesson, comparison guides, 12 categories, and a lesson map of 98 lessons. Trial content: the short lesson Rules of React, and one guide. See D-58 to D-63.
+- **Phase 11, curriculum foundation.** Approved 2026-12-12. Short lessons, a recap for every lesson, comparison guides, 12 categories, and a lesson map of 98 lessons. Trial content: the short lesson Rules of React, and one guide. See D-58 to D-63.
+- **Phase 12, first batch.** Waiting for approval. Three full beginner lessons: Children Composition, Controlled and Uncontrolled Components, and Custom Hooks. With them, the path React Design Patterns Foundations is complete. It comes first, so new learners now start with Children Composition. See D-64.
 
 ## Remaining
-- **Phase 12 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 13 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map and Rules of React were not checked against react.dev, which could not be opened (D-63). Read the matching page there before writing each lesson.
+- The lesson map, Rules of React and the three lessons of Phase 12 were not checked against react.dev (D-63, D-64). Their reading links were not opened either.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
 - npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
+- With eight browser tests at once, the code editor once needed more than 15 seconds to load, and that test failed. It passed in every run since. If it happens again, run the tests again before looking for a fault.
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. The product owner reviews the pull request for Phase 11.
-2. Then Phase 12, the first batch: Children Composition, Controlled and Uncontrolled Components, and Custom Hooks.
+1. The product owner reviews Phase 12.
+2. Then Phase 13, the second batch: State Basics, How React Renders, Conditional Rendering, and Events.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

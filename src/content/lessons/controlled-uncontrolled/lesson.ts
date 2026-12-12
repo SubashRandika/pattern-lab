@@ -9,7 +9,7 @@ export const lesson: Lesson = {
     idea: 'Give a component a `value`, and the page decides what it shows. Give it only a `defaultValue`, and it looks after itself.',
     sample: 'recap.tsx',
     use: ['Controlled: the page needs the value now, or must clear, limit or change it', 'Uncontrolled: the page needs the value only later, such as when a form is sent'],
-    avoid: ['Keeping the value in both places. Copies end up different', 'Controlling a value that no other part of the page uses'],
+    avoid: ['Controlled: no other part of the page uses the value', 'Uncontrolled: another part of the page has to agree with it. Do not keep a copy in both'],
     remember: [
       'With `value`, a click is only a request. Nothing changes until the page gives a new value.',
       '`defaultValue` is read once. Changing it later does nothing.',

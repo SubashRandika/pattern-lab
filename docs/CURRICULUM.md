@@ -20,8 +20,8 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| Children Composition | CP | Beginner | Full | Component Wrapping |
-| Controlled and Uncontrolled Components | CP | Beginner | Full | Controlled Components, Uncontrolled Components, Controlled State, Uncontrolled State, State Initializer |
+| **Children Composition** | CP | Beginner | Full | Component Wrapping |
+| **Controlled and Uncontrolled Components** | CP | Beginner | Full | Controlled Components, Uncontrolled Components, Controlled State, Uncontrolled State, State Initializer |
 | **Compound Components** | CP | Intermediate | Full | Flexible Compound Components, Compound Components with Context, Controlled Compound Components, Uncontrolled Compound Components, Compound Component Architecture, Compound Component Libraries |
 | Slot Pattern | CP | Intermediate | Full | Slot-Based Composition, Component Substitution |
 | Composition over Configuration | DP | Intermediate | Full | Component Extension, Declarative Component APIs |
@@ -35,7 +35,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| Custom Hooks | LR | Beginner | Full | Logic Encapsulation, State Management through Custom Hooks, `useDebugValue` |
+| **Custom Hooks** | LR | Beginner | Full | Logic Encapsulation, State Management through Custom Hooks, `useDebugValue` |
 | Composing Hooks | LR | Intermediate | Full | Custom Hook Composition, Behavior Composition |
 | Context Provider | CP | Intermediate | Full | Provider Pattern, Sharing State through Context, `useContext`, `createContext` |
 | **Render Props** | CP | Intermediate | Full | Function as Children |
@@ -232,9 +232,9 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Path | Lessons in order |
 | --- | --- |
 | React Foundations | State Basics → How React Renders → Conditional Rendering → Events → **Rules of React** → Where State Lives → Derived State → Refs → Effects → Building Forms |
-| React Design Patterns Foundations | Children Composition → Controlled and Uncontrolled Components → Custom Hooks → **Compound Components** → **Render Props** |
-| Component Composition Mastery | Children Composition → Composition over Configuration → Slot Pattern → Recursive Components → **Compound Components** → Polymorphic Components → Headless Components → Dynamic Component Composition → Component API Design |
-| Reusable Logic and Custom Hooks | Custom Hooks → Removing Unnecessary Effects → Composing Hooks → Context Provider → **Render Props** → Prop Getters → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
+| React Design Patterns Foundations | **Children Composition** → **Controlled and Uncontrolled Components** → **Custom Hooks** → **Compound Components** → **Render Props** |
+| Component Composition Mastery | **Children Composition** → Composition over Configuration → Slot Pattern → Recursive Components → **Compound Components** → Polymorphic Components → Headless Components → Dynamic Component Composition → Component API Design |
+| Reusable Logic and Custom Hooks | **Custom Hooks** → Removing Unnecessary Effects → Composing Hooks → Context Provider → **Render Props** → Prop Getters → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
 | Advanced React Patterns | **Compound Components** → **Render Props** → Prop Getters → **State Reducer** → Headless Components |
 | React State Architecture | Where State Lives → Derived State → Structuring State → Reducers with `useReducer` → Context Provider → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
 | Rendering and Performance | How React Renders → Keys and Identity → Measuring Performance → Code Splitting → Bundles and Assets → Avoiding Unnecessary Re-renders → Memoization → The React Compiler → Efficient Context → List Virtualization → Web Workers |
@@ -268,9 +268,9 @@ Guides in **bold** are published.
 
 | Guide | Lessons it compares |
 | --- | --- |
-| Custom Hooks, Render Props or Higher-Order Components | Custom Hooks, **Render Props**, Higher-Order Components |
+| Custom Hooks, Render Props or Higher-Order Components | **Custom Hooks**, **Render Props**, Higher-Order Components |
 | **Compound Components or configuration props** | **Compound Components**, Composition over Configuration |
-| Controlled or uncontrolled components | Controlled and Uncontrolled Components, Building Forms |
+| Controlled or uncontrolled components | **Controlled and Uncontrolled Components**, Building Forms |
 | `useState` or `useReducer` | State Basics, Reducers with `useReducer` |
 | State Reducer or state machine | **State Reducer**, State Machines |
 | Context or an external store | Context Provider, Efficient Context, External Stores |
@@ -288,7 +288,7 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | Batch | Lessons | What it gives |
 | --- | --- | --- |
 | Trial, in Phase 11 | Rules of React, and the guide "Compound Components or configuration props" | Done: proves the short lesson and the guide |
-| 1 | Children Composition, Controlled and Uncontrolled Components, Custom Hooks | Completes React Design Patterns Foundations |
+| 1, in Phase 12 | Children Composition, Controlled and Uncontrolled Components, Custom Hooks | Done: completes React Design Patterns Foundations |
 | 2 | State Basics, How React Renders, Conditional Rendering, Events | The first half of React Foundations |
 | 3 | Where State Lives, Derived State, Refs, Effects, Building Forms | Completes React Foundations |
 

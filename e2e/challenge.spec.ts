@@ -165,8 +165,9 @@ for (const theme of ['dark', 'light']) {
 }
 
 test('checking gives the keyboard focus back', async ({ page }) => {
-  await openChallenge(page, challenges[1]!) // its checks type into a text box
-  await replaceCode(page, solutionOf(challenges[1]!))
+  const typing = challenges.find((l) => l.id === 'render-props')! // its checks type into a text box
+  await openChallenge(page, typing)
+  await replaceCode(page, solutionOf(typing))
   const button = page.getByRole('button', { name: 'Check my code' })
   await button.focus()
   await page.keyboard.press('Enter')

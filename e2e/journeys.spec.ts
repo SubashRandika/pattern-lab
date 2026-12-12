@@ -8,10 +8,10 @@ const nextStep = (page: Page) => page.getByRole('region', { name: 'Next step' })
 test('a new learner goes from the overview into a lesson, and can pick up where they stopped', async ({ page }) => {
   await page.goto('/')
   await expect(nextStep(page)).toContainText('Start here')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Tabs holds one value.')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Card draws the frame.')
   await nextStep(page).getByRole('link', { name: 'Open the lesson' }).click()
   await page.getByRole('link', { name: 'Start the lesson' }).click()
-  await expect(page).toHaveURL('/patterns/compound-components/discover')
+  await expect(page).toHaveURL('/patterns/children-composition/discover')
   await page.getByRole('link', { name: 'Next section' }).click()
   await expect(page.getByRole('heading', { level: 2, name: 'Understand the concept' })).toBeVisible()
   // Going back to an earlier section counts as the latest place.
@@ -23,7 +23,7 @@ test('a new learner goes from the overview into a lesson, and can pick up where 
   await expect(page.getByRole('progressbar', { name: 'Patterns explored' })).toHaveAttribute('aria-valuenow', '1')
   await expect(main(page).getByText('Opened Understand the concept')).toBeVisible()
   await nextStep(page).getByRole('link', { name: 'Continue' }).click()
-  await expect(page).toHaveURL('/patterns/compound-components/discover')
+  await expect(page).toHaveURL('/patterns/children-composition/discover')
 })
 
 test('opening a lesson changes its status everywhere', async ({ page }) => {

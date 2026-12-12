@@ -35,6 +35,21 @@ export const topics: Topic[] = [
     related: ['children-composition', 'compound-components', 'state-reducer'],
   },
   {
+    id: 'custom-hooks', slug: 'custom-hooks', title: 'Custom Hooks',
+    summary: 'Share behaviour between components, while each keeps its own state.',
+    pitch: '`SaveButton` and `CopyButton` both call `useFlash`. Each gets its own `times`.',
+    figure: [
+      { shape: 'square', box: [66, 6, 68, 68] }, { shape: 'ring', box: [8, 78, 46, 46] }, { shape: 'ring', box: [146, 78, 46, 46] },
+      { arrow: [62, 50, 38, 74] }, { arrow: [138, 50, 162, 74] },
+    ],
+    aliases: ['Logic Encapsulation', 'State Management through Custom Hooks', 'useDebugValue'],
+    category: 'communication', classification: 'logic-reuse', difficulty: 'beginner', minutes: 35,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
+    prerequisites: ['useState', 'useEffect'],
+    objectives: ['Explain what a hook shares, and what it does not', 'Tell when to write a hook, a function or a component', 'Write a hook that cleans up after itself'],
+    related: ['render-props', 'state-reducer', 'rules-of-react'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
@@ -47,7 +62,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing children', 'useState', 'Basic context'],
     objectives: ['Spot a component that has outgrown its props', 'Share state between related components with context', 'Type the context and fail helpfully when it is misused'],
-    related: ['render-props', 'state-reducer'],
+    related: ['children-composition', 'render-props', 'state-reducer'],
   },
   {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
@@ -62,7 +77,7 @@ export const topics: Topic[] = [
     secondary: ['logic-reuse'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing functions as props'],
     objectives: ['Separate behaviour from rendering', 'Recognise function as children as the same idea', 'Choose between a render prop and a custom hook'],
-    related: ['compound-components', 'state-reducer'],
+    related: ['custom-hooks', 'compound-components', 'state-reducer'],
   },
   {
     id: 'state-reducer', slug: 'state-reducer', title: 'State Reducer',
@@ -77,7 +92,7 @@ export const topics: Topic[] = [
     secondary: ['state-technique'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useReducer', 'Custom hooks'],
     objectives: ['Explain inversion of control', 'Let callers change state transitions without copying the hook', 'Design a typed set of actions'],
-    related: ['render-props', 'compound-components'],
+    related: ['custom-hooks', 'render-props', 'compound-components'],
   },
   {
     id: 'rules-of-react', slug: 'rules-of-react', title: 'Rules of React',
@@ -92,6 +107,6 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
     prerequisites: ['Components and props', 'useState', 'Event handlers'],
     objectives: ['Tell whether a component is pure', 'Put each change in the right place', 'Call hooks so that React can keep track of them'],
-    related: ['state-reducer', 'render-props'],
+    related: ['custom-hooks', 'state-reducer'],
   },
 ]
