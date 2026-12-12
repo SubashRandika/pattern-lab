@@ -17,7 +17,22 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Components and props', 'Arrays and objects in JavaScript'],
     objectives: ['Tell what belongs in state, and what a component does with it', 'Build a new value on the latest one', 'Change objects and lists without touching the old ones'],
-    related: ['controlled-uncontrolled', 'custom-hooks'],
+    related: ['how-react-renders', 'controlled-uncontrolled', 'custom-hooks'],
+  },
+  {
+    id: 'how-react-renders', slug: 'how-react-renders', title: 'How React Renders',
+    summary: 'What makes a component run, and what then changes on the screen.',
+    pitch: 'A new `text` runs `Search`, and everything inside it. On the screen, only `Results` is different.',
+    figure: [
+      { shape: 'square', box: [72, 4, 56, 56] }, { arrow: [82, 66, 50, 84] }, { arrow: [100, 66, 100, 82] }, { arrow: [118, 66, 150, 84] },
+      { shape: 'bar', box: [10, 92, 48, 24] }, { shape: 'circle', box: [80, 86, 40, 40] }, { shape: 'triangle', box: [142, 86, 48, 38] },
+    ],
+    aliases: ['Render and Commit Phases', 'Component Re-rendering', 'Parent and Child Render Behavior', 'Component Mounting and Unmounting'],
+    category: 'performance', classification: 'rendering-technique', difficulty: 'beginner', minutes: 35,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
+    prerequisites: ['useState', 'Components inside components'],
+    objectives: ['Tell rendering from changing the screen', 'Say which components run after a change', 'Keep slow parts from running without a reason'],
+    related: ['state-basics', 'children-composition', 'rules-of-react'],
   },
   {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',

@@ -29,7 +29,7 @@ React Foundations is published with its five finished lessons: these four and Ru
 ## Tasks
 
 - [x] **1. State Basics**
-- [ ] **2. How React Renders**
+- [x] **2. How React Renders**
 - [ ] **3. Conditional Rendering**
 - [ ] **4. Events**
 - [ ] **5. The path** React Foundations
