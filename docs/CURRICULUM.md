@@ -159,7 +159,8 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 - All nine sections present, and the content schema passes
 - A cast of up to six parts with their shapes, a one or two sentence pitch, and a picture
 - Samples compile; visualization claims pass against real React
-- Reference solution passes the challenge and the starter fails
+- Reference solution passes the challenge and the starter fails, in our tests and in a real browser
+- Code in a question has no comment that gives the answer away
 - At least 6 assessment questions in 4 or more formats, each explaining every wrong answer
 - At least 3 hints, ordered from a nudge to nearly the answer
 - References point to primary sources

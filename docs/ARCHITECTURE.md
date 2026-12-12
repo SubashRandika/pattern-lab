@@ -49,7 +49,7 @@ Runtime: Node 22.23.4 (installed), npm.
 src/
   app/                      routes only
   components/ui/            design system
-  features/                 overview, library, explorer, arena, paths, mastery, settings
+  features/                 overview, library, explorer, lesson, assessment, challenge, paths, progress, mastery, settings
   engines/
     viz/                    scene model, player, SVG primitives
     playground/             editor, compiler, sandbox host
@@ -58,7 +58,7 @@ src/
     schema.ts, validate.ts  content contracts (Zod) and consistency checks
     index.ts                loads all content; a mistake stops the build
     lessons/<slug>/         lesson.ts, scene.ts, samples/*.tsx, challenge/, *.test.tsx
-sandbox/                    source of the sandbox page, built to public/sandbox.html
+sandbox/                    source of the pages that run learner code, built to public/sandbox.html and public/challenge.html
 docs/
 ```
 
@@ -68,7 +68,7 @@ docs/
 | `/library` | Pattern Library; filters kept in the URL |
 | `/patterns/[slug]` | About the lesson: objectives, prerequisites, start or continue |
 | `/patterns/[slug]/[section]` | Pattern Explorer; a menu lists the nine sections |
-| `/challenges`, `/challenges/[id]` | Challenge Arena |
+| `/challenges` | Challenge Arena: every challenge and assessment, with results |
 | `/paths`, `/paths/[slug]` | Learning Paths |
 | `/mastery` | Mastery Tracker |
 | `/settings` | Settings |
@@ -180,7 +180,17 @@ Every row of the table above is an automated test in `e2e/sandbox.spec.ts`, run 
 
 ### Challenge checks
 
-A challenge's `spec` uses Testing Library to act like a user and inspect the result. It runs twice: in the sandbox for learners, and in our own test suite, where the solution must pass and the starter must fail.
+A challenge's `spec` uses Testing Library to act like a user and inspect the result. It runs in two places: in the sandbox for learners, and in our own test suite, where the solution must pass and the starter must fail.
+
+| File | Job |
+| --- | --- |
+| `src/lib/checks.ts` | What a check is, and what it may use |
+| `sandbox/run-checks.ts` | Runs checks. Shared by the sandbox and our tests. Stops a check after 5 s. |
+| `sandbox/checks.ts` | Adds checking to the sandbox page: `public/challenge.html`, 239 KB gzipped |
+| `src/engines/playground/checker.ts` | Compiles the code, opens a hidden sandbox, and returns the results, an error, or that the code is stuck |
+| `src/features/challenge/` | The editor with checks, the report, the hints, the solution and Challenge Arena |
+
+`e2e/challenge.spec.ts` runs the starter, the solution and every typical wrong solution in a real browser as well. This matters: a focus rule that only real browsers have once made a correct solution fail.
 
 ## 6. Visualization engine
 

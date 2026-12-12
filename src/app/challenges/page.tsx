@@ -1,8 +1,16 @@
-import Link from 'next/link'
-import { buttonClass } from '@/components/ui/button'
-import { Message, Page, PageHeader } from '@/components/ui/display'
+import { Page, PageHeader } from '@/components/ui/display'
+import { lessonFor, topics } from '@/content'
+import { Arena, type ArenaItem } from '@/features/challenge/arena'
 
 export const metadata = { title: 'Challenge Arena' }
+
+const items: ArenaItem[] = topics.flatMap((topic) => {
+  const lesson = lessonFor(topic.id)
+  if (!lesson) return []
+  const { title, kind, objective } = lesson.challenge
+  return [{ topic, title, kind, goal: topic.objectives[objective]!, questions: lesson.assessment.length }]
+})
+
 export default function ChallengesPage() {
-  return <Page><PageHeader title="Challenge Arena">Build the pattern yourself and have its behaviour checked.</PageHeader><Message kind="empty" title="No challenges yet" action={<Link href="/library" className={buttonClass()}>Browse patterns</Link>}>Each lesson ends with a challenge. They will be listed here.</Message></Page>
+  return <Page><PageHeader title="Challenge Arena">Show what you know, and what you can build.</PageHeader><Arena items={items} /></Page>
 }

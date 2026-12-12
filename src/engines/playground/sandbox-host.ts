@@ -1,4 +1,4 @@
-import type { RunMessage, SandboxMessage } from './protocol'
+import type { CheckMessage, RunMessage, SandboxMessage } from './protocol'
 
 export type SandboxEvent = SandboxMessage | { type: 'stuck' }
 
@@ -11,11 +11,11 @@ export const startWithin = 20_000
  * Puts a sandboxed iframe in `container` and talks to it over a private channel.
  * The iframe has an opaque origin: it cannot read the app, its storage or its cookies.
  */
-export function createSandbox(container: HTMLElement, onEvent: (event: SandboxEvent) => void) {
+export function createSandbox(container: HTMLElement, onEvent: (event: SandboxEvent) => void, { page = '/sandbox.html', title = 'Preview of your code', hidden = false } = {}) {
   let frame: HTMLIFrameElement | null = null
   let port: MessagePort | null = null
   let ready = false
-  let pending: RunMessage | null = null
+  let pending: RunMessage | CheckMessage | null = null
   let lastHeard = Date.now()
   let startedAt = Date.now()
   let watching = true
@@ -34,8 +34,13 @@ export function createSandbox(container: HTMLElement, onEvent: (event: SandboxEv
     lastHeard = startedAt
     const next = document.createElement('iframe')
     next.setAttribute('sandbox', 'allow-scripts')
-    next.title = 'Preview of your code'
-    next.src = '/sandbox.html'
+    next.title = title
+    if (hidden) {
+      next.tabIndex = -1
+      // Checks click and type without the learner touching the frame, which browsers otherwise block.
+      next.allow = 'focus-without-user-activation'
+    }
+    next.src = page
     next.className = 'size-full border-0 bg-white'
     // Fires again if the learner's code reloads the frame, so each load gets a fresh channel.
     next.addEventListener('load', () => {
@@ -66,7 +71,7 @@ export function createSandbox(container: HTMLElement, onEvent: (event: SandboxEv
 
   start()
   return {
-    run(message: RunMessage) {
+    run(message: RunMessage | CheckMessage) {
       pending = message
       send()
     },

@@ -26,7 +26,7 @@ export function Mastery({ topics }: { topics: Topic[] }) {
                 <ol aria-label={`${t.title} levels`} className="my-3 grid grid-cols-3 gap-x-1 gap-y-3 md:grid-cols-6">
                   {levels.map((level, i) => (
                     <li key={level} aria-current={i === reached ? 'step' : undefined}
-                      className={`border-t-[10px] pt-1.5 text-sm ${reached > 0 && i <= reached ? 'border-accent' : 'border-line'} ${i === reached ? 'font-extrabold' : 'text-fg-2'}`}>{level}</li>
+                      className={`border-t-10 pt-1.5 text-sm ${reached > 0 && i <= reached ? 'border-accent' : 'border-line'} ${i === reached ? 'font-extrabold' : 'text-fg-2'}`}>{level}</li>
                   ))}
                 </ol>
                 {next && <p className="text-fg-2">{reached === 0 ? 'Open the lesson to begin.' : `Next: finish ${next.title}.`}</p>}
@@ -34,9 +34,9 @@ export function Mastery({ topics }: { topics: Topic[] }) {
             </Region>
           )
         })}
-        <Region><Note label="Coming soon">Levels above Exploring open up with assessments and challenges.</Note></Region>
+        <Region><Note label="Coming soon">Levels above Exploring are not worked out yet. Your assessment and challenge results are already being saved for them.</Note></Region>
       </div>
-      <Region><h2 className="mb-2 text-2xl">Activity</h2><ActivityList evidence={recentActivity(evidence, 20)} topics={topics} /></Region>
+      <section aria-labelledby="activity"><Region><h2 id="activity" className="mb-2 text-2xl">Activity</h2><ActivityList evidence={recentActivity(evidence, 20)} topics={topics} /></Region></section>
     </div>
   )
 }

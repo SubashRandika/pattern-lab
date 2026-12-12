@@ -170,6 +170,7 @@ export const lesson: Lesson = {
   ],
 
   challenge: {
+    title: 'Fix the data list', kind: 'fix', objective: 0,
     brief: 'Your team’s `DataList` loads items and asks the page to draw them. It has been causing trouble. It shows a blank space while it loads, it hides failures, and people lose what they type. Fix it.',
     instructions: [
       'While the items load, show “Loading…”.',

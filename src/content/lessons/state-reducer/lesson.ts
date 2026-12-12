@@ -167,6 +167,7 @@ export const lesson: Lesson = {
   ],
 
   challenge: {
+    title: 'Let pages set the rules', kind: 'refactor', objective: 1,
     brief: 'Your shop’s `useQuantity` hook controls how many of an item are in the basket. Pages keep asking for exceptions: three at most, or five when the basket is cleared. Let each page bring its own rule.',
     instructions: [
       'Without a rule, the hook works as it does now. It starts at 1, and never goes below zero.',

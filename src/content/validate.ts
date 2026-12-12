@@ -12,6 +12,8 @@ function repeats(values: string[]): string[] {
   return [...repeated].map((value) => `"${value}" is used more than once`)
 }
 
+const fileName = (sample: string) => sample.split('/').at(-1)!
+
 const blockSamples = (blocks: Block[]) =>
   blocks.flatMap((b) => (b.type === 'code' ? [b.sample] : b.type === 'compare' ? [b.before, b.after] : b.type === 'evolution' ? b.steps.map((s) => s.sample) : []))
 
@@ -75,6 +77,11 @@ function lessonErrors(l: Lesson, topic: Topic | undefined, read: ReadSample): st
     const count = source.get(file)?.split('\n').length
     if (count !== undefined && line > count) errors.push(`${where} points at line ${line} of ${file}, which has ${count}`)
   }
+  if (topic && l.challenge.objective >= topic.objectives.length) errors.push('the challenge proves an objective the topic does not list')
+  const starters = l.challenge.starter.map(fileName)
+  errors.push(...repeats(starters))
+  // The learner replaces the first solution file, and the preview shows App from app.tsx.
+  for (const needed of [fileName(l.challenge.solution[0]!), 'app.tsx']) if (!starters.includes(needed)) errors.push(`the challenge's starter files have no ${needed}`)
   const entry = source.get(l.playground.entry)
   if (entry && !new RegExp(`export (function|const|class) ${l.playground.component}\\b`).test(entry)) errors.push(`playground entry ${l.playground.entry} does not export ${l.playground.component}`)
   for (const q of l.assessment) if (q.kind === 'spot-bug') mustHaveLine(q.sample, q.line, `question ${q.id}`)

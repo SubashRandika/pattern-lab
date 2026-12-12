@@ -154,7 +154,7 @@ export const lesson: Lesson = {
       { text: '`Tabs` and everything inside it, including `TabList`', correct: false, because: '`TabList` does not read the context, and `App` did not make a new one, so React skips it.' },
     ] },
     { id: 'wrap', kind: 'boolean', objective: 1, prompt: 'With the context version, a `Tab` still works when you wrap it in a component of your own.', answer: true, because: 'Context reaches every component inside the provider, however deep. The wrapper does not need to know about it.' },
-    { id: 'silent', kind: 'spot-bug', objective: 2, prompt: 'A developer uses `Tab` outside `Tabs`. Nothing happens when they click it, and there is no error. Which line hides the mistake?', sample: 'mistake-default-wrong.tsx', line: 6, because: 'The default value pretends there is a parent. With `null` instead, the hook could notice and throw a helpful error.' },
+    { id: 'silent', kind: 'spot-bug', objective: 2, prompt: 'A developer uses `Tab` outside `Tabs`. Nothing happens when they click it, and there is no error. Which line hides the mistake?', sample: 'question-default.tsx', line: 5, because: 'The default value pretends there is a parent. With `null` instead, the hook could notice and throw a helpful error.' },
     { id: 'link', kind: 'scenario', objective: 0, prompt: 'One page wants a help link between its tabs and its panels. `Tabs` is built from compound components. What do you change?', options: [
       { text: 'Only that page', correct: true, because: 'The page already decides what goes between the parts, so it can add the link itself.' },
       { text: 'Add a `helpLink` prop to `Tabs`', correct: false, because: 'This brings back the problem the pattern solves: a new prop for every request.' },
@@ -171,6 +171,7 @@ export const lesson: Lesson = {
   ],
 
   challenge: {
+    title: 'Rebuild the accordion', kind: 'refactor', objective: 1,
     brief: 'Your team’s `OldAccordion` takes a list of items. The new FAQ page needs a “Popular” label inside one header and a note between two items, and neither is possible. Rebuild it as compound components.',
     instructions: [
       '`Accordion` remembers which item is open. Every item starts closed, and only one is open at a time.',
