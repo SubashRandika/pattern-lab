@@ -29,7 +29,7 @@ All five are full lessons.
 
 - [x] **1. Forms in the sandbox**, with a browser test for each way out
 - [x] **2. Where State Lives**
-- [ ] **3. Derived State**
+- [x] **3. Derived State**
 - [ ] **4. Refs**
 - [ ] **5. Effects**
 - [ ] **6. Building Forms**

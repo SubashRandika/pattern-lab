@@ -92,7 +92,22 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Components inside components'],
     objectives: ['Find the owner of a value', 'Let components share a value without copies', 'Know how long a value lives, and choose an owner that stays'],
-    related: ['controlled-uncontrolled', 'how-react-renders', 'state-basics'],
+    related: ['derived-state', 'controlled-uncontrolled', 'how-react-renders'],
+  },
+  {
+    id: 'derived-state', slug: 'derived-state', title: 'Derived State',
+    summary: 'Work out what follows from other values, instead of storing it.',
+    pitch: '`Basket` stores its `items`. The `total` and what was `found` follow from them.',
+    figure: [
+      { shape: 'ring', box: [4, 40, 50, 50] }, { arrow: [60, 56, 92, 38] }, { arrow: [60, 74, 92, 92] },
+      { shape: 'circle', box: [104, 6, 52, 52] }, { shape: 'triangle', box: [100, 74, 60, 52] },
+    ],
+    aliases: ['State Synchronization', 'Computed Values'],
+    category: 'state', classification: 'state-technique', difficulty: 'beginner', minutes: 35,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
+    prerequisites: ['useState', 'map, filter and reduce'],
+    objectives: ['Tell state from what follows from it', 'Work values out while rendering, without an effect', 'Remember a choice so that it stays up to date'],
+    related: ['where-state-lives', 'state-basics', 'conditional-rendering'],
   },
   {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
