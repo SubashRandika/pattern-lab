@@ -1,7 +1,10 @@
+import { allSections } from '@/lib/sections'
+
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests deliberately build invalid content */
 const topic = (id: string, title: string) => ({
   id, slug: id, title, summary: 'A summary.', pitch: '`A` holds `B`.', figure: [{ shape: 'square', box: [0, 0, 10, 10] }], aliases: [] as string[], category: 'composition', classification: 'component-pattern',
   difficulty: 'intermediate', minutes: 40, prerequisites: ['Components'], objectives: ['Explain it', 'Build it'], related: [] as string[],
+  secondary: [] as string[], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-01-31', sections: [...allSections],
 })
 const prose = [{ type: 'prose', text: 'Text.' }]
 const options = () => [{ text: 'Right', correct: true, because: 'It is.' }, { text: 'Wrong', correct: false, because: 'It is not.' }]
@@ -13,7 +16,7 @@ export function validContent(): any {
     topics: [topic('one', 'One'), topic('two', 'Two')],
     paths: [{ id: 'path', slug: 'path', title: 'Path', summary: 'A path.', prerequisites: [], objectives: ['Learn'], lessons: ['one', 'two'] }],
     lessons: [{
-      id: 'one', cast: { square: ['A'], ring: ['B'] }, discover: prose, concept: prose,
+      id: 'one', cast: { square: ['A'], ring: ['B'] }, recap: { idea: 'A holds B.', sample: 'basic.tsx', use: ['Often.'], avoid: ['Seldom.'], remember: ['It.'] }, discover: prose, concept: prose,
       scene: {
         nodes: [{ id: 'a', kind: 'component', label: 'A', at: [0, 0], about: 'The parent.', shape: 'square' }, { id: 'b', kind: 'state', label: 'B', at: [1, 1], about: 'Its state.', shape: 'ring' }],
         edges: [{ id: 'e', from: 'a', to: 'b', kind: 'renders' }],
@@ -31,7 +34,23 @@ export function validContent(): any {
       challenge: { title: 'Build', kind: 'build', objective: 1, brief: 'Build it.', instructions: ['Do it.'], hints: ['1', '2', '3'], starter: ['starter/part.tsx', 'starter/app.tsx'], solution: ['solution/part.tsx'], spec: 'spec.tsx', explanation: prose },
       references: [{ title: 'React', url: 'https://react.dev' }],
     }],
+    guides: [{
+      id: 'a-or-b', slug: 'a-or-b', title: 'A or B', summary: 'Which?', figure: [{ shape: 'square', box: [0, 0, 10, 10] }], reviewed: '2026-01-31', cast: { square: ['A'] }, scenario: prose,
+      approaches: [{ name: 'A', solves: 'This.', sample: 'a.tsx', limits: ['Slow.'], lesson: 'one' }, { name: 'B', solves: 'That.', sample: 'b.tsx', limits: ['Long.'] }],
+      differences: ['Speed', 'Size', 'Work'].map((about) => ({ about, values: ['Low', 'High'] })),
+      decide: [
+        { id: 'first', ask: 'Big?', answers: [{ text: 'No', choose: 'A', because: 'It is small.', approaches: ['A'] }, { text: 'Yes', to: 'second' }] },
+        { id: 'second', ask: 'Shared?', answers: [{ text: 'Yes', choose: 'B', because: 'It is shared.', approaches: ['B'] }, { text: 'No', choose: 'Neither', because: 'No need.', approaches: [] }] },
+      ],
+      recommendation: prose, unless: ['It is tiny.'], references: [{ title: 'React', url: 'https://react.dev' }],
+    }],
   }
+}
+
+/** The same lesson as a short one: only the sections every lesson has. */
+export function shorten(content: any) {
+  for (const part of ['scene', 'playground', 'applications', 'challenge']) delete content.lessons[0][part]
+  content.topics[0].sections = ['discover', 'concept', 'implementation', 'mistakes', 'assessment']
 }
 
 export function brokenBy(change: (content: any) => void) {

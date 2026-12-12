@@ -5,6 +5,19 @@ export const lesson: Lesson = {
   id: 'render-props',
   cast: { frame: ['App'], square: ['Search'], circle: ['showResults'], triangle: ['Results'], bar: ['<input>'] },
 
+  recap: {
+    idea: '`Search` does the work, then calls your function to find out what to draw.',
+    sample: 'recap.tsx',
+    use: ['The component must decide where your part goes, or how many times it appears', 'The shared part includes something on the page, such as a scrolling box'],
+    avoid: ['You share only values and functions. A custom hook is simpler', 'The component has nothing to pass back. Ordinary children are enough'],
+    remember: [
+      '`children` can be the function. It is the same pattern.',
+      'Call the function. Used as a component, it loses its state on every render.',
+      'Hooks do not belong inside the function. Put them in a component of their own.',
+      'A new function on every render can restart work that depends on it, such as loading.',
+    ],
+  },
+
   discover: [
     { type: 'prose', text: 'You are building an admin app. Its first screen shows a list of people. While the list loads, it says so. If loading fails, or there is nothing to show, it says that too.' },
     { type: 'prose', text: 'Then you need a screen for orders, and one for uploads. They load in the same way but look nothing alike. The quickest thing to do is copy.' },

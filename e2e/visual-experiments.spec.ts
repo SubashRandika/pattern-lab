@@ -8,7 +8,7 @@ const open = async (page: Page, lesson: string) => {
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
 }
 
-for (const lesson of lessons.map((l) => l.id)) {
+for (const lesson of lessons.filter((l) => l.scene).map((l) => l.id)) {
   test(`${lesson}: every step can be reached by keyboard, and seeing them all completes the section`, async ({ page }) => {
     await open(page, lesson)
     const nav = await openSections(page)

@@ -92,7 +92,7 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 **Accepted, 2026-12-11.** Each challenge is tested against typical mistakes. This has already caught a check that was too weak.
 
 ## D-27 Nunito for body text
-**Decided by the product owner, 2026-12-12.** Nunito replaces Inter for body text, navigation, buttons and forms. Headings stay in Space Grotesk (replaced by Gabarito in D-32) and code in JetBrains Mono. CLAUDE.md still names Inter; this decision overrides it.
+**Decided by the product owner, 2026-12-12.** Nunito replaces Inter for body text, navigation, buttons and forms. Headings stay in Space Grotesk (replaced by Gabarito in D-32) and code in JetBrains Mono. CLAUDE.md section 4 now names Nunito too.
 
 ## D-28 The playground has no Strict Mode
 **Accepted, 2026-12-12.** Strict Mode renders and runs effects twice, which would double every `console.log` and confuse learners. Lessons that need Strict Mode can add it in their own code.
@@ -107,7 +107,7 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 **Accepted, 2026-12-12.** Smart App Control blocks unsigned files in both test browsers (Firefox: `lgpllibs.dll`; WebKit: `Playwright.exe`). We do not work around it. `CROSS_BROWSER=1` runs the sandbox tests in them on any computer that allows it.
 
 ## D-32 Shape Language replaces Neon Laboratory
-**Decided by the product owner, 2026-12-12.** The first design looked AI-made: a navy, cyan and violet palette with glow, a grid, and the same rounded card for everything. Each named part of a lesson now has one shape and colour in the text, the diagram and beside its code, so the look comes from how the app teaches. Dark stays the default. This overrides the palette, glow, heading font and logo in CLAUDE.md section 4. Design: [superpowers/specs/2026-12-12-shape-language-design.md](superpowers/specs/2026-12-12-shape-language-design.md).
+**Decided by the product owner, 2026-12-12.** The first design looked AI-made: a navy, cyan and violet palette with glow, a grid, and the same rounded card for everything. Each named part of a lesson now has one shape and colour in the text, the diagram and beside its code, so the look comes from how the app teaches. Dark stays the default. CLAUDE.md section 4 described the first design until it was updated to match this decision, also on 2026-12-12. Design: [superpowers/specs/2026-12-12-shape-language-design.md](superpowers/specs/2026-12-12-shape-language-design.md).
 *Rejected:* the same palette without the decoration, which still looked like other dark developer tools; and components as sewing pattern pieces, which does not suit topics such as `useMemo`.
 
 ## D-33 A shape identifies a part
@@ -184,3 +184,28 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-57 Tests do not count lessons
 **Accepted, 2026-12-12.** Tests about lists use three named topics, and browser tests read the list of published lessons. Publishing a lesson therefore breaks no test, and the new lesson is tested from start to Mastered by itself.
+
+## D-58 The curriculum grows to 98 lessons
+**Approved by the product owner, 2026-12-12.** Extends D-10. The product owner's curriculum update listed 343 topics. It is now part of CLAUDE.md, and its own file is removed. Topics that are the same subject became one lesson, and [CURRICULUM.md](CURRICULUM.md#1-the-lesson-map) shows where each name went. What differs from the update, and why:
+- *Categories:* 12, not 14. Rendering joins performance, error handling joins async UI, and integration joins architecture, because they repeated each other. Legacy React has its own category.
+- *Classifications:* nine, not ten. Composition technique is part of component pattern. Legacy is a separate label, because a component pattern can be legacy too. Engineering practice is new: none of the ten fitted testing.
+- *Lesson sections:* still nine. Related topics follow the last section without a number, so addresses and saved progress keep working.
+- *Learning paths:* 15, not 14. Advanced React Engineering had no subject of its own, and error handling is in Async UI and Resilience. Advanced React Patterns stays because it is published. React Design Patterns Foundations stays, and Working with Existing Code is new.
+- *Comparison guides:* 12, not 15. Two were about hooks, render props and HOCs, and two are answered inside a lesson.
+- *Statuses:* four, not seven.
+- *Left out:* Component-Based Architecture, which describes React itself; tags and a full description, because aliases, categories and the pitch do that work; and a stability field, because only stable APIs are taught.
+
+## D-59 Full lessons, short lessons and comparison guides
+**Approved by the product owner, 2026-12-12.** Nine sections suit a pattern the learner can build. They do not suit every topic: the playground cannot run Server Components or npm packages (D-03), and an API such as `useEffectEvent` does not need them all. A short lesson keeps the five sections that every topic needs. Without a challenge there is no proof of mastery, so such a lesson ends at Proficient.
+
+## D-60 Every lesson has a recap
+**Approved by the product owner, 2026-12-12.** A revision reminder opens the assessment, and the only way to refresh first is to read a lesson of about 45 minutes again. A recap of one screen fills that gap. This was not in the curriculum update.
+
+## D-61 A topic lists its own sections
+**Accepted, 2026-12-12.** Screens and progress rules run in the browser, where the lesson's content is not available. `sections` on the topic tells them what the lesson has, and the build compares it with the content. The format is worked out from it, so the two cannot disagree. Saved records did not change.
+
+## D-62 Guides ask, then answer
+**Accepted, 2026-12-12.** A guide's questions are data, followed by one small component. An answer may also be "both" or "neither", because that is often the truth. Guides record nothing, so nobody can mistake reading one for learning.
+
+## D-63 The map was checked against what is installed
+**Accepted, 2026-12-12.** react.dev could not be opened from the development session. Instead, the lesson map was compared with everything React and React DOM export, and with the documentation inside the Next.js package. Claims in Rules of React are tested against real React, and the official lint plugin reports the mistakes it can see. Each later lesson still has to be checked against react.dev.

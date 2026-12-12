@@ -17,7 +17,7 @@ export function PathTrack({ lessons }: { lessons: Topic[] }) {
           <div>
             <h3 className="text-2xl">{i + 1}. <Link href={`/patterns/${t.slug}`} className="underline-offset-4 hover:underline">{t.title}</Link></h3>
             <p className="mt-1">{t.summary}</p>
-            <p className="mt-2 flex flex-wrap gap-x-5 text-fg-2"><Level level={levelOf(evidence, t.id)} loading={status === 'loading'} />{t.minutes} minutes</p>
+            <p className="mt-2 flex flex-wrap gap-x-5 text-fg-2"><Level level={levelOf(evidence, t)} loading={status === 'loading'} />{t.minutes} minutes</p>
           </div>
         </li>
       ))}

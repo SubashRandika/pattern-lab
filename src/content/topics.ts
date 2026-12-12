@@ -1,4 +1,7 @@
+import { allSections } from '@/lib/sections'
 import type { Topic } from './schema'
+
+const full = [...allSections]
 
 export const topics: Topic[] = [
   {
@@ -11,6 +14,7 @@ export const topics: Topic[] = [
     ],
     aliases: ['Flexible Compound Components', 'Compound Component Architecture'],
     category: 'composition', classification: 'component-pattern', difficulty: 'intermediate', minutes: 45,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing children', 'useState', 'Basic context'],
     objectives: ['Spot a component that has outgrown its props', 'Share state between related components with context', 'Type the context and fail helpfully when it is misused'],
     related: ['render-props', 'state-reducer'],
@@ -25,6 +29,7 @@ export const topics: Topic[] = [
     ],
     aliases: ['Function as Children'],
     category: 'communication', classification: 'component-pattern', difficulty: 'intermediate', minutes: 40,
+    secondary: ['logic-reuse'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing functions as props'],
     objectives: ['Separate behaviour from rendering', 'Recognise function as children as the same idea', 'Choose between a render prop and a custom hook'],
     related: ['compound-components', 'state-reducer'],
@@ -39,8 +44,24 @@ export const topics: Topic[] = [
     ],
     aliases: ['State Reducer Pattern'],
     category: 'state', classification: 'component-pattern', difficulty: 'advanced', minutes: 50,
+    secondary: ['state-technique'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useReducer', 'Custom hooks'],
     objectives: ['Explain inversion of control', 'Let callers change state transitions without copying the hook', 'Design a typed set of actions'],
     related: ['render-props', 'compound-components'],
+  },
+  {
+    id: 'rules-of-react', slug: 'rules-of-react', title: 'Rules of React',
+    summary: 'What React expects of every component, and what goes wrong when one does not keep to it.',
+    pitch: 'React may run `OrderList` at any moment, and more than once. The same `orders` must always give the same list.',
+    figure: [
+      { shape: 'circle', box: [6, 36, 58, 58] }, { arrow: [72, 65, 100, 65] },
+      { shape: 'square', box: [108, 10, 70, 70] }, { shape: 'square', box: [118, 40, 78, 78], cut: true }, { shape: 'square', box: [124, 46, 70, 70] },
+    ],
+    aliases: ['Rules of Hooks', 'Render Purity', 'Pure Components', 'Strict Mode', 'StrictMode'],
+    category: 'apis', classification: 'engineering-practice', difficulty: 'beginner', minutes: 25,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['Components and props', 'useState', 'Event handlers'],
+    objectives: ['Tell whether a component is pure', 'Put each change in the right place', 'Call hooks so that React can keep track of them'],
+    related: ['state-reducer', 'render-props'],
   },
 ]

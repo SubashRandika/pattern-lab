@@ -58,6 +58,7 @@ src/
     schema.ts, validate.ts  content contracts (Zod) and consistency checks
     index.ts                loads all content; a mistake stops the build
     lessons/<slug>/         lesson.ts, scene.ts, samples/*.tsx, challenge/, *.test.tsx
+    guides/<slug>/          guide.ts, samples/*.tsx, samples.test.tsx
 sandbox/                    source of the pages that run learner code, built to public/sandbox.html and public/challenge.html
 docs/
 ```
@@ -67,7 +68,9 @@ docs/
 | `/` | Lab Overview |
 | `/library` | Pattern Library; filters kept in the URL |
 | `/patterns/[slug]` | About the lesson: objectives, prerequisites, start or continue |
-| `/patterns/[slug]/[section]` | Pattern Explorer; a menu lists the nine sections |
+| `/patterns/[slug]/[section]` | Pattern Explorer; a menu lists the sections this lesson has |
+| `/patterns/[slug]/recap` | The lesson on one screen. Revision reminders open it |
+| `/guides/[slug]` | A comparison guide |
 | `/challenges` | Challenge Arena: every challenge and assessment, with results |
 | `/paths`, `/paths/[slug]` | Learning Paths |
 | `/mastery` | Mastery Tracker |
@@ -82,8 +85,13 @@ type Lesson = {
   id: string; slug: string; title: string; summary: string
   aliases: string[]                       // other names that should find this lesson
   category: CategoryId
-  classification: 'design-pattern' | 'component-pattern' | 'react-api'
-    | 'state-technique' | 'performance-practice' | 'architecture'
+  classification: Classification          // one of nine, see CLAUDE.md section 6.2
+  secondary: Classification[]             // at most two more
+  standing: 'recommended' | 'situational' | 'legacy'
+  source: { from: 'react' | 'react-dom' | 'next' | 'library'; since?: string }
+  reviewed: string                        // the day of the last accuracy check
+  sections: SectionId[]                   // all nine make a full lesson; see D-61
+  recap: { idea: string; sample: SampleRef; use: string[]; avoid: string[]; remember: string[] }
   difficulty: 'beginner' | 'intermediate' | 'advanced' | 'expert'
   minutes: number
   prerequisites: string[]; objectives: string[]; related: string[]
@@ -91,13 +99,13 @@ type Lesson = {
   figure: FigureMark[]                    // the pattern's picture, as positioned shapes
   cast: Partial<Record<Shape, string[]>>  // the parts, and every name each goes by
   discover: Block[]; concept: Block[]
-  scene: Scene
+  scene?: Scene                           // a short lesson may leave out the parts with a question mark
   implementation: { stage: Stage; title: string; sample: SampleRef; notes: Note[] }[]
-  playground: { files: SampleRef[]; entry: string; tryThis: string[] }
-  applications: Application[]
+  playground?: { files: SampleRef[]; entry: string; tryThis: string[] }
+  applications?: Application[]
   mistakes: { wrong: SampleRef; right: SampleRef; why: string; kind: MistakeKind }[]
   assessment: Question[]
-  challenge: Challenge
+  challenge?: Challenge
   references: { title: string; url: string }[]
 }
 
@@ -124,7 +132,9 @@ A challenge's `spec.tsx` exports a list of checks (`src/content/challenge.ts`). 
 
 `SampleRef` points to a real `.tsx` file, so samples are type-checked and tested. Planned lessons are listed in [CURRICULUM.md](CURRICULUM.md) and are not in the app.
 
-To write a new one, follow [ADDING_A_LESSON.md](ADDING_A_LESSON.md).
+A comparison guide has its own contract, `guideSchema`: approaches, differences, questions that lead to a choice, and a recommendation. Guides record no progress.
+
+To write a lesson or a guide, follow [ADDING_A_LESSON.md](ADDING_A_LESSON.md).
 
 ## 5. Code Playground
 
@@ -255,6 +265,7 @@ type Evidence = { id: string; v: 1; at: string; localDay: string; lessonId: stri
 
 Achievements and weak areas need to know the lessons, so they are in `src/features/progress/`.
 
+- A lesson's `sections` decide what its levels need. `topLevel` in `level.ts` gives the highest one: Mastered with a challenge, otherwise Proficient.
 - Mastery, streaks, achievements, weak areas and revision dates are **pure functions of the evidence list**. Changing a threshold needs no data migration, and the rules are easy to test.
 - **IndexedDB** holds evidence and code drafts. **Local Storage** holds small values: theme, name, whether the code panel is shown, open hints, unfinished assessments and the last section opened in each lesson (`src/lib/local-setting.ts`).
 - UI reads progress through `useSyncExternalStore`; there is no state library and no progress provider.

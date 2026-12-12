@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import { buttonClass } from '@/components/ui/button'
-import { sections, type Section } from '@/lib/sections'
+import { sectionsIn, type Section, type SectionId } from '@/lib/sections'
 
 /** The sections before and after this one. */
-export function SectionLinks({ slug, current }: { slug: string; current: Section }) {
+export function SectionLinks({ lesson: { slug, sections: ids }, current }: { lesson: { slug: string; sections: readonly SectionId[] }; current: Section }) {
+  const sections = sectionsIn({ sections: ids })
   const index = sections.indexOf(current)
   const previous = sections[index - 1]
   const next = sections[index + 1]

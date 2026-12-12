@@ -88,3 +88,11 @@ Full regression, accessibility in both themes, responsive checks, performance pr
 ## Phase 10: Delivery
 
 Documentation, test results, limitations, run instructions, recommended next lessons.
+
+## Phase 11: Curriculum foundation
+
+Short lessons, recaps, comparison guides and the new categories, each proven with real content. See the [plan](superpowers/plans/2026-12-12-phase-11-curriculum-foundation.md).
+
+## Phase 12 and later: curriculum batches
+
+One batch of lessons for each phase, in the order of [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).

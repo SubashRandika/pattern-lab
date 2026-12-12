@@ -16,6 +16,7 @@ import * as ContextWrong from './samples/mistake-context-wrong'
 import * as PriceRight from './samples/mistake-price-right'
 import * as PriceWrong from './samples/mistake-price-wrong'
 import { DeleteProject } from './samples/radix-dialog'
+import * as Recap from './samples/recap'
 import { Tab } from './samples/tabs'
 
 vi.mock('react/jsx-dev-runtime', (original) => logRuns(original))
@@ -105,4 +106,14 @@ describe('mistakes', () => {
     render(<><p>{PriceWrong.total}</p><p>{PriceRight.total}</p></>)
     expect(screen.getAllByText((_, el) => el?.tagName === 'P' && el.textContent === '20.00 USD')).toHaveLength(2)
   })
+})
+
+test('the recap works: one panel at a time, and an error outside Tabs', () => {
+  render(<Recap.Tabs start="a"><Recap.Tab id="a">A</Recap.Tab><Recap.Tab id="b">B</Recap.Tab><Recap.Panel id="a">First</Recap.Panel><Recap.Panel id="b">Second</Recap.Panel></Recap.Tabs>)
+  fireEvent.click(screen.getByRole('button', { name: 'B' }))
+  expect(screen.getByRole('button', { name: 'B', pressed: true })).toBeVisible()
+  expect(screen.getByText('Second')).toBeVisible()
+  expect(screen.queryByText('First')).toBeNull()
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  expect(() => render(<Recap.Tab id="a">A</Recap.Tab>)).toThrow('inside Tabs')
 })

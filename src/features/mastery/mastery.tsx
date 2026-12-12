@@ -5,31 +5,31 @@ import { Region, Skeleton } from '@/components/ui/display'
 import { PatternFigure } from '@/components/ui/pattern-figure'
 import type { LearningPath, Topic } from '@/content/schema'
 import type { Evidence } from '@/engines/progress/evidence'
-import { levelOf, levels } from '@/engines/progress/level'
-import { bestScore, challengeStatus, completedSections, recentActivity } from '@/engines/progress/summary'
+import { levelOf, levels, offeredLevels, topLevel } from '@/engines/progress/level'
+import { bestScore, challengeStatus, recentActivity, sectionsDone } from '@/engines/progress/summary'
 import { useProgress } from '@/engines/progress/use-progress'
 import { achievements, type Achievement } from '@/features/progress/achievements'
 import { ActivityList } from '@/features/progress/activity-list'
 import type { Goals } from '@/features/progress/goals'
 import { NextLevel } from '@/features/progress/next-level'
+import { noChallenge } from '@/features/progress/no-challenge'
 import { RevisionNote } from '@/features/progress/revision-note'
 import { StreakWeek } from '@/features/progress/streak-week'
 import { describeDay } from '@/lib/day'
-import { sections } from '@/lib/sections'
 
 /** The results so far, in a sentence or three. */
-function results(evidence: readonly Evidence[], lessonId: string): string {
-  const score = bestScore(evidence, lessonId)
-  const { passed, passedAlone, best } = challengeStatus(evidence, lessonId)
+function results(evidence: readonly Evidence[], topic: Topic): string {
+  const score = bestScore(evidence, topic.id)
+  const { passed, passedAlone, best } = challengeStatus(evidence, topic.id)
   return [
-    `${completedSections(evidence, lessonId).size} of ${sections.length} sections done.`,
+    `${sectionsDone(evidence, topic)} of ${topic.sections.length} sections done.`,
     score !== null && `Best score: ${Math.round(score)}%.`,
     best && (passed ? `Challenge solved${passedAlone ? '' : ' with help'}.` : `Challenge: ${best.passed} of ${best.total} checks pass.`),
   ].filter(Boolean).join(' ')
 }
 
 function Lesson({ topic, evidence, goals }: { topic: Topic; evidence: readonly Evidence[]; goals: Goals }) {
-  const reached = levels.indexOf(levelOf(evidence, topic.id))
+  const reached = levels.indexOf(levelOf(evidence, topic))
   return (
     <Region className="grid items-start gap-x-8 gap-y-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
       <PatternFigure marks={topic.figure} className="h-20 w-32" />
@@ -37,14 +37,15 @@ function Lesson({ topic, evidence, goals }: { topic: Topic; evidence: readonly E
         <div>
           <h2 className="text-2xl"><Link href={`/patterns/${topic.slug}`} className="underline-offset-4 hover:underline">{topic.title}</Link></h2>
           <ol aria-label={`${topic.title} levels`} className="my-3 grid grid-cols-3 gap-x-1 gap-y-3 md:grid-cols-6">
-            {levels.map((level, i) => (
+            {offeredLevels(topic).map((level, i) => (
               <li key={level} aria-current={i === reached ? 'step' : undefined}
                 className={`meaningful border-t-10 pt-1.5 text-sm ${reached > 0 && i <= reached ? 'border-accent' : 'border-line'} ${i === reached ? 'font-extrabold' : 'text-fg-2'}`}>{level}</li>
             ))}
           </ol>
-          {reached > 0 && <p className="text-fg-2">{results(evidence, topic.id)}</p>}
+          {reached > 0 && <p className="text-fg-2">{results(evidence, topic)}</p>}
         </div>
-        <NextLevel evidence={evidence} lessonId={topic.id} slug={topic.slug} />
+        <NextLevel evidence={evidence} lesson={topic} />
+        {topLevel(topic) !== 'Mastered' && reached < levels.indexOf(topLevel(topic)) && <p className="text-fg-2">{noChallenge}</p>}
         <RevisionNote topic={topic} evidence={evidence} goals={goals} />
       </div>
     </Region>

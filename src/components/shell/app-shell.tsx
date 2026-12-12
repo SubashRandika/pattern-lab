@@ -10,7 +10,7 @@ import { ThemeToggle } from './theme-toggle'
 
 const items = [
   { href: '/', label: 'Lab Overview' },
-  { href: '/library', label: 'Pattern Library', also: '/patterns' },
+  { href: '/library', label: 'Pattern Library', also: ['/patterns', '/guides'] },
   { href: '/paths', label: 'Learning Paths' },
   { href: '/challenges', label: 'Challenge Arena' },
   { href: '/mastery', label: 'Mastery Tracker' },
@@ -23,7 +23,7 @@ function NavLinks({ inDialog = false }: { inDialog?: boolean }) {
     <nav aria-label="Main" className={inDialog ? '' : 'min-w-0 flex-1'}>
       <ul className={inDialog ? 'space-y-1' : 'flex items-center gap-1'}>
         {items.map(({ href, label, also }) => {
-          const active = href === '/' ? path === '/' : path.startsWith(href) || (also ? path.startsWith(also) : false)
+          const active = href === '/' ? path === '/' : [href, ...(also ?? [])].some((start) => path.startsWith(start))
           const link = (
             <Link href={href} aria-current={active ? 'page' : undefined}
               className={`block whitespace-nowrap rounded-control px-3 py-2 ${active ? 'font-extrabold text-fg' : 'text-fg-2 hover:bg-hover hover:text-fg'}`}>{label}</Link>

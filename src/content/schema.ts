@@ -1,5 +1,7 @@
 import { z } from 'zod'
 import { sceneSchema } from '@/engines/viz/scene-schema'
+import { isDay } from '@/lib/day'
+import { allSections } from '@/lib/sections'
 import { shapes } from '@/lib/shapes'
 
 // Lesson contracts. Zod runs during builds and tests only; nothing here reaches the browser.
@@ -17,14 +19,27 @@ const figure = z.array(z.union([
   z.object({ arrow: z.tuple([size, size, size, size]) }),
 ])).min(1)
 
+const classification = z.enum(['design-pattern', 'component-pattern', 'logic-reuse', 'state-technique', 'react-api', 'rendering-technique', 'performance-practice', 'architecture', 'engineering-practice'])
+const day = z.string().refine(isDay, 'must be a day, such as 2026-12-31')
+
 export const topicSchema = z.object({
   id: slug, slug, title: text, summary: text,
   /** The whole idea in a sentence or two, with the parts' names in backticks. */
   pitch: text,
   figure,
   aliases: z.array(text),
-  category: z.enum(['composition', 'communication', 'state', 'architecture', 'advanced', 'performance', 'scale']),
-  classification: z.enum(['design-pattern', 'component-pattern', 'react-api', 'state-technique', 'performance-practice', 'architecture']),
+  category: z.enum(['composition', 'communication', 'state', 'apis', 'async', 'server', 'performance', 'forms', 'architecture', 'design-systems', 'testing', 'legacy']),
+  classification,
+  /** Other classifications that also fit. */
+  secondary: z.array(classification).max(2),
+  /** Whether to use it in new code. The lesson itself says when a situational one is right. */
+  standing: z.enum(['recommended', 'situational', 'legacy']),
+  /** What provides it, and since which version when that is newer than React 18. */
+  source: z.object({ from: z.enum(['react', 'react-dom', 'next', 'library']), since: text.optional() }),
+  /** When the lesson was last checked against the installed React and Next.js. */
+  reviewed: day,
+  /** The sections the lesson has, in order. All nine make it a full lesson. */
+  sections: z.array(z.enum(allSections)),
   difficulty: z.enum(['beginner', 'intermediate', 'advanced', 'expert']),
   minutes: z.number().int().positive(),
   prerequisites: z.array(text), objectives: z.array(text).min(1), related: z.array(slug),
@@ -60,15 +75,17 @@ export const lessonSchema = z.object({
   id: slug,
   /** The parts this lesson talks about: each shape, and the names it stands for. */
   cast: z.partialRecord(z.enum(shapes), z.array(text).min(1)),
+  /** One screen for someone who learned this before. */
+  recap: z.object({ idea: text, sample, use: z.array(text).min(1), avoid: z.array(text).min(1), remember: z.array(text).min(1) }),
   discover: blocks, concept: blocks,
-  scene: sceneSchema,
+  scene: sceneSchema.optional(),
   implementation: z.array(z.object({
     stage: z.enum(['basic', 'improved', 'recommended', 'typescript', 'real-world']), title: text, sample,
     notes: z.array(z.object({ lines, text })),
   })).min(1),
   playground: z.object({ files: z.array(sample).min(1), entry: sample, component: z.string().regex(/^[A-Z]\w*$/, 'must be a component name'), tryThis: z.array(text).min(1) })
-    .refine((p) => p.files.includes(p.entry), { message: 'entry must be one of the files', path: ['entry'] }),
-  applications: z.array(z.object({ title: text, why: text, sample: sample.optional() })).min(1),
+    .refine((p) => p.files.includes(p.entry), { message: 'entry must be one of the files', path: ['entry'] }).optional(),
+  applications: z.array(z.object({ title: text, why: text, sample: sample.optional() })).min(1).optional(),
   mistakes: z.array(z.object({
     title: text,
     kind: z.enum(['implementation', 'assumption', 'overengineering', 'performance', 'accessibility', 'maintainability']),
@@ -82,15 +99,40 @@ export const lessonSchema = z.object({
     objective: z.number().int().nonnegative(),
     brief: text, instructions: z.array(text).min(1), hints: z.array(text).min(3),
     starter: z.array(sample).min(1), solution: z.array(sample).min(1), spec: sample, explanation: blocks,
-  }),
+  }).optional(),
   references: z.array(z.object({ title: text, url: z.url({ protocol: /^https$/ }) })).min(1),
 })
 
-export const contentSchema = z.object({ topics: z.array(topicSchema), paths: z.array(pathSchema), lessons: z.array(lessonSchema) })
+/** An answer in a guide leads to another question, or to a choice. */
+const answer = z.union([
+  z.object({ text, to: text }),
+  /** `approaches` names what to use: one, several together, or none of them. */
+  z.object({ text, choose: text, because: text, approaches: z.array(text) }),
+])
+
+/** Helps the learner choose between approaches. It records no progress. */
+export const guideSchema = z.object({
+  id: slug, slug, title: text, summary: text, figure, reviewed: day,
+  cast: z.partialRecord(z.enum(shapes), z.array(text).min(1)),
+  scenario: blocks,
+  approaches: z.array(z.object({ name: text, solves: text, sample, marks: lines.optional(), limits: z.array(text).min(1), /** The lesson that teaches it. */ lesson: slug.optional() })).min(2).max(3),
+  /** One value for each approach, in the same order. */
+  differences: z.array(z.object({ about: text, values: z.array(text) })).min(3),
+  /** Questions that lead to a choice. The first one starts. */
+  decide: z.array(z.object({ id: text, ask: text, answers: z.array(answer).min(2) })).min(1),
+  recommendation: blocks,
+  /** When the recommendation would be different. */
+  unless: z.array(text).min(1),
+  references: z.array(z.object({ title: text, url: z.url({ protocol: /^https$/ }) })).min(1),
+})
+
+export const contentSchema = z.object({ topics: z.array(topicSchema), paths: z.array(pathSchema), lessons: z.array(lessonSchema), guides: z.array(guideSchema) })
 
 export type Topic = z.infer<typeof topicSchema>
 export type LearningPath = z.infer<typeof pathSchema>
 export type Lesson = z.infer<typeof lessonSchema>
+export type Challenge = NonNullable<Lesson['challenge']>
 export type Block = z.infer<typeof block>
 export type Question = z.infer<typeof question>
+export type Guide = z.infer<typeof guideSchema>
 export type Content = z.infer<typeof contentSchema>

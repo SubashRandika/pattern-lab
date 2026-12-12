@@ -12,7 +12,7 @@ vi.mock('node:fs', async (original) => {
 test('every topic has a complete lesson', () => expect(lessons.map((l) => l.id)).toEqual(topics.map((t) => t.id)))
 test('there is a learning path', () => expect(paths).not.toHaveLength(0))
 test('code has the same line endings everywhere, so unedited code is not taken for a change', () => {
-  const source = sampleSource('render-props', lessons.find((l) => l.id === 'render-props')!.playground.entry)
+  const source = sampleSource('render-props', lessons.find((l) => l.id === 'render-props')!.playground!.entry)
   expect(source).toContain('\n')
   expect(source).not.toContain('\r')
 })

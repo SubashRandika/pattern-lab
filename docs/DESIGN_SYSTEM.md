@@ -91,6 +91,8 @@ Lucide, 16 px beside text, hidden from screen readers when a label is present. I
 | 1024 px and up | Full top bar. Text beside code, or text beside the diagram with code below. |
 | 1280 px and up | Visualize shows text, diagram and code together, without scrolling from 760 px high. |
 
+A recap uses one row and has to fit on a screen of 1280 by 760 px. A comparison guide is a column of rows, with one table and one set of questions.
+
 Lesson sections have three layouts:
 - **Rows**, for Discover, Implementation, Applications and Mistakes. Each piece of code stays in view beside the words about it.
 - **One column**, for Understand the concept.

@@ -139,7 +139,7 @@ test('the overview greets the learner by name', async ({ page }) => {
   await expect(nextStep(page)).toContainText('Welcome, Sam.')
 })
 
-for (const path of ['/patterns/nothing', '/patterns/render-props/nothing', '/paths/nothing']) {
+for (const path of ['/patterns/nothing', '/patterns/render-props/nothing', '/patterns/rules-of-react/challenge', '/paths/nothing', '/guides/nothing']) {
   test(`${path} is a friendly 404`, async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(404)
     await expect(page.getByText('This page does not exist')).toBeVisible()
@@ -148,7 +148,7 @@ for (const path of ['/patterns/nothing', '/patterns/render-props/nothing', '/pat
 
 test('a category button filters the library and lives in the address', async ({ page }) => {
   await page.goto('/library')
-  await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'State and logic' }).click()
+  await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'State', exact: true }).click()
   await expect(page).toHaveURL('/library?category=state')
   await expect(page.getByText('1 pattern', { exact: true })).toBeVisible()
 })

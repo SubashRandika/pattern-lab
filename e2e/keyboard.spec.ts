@@ -36,8 +36,8 @@ test('a whole lesson can be learned and mastered with the keyboard alone', async
 
   await expect(page).toHaveTitle(/Visualize/)
   await tabTo(page, page.getByRole('button', { name: 'Next step' }))
-  for (let i = 1; i < lesson.scene.steps.length; i++) await page.keyboard.press('Enter')
-  await expect(page.getByText(`Step ${lesson.scene.steps.length} of`)).toBeVisible()
+  for (let i = 1; i < lesson.scene!.steps.length; i++) await page.keyboard.press('Enter')
+  await expect(page.getByText(`Step ${lesson.scene!.steps.length} of`)).toBeVisible()
   await press(page, next)
   await read('Explore the implementation')
 

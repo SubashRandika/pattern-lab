@@ -11,7 +11,7 @@ import { rules } from '@/engines/progress/rules'
 import { bestScore } from '@/engines/progress/summary'
 import { recordEvidence, useProgress } from '@/engines/progress/use-progress'
 import { Row } from '@/features/lesson/row'
-import { LevelNow } from '@/features/progress/next-level'
+import { LevelNow, type LessonRef } from '@/features/progress/next-level'
 import type { CodeLine } from '@/lib/code'
 import { useSetting } from '@/lib/local-setting'
 import type { Cast } from '@/lib/shapes'
@@ -20,8 +20,7 @@ import { feedbackOn, grade, shuffled, type Choice } from './grade'
 import { LinePicker } from './line-picker'
 
 type Props = {
-  lessonId: string
-  slug: string
+  lesson: LessonRef
   title: string
   about: string
   /** Where the learner is in the lesson. Shown above every question. */
@@ -92,7 +91,8 @@ function QuestionView({ question, index, count, seed, checked, code, cast, head,
 
 type Result = { score: number; wrong: string[] }
 
-export function Assessment({ lessonId, slug, title, about, head, questions, objectives, code, cast }: Props) {
+export function Assessment({ lesson, title, about, head, questions, objectives, code, cast }: Props) {
+  const lessonId = lesson.id
   const { evidence, status } = useProgress()
   const attempt: Attempt | undefined = useSetting(attempts)[lessonId]
   /** The question on screen, once the learner has begun. */
@@ -149,7 +149,7 @@ export function Assessment({ lessonId, slug, title, about, head, questions, obje
             </ul>
           </div>
         )}
-        <LevelNow lessonId={lessonId} slug={slug} />
+        <LevelNow lesson={lesson} />
         <Button variant={passed ? 'secondary' : 'primary'} onClick={begin}>Take it again</Button>
       </Row>
     )

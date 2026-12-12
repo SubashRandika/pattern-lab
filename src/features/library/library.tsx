@@ -11,7 +11,8 @@ import { levelOf, levels } from '@/engines/progress/level'
 import { useProgress } from '@/engines/progress/use-progress'
 import { Cells, PatternCell } from '@/features/progress/pattern-cell'
 import { useUrlSearch } from '@/lib/use-url-search'
-import { applyFilters, noFilters, parseFilters, shortMinutes, toSearch, type Filters } from './filter'
+import { applyFilters, findGuides, noFilters, parseFilters, shortMinutes, toSearch, type Filters } from './filter'
+import { GuideRow, type GuideCard } from './guide-cell'
 
 type Option = { value: string; label: string }
 
@@ -20,12 +21,13 @@ function choicesFor(all: string, labels: Record<string, string>, used: string[])
   return [{ value: 'all', label: all }, ...Object.entries(labels).filter(([value]) => used.includes(value)).map(([value, label]) => ({ value, label }))]
 }
 
-export function Library({ topics }: { topics: Topic[] }) {
+export function Library({ topics, guides }: { topics: Topic[]; guides: GuideCard[] }) {
   const [search, setSearch] = useUrlSearch()
   const { evidence } = useProgress()
   const filters = parseFilters(search)
   const change = (part: Partial<Record<keyof Filters, string>>) => setSearch(toSearch({ ...filters, ...part } as Filters))
-  const found = applyFilters(topics, filters, (id) => levelOf(evidence, id))
+  const found = applyFilters(topics, filters, (topic) => levelOf(evidence, topic))
+  const foundGuides = findGuides(guides, topics, filters, (topic) => levelOf(evidence, topic))
   const isList = filters.view === 'list'
   const isFiltered = toSearch({ ...filters, sort: noFilters.sort, view: noFilters.view }) !== ''
   const clear = () => setSearch(toSearch({ ...noFilters, sort: filters.sort, view: filters.view }))
@@ -33,7 +35,7 @@ export function Library({ topics }: { topics: Topic[] }) {
   const categories = choicesFor('All', categoryLabels, topics.map((t) => t.category))
   const more: { key: keyof Filters; label: string; options: Option[] }[] = [
     { key: 'difficulty', label: 'Difficulty', options: choicesFor('All levels', difficultyLabels, topics.map((t) => t.difficulty)) },
-    { key: 'type', label: 'Topic type', options: choicesFor('All types', classificationLabels, topics.map((t) => t.classification)) },
+    { key: 'type', label: 'Topic type', options: choicesFor('All types', classificationLabels, topics.flatMap((t) => [t.classification, ...t.secondary])) },
     { key: 'time', label: 'Duration', options: [{ value: 'all', label: 'Any length' }, { value: 'short', label: `${shortMinutes} min or less` }, { value: 'long', label: `Over ${shortMinutes} min` }] },
     { key: 'status', label: 'Learning status', options: [{ value: 'all', label: 'Any status' }, ...levels.map((l) => ({ value: l, label: l }))] },
   ]
@@ -91,6 +93,12 @@ export function Library({ topics }: { topics: Topic[] }) {
       </div>
       {found.length === 0 && <div className="px-5 md:px-8"><Message kind="empty" title="No patterns match">Try another word, or remove a filter.</Message></div>}
       {found.length > 0 && (isList ? <ul className="border-t-[3px] border-fg">{cells}</ul> : <Cells>{cells}</Cells>)}
+      {foundGuides.length > 0 && (
+        <section aria-labelledby="guides" className="pt-12">
+          <div className="px-5 pb-5 md:px-8"><h2 id="guides" className="text-3xl">Comparison guides</h2><p className="mt-1 text-fg-2">Choose between approaches that solve similar problems.</p></div>
+          <ul className="border-t-[3px] border-fg">{foundGuides.map((g) => <GuideRow key={g.id} guide={g} />)}</ul>
+        </section>
+      )}
     </>
   )
 }

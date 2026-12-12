@@ -64,7 +64,7 @@ export function Showcase() {
       </Group>
       <Group title="Tabs"><Tabs label="Example" items={[{ id: 'p', label: 'Preview', content: <p className="pt-4">Preview content</p> }, { id: 'c', label: 'Code', content: <p className="pt-4">Code content</p> }]} /></Group>
       <Group title="Status and progress">
-        <div className="mb-6 flex flex-wrap gap-6"><Status tone="success">Passed</Status><Status tone="warning">Due</Status><Status tone="error">Failed</Status><Status tone="info">Info</Status><Level level="Not Started" /><Level level="Exploring" /></div>
+        <div className="mb-6 flex flex-wrap gap-6"><Status tone="success">Passed</Status><Status tone="warning">Due</Status><Status tone="warning">Legacy</Status><Status tone="error">Failed</Status><Status tone="info">Info</Status><Level level="Not Started" /><Level level="Exploring" /></div>
         <div className="max-w-md space-y-6"><Progress label="Sections completed" value={4} max={9} /><Pips done={4} total={9} label="sections done" /></div>
       </Group>
       <Group title="Lesson navigation"><div className="max-w-sm"><LessonNav current="a" sections={[{ id: 'a', title: 'Discover the problem', href: '/patterns/compound-components/discover', done: true }, { id: 'b', title: 'Understand the concept', href: '/patterns/compound-components/concept', done: false }]} /></div></Group>

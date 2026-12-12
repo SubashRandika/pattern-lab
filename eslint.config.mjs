@@ -29,8 +29,8 @@ export default defineConfig([
   layer('features', above.features, 'Screens must not import routes.'),
   // These samples are wrong or unfinished on purpose.
   {
-    files: ['src/content/lessons/*/samples/challenge/{starter,wrong}/**', 'src/content/lessons/*/samples/mistake-*-wrong.tsx'],
-    rules: { '@typescript-eslint/no-unused-vars': 'off', 'react-hooks/static-components': 'off', 'react-hooks/rules-of-hooks': 'off', 'react-hooks/refs': 'off', 'react-hooks/immutability': 'off' },
+    files: ['src/content/lessons/*/samples/challenge/{starter,wrong}/**', 'src/content/lessons/*/samples/mistake-*-wrong.tsx', 'src/content/lessons/rules-of-react/samples/{orders-*,list-broken,playground,question-hooks}.tsx'],
+    rules: { '@typescript-eslint/no-unused-vars': 'off', 'react-hooks/static-components': 'off', 'react-hooks/rules-of-hooks': 'off', 'react-hooks/refs': 'off', 'react-hooks/immutability': 'off', 'react-hooks/globals': 'off', 'react-hooks/purity': 'off' },
   },
   { files: ['postcss.config.mjs'], rules: { 'import/no-anonymous-default-export': 'off' } },
   globalIgnores(['.next/**', 'out/**', 'next-env.d.ts', 'test-results/**', 'playwright-report/**']),

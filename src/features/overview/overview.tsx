@@ -4,7 +4,7 @@ import { buttonClass } from '@/components/ui/button'
 import { Progress, Skeleton } from '@/components/ui/display'
 import { Inline } from '@/components/ui/inline'
 import type { LearningPath, Topic } from '@/content/schema'
-import { levelOf } from '@/engines/progress/level'
+import { levelOf, topLevel } from '@/engines/progress/level'
 import { recentActivity } from '@/engines/progress/summary'
 import { useProgress } from '@/engines/progress/use-progress'
 import { position } from '@/features/explorer/position'
@@ -26,8 +26,8 @@ function describe(next: ReturnType<typeof nextStep>): { text: string; action: st
   switch (next.kind) {
     case 'start': return { text: `Start here. About ${next.topic.minutes} minutes.`, action: 'Open the lesson' }
     case 'continue': return { text: `You were on “${next.section.title}”.`, action: 'Continue' }
-    case 'next': return { text: `You have mastered ${next.mastered.title}. This comes next, and takes about ${next.topic.minutes} minutes.`, action: 'Open the lesson' }
-    case 'done': return { text: 'You have mastered every pattern here. Come back when one is due for revision.', action: 'Open Mastery Tracker' }
+    case 'next': return { text: `You have ${topLevel(next.finished) === 'Mastered' ? 'mastered' : 'finished'} ${next.finished.title}. This comes next, and takes about ${next.topic.minutes} minutes.`, action: 'Open the lesson' }
+    case 'done': return { text: 'You have finished every lesson here. Come back when one is due for revision.', action: 'Open Mastery Tracker' }
   }
 }
 
@@ -37,7 +37,7 @@ export function Overview({ topics, paths, path, lessons, goals, casts }: Props) 
   const next = nextStep(topics, useSetting(position), evidence)
   const { text, action } = describe(next)
   const loading = status === 'loading'
-  const reached = topics.map((t) => levelOf(evidence, t.id))
+  const reached = topics.map((t) => levelOf(evidence, t))
   const awards = achievements(evidence, topics, paths)
   const earned = awards.filter((a) => a.day !== null).sort((a, b) => b.day!.localeCompare(a.day!))
 
@@ -67,7 +67,7 @@ export function Overview({ topics, paths, path, lessons, goals, casts }: Props) 
             <div className="space-y-5">
               <StreakWeek evidence={evidence} />
               <Progress label="Patterns explored" value={reached.filter((level) => level !== 'Not Started').length} max={topics.length} />
-              <Progress label="Patterns mastered" value={reached.filter((level) => level === 'Mastered').length} max={topics.length} />
+              <Progress label="Patterns mastered" value={reached.filter((level) => level === 'Mastered').length} max={topics.filter((t) => topLevel(t) === 'Mastered').length} />
               <p>{earned.length} of {awards.length} achievements{earned[0] && <>. Latest: <strong>{earned[0].title}</strong></>}</p>
             </div>
           )}

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { Evidence } from '@/engines/progress/evidence'
+import { coreSections } from '@/lib/sections'
 import { completed, on, opened, ran, scored } from '@/test/evidence'
 import { threePath, threeTopics as topics } from '@/test/topics'
 import { achievements } from './achievements'
@@ -52,4 +53,10 @@ test('remembers the day it was earned', () => {
   const list = achievements([...mastered('render-props', '2026-01-03'), ...mastered('state-reducer', '2026-01-09')], topics, paths)
   expect(list.find((a) => a.id === 'master')?.day).toBe('2026-01-03')
   expect(list.find((a) => a.id === 'state-specialist')?.day).toBe('2026-01-09')
+})
+test('a short lesson counts once all of its own sections are done, and in a path at Proficient', () => {
+  const short = { ...topics[0]!, sections: coreSections.slice() }
+  const evidence = [...coreSections.slice(0, 4).map((section) => on(day, { type: 'section-completed', lessonId: short.id, section })), scored(80, day, [], short.id)]
+  const got = achievements([...evidence, ...completed(7, day, 'render-props')], [short, topics[1]!], [{ ...threePath, lessons: [short.id] }]).filter((a) => a.day).map((a) => a.id)
+  expect(got).toEqual(expect.arrayContaining(['composition-explorer', 'proficient', 'path']))
 })

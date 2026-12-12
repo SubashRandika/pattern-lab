@@ -1,7 +1,8 @@
 import type { Lesson } from '@/content/schema'
 import { lesson as compoundComponents } from './compound-components/lesson'
 import { lesson as renderProps } from './render-props/lesson'
+import { lesson as rulesOfReact } from './rules-of-react/lesson'
 import { lesson as stateReducer } from './state-reducer/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [compoundComponents, renderProps, stateReducer]
+export const lessons: Lesson[] = [compoundComponents, renderProps, stateReducer, rulesOfReact]
