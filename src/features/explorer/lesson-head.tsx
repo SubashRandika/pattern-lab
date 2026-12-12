@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 import { LessonNav } from '@/components/ui/lesson-nav'
-import { Popover } from '@/components/ui/overlays'
+import { Popover } from '@/components/ui/popover'
 import { completedSections } from '@/engines/progress/summary'
 import { useProgress } from '@/engines/progress/use-progress'
 import { findSection, sections, type SectionId } from '@/lib/sections'

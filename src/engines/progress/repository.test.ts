@@ -1,6 +1,6 @@
 import { IDBFactory } from 'fake-indexeddb'
 import 'fake-indexeddb/auto'
-import { openDB } from 'idb'
+import { deleteDB, openDB } from 'idb'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import type { Evidence } from './evidence'
 import { createIndexedDbRepository } from './repository'
@@ -64,4 +64,12 @@ test('several records are saved together, and saving one again changes nothing',
   await repo.save([record])
   await repo.save([record, { ...record, id: 'b' }])
   expect((await repo.load()).evidence).toHaveLength(2)
+})
+
+test('saving works again after the browser closed the database', async () => {
+  const repo = await createIndexedDbRepository()
+  // Deleting the database closes every connection to it, as clearing site data does.
+  await deleteDB('patternlab')
+  await repo.save([record])
+  expect((await repo.load()).evidence).toEqual([record])
 })

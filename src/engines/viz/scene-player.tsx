@@ -11,6 +11,7 @@ import { frameAt } from './frame'
 import { reduce, speeds, startPlayer, stepTime } from './player'
 import { SceneCanvas } from './scene-canvas'
 import type { Scene } from './scene-schema'
+import { StepWords, wordsSpace } from './step-words'
 
 type Props = {
   scene: Scene
@@ -30,7 +31,7 @@ export function ScenePlayer({ scene, cast, code, showCode, onShowCode, onFinish 
   const [selected, setSelected] = useState<string | null>(null)
   const { step, playing, speed, run, finished } = player
   const frame = useMemo(() => frameAt(scene, step), [scene, step])
-  const { title, caption, runs } = frame.step
+  const { caption } = frame.step
   const last = scene.steps.length - 1
   const about = scene.nodes.find((n) => n.id === selected)
 
@@ -52,13 +53,10 @@ export function ScenePlayer({ scene, cast, code, showCode, onShowCode, onFinish 
   return (
     <LazyMotion features={domAnimation} strict>
       <div className="ws-text flex flex-col gap-5 px-5 pb-5 md:px-8">
-        <div role="status" className="min-h-64 xl:min-h-72">
-          <p className="text-fg-2">Step {step + 1} of {scene.steps.length}</p>
-          <h3 className="mb-3 mt-1 text-3xl">{title}</h3>
-          <p className="text-lg leading-7"><Inline text={caption} cast={cast} /></p>
-          {runs && <p className="mt-3 text-fg-2">Code that ran: {runs.join(', ')}</p>}
+        <div role="status" className={wordsSpace}>
+          <StepWords scene={scene} step={step} cast={cast} />
         </div>
-        <div className="flex gap-2.5">
+        <div className="flex flex-wrap gap-2.5">
           <Button variant="primary" aria-disabled={step === last} onClick={() => dispatch({ type: 'next' })}>Next step</Button>
           <Button aria-disabled={step === 0} onClick={() => dispatch({ type: 'previous' })}>Previous step</Button>
         </div>
@@ -66,7 +64,7 @@ export function ScenePlayer({ scene, cast, code, showCode, onShowCode, onFinish 
           {scene.steps.map((s, i) => (
             <li key={s.id} className="flex-1">
               <button type="button" aria-label={`Step ${i + 1}: ${s.title}`} title={s.title} aria-current={i === step ? 'step' : undefined} onClick={() => dispatch({ type: 'go', step: i })}
-                className={`block h-7 w-full border-t-[6px] ${i === step ? 'border-accent' : player.seen.includes(i) ? 'border-control' : 'border-line'}`} />
+                className={`meaningful block h-7 w-full border-t-[6px] ${i === step ? 'border-accent' : player.seen.includes(i) ? 'border-control' : 'border-line'}`} />
             </li>
           ))}
         </ol>

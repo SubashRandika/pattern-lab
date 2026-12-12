@@ -22,10 +22,15 @@ function isRepeat(input: EvidenceInput, localDay: string, existing: readonly Evi
   return (input.type === 'section-opened' || input.type === 'section-completed') && today.some((e) => 'section' in e && e.section === input.section)
 }
 
-export function createProgressStore(open: () => Promise<ProgressRepository>, now = () => new Date()) {
+const inOrder = (evidence: readonly Evidence[]) => evidence.toSorted((a, b) => a.at.localeCompare(b.at))
+
+/** `onSaved` is called after anything is saved, so that other tabs can be told. */
+export function createProgressStore(open: () => Promise<ProgressRepository>, now = () => new Date(), onSaved = () => {}) {
   let snapshot = loadingSnapshot
   let repository: ProgressRepository | null = null
   let loading: Promise<void> | null = null
+  /** Records that could not be saved. They are tried again with the next one. */
+  let unsaved: readonly Evidence[] = []
   const listeners = new Set<() => void>()
 
   function update(change: Partial<ProgressSnapshot>) {
@@ -63,9 +68,13 @@ export function createProgressStore(open: () => Promise<ProgressRepository>, now
       const evidence: Evidence = { ...input, id: newId(), v: EVIDENCE_VERSION, at: time.toISOString(), localDay }
       update({ evidence: [...snapshot.evidence, evidence] })
       if (!repository) return
+      unsaved = [...unsaved, evidence]
+      const saving = unsaved
       try {
-        await repository.save([evidence])
-        if (snapshot.storage === 'failed') update({ storage: 'saved' })
+        await repository.save(saving)
+        unsaved = unsaved.filter((e) => !saving.includes(e))
+        if (snapshot.storage === 'failed' && unsaved.length === 0) update({ storage: 'saved' })
+        onSaved()
       } catch {
         update({ storage: 'failed' })
       }
@@ -77,11 +86,25 @@ export function createProgressStore(open: () => Promise<ProgressRepository>, now
         const known = new Set(existing.map((e) => e.id))
         return incoming.filter(({ id }) => !known.has(id) && known.add(id))
       }
-      await repository?.save(newIn(snapshot.evidence))
+      if (repository) {
+        await repository.save(newIn(snapshot.evidence))
+        onSaved()
+      }
       // Something may have been recorded while saving.
       const added = newIn(snapshot.evidence)
-      if (added.length > 0) update({ evidence: [...snapshot.evidence, ...added].sort((a, b) => a.at.localeCompare(b.at)) })
+      if (added.length > 0) update({ evidence: inOrder([...snapshot.evidence, ...added]) })
       return { added: added.length }
+    },
+    /** Reads the saved records again, because another tab has added some. */
+    async refresh() {
+      await load()
+      try {
+        const saved = await repository?.load()
+        if (!saved) return
+        const known = new Set(snapshot.evidence.map((e) => e.id))
+        const added = saved.evidence.filter((e) => !known.has(e.id))
+        if (added.length > 0) update({ evidence: inOrder([...snapshot.evidence, ...added]) })
+      } catch { /* what is on screen stays */ }
     },
   }
 }

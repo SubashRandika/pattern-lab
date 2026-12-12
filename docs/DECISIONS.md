@@ -157,3 +157,21 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-48 Export holds progress only
 **Accepted, 2026-12-12.** Two drafts of the same code cannot be merged safely, but records can. Import therefore adds records and never replaces anything.
+
+## D-49 The sandbox pages isolate themselves
+**Accepted, 2026-12-12.** The app's iframe has a `sandbox` attribute, but another site could embed the same page without it, and then its code ran with PatternLab's own origin and storage. Two independent protections now stop this: the server sends `Content-Security-Policy: sandbox allow-scripts; frame-ancestors 'self'` for both pages, and the page refuses to connect unless its origin is opaque. The second also works on a host that does not send the header.
+
+## D-50 The app checks every message from the sandbox
+**Accepted, 2026-12-12.** Learner code shares a page with our sandbox script and can send anything. `readMessage` in `protocol.ts` accepts only the known forms and cuts long text. Before this, one bad message replaced the page with the error screen.
+
+## D-51 A security policy for the whole app
+**Accepted, 2026-12-12.** The app may load and send only to itself, and no other site may show it. Inline scripts stay allowed, because Next.js puts them in its static pages and a static page cannot carry a fresh nonce.
+
+## D-52 The database is opened for each task
+**Accepted, 2026-12-12.** A lasting connection stops working when the browser closes it, and nothing was saved until a reload. Records that fail to save are kept and tried again with the next one. Open tabs tell each other when something is saved.
+
+## D-53 The playground stays over its size target
+**Accepted, 2026-12-12.** Removing the editor's search panel brought it from 283 to 271 KB. The rest is CodeMirror, Sucrase and Acorn. Acorn could be replaced by the editor's own parser, but that one accepts broken code, and Acorn's errors are what learners see. The playground loads on demand, so no other screen is affected.
+
+## D-54 Contrast themes
+**Accepted, 2026-12-12.** When the system forces its own colours, our tokens become system colours. Marks whose colour carries meaning have the class `meaningful`, which keeps their background.

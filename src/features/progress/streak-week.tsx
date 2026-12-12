@@ -13,7 +13,7 @@ export function StreakWeek({ evidence }: { evidence: readonly Evidence[] }) {
       <ol aria-label="The last seven days" className="my-3 grid max-w-xs grid-cols-7 gap-1">
         {Array.from({ length: 7 }, (_, i) => addDays(now, i - 6)).map((day) => (
           <li key={day} className="text-center text-sm text-fg-2">
-            <span aria-hidden className={`mb-1 block h-6 border-2 ${studied.has(day) ? 'border-accent bg-accent' : 'border-line'}`} />
+            <span aria-hidden className={`meaningful mb-1 block h-6 border-2 ${studied.has(day) ? 'border-accent bg-accent' : 'border-line'}`} />
             {weekday(day)}<span className="sr-only">: {studied.has(day) ? 'studied' : 'no study'}</span>
           </li>
         ))}

@@ -1,11 +1,12 @@
 'use client'
 import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
-import { basicSetup } from 'codemirror'
+import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap } from '@codemirror/autocomplete'
+import { defaultKeymap, history, historyKeymap } from '@codemirror/commands'
 import { javascript } from '@codemirror/lang-javascript'
-import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
+import { HighlightStyle, bracketMatching, foldGutter, foldKeymap, indentOnInput, syntaxHighlighting } from '@codemirror/language'
 import { setDiagnostics } from '@codemirror/lint'
 import { EditorState, type Extension } from '@codemirror/state'
-import { EditorView, keymap } from '@codemirror/view'
+import { EditorView, drawSelection, dropCursor, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers } from '@codemirror/view'
 import { tags as t } from '@lezer/highlight'
 import type { Cast } from '@/lib/shapes'
 import { indentGuides, shapeGutter } from './decorations'
@@ -40,6 +41,13 @@ const theme = EditorView.theme({
   '.cm-lintRange-error': { backgroundImage: 'none', textDecoration: 'underline wavy var(--error)' },
 })
 
+/** CodeMirror's usual setup without its search panel, which would add 10 KB. The browser's own search finds text in short files. */
+const setup: Extension[] = [
+  lineNumbers(), highlightActiveLineGutter(), highlightActiveLine(), foldGutter(), drawSelection(), dropCursor(),
+  history(), indentOnInput(), bracketMatching(), closeBrackets(), autocompletion(),
+  keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, ...foldKeymap, ...completionKeymap]),
+]
+
 type Props = {
   file: string
   value: string
@@ -70,7 +78,7 @@ export function CodeEditor({ file, value, cast, onChange, onRun, problems, ref }
   }))
 
   const extensions = (name: string): Extension[] => [
-    basicSetup,
+    setup,
     shapeGutter(cast),
     indentGuides,
     javascript({ jsx: true, typescript: /\.tsx?$/.test(name) }),

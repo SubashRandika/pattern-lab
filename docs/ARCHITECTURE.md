@@ -168,7 +168,19 @@ A throwaway prototype in Chromium 159:
 
 Every row of the table above is an automated test in `e2e/sandbox.spec.ts`, run in Edge. Firefox and WebKit could not run on the development PC (D-16), so `CROSS_BROWSER=1` adds them where they are allowed.
 
-**Measured:** the sandbox page is 176 KB gzipped. The playground code is 283 KB gzipped, over the 250 KB target; this is left for Phase 9.
+**Measured:** the sandbox page is 176 KB gzipped. The playground code is 271 KB gzipped, over the 250 KB target (D-53).
+
+### Protection in layers
+
+| Layer | Where | Stops |
+| --- | --- | --- |
+| `sandbox="allow-scripts"` on the iframe | `sandbox-host.ts` | Reading the app, its storage and its cookies |
+| Policy inside the page | `build-sandbox.mjs` | Any network use |
+| `sandbox` and `frame-ancestors` headers | `next.config.ts` | Other sites using the page, or opening it without isolation |
+| The page refuses to connect unless its origin is opaque | `sandbox/runtime.ts` | The same, on a host that does not send our headers |
+| Every message is checked | `protocol.ts` | Breaking the app with messages in the wrong form |
+
+A host other than `next start` must send the headers in `next.config.ts` itself.
 
 ### Consequences
 
@@ -244,7 +256,7 @@ Achievements and weak areas need to know the lessons, so they are in `src/featur
 - **IndexedDB** holds evidence, code drafts and bookmarks. **Local Storage** holds small values: theme, name, editor preferences and the last section opened in each lesson (`src/lib/local-setting.ts`).
 - UI reads progress through `useSyncExternalStore`; there is no state library and no progress provider.
 - **Future sync:** the store sits behind a `ProgressRepository` interface. Records are append-only with unique ids, so merging two devices is a union.
-- **Export and import:** the file is a list of records. Import checks each one like stored data and merges by id, so nothing is replaced or doubled. After the first real study the app also asks the browser to keep its storage.
+- **Export and import:** the file is a list of records. Import checks each one like stored data and merges by id, so nothing is replaced or doubled. Open tabs tell each other when something is saved, and records that fail to save are tried again. After the first real study the app also asks the browser to keep its storage.
 - **Bad data:** each record is validated on read. Invalid ones are set aside and counted in Settings. If storage is unavailable the app runs in memory and says so.
 
 ## 8. Design
@@ -257,9 +269,18 @@ Targets, measured from Phase 2 onwards:
 
 | Item | Target | Evidence |
 | --- | --- | --- |
-| Reading and dashboard pages, initial JS | 200 KB gzip or less | Up to 187 measured in Phase 4; checked by `npm run check:size` |
-| Playground, loaded on demand | 250 KB gzip or less | Editor 165 + compiler 80 measured |
+| Reading and dashboard pages, initial JS | 200 KB gzip or less | 157 to 190 measured in Phase 9; checked by `npm run check:size` |
+| Playground, loaded on demand | 250 KB gzip or less | 271 measured: editor, compiler and panels (D-53) |
 | Sandbox page, loaded on demand | 200 KB gzip or less | 185 measured |
+
+Measured in Phase 9 with a processor four times slower and a slow 4G connection:
+
+| Screen | Largest text or picture painted | Layout shift |
+| --- | --- | --- |
+| Lab Overview | 2.5 s (3.4 s before) | 0.001 |
+| Visualize | 1.5 s (4.2 s before) | 0.008 (0.083 before) |
+| Other screens | 0.7 to 1.6 s | 0.03 or less |
+| Playground ready to use | 6.7 s (7.7 s before) | 0 |
 
 ## 10. Risks
 

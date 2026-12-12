@@ -52,3 +52,34 @@ test('the library can be searched, including by other names', async ({ page }) =
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(page.getByText('3 patterns')).toBeVisible()
 })
+
+// WCAG 1.4.10 and 1.4.12: a 320 px wide window, and text with more space around it.
+test('pages reflow at 320 px, also with larger text spacing', async ({ page }) => {
+  test.slow()
+  await page.setViewportSize({ width: 320, height: 800 })
+  for (const route of routes) {
+    await page.goto(route)
+    await expect(page.getByRole('heading', { level: 1 })).toBeAttached()
+    if (route.endsWith('/visualize')) await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
+    const extra = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    expect.soft(await extra(), route).toBeLessThanOrEqual(0)
+    await page.addStyleTag({ content: '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important } p { margin-bottom: 2em !important }' })
+    expect.soft(await extra(), `${route} with more text spacing`).toBeLessThanOrEqual(0)
+  }
+})
+
+test('contrast themes keep what colour says: progress, the selected speed, and lines in the diagram', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active', colorScheme: 'light' })
+  await page.goto('/patterns/compound-components/visualize')
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
+  const colour = (element: Element, property: string) => getComputedStyle(element).getPropertyValue(property)
+  const steps = page.getByRole('list', { name: 'Steps', exact: true }).getByRole('button')
+  expect(await steps.first().evaluate(colour, 'border-top-color')).not.toBe(await steps.last().evaluate(colour, 'border-top-color'))
+  // Otherwise the browser paints a plate behind the text, in the text's own colour.
+  expect(await page.getByRole('button', { name: 'Next step' }).evaluate(colour, 'forced-color-adjust')).toBe('none')
+  const speed = page.getByRole('group', { name: 'Speed' }).getByRole('button')
+  expect(await speed.nth(0).evaluate(colour, 'background-color')).not.toBe(await speed.nth(1).evaluate(colour, 'background-color'))
+  // The theme is dark, but the system's page is white: lines must be dark.
+  const page_ = await page.locator('body').evaluate(colour, 'background-color')
+  expect(await page.locator('svg g path[stroke="var(--control)"]').first().evaluate(colour, 'stroke')).not.toBe(page_)
+})

@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { LayoutGrid, List, Search, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Message } from '@/components/ui/display'
-import { Popover, Select } from '@/components/ui/overlays'
+import { Popover } from '@/components/ui/popover'
+import { Select } from '@/components/ui/select'
 import { categoryLabels, classificationLabels, difficultyLabels } from '@/content/labels'
 import type { Topic } from '@/content/schema'
 import { levelOf, levels } from '@/engines/progress/level'
@@ -78,7 +79,7 @@ export function Library({ topics }: { topics: Topic[] }) {
           <div role="group" aria-label="Category" className="-ml-3 flex flex-wrap">
             {categories.map((c) => <Button key={c.value} variant="ghost" size="sm" className="text-base" aria-pressed={filters.category === c.value} onClick={() => change({ category: c.value })}>{c.label}</Button>)}
           </div>
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
             {isFiltered && <Button size="sm" variant="ghost" onClick={clear}>Clear filters</Button>}
             <p role="status" className="text-fg-2">{found.length} {found.length === 1 ? 'pattern' : 'patterns'}</p>
             <div role="group" aria-label="Layout" className="flex">

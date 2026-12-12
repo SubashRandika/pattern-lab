@@ -1,3 +1,5 @@
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { expect, test } from '@playwright/test'
 import { openPlayground, output, preview, replaceCode } from './playground-helpers'
 
@@ -27,6 +29,9 @@ void (async () => {
   await tryIt('open a WebSocket', () => opens('ws://localhost:3210'))
   await tryIt('open a window', () => window.open('/settings'))
   await tryIt('navigate the app', () => { top!.location.href = '/settings'; return true })
+  await tryIt('start a worker', () => new Promise((done, fail) => { const w = new Worker(URL.createObjectURL(new Blob(['postMessage(1)']))); w.onmessage = () => done(true); w.onerror = fail }))
+  await tryIt('open an event stream', () => new Promise((done, fail) => { const s = new EventSource('/'); s.onopen = () => done(true); s.onerror = fail }))
+  await tryIt('load a script', () => new Promise((done, fail) => { const s = document.createElement('script'); s.src = '/_next/x.js'; s.onload = () => done(true); s.onerror = fail; document.head.append(s) }))
   console.log('done')
 })()
 `
@@ -37,7 +42,7 @@ test('learner code cannot reach the app, its data or the network', async ({ page
   await replaceCode(page, attempts)
   await expect(output(page)).toContainText('done', { timeout: 15_000 })
   const lines = (await output(page).getByRole('listitem').allTextContents()).filter((line) => line.includes(': '))
-  expect(lines.length).toBe(11)
+  expect(lines.length).toBe(14)
   expect(lines.filter((line) => line.includes('ALLOWED'))).toEqual([])
   expect(page.url()).toMatch(/\/patterns\/compound-components\/playground$/)
   expect(page.context().pages()).toHaveLength(1)
@@ -73,4 +78,74 @@ test('code that hangs is stopped, saved and paused, and the app keeps working', 
   await replaceCode(page, 'export function App() { return <p>Fixed</p> }')
   await page.getByRole('button', { name: 'Run', exact: true }).click()
   await expect(preview(page).getByText('Fixed')).toBeVisible({ timeout: 20_000 })
+})
+
+// Connects to a page that runs learner code, the way the app does, and tries to use the app's storage.
+const intruder = (page: string) => `<!doctype html><title>Another site</title><iframe src="${page}"></iframe><pre></pre><script>
+  const out = document.querySelector('pre')
+  const frame = document.querySelector('iframe')
+  frame.onload = () => {
+    const { port1, port2 } = new MessageChannel()
+    port1.onmessage = ({ data }) => {
+      out.textContent += data.type + ' '
+      if (data.type === 'ready') port1.postMessage({ type: 'run', runId: 1, entry: 'a.tsx', component: 'App', files: { 'a.tsx': "localStorage.setItem('intruder', '1'); exports.App = () => null" } })
+    }
+    frame.contentWindow.postMessage('connect', '*', [port2])
+    setTimeout(() => { out.textContent += 'done' }, 1500)
+  }
+</script>`
+
+for (const path of ['/sandbox.html', '/challenge.html']) {
+  test(`another site cannot use ${path}`, async ({ page, baseURL }) => {
+    const server = createServer((_, response) => { response.setHeader('content-type', 'text/html').end(intruder(`${baseURL}${path}`)) }).listen(0)
+    const { port } = server.address() as AddressInfo
+    await page.goto(`http://localhost:${port}/`)
+    await expect(page.locator('pre')).toHaveText('done')
+    server.close()
+  })
+
+  test(`${path} is isolated even when opened directly, or embedded without a sandbox`, async ({ page }) => {
+    await page.goto(path)
+    expect(await page.evaluate(() => self.origin)).toBe('null')
+    // Without the header, as on a host that does not send it, the page itself refuses to connect.
+    await page.route(`**${path}`, async (route) => {
+      const response = await route.fetch()
+      const headers = response.headers()
+      delete headers['content-security-policy']
+      await route.fulfill({ response, headers })
+    })
+    await page.goto('/settings')
+    await page.evaluate((src) => {
+      const frame = document.createElement('iframe')
+      frame.src = src
+      frame.onload = () => {
+        const { port1, port2 } = new MessageChannel()
+        port1.onmessage = () => { document.title = 'connected' }
+        frame.contentWindow!.postMessage('connect', '*', [port2])
+        setTimeout(() => { if (document.title !== 'connected') document.title = 'refused' }, 1500)
+      }
+      document.body.append(frame)
+    }, path)
+    await expect(page).toHaveTitle('refused')
+  })
+}
+
+test('a message in the wrong form does not break the app', async ({ page }) => {
+  await openPlayground(page)
+  await replaceCode(page, `const real = MessagePort.prototype.postMessage
+MessagePort.prototype.postMessage = function (this: MessagePort, message: any) {
+  real.call(this, message)
+  if (message.type !== 'rendered') return
+  for (const bad of [null, 'text', { type: 'console', runId: message.runId, level: 'log', text: { not: 'text' } }, { type: 'error', runId: message.runId, error: null }]) real.call(this, bad)
+  real.call(this, { type: 'console', runId: message.runId, level: 'log', text: 'after the bad ones' })
+} as any
+export function App() { return <p>Forging</p> }`)
+  await expect(output(page)).toContainText('after the bad ones')
+  await expect(preview(page).getByText('Forging')).toBeVisible()
+})
+
+test('the app may not load from, send to, or be shown in other sites', async ({ page }) => {
+  const policy = (await page.goto('/'))!.headers()['content-security-policy']
+  for (const rule of ["default-src 'self'", "frame-ancestors 'self'", "object-src 'none'"]) expect(policy).toContain(rule)
+  expect(policy).not.toContain('unsafe-eval')
 })
