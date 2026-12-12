@@ -5,6 +5,51 @@ const full = [...allSections]
 
 export const topics: Topic[] = [
   {
+    id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
+    summary: 'Let the page decide what goes inside a component.',
+    pitch: '`Card` draws the frame. `App` fills it with `children`.',
+    figure: [
+      { shape: 'square', box: [84, 10, 110, 110] }, { shape: 'circle', box: [108, 34, 62, 62], cut: true },
+      { shape: 'circle', box: [4, 38, 54, 54] }, { arrow: [64, 65, 82, 65] },
+    ],
+    aliases: ['Component Wrapping'],
+    category: 'composition', classification: 'component-pattern', difficulty: 'beginner', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
+    prerequisites: ['Components and props', 'useState'],
+    objectives: ['Notice when props describe content that the page could write itself', 'Build a component that takes any content', 'Use composition to pass less data and run less code'],
+    related: ['compound-components', 'render-props'],
+  },
+  {
+    id: 'controlled-uncontrolled', slug: 'controlled-uncontrolled', title: 'Controlled and Uncontrolled Components',
+    summary: 'Decide who looks after a value: the component, or the page that uses it.',
+    pitch: 'With a `value`, the page decides what `Rating` shows. Without one, `Rating` keeps its `own`.',
+    figure: [
+      { shape: 'square', box: [6, 38, 80, 80] }, { shape: 'circle', box: [22, 54, 48, 48], cut: true }, { shape: 'ring', box: [28, 60, 36, 36] },
+      { shape: 'square', box: [114, 38, 80, 80] }, { shape: 'circle', box: [130, 54, 48, 48], cut: true }, { shape: 'circle', box: [138, 2, 32, 32] }, { arrow: [154, 38, 154, 66] },
+    ],
+    aliases: ['Controlled Components', 'Uncontrolled Components', 'Controlled State', 'Uncontrolled State', 'State Initializer'],
+    category: 'composition', classification: 'component-pattern', difficulty: 'beginner', minutes: 35,
+    secondary: ['state-technique'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
+    prerequisites: ['Components and props', 'useState', 'Event handlers'],
+    objectives: ['Tell who decides what a component shows', 'Choose the right way for a field or a component', 'Build one component that works in both ways'],
+    related: ['children-composition', 'compound-components', 'state-reducer'],
+  },
+  {
+    id: 'custom-hooks', slug: 'custom-hooks', title: 'Custom Hooks',
+    summary: 'Share behaviour between components, while each keeps its own state.',
+    pitch: '`SaveButton` and `CopyButton` both call `useFlash`. Each gets its own `times`.',
+    figure: [
+      { shape: 'square', box: [66, 6, 68, 68] }, { shape: 'ring', box: [8, 78, 46, 46] }, { shape: 'ring', box: [146, 78, 46, 46] },
+      { arrow: [62, 50, 38, 74] }, { arrow: [138, 50, 162, 74] },
+    ],
+    aliases: ['Logic Encapsulation', 'State Management through Custom Hooks', 'useDebugValue'],
+    category: 'communication', classification: 'logic-reuse', difficulty: 'beginner', minutes: 35,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
+    prerequisites: ['useState', 'useEffect'],
+    objectives: ['Explain what a hook shares, and what it does not', 'Tell when to write a hook, a function or a component', 'Write a hook that cleans up after itself'],
+    related: ['render-props', 'state-reducer', 'rules-of-react'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
@@ -17,7 +62,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing children', 'useState', 'Basic context'],
     objectives: ['Spot a component that has outgrown its props', 'Share state between related components with context', 'Type the context and fail helpfully when it is misused'],
-    related: ['render-props', 'state-reducer'],
+    related: ['children-composition', 'render-props', 'state-reducer'],
   },
   {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
@@ -32,7 +77,7 @@ export const topics: Topic[] = [
     secondary: ['logic-reuse'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing functions as props'],
     objectives: ['Separate behaviour from rendering', 'Recognise function as children as the same idea', 'Choose between a render prop and a custom hook'],
-    related: ['compound-components', 'state-reducer'],
+    related: ['custom-hooks', 'compound-components', 'state-reducer'],
   },
   {
     id: 'state-reducer', slug: 'state-reducer', title: 'State Reducer',
@@ -47,7 +92,7 @@ export const topics: Topic[] = [
     secondary: ['state-technique'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useReducer', 'Custom hooks'],
     objectives: ['Explain inversion of control', 'Let callers change state transitions without copying the hook', 'Design a typed set of actions'],
-    related: ['render-props', 'compound-components'],
+    related: ['custom-hooks', 'render-props', 'compound-components'],
   },
   {
     id: 'rules-of-react', slug: 'rules-of-react', title: 'Rules of React',
@@ -62,6 +107,6 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
     prerequisites: ['Components and props', 'useState', 'Event handlers'],
     objectives: ['Tell whether a component is pure', 'Put each change in the right place', 'Call hooks so that React can keep track of them'],
-    related: ['state-reducer', 'render-props'],
+    related: ['custom-hooks', 'state-reducer'],
   },
 ]

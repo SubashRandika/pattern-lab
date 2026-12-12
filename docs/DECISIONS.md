@@ -209,3 +209,6 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-63 The map was checked against what is installed
 **Accepted, 2026-12-12.** react.dev could not be opened from the development session. Instead, the lesson map was compared with everything React and React DOM export, and with the documentation inside the Next.js package. Claims in Rules of React are tested against real React, and the official lint plugin reports the mistakes it can see. Each later lesson still has to be checked against react.dev.
+
+## D-64 New learners start with Children Composition
+**Accepted, 2026-12-12.** React Design Patterns Foundations is the first path, and its lessons come first in the suggested order, because they are the easiest. Advanced React Patterns did not change, so nobody loses a completed path. Claims in the three lessons are tested against the installed React 19. Reading react.dev in bulk was blocked by the permission check of the development session, so comparing the lessons with its pages is still to do.

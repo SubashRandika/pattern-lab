@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { topics } from '../src/content/topics'
 
 const visualize = async (page: Page, lesson = 'compound-components') => {
   await page.goto(`/patterns/${lesson}/visualize`)
@@ -45,8 +46,9 @@ test('a function that React calls is drawn running, not just taking part', async
 })
 
 test('text, diagram and code are all on screen on a small laptop', async ({ page }) => {
+  test.setTimeout(90_000)
   await page.setViewportSize({ width: 1280, height: 760 })
-  for (const lesson of ['compound-components', 'render-props', 'state-reducer']) {
+  for (const lesson of topics.filter((t) => t.sections.includes('visualize')).map((t) => t.id)) {
     await visualize(page, lesson)
     const steps = await page.getByRole('list', { name: 'Steps', exact: true }).getByRole('button').count()
     const whole = { ratio: 1 }

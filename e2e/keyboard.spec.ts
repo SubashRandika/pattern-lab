@@ -1,7 +1,11 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { topics } from '../src/content/topics'
 import { editor, preview } from './playground-helpers'
 import { levelIn } from './progress-helpers'
-import { checks, compound as lesson, solutionOf } from './prove-helpers'
+import { challenges, checks, solutionOf } from './prove-helpers'
+
+/** The overview offers this one to a new learner. */
+const lesson = challenges[0]!
 
 /** Presses Tab until the element has the focus, as a keyboard user would. */
 async function tabTo(page: Page, target: Locator, key = 'Tab') {
@@ -82,7 +86,7 @@ test('a whole lesson can be learned and mastered with the keyboard alone', async
   await page.keyboard.press('ControlOrMeta+Home')
   await tabTo(page, page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Mastery Tracker' }), 'Shift+Tab')
   await page.keyboard.press('Enter')
-  await expect(levelIn(page, 'Compound Components')).toHaveText('Mastered')
+  await expect(levelIn(page, topics.find((t) => t.id === lesson.id)!.title)).toHaveText('Mastered')
 })
 
 test('arrow keys move between files, and between the checks and the console', async ({ page }) => {
