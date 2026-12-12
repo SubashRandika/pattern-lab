@@ -157,6 +157,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 ## 5. Definition of done for a lesson
 
 - All nine sections present, and the content schema passes
+- A cast of up to six parts with their shapes, a one or two sentence pitch, and a picture
 - Samples compile; visualization claims pass against real React
 - Reference solution passes the challenge and the starter fails
 - At least 6 assessment questions in 4 or more formats, each explaining every wrong answer

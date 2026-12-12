@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { closeSections, openSections } from './lesson-helpers'
 
 const status = (page: Page) => page.getByRole('main').getByRole('status')
 const open = async (page: Page, lesson: string) => {
@@ -9,17 +10,20 @@ const open = async (page: Page, lesson: string) => {
 for (const lesson of ['compound-components', 'render-props', 'state-reducer']) {
   test(`${lesson}: every step can be reached by keyboard, and seeing them all completes the section`, async ({ page }) => {
     await open(page, lesson)
-    const nav = page.getByRole('navigation', { name: 'Lesson sections' })
+    const nav = await openSections(page)
     await expect(nav.getByRole('link', { name: /pattern ?, not completed/ })).toBeVisible()
+    await closeSections(page)
     const steps = await page.getByRole('list', { name: 'Steps', exact: true }).getByRole('button').count()
     await page.getByRole('button', { name: 'Next step' }).focus()
     for (let i = 2; i <= steps; i++) {
       await page.keyboard.press('Enter')
       await expect(status(page)).toContainText(`Step ${i} of ${steps}`)
     }
-    await expect(nav.getByRole('link', { name: /Visualize the pattern ?, completed/ })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Next step' })).toBeFocused()
+    await openSections(page)
+    await expect(nav.getByRole('link', { name: /Visualize the pattern ?, completed/ })).toBeVisible()
     await page.reload()
+    await openSections(page)
     await expect(nav.getByRole('link', { name: /Visualize the pattern ?, completed/ })).toBeVisible()
   })
 }

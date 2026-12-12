@@ -59,6 +59,10 @@ Each phase ends with a report and waits for approval. The objectives and accepta
 - Errors show the correct line, and reset restores the original
 - Unsaved edits survive navigation
 
+## Redesign: Shape Language
+
+Done between Phases 6 and 7, so the new screens of Phase 7 are designed once. See the [design](superpowers/specs/2026-12-12-shape-language-design.md) and the [plan](superpowers/plans/2026-12-12-shape-language.md).
+
 ## Phase 7: Challenge Arena and assessments
 
 **Scope:** question types, scoring, feedback, hints, challenge workspace, submission, solution reveal rules.

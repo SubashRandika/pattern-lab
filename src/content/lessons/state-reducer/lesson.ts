@@ -3,6 +3,7 @@ import { scene } from './scene'
 
 export const lesson: Lesson = {
   id: 'state-reducer',
+  cast: { frame: ['Switch'], square: ['useToggle'], circle: ['limitReducer'], triangle: ['toggleReducer'], ring: ['State'] },
 
   discover: [
     { type: 'prose', text: 'Your team shares a hook called `useToggle`. It turns something on and off, and it is used for switches, menus and panels all over the product. It is a few lines long.' },

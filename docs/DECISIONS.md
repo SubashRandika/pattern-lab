@@ -92,7 +92,7 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 **Accepted, 2026-12-11.** Each challenge is tested against typical mistakes. This has already caught a check that was too weak.
 
 ## D-27 Nunito for body text
-**Decided by the product owner, 2026-12-12.** Nunito replaces Inter for body text, navigation, buttons and forms. Headings stay in Space Grotesk and code in JetBrains Mono. CLAUDE.md still names Inter; this decision overrides it.
+**Decided by the product owner, 2026-12-12.** Nunito replaces Inter for body text, navigation, buttons and forms. Headings stay in Space Grotesk (replaced by Gabarito in D-32) and code in JetBrains Mono. CLAUDE.md still names Inter; this decision overrides it.
 
 ## D-28 The playground has no Strict Mode
 **Accepted, 2026-12-12.** Strict Mode renders and runs effects twice, which would double every `console.log` and confuse learners. Lessons that need Strict Mode can add it in their own code.
@@ -105,3 +105,19 @@ Newest at the bottom. Accepted with Phase 0 on 2026-12-11 unless noted.
 
 ## D-31 Firefox and WebKit tests are opt-in
 **Accepted, 2026-12-12.** Smart App Control blocks unsigned files in both test browsers (Firefox: `lgpllibs.dll`; WebKit: `Playwright.exe`). We do not work around it. `CROSS_BROWSER=1` runs the sandbox tests in them on any computer that allows it.
+
+## D-32 Shape Language replaces Neon Laboratory
+**Decided by the product owner, 2026-12-12.** The first design looked AI-made: a navy, cyan and violet palette with glow, a grid, and the same rounded card for everything. Each named part of a lesson now has one shape and colour in the text, the diagram and beside its code, so the look comes from how the app teaches. Dark stays the default. This overrides the palette, glow, heading font and logo in CLAUDE.md section 4. Design: [superpowers/specs/2026-12-12-shape-language-design.md](superpowers/specs/2026-12-12-shape-language-design.md).
+*Rejected:* the same palette without the decoration, which still looked like other dark developer tools; and components as sewing pattern pieces, which does not suit topics such as `useMemo`.
+
+## D-33 A shape identifies a part
+**Accepted, 2026-12-12.** A lesson's `cast` lists the names for each shape, so no shape can be used twice and no separate ids are needed. The limit is six parts; anything else in a diagram is a plain box. Review this when the fourth lesson is written.
+
+## D-34 CSS links text, diagram and code
+**Accepted, 2026-12-12.** Every part carries `data-shape`, and CSS `:has()` marks the matching ones. It needs no script and also works on pages that have none of their own. Names in code are marked during the build.
+
+## D-35 The diagram shows what React runs
+**Accepted, 2026-12-12.** A part is drawn as running when it is in the step's `runs` list, which is tested against real React. Before this, a function such as `limitReducer` was only marked as active in the step where React calls it.
+
+## D-36 Code looks like an editor
+**Decided by the product owner, 2026-12-12.** Code has a file tab, line numbers, indent guides and the same syntax colours as before. Shapes stay out of the code itself: each sits beside the line that defines its part.

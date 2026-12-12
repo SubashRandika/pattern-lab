@@ -1,47 +1,81 @@
 # PatternLab: Design System
 
+The style is called **Shape Language**. Every named part of a lesson has one shape and one colour, and keeps them in the text, the diagram and beside its code.
+
 Tokens live in `src/app/globals.css`, components in `src/components/ui/`. See every component and state at `/design-system`.
 
 ## Principles
-1. **Glow marks one thing.** At most one glowing surface per screen: the next action or the active node.
-2. **Blue acts, violet labels.** Blue is for actions, selection and active nodes. Violet is for categories and state.
-3. **Colour is never alone.** Status also has an icon, label or line style.
-4. **Code looks like code.** Ligatures are off, so `</` and `=>` appear as typed.
+1. **Colour belongs to shapes.** Buttons, links and text are light on dark, or dark on light. If something is coloured, it is a part of a lesson, code or a status.
+2. **A shape always has its name beside it**, except in a pattern's picture.
+3. **Colour is never alone.** Shapes differ in outline, and statuses have an icon and a word.
+4. **Code looks like an editor.** Ligatures are off, so `</` and `=>` appear as typed.
+5. **Rules, not cards.** A 3 px rule separates regions. There are no cards, glow or background patterns.
+
+## Shapes
+
+| Shape | Colour | Use it for |
+| --- | --- | --- |
+| Square | Blue | The part that owns the behaviour |
+| Circle | Red | The main part the caller supplies |
+| Triangle | Yellow | The second part |
+| Bar | Green | A supporting part |
+| Ring | Text colour | A shared or stored value |
+| Frame | Grey | The caller |
+
+A lesson lists its parts in `cast`. It uses each shape at most once, so the shape identifies the part. Any other part of a diagram is a plain box.
+
+Put `data-shape` on an element to give it and its contents `--shape` (fill), `--shape-line` (edge) and `--on-shape` (text on the fill). Inside an element with the class `linked`, pointing at a part, or selecting it in the diagram, marks that part everywhere. This is CSS only.
+
+### In a diagram
+
+| Look | Meaning |
+| --- | --- |
+| Filled | React runs it in this step |
+| Thick outline | Takes part, but does not run |
+| Thin outline | Not involved |
+| Dotted, with the word "skipped" | React skipped it |
+
+"React runs it" comes from the step's `runs` list, which tests compare with real React.
 
 ## Colour
-Use semantic names (`bg-surface`, `text-fg-2`), never hex values. Dark uses the official palette. Light uses darker shades of the same hues, because the originals fail contrast on white.
+Use semantic names (`bg-surface`, `text-fg-2`), never hex values. Dark is the default.
 
 | Role | Tokens |
 | --- | --- |
-| Surfaces, back to front | `inset`, `bg`, `surface`, `elevated` |
-| Lines | `line` decorative, `control` for interactive edges |
+| Surfaces | `bg`, `surface` |
+| Lines | `line` decorative, `control` for form fields, `fg` for the 3 px rules |
 | Text | `fg`, `fg-2` secondary, `fg-3` hints |
-| Interaction | `accent`, `accent-hover`, `accent-soft`, `on-accent`, `hover`, `--focus` |
-| Status | `success`, `warning`, `error`, `info` |
-| Code | `--code-keyword`, `-string`, `-tag`, `-comment` |
-| Visualization | `--viz-node`, `-edge`, `-active`, `-state` |
+| Interaction | `accent`, `accent-hover`, `on-accent`, `hover`, `--focus` |
+| Status | `success`, `warning`, `error` |
+| Code | `code`, `code-bar`, `code-number`, and `--code-token-*` |
+| Shapes | `--square`, `--circle`, `--triangle`, `--triangle-line`, `--bar`, `--frame` |
+
+In the light theme, yellow reaches only 1.6:1 against the background, so the triangle has a darker edge.
 
 ## Type
-Space Grotesk for headings, Nunito for text, navigation and controls, JetBrains Mono for code and metadata. Fonts are bundled, so they work offline.
+Gabarito for headings, Nunito for everything else, JetBrains Mono for code only. Fonts are bundled, so they work offline.
 
 | Use | Size |
 | --- | --- |
-| Page title | 30 px, 36 px from 768 px wide |
-| Section title | 24 px |
-| Card title | 18–20 px |
-| Body | 15 px, line height 1.6 |
-| Code | 13 px, line height 24 px |
-| Label | 12–14 px |
+| Overview sentence | 34–72 px, depending on the window |
+| Page title | 36 px, 48 px from 768 px wide |
+| Section title | 24–36 px |
+| Body | 16 px; 17 px in lessons |
+| Code | 13 px, line height 22 px |
 
 ## Space, shape and depth
-- Spacing uses Tailwind's 4 px scale: 8–12 inside controls, 16–24 between items, 32–40 between sections.
-- Corners: 8 px for controls, 14 px for cards, full for badges.
-- Borders separate surfaces. Shadow is only for floating layers.
+- Spacing uses Tailwind's 4 px scale.
+- Regions have square corners. Buttons, selects and the search box are round. Other form fields have 6 px corners.
+- Shadow is only for floating layers, which also have a 2 px edge.
 
 ## Motion
 - 180 ms entrances. Motion shows what changed and is never decoration.
 - Nothing loops except loading indicators.
 - `prefers-reduced-motion` reduces every animation to an instant change.
+
+## Writing
+- No small label above a heading, and no badges. Write facts as text: "Intermediate, 45 minutes."
+- Put a part's name in backticks to give it its shape.
 
 ## Icons
 Lucide, 16 px beside text, hidden from screen readers when a label is present. Icon-only buttons need an `aria-label`.
@@ -50,14 +84,17 @@ Lucide, 16 px beside text, hidden from screen readers when a label is present. I
 
 | Width | Behaviour |
 | --- | --- |
-| Under 1024 px | Top bar with a menu. Lesson sections become a dropdown. Panels stack. |
-| 1024 px and up | Fixed sidebar; lesson section list beside the content. |
-| 1280 px and up | Content and code side by side in workspace sections. |
+| Under 1024 px | The top bar becomes a menu. Text, diagram and code stack. |
+| 1024 px and up | Full top bar. Text beside code, or text beside the diagram with code below. |
+| 1280 px and up | Visualize shows text, diagram and code together, without scrolling from 760 px high. |
 
-The Pattern Explorer has two layouts. **Reading** is one column, for Discover, Understand, Applications, Mistakes and Assessment. **Workspace** is two panels, for Visualize, Implementation, Playground and Challenge.
+Lesson sections have three layouts:
+- **Rows**, for Discover, Implementation, Applications and Mistakes. Each piece of code stays in view beside the words about it.
+- **One column**, for Understand the concept.
+- **Workspace**, for Visualize and Code Playground. It fills the window.
 
 ## Components
-Button, Input, Select, Tabs, Tooltip, Dialog, Popover, Card, Badge, Progress, CodeBlock, LessonNav, Message (empty, error, success), Skeleton, PageHeader, Note, LevelBadge, Logo. Interactive ones use Radix UI for keyboard and screen-reader behaviour.
+Button, Input, Select, Tabs, Tooltip, Dialog, Popover, Page, Region, Status, Level, Progress, Pips, CodeBlock, LessonNav, Message (empty, error, success), Skeleton, PageHeader, Note, ShapeIcon, ShapeName, PatternFigure, Inline, Logo. Interactive ones use Radix UI for keyboard and screen-reader behaviour.
 
 ## Checks
-`npm run build`, then `npm run test:e2e`, tests every screen in both themes at four widths for accessibility, sideways scrolling and console errors.
+`npm run build`, then `npm run test:e2e`, tests every screen in both themes at four widths for accessibility, sideways scrolling and console errors. `e2e/shapes.spec.ts` tests the links between text, diagram and code.

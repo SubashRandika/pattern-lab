@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { buttonClass } from '@/components/ui/button'
-import { Message } from '@/components/ui/display'
+import { Message, Page } from '@/components/ui/display'
 
 export default function NotFound() {
-  return <><h1 className="sr-only">Page not found</h1><Message kind="empty" title="This page does not exist" action={<Link href="/library" className={buttonClass()}>Browse patterns</Link>}>The address may be wrong, or the lesson is not published.</Message></>
+  return <Page><h1 className="sr-only">Page not found</h1><Message kind="empty" title="This page does not exist" action={<Link href="/library" className={buttonClass()}>Browse patterns</Link>}>The address may be wrong, or the lesson is not published.</Message></Page>
 }

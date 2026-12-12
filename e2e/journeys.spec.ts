@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openSections } from './lesson-helpers'
 
 const main = (page: Page) => page.getByRole('main')
 const nextStep = (page: Page) => page.getByRole('region', { name: 'Next step' })
@@ -6,6 +7,7 @@ const nextStep = (page: Page) => page.getByRole('region', { name: 'Next step' })
 test('a new learner goes from the overview into a lesson, and can pick up where they stopped', async ({ page }) => {
   await page.goto('/')
   await expect(nextStep(page)).toContainText('Start here')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Tabs holds one value.')
   await nextStep(page).getByRole('link', { name: 'Open the lesson' }).click()
   await page.getByRole('link', { name: 'Start the lesson' }).click()
   await expect(page).toHaveURL('/patterns/compound-components/discover')
@@ -40,8 +42,11 @@ test('looking at a lesson summary is not progress', async ({ page }) => {
 
 test('library filters live in the address and survive a reload and the back button', async ({ page }) => {
   await page.goto('/library')
+  await page.getByRole('button', { name: 'Filters' }).click()
   await page.getByRole('combobox', { name: 'Difficulty' }).click()
   await page.getByRole('option', { name: 'Advanced' }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Filters (1)' })).toBeVisible()
   await expect(page).toHaveURL('/library?difficulty=advanced')
   await page.getByLabel('Search patterns').pressSequentially('state reducer', { delay: 5 })
   await expect(page.getByLabel('Search patterns')).toHaveValue('state reducer')
@@ -92,19 +97,20 @@ test('a card opens its lesson, and its related links open theirs', async ({ page
 
 test('lesson sections work by keyboard and by direct link', async ({ page }) => {
   await page.goto('/patterns/compound-components/mistakes')
-  const nav = page.getByRole('navigation', { name: 'Lesson sections' })
+  const nav = await openSections(page)
   await expect(nav.locator('[aria-current=page]')).toContainText('Common mistakes')
   await nav.getByRole('link', { name: /Code Playground/ }).focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL('/patterns/compound-components/playground')
+  await expect(nav).toBeHidden()
+  await openSections(page)
   await expect(nav.locator('[aria-current=page]')).toContainText('Code Playground')
 })
 
 test('lesson sections work on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/patterns/compound-components')
-  await page.getByRole('combobox', { name: 'Lesson section' }).click()
-  await page.getByRole('option', { name: /Visualize/ }).click()
+  await (await openSections(page)).getByRole('link', { name: /Visualize/ }).click()
   await expect(page).toHaveURL('/patterns/compound-components/visualize')
 })
 
@@ -129,7 +135,7 @@ test('the overview greets the learner by name', async ({ page }) => {
   await page.goto('/settings')
   await page.getByLabel('Your name').fill('Sam')
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1, name: 'Welcome, Sam' })).toBeVisible()
+  await expect(nextStep(page)).toContainText('Welcome, Sam.')
 })
 
 for (const path of ['/patterns/nothing', '/patterns/render-props/nothing', '/paths/nothing']) {
@@ -138,3 +144,10 @@ for (const path of ['/patterns/nothing', '/patterns/render-props/nothing', '/pat
     await expect(page.getByText('This page does not exist')).toBeVisible()
   })
 }
+
+test('a category button filters the library and lives in the address', async ({ page }) => {
+  await page.goto('/library')
+  await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: 'State and logic' }).click()
+  await expect(page).toHaveURL('/library?category=state')
+  await expect(page.getByText('1 pattern', { exact: true })).toBeVisible()
+})

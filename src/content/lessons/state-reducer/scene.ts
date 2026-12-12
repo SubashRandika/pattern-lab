@@ -6,11 +6,11 @@ const active = { status: 'active' } as const
 
 export const scene: Scene = {
   nodes: [
-    { id: 'switch', kind: 'component', label: 'Switch', at: [1, 0], about: 'The caller. It uses the hook and supplies its own rule for how the state may change.' },
-    { id: 'hook', kind: 'function', label: 'useToggle', at: [1, 1], about: 'The reusable hook. It accepts any reducer and knows nothing about limits.' },
-    { id: 'rule', kind: 'function', label: 'limitReducer', at: [0, 2], about: 'The caller’s rule: the switch may change twice, and after that it stays as it is.' },
-    { id: 'state', kind: 'state', label: 'State', at: [2, 2], about: 'What the hook remembers: whether the switch is on, and how many times it was clicked.' },
-    { id: 'default', kind: 'function', label: 'toggleReducer', at: [0, 3], about: 'The hook’s normal behaviour. The rule calls it to find out what would usually happen.' },
+    { id: 'switch', kind: 'component', label: 'Switch', shape: 'frame', at: [1.1, 0], about: 'The caller. It uses the hook and supplies its own rule for how the state may change.' },
+    { id: 'hook', kind: 'function', label: 'useToggle', shape: 'square', at: [1.1, 1], about: 'The reusable hook. It accepts any reducer and knows nothing about limits.' },
+    { id: 'rule', kind: 'function', label: 'limitReducer', shape: 'circle', at: [0, 2], about: 'The caller’s rule: the switch may change twice, and after that it stays as it is.' },
+    { id: 'state', kind: 'state', label: 'State', shape: 'ring', at: [2.2, 2], about: 'What the hook remembers: whether the switch is on, and how many times it was clicked.' },
+    { id: 'default', kind: 'function', label: 'toggleReducer', shape: 'triangle', at: [0, 3.2], about: 'The hook’s normal behaviour. The rule calls it to find out what would usually happen.' },
   ],
   edges: [
     { id: 'use', from: 'switch', to: 'hook', kind: 'calls' },
@@ -22,7 +22,7 @@ export const scene: Scene = {
   ],
   steps: [
     {
-      id: 'start', title: 'The caller brings its own rule', caption: 'Switch uses the useToggle hook and passes it limitReducer. The switch starts off, and no reducer has run yet.',
+      id: 'start', title: 'The caller brings its own rule', caption: '`Switch` uses the `useToggle` hook and passes it `limitReducer`. The switch starts off, and no reducer has run yet.',
       set: { switch: { status: 'rendering' }, hook: active, state: { value: 'off, 0 clicks' } }, flow: ['use'], code: caller(9, 12), runs: ['Switch'],
     },
     {
@@ -30,15 +30,15 @@ export const scene: Scene = {
       set: { switch: active, hook: { status: 'active', value: 'waiting: toggle' } }, flow: ['click'], code: hook(13, 16),
     },
     {
-      id: 'switch-renders', title: 'React renders Switch', caption: 'React runs Switch again. Inside it, useToggle reaches useReducer, and React finds the action waiting there.',
+      id: 'switch-renders', title: 'React renders Switch', caption: 'React runs `Switch` again. Inside it, `useToggle` reaches useReducer, and React finds the action waiting there.',
       set: { switch: { status: 'rendering' }, hook: { status: 'active', value: 'handling: toggle' } }, flow: ['use'], code: hook(13, 16), runs: ['Switch'],
     },
     {
-      id: 'rule-asked', title: 'The rule is asked first', caption: 'React calls the caller’s limitReducer. The hook’s own reducer is not in charge any more.',
+      id: 'rule-asked', title: 'The rule is asked first', caption: 'React calls the caller’s `limitReducer`. The hook’s own reducer is not in charge any more.',
       set: { rule: active }, flow: ['ask-rule'], code: caller(3, 7), runs: ['limitReducer'],
     },
     {
-      id: 'default-proposes', title: 'The default makes a proposal', caption: 'The rule asks toggleReducer what would normally happen. The answer is a proposal: turn on.',
+      id: 'default-proposes', title: 'The default makes a proposal', caption: 'The rule asks `toggleReducer` what would normally happen. The answer is a proposal: turn on.',
       set: { rule: active, default: { status: 'active', value: 'proposes: on' } }, flow: ['ask-default', 'proposal'], code: hook(6, 11), runs: ['toggleReducer'],
     },
     {

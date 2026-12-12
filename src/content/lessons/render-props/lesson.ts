@@ -3,6 +3,7 @@ import { scene } from './scene'
 
 export const lesson: Lesson = {
   id: 'render-props',
+  cast: { frame: ['App'], square: ['Search'], circle: ['showResults'], triangle: ['Results'], bar: ['<input>'] },
 
   discover: [
     { type: 'prose', text: 'You are building an admin app. Its first screen shows a list of people. While the list loads, it says so. If loading fails, or there is nothing to show, it says that too.' },

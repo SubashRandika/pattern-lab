@@ -13,3 +13,8 @@ test('lists the edges in use', () => {
   expect([...frameAt(fixtureScene, 0).active]).toEqual(['ab'])
   expect([...frameAt(fixtureScene, 1).active]).toEqual([])
 })
+test('anything React runs is shown running, even a function that is only marked active', () => {
+  const scene = { ...fixtureScene, steps: [{ ...fixtureScene.steps[0]!, set: { b: { status: 'active' as const }, c: { status: 'active' as const } }, runs: ['Child'] }] }
+  const statuses = frameAt(scene, 0).nodes.map((n) => n.status)
+  expect(statuses).toEqual(['idle', 'rendering', 'active'])
+})

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests deliberately build invalid content */
 const topic = (id: string, title: string) => ({
-  id, slug: id, title, summary: 'A summary.', aliases: [] as string[], category: 'composition', classification: 'component-pattern',
+  id, slug: id, title, summary: 'A summary.', pitch: '`A` holds `B`.', figure: [{ shape: 'square', box: [0, 0, 10, 10] }], aliases: [] as string[], category: 'composition', classification: 'component-pattern',
   difficulty: 'intermediate', minutes: 40, prerequisites: ['Components'], objectives: ['Explain it', 'Build it'], related: [] as string[],
 })
 const prose = [{ type: 'prose', text: 'Text.' }]
@@ -13,9 +13,9 @@ export function validContent(): any {
     topics: [topic('one', 'One'), topic('two', 'Two')],
     paths: [{ id: 'path', slug: 'path', title: 'Path', summary: 'A path.', prerequisites: [], objectives: ['Learn'], lessons: ['one', 'two'] }],
     lessons: [{
-      id: 'one', discover: prose, concept: prose,
+      id: 'one', cast: { square: ['A'], ring: ['B'] }, discover: prose, concept: prose,
       scene: {
-        nodes: [{ id: 'a', kind: 'component', label: 'A', at: [0, 0], about: 'The parent.' }, { id: 'b', kind: 'state', label: 'B', at: [1, 1], about: 'Its state.' }],
+        nodes: [{ id: 'a', kind: 'component', label: 'A', at: [0, 0], about: 'The parent.', shape: 'square' }, { id: 'b', kind: 'state', label: 'B', at: [1, 1], about: 'Its state.', shape: 'ring' }],
         edges: [{ id: 'e', from: 'a', to: 'b', kind: 'renders' }],
         steps: [{ id: 's', title: 'Start', caption: 'A renders B.', set: { a: { status: 'rendering' } }, flow: ['e'], runs: ['A'] }, { id: 's2', title: 'End', caption: 'Done.' }],
       },

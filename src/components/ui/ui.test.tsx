@@ -42,8 +42,8 @@ test('lesson navigation links to each section and marks the current one', () => 
 })
 test('lesson navigation says which sections are complete', () => {
   render(<LessonNav current="a" sections={sections} />)
-  expect(screen.getByRole('link', { name: 'First, completed' })).toBeVisible()
-  expect(screen.getByRole('link', { name: 'Second, not completed' })).toBeVisible()
+  expect(screen.getByRole('link', { name: '1. First, completed' })).toBeVisible()
+  expect(screen.getByRole('link', { name: '2. Second, not completed' })).toBeVisible()
 })
 test('tabs move with the arrow keys', async () => {
   render(<Tabs label="Example" items={[{ id: 'a', label: 'A', content: 'Content A' }, { id: 'b', label: 'B', content: 'Content B' }]} />)

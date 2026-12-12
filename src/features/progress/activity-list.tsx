@@ -23,9 +23,9 @@ export function ActivityList({ evidence, topics }: { evidence: readonly Evidence
   return (
     <ul className="divide-y divide-line">
       {items.map(({ e, topic }) => (
-        <li key={e.id} className="flex flex-wrap justify-between gap-x-4 py-2.5">
-          <span>{describe(e)} <span className="text-fg-2">in <Link href={`/patterns/${topic.slug}`} className="text-accent underline underline-offset-4">{topic.title}</Link></span></span>
-          <time dateTime={e.localDay} className="font-mono text-xs leading-6 text-fg-2">{describeDay(e.localDay)}</time>
+        <li key={e.id} className="flex flex-wrap justify-between gap-x-4 py-3">
+          <span>{describe(e)} <span className="text-fg-2">in <Link href={`/patterns/${topic.slug}`} className="text-fg underline underline-offset-4 hover:no-underline">{topic.title}</Link></span></span>
+          <time dateTime={e.localDay} className="text-fg-2">{describeDay(e.localDay)}</time>
         </li>
       ))}
     </ul>

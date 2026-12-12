@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { shapes } from '@/lib/shapes'
 
 const text = z.string().trim().min(1)
 const line = z.number().int().positive()
@@ -8,8 +9,8 @@ export const edgeKinds = ['renders', 'props', 'context', 'calls', 'returns', 'ev
 
 /** A visualization described as data. ScenePlayer draws it. */
 export const sceneSchema = z.object({
-  /** `at` is a column and row; fractions are allowed. `about` is shown when the learner selects the node. */
-  nodes: z.array(z.object({ id: text, kind: z.enum(nodeKinds), label: text, at: z.tuple([z.number(), z.number()]), about: text })).min(2),
+  /** `at` is a column and row; fractions are allowed. `about` is shown when the learner selects the node. A node with no `shape` is a plain box. */
+  nodes: z.array(z.object({ id: text, kind: z.enum(nodeKinds), label: text, at: z.tuple([z.number(), z.number()]), about: text, shape: z.enum(shapes).optional() })).min(2),
   edges: z.array(z.object({ id: text, from: text, to: text, kind: z.enum(edgeKinds) })),
   steps: z.array(z.object({
     id: text, title: text, caption: text,

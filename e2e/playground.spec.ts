@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { closeSections, openSections } from './lesson-helpers'
 import { editor, openPlayground, output, preview, replaceCode } from './playground-helpers'
 
 test('the lesson code runs, and edits change the preview', async ({ page }) => {
@@ -52,9 +53,12 @@ test('edits are kept across pages and reloads, and reset brings back the origina
 
 test('running your own change completes the section; just opening it does not', async ({ page }) => {
   await openPlayground(page)
-  const nav = page.getByRole('navigation', { name: 'Lesson sections' })
+  const nav = await openSections(page)
   await expect(nav.getByRole('link', { name: /Code Playground ?, not completed/ })).toBeVisible()
+  await closeSections(page)
   await replaceCode(page, 'export function App() { return <p>Edited</p> }')
+  await expect(preview(page).getByText('Edited')).toBeVisible()
+  await openSections(page)
   await expect(nav.getByRole('link', { name: /Code Playground ?, completed/ })).toBeVisible()
 })
 
@@ -80,4 +84,14 @@ test('the panels can be resized by keyboard', async ({ page }) => {
   await separator.focus()
   for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowLeft')
   expect((await panel.boundingBox())!.width).toBeLessThan(before!.width - 40)
+})
+
+test('on a phone, the editor and the preview are stacked and both have room', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await openPlayground(page)
+  const code = (await page.locator('#code').boundingBox())!
+  const result = (await page.locator('#preview').boundingBox())!
+  expect(code.height).toBeGreaterThan(250)
+  expect(result.height).toBeGreaterThan(150)
+  expect(result.y).toBeGreaterThanOrEqual(code.y + code.height)
 })

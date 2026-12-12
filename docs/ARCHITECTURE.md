@@ -67,7 +67,7 @@ docs/
 | `/` | Lab Overview |
 | `/library` | Pattern Library; filters kept in the URL |
 | `/patterns/[slug]` | About the lesson: objectives, prerequisites, start or continue |
-| `/patterns/[slug]/[section]` | Pattern Explorer; a shared layout keeps the side panel mounted |
+| `/patterns/[slug]/[section]` | Pattern Explorer; a menu lists the nine sections |
 | `/challenges`, `/challenges/[id]` | Challenge Arena |
 | `/paths`, `/paths/[slug]` | Learning Paths |
 | `/mastery` | Mastery Tracker |
@@ -87,6 +87,9 @@ type Lesson = {
   difficulty: 'beginner' | 'intermediate' | 'advanced' | 'expert'
   minutes: number
   prerequisites: string[]; objectives: string[]; related: string[]
+  pitch: string                           // the idea in a sentence or two, shown on Lab Overview
+  figure: FigureMark[]                    // the pattern's picture, as positioned shapes
+  cast: Partial<Record<Shape, string[]>>  // the parts, and every name each goes by
   discover: Block[]; concept: Block[]
   scene: Scene
   implementation: { stage: Stage; title: string; sample: SampleRef; notes: Note[] }[]
@@ -115,7 +118,7 @@ type Challenge = {
 }
 ```
 
-The current contract is `src/content/schema.ts`. A lesson lives in `src/content/lessons/<id>/`: `lesson.ts` for the text, `scene.ts` for the visualization, `samples/` for code, and tests beside them. Lesson text may use `code` in backticks and **bold**, and nothing else. Code is coloured by Shiki during the build.
+The current contract is `src/content/schema.ts`. A lesson lives in `src/content/lessons/<id>/`: `lesson.ts` for the text, `scene.ts` for the visualization, `samples/` for code, and tests beside them. Lesson text may use `code` in backticks and **bold**, and nothing else. A name from the cast in backticks gets its shape. Code is coloured by Shiki during the build, and `annotate.ts` then marks the cast's names in it.
 
 A challenge's `spec.tsx` exports a list of checks (`src/content/challenge.ts`). Its tests prove that the solution passes, the starter fails, and typical wrong solutions fail for the right reason.
 
@@ -187,15 +190,15 @@ A visualization is data: nodes, edges and steps. The contract is `src/engines/vi
 | --- | --- |
 | `frame.ts` | Works out everything on screen at one step. It depends only on the step, so jumping, resetting and reduced motion need no special cases. |
 | `player.ts` | Playback rules: play, pause, next, previous, jump, replay, reset, speed, and when every step has been seen |
-| `layout.ts` | Places nodes and draws the lines between them |
+| `layout.ts` | Sizes and places each shape, and draws the lines between them |
 | `scene-canvas.tsx` | The SVG diagram, animated with Motion |
 | `code-pane.tsx` | Source code with the current step's lines marked |
-| `scene-player.tsx` | Puts them together. Loaded on demand, 37 KB gzipped. |
+| `scene-player.tsx` | Puts them together as three parts of a workspace: words, diagram and code. Loaded on demand. |
 
 ### Adding a visualization
 
 1. Write the example as a real component in `src/content/lessons/<id>/samples/`.
-2. Describe it in `src/content/lessons/<id>/scene.ts`, and list it in `src/content/scenes.ts`.
+2. Describe it in `src/content/lessons/<id>/scene.ts`. Give each node a `shape` from the lesson's `cast`, or none for a plain box.
 3. Add `scene.test.tsx`, which runs the example and compares it with each step's `runs`. `src/test/run-log.ts` records what React runs without changing the example.
 
 No engine file changes. The build rejects a scene that mentions a missing node, edge, file or line. A test rejects one whose boxes overlap or whose lines cross a box.
@@ -222,19 +225,9 @@ type Evidence = { id: string; v: 1; at: string; localDay: string; lessonId: stri
 - **Future sync:** the store sits behind a `ProgressRepository` interface. Records are append-only with unique ids, so merging two devices is a union.
 - **Bad data:** each record is validated on read. Invalid ones are set aside and counted in Settings. If storage is unavailable the app runs in memory and says so.
 
-## 8. Design notes for Phase 1
+## 8. Design
 
-Contrast of the official palette (WCAG AA needs 4.5:1 for text):
-
-| Colour | On Midnight | On white |
-| --- | --- | --- |
-| Electric Blue | 10.2 | **1.9** |
-| Neon Violet | 5.8 | **3.3** |
-| Success | 9.0 | **2.1** |
-| Warning | 10.8 | **1.8** |
-| Error | 6.6 | **2.9** |
-
-The palette works as specified in dark mode. In light mode every accent fails as text, so the light theme uses darker shades of the same hues.
+See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Colours, type and layout are described there, and D-32 explains the choice.
 
 ## 9. Performance budgets
 

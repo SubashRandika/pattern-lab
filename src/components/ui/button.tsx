@@ -6,15 +6,15 @@ type Size = 'sm' | 'md' | 'icon'
 
 const variants: Record<Variant, string> = {
   primary: 'bg-accent text-on-accent hover:bg-accent-hover',
-  secondary: 'border border-control text-fg hover:bg-hover',
-  ghost: 'text-fg-2 hover:bg-hover hover:text-fg',
-  danger: 'border border-error text-error hover:bg-hover',
+  secondary: 'border-2 border-fg text-fg hover:bg-hover',
+  ghost: 'text-fg-2 hover:bg-hover hover:text-fg aria-pressed:text-fg aria-pressed:bg-hover',
+  danger: 'border-2 border-error text-error hover:bg-hover',
 }
-const sizes: Record<Size, string> = { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4', icon: 'size-10' }
+const sizes: Record<Size, string> = { sm: 'h-8 px-3 text-sm', md: 'h-11 px-5', icon: 'size-10' }
 
 /** Class names for a button, so links can look like one without nesting elements. */
 export function buttonClass(variant: Variant = 'secondary', size: Size = 'md') {
-  return `inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium transition-colors disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50 ${variants[variant]} ${sizes[size]}`
+  return `inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-bold transition-colors disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50 ${variants[variant]} ${sizes[size]}`
 }
 
 type Props = ComponentProps<'button'> & { variant?: Variant; size?: Size; loading?: boolean }

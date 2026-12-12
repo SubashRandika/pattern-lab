@@ -1,81 +1,95 @@
 'use client'
 import Link from 'next/link'
-import { LayoutGrid, List } from 'lucide-react'
+import { LayoutGrid, List, Search, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Badge, Message } from '@/components/ui/display'
-import { Input } from '@/components/ui/input'
-import { LevelBadge } from '@/components/ui/level-badge'
-import { Select } from '@/components/ui/overlays'
+import { Message } from '@/components/ui/display'
+import { Popover, Select } from '@/components/ui/overlays'
 import { categoryLabels, classificationLabels, difficultyLabels } from '@/content/labels'
 import type { Topic } from '@/content/schema'
 import { levelOf, levels } from '@/engines/progress/summary'
 import { useProgress } from '@/engines/progress/use-progress'
+import { Cells, PatternCell } from '@/features/progress/pattern-cell'
 import { useUrlSearch } from '@/lib/use-url-search'
 import { applyFilters, noFilters, parseFilters, shortMinutes, toSearch, type Filters } from './filter'
 
+type Option = { value: string; label: string }
+
 /** Choices for a filter, limited to those at least one topic has, so none is a dead end. */
-function choicesFor(all: string, labels: Record<string, string>, used: string[]) {
+function choicesFor(all: string, labels: Record<string, string>, used: string[]): Option[] {
   return [{ value: 'all', label: all }, ...Object.entries(labels).filter(([value]) => used.includes(value)).map(([value, label]) => ({ value, label }))]
 }
 
 export function Library({ topics }: { topics: Topic[] }) {
   const [search, setSearch] = useUrlSearch()
-  const { evidence, status } = useProgress()
+  const { evidence } = useProgress()
   const filters = parseFilters(search)
-  const change = (part: Partial<Filters>) => setSearch(toSearch({ ...filters, ...part }))
-  const level = (id: string) => levelOf(evidence, id)
-  const found = applyFilters(topics, filters, level)
+  const change = (part: Partial<Record<keyof Filters, string>>) => setSearch(toSearch({ ...filters, ...part } as Filters))
+  const found = applyFilters(topics, filters, (id) => levelOf(evidence, id))
   const isList = filters.view === 'list'
   const isFiltered = toSearch({ ...filters, sort: noFilters.sort, view: noFilters.view }) !== ''
   const clear = () => setSearch(toSearch({ ...noFilters, sort: filters.sort, view: filters.view }))
 
-  const selects: { key: keyof Filters; label: string; options: { value: string; label: string }[] }[] = [
-    { key: 'category', label: 'Category', options: choicesFor('All categories', categoryLabels, topics.map((t) => t.category)) },
+  const categories = choicesFor('All', categoryLabels, topics.map((t) => t.category))
+  const more: { key: keyof Filters; label: string; options: Option[] }[] = [
     { key: 'difficulty', label: 'Difficulty', options: choicesFor('All levels', difficultyLabels, topics.map((t) => t.difficulty)) },
     { key: 'type', label: 'Topic type', options: choicesFor('All types', classificationLabels, topics.map((t) => t.classification)) },
     { key: 'time', label: 'Duration', options: [{ value: 'all', label: 'Any length' }, { value: 'short', label: `${shortMinutes} min or less` }, { value: 'long', label: `Over ${shortMinutes} min` }] },
     { key: 'status', label: 'Learning status', options: [{ value: 'all', label: 'Any status' }, ...levels.map((l) => ({ value: l, label: l }))] },
-    { key: 'sort', label: 'Sort by', options: [{ value: 'default', label: 'Suggested order' }, { value: 'title', label: 'Name' }, { value: 'difficulty', label: 'Easiest first' }, { value: 'time', label: 'Shortest first' }] },
   ]
+  const orders: Option[] = [{ value: 'default', label: 'Suggested order' }, { value: 'title', label: 'Name' }, { value: 'difficulty', label: 'Easiest first' }, { value: 'time', label: 'Shortest first' }]
+  const inUse = more.filter(({ key }) => filters[key] !== noFilters[key]).length
+
+  const cells = found.map((t) => (
+    <PatternCell key={t.id} topic={t} row={isList}>
+      {t.related.length > 0 && (
+        <p className="text-fg-2">
+          Related: {t.related.map((id, i) => {
+            const other = topics.find((x) => x.id === id)!
+            return <span key={id}>{i > 0 && ', '}<Link href={`/patterns/${other.slug}`} className="relative z-10 text-fg underline underline-offset-4 hover:no-underline">{other.title}</Link></span>
+          })}
+        </p>
+      )}
+    </PatternCell>
+  ))
 
   return (
     <>
-      <Input label="Search patterns" type="search" value={filters.q} onChange={(e) => change({ q: e.target.value })} />
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
-        {selects.map((s) => <Select key={s.key} label={s.label} value={filters[s.key]} onChange={(value) => change({ [s.key]: value })} options={s.options} />)}
-      </div>
-      <div className="mb-4 mt-5 flex min-h-10 items-center gap-3">
-        <p role="status" className="text-sm text-fg-2">{found.length} {found.length === 1 ? 'pattern' : 'patterns'}</p>
-        {isFiltered && <Button size="sm" variant="ghost" onClick={clear}>Clear filters</Button>}
-        <div role="group" aria-label="Layout" className="ml-auto flex">
-          <Button variant="ghost" size="icon" aria-label="Grid" aria-pressed={!isList} className="aria-pressed:bg-accent-soft aria-pressed:text-accent" onClick={() => change({ view: 'grid' })}><LayoutGrid aria-hidden className="size-4" /></Button>
-          <Button variant="ghost" size="icon" aria-label="List" aria-pressed={isList} className="aria-pressed:bg-accent-soft aria-pressed:text-accent" onClick={() => change({ view: 'list' })}><List aria-hidden className="size-4" /></Button>
+      <div className="px-5 py-10 md:px-8">
+        <h1 className="mb-6 text-4xl md:text-5xl">Pattern Library</h1>
+        <div className="flex flex-wrap gap-3">
+          <div className="relative min-w-60 flex-1">
+            <Search aria-hidden className="pointer-events-none absolute left-4 top-3.5 size-4 text-fg-2" />
+            <input type="search" aria-label="Search patterns" placeholder="Search by name or problem" value={filters.q} onChange={(e) => change({ q: e.target.value })}
+              className="h-11 w-full rounded-full border-2 border-fg bg-bg pl-11 pr-4 placeholder:text-fg-2" />
+          </div>
+          <Popover label="Filters" align="end" trigger={<Button><SlidersHorizontal aria-hidden className="size-4" />Filters{inUse > 0 && ` (${inUse})`}</Button>}>
+            <div className="grid gap-4">
+              {more.map((f) => (
+                <div key={f.key} className="grid gap-1.5">
+                  <span aria-hidden className="font-bold">{f.label}</span>
+                  <Select label={f.label} value={filters[f.key]} onChange={(value) => change({ [f.key]: value })} options={f.options} />
+                </div>
+              ))}
+            </div>
+          </Popover>
+          <Select label="Sort by" value={filters.sort} onChange={(sort) => change({ sort })} options={orders} />
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-2">
+          <div role="group" aria-label="Category" className="-ml-3 flex flex-wrap">
+            {categories.map((c) => <Button key={c.value} variant="ghost" size="sm" className="text-base" aria-pressed={filters.category === c.value} onClick={() => change({ category: c.value })}>{c.label}</Button>)}
+          </div>
+          <div className="ml-auto flex items-center gap-3">
+            {isFiltered && <Button size="sm" variant="ghost" onClick={clear}>Clear filters</Button>}
+            <p role="status" className="text-fg-2">{found.length} {found.length === 1 ? 'pattern' : 'patterns'}</p>
+            <div role="group" aria-label="Layout" className="flex">
+              <Button variant="ghost" size="icon" aria-label="Grid" aria-pressed={!isList} onClick={() => change({ view: 'grid' })}><LayoutGrid aria-hidden className="size-4" /></Button>
+              <Button variant="ghost" size="icon" aria-label="List" aria-pressed={isList} onClick={() => change({ view: 'list' })}><List aria-hidden className="size-4" /></Button>
+            </div>
+          </div>
         </div>
       </div>
-      {found.length === 0 ? (
-        <Message kind="empty" title="No patterns match">Try another word, or remove a filter.</Message>
-      ) : (
-        <ul className={isList ? 'space-y-3' : 'grid gap-4 md:grid-cols-2 xl:grid-cols-3'}>
-          {found.map((t) => (
-            <li key={t.id} className={`relative flex rounded-card border border-line bg-surface p-5 transition-colors focus-within:border-accent hover:border-accent ${isList ? 'flex-wrap items-center gap-x-6 gap-y-3' : 'flex-col'}`}>
-              <div className={isList ? 'min-w-60 flex-1' : 'flex-1'}>
-                <p className="font-mono text-xs text-violet-text">{categoryLabels[t.category]}</p>
-                <h2 className="mt-1 text-xl font-semibold"><Link href={`/patterns/${t.slug}`} className="after:absolute after:inset-0 after:rounded-card">{t.title}</Link></h2>
-                <p className="mt-1 text-fg-2">{t.summary}</p>
-              </div>
-              <p className={`flex flex-wrap gap-2 ${isList ? '' : 'mt-4'}`}><LevelBadge level={level(t.id)} loading={status === 'loading'} /><Badge>{difficultyLabels[t.difficulty]}</Badge><Badge>{t.minutes} min</Badge></p>
-              {t.related.length > 0 && (
-                <p className={`w-full text-sm text-fg-2 ${isList ? '' : 'mt-4 border-t border-line pt-3'}`}>
-                  Related: {t.related.map((id, i) => {
-                    const other = topics.find((x) => x.id === id)!
-                    return <span key={id}>{i > 0 && ', '}<Link href={`/patterns/${other.slug}`} className="relative z-10 text-accent underline underline-offset-4">{other.title}</Link></span>
-                  })}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+      {found.length === 0 && <div className="px-5 md:px-8"><Message kind="empty" title="No patterns match">Try another word, or remove a filter.</Message></div>}
+      {found.length > 0 && (isList ? <ul className="border-t-[3px] border-fg">{cells}</ul> : <Cells>{cells}</Cells>)}
     </>
   )
 }
