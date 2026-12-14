@@ -200,6 +200,21 @@ export const topics: Topic[] = [
     related: ['effects', 'render-props', 'state-reducer'],
   },
   {
+    id: 'structuring-state', slug: 'structuring-state', title: 'Structuring State',
+    summary: 'Give state a shape in which changes are easy and mistakes are hard.',
+    pitch: '`Thread` keeps `posts` as a flat table, where each post lists its `replyIds`. Which replies are hidden lives apart, in `closed`.',
+    figure: [
+      { shape: 'square', box: [4, 36, 60, 60] }, { arrow: [70, 52, 96, 32] }, { arrow: [70, 80, 96, 100] },
+      { shape: 'ring', box: [100, 6, 48, 48] }, { shape: 'circle', box: [156, 13, 34, 34] }, { shape: 'bar', box: [100, 90, 90, 24] },
+    ],
+    aliases: ['State Normalization', 'State Partitioning', 'Choosing the State Structure'],
+    category: 'state', classification: 'state-technique', difficulty: 'intermediate', minutes: 40,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
+    prerequisites: ['Changing objects and lists in state', 'Derived State'],
+    objectives: ['Group what changes together, and keep apart what changes apart', 'Store nested data as a flat table, linked by ids', 'Keep what the screen does apart from the data'],
+    related: ['derived-state', 'where-state-lives', 'state-basics'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
