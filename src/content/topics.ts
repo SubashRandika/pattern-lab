@@ -215,6 +215,22 @@ export const topics: Topic[] = [
     related: ['derived-state', 'where-state-lives', 'state-basics'],
   },
   {
+    id: 'reducers', slug: 'reducers', title: 'Reducers with useReducer',
+    summary: 'Move every change of the state into one function, and let handlers only say what happened.',
+    pitch: '`Player` sends an `action` with `dispatch`. `playerReducer` turns the `state` and the action into the next state.',
+    figure: [
+      { shape: 'ring', box: [4, 8, 46, 46] }, { shape: 'triangle', box: [2, 78, 52, 44] },
+      { arrow: [56, 32, 84, 56] }, { arrow: [56, 98, 84, 74] },
+      { shape: 'circle', box: [88, 38, 54, 54] }, { arrow: [148, 65, 158, 65] }, { shape: 'ring', box: [162, 45, 36, 36] },
+    ],
+    aliases: ['useReducer', 'Reducer Composition', 'Reducers'],
+    category: 'state', classification: 'state-technique', difficulty: 'intermediate', minutes: 40,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
+    prerequisites: ['useState', 'Changing objects and lists in state', 'switch statements in JavaScript'],
+    objectives: ['Move the update logic from handlers into one reducer', 'Write actions that say what happened, and a reducer that stays pure', 'Say when the reducer runs, and when a reducer is worth it'],
+    related: ['state-basics', 'structuring-state', 'state-reducer'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',

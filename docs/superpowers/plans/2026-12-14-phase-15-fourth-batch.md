@@ -37,7 +37,7 @@ All three are full, intermediate lessons.
 ## Tasks
 
 - [x] **1. Structuring State**
-- [ ] **2. Reducers with `useReducer`**
+- [x] **2. Reducers with `useReducer`**
 - [ ] **3. Context Provider**
 - [ ] **4. The guide**
 - [ ] **5. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.
