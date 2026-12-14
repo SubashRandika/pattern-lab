@@ -263,6 +263,21 @@ export const topics: Topic[] = [
     related: ['how-react-renders', 'conditional-rendering', 'effects'],
   },
   {
+    id: 'measuring-performance', slug: 'measuring-performance', title: 'Measuring Performance',
+    summary: 'Find out what is slow before changing anything, and prove that a change helped.',
+    pitch: 'A `Profiler` around each part of `Search` shows the truth: `Results` is slow, `Basket` is not.',
+    figure: [
+      { shape: 'ring', box: [6, 40, 50, 50] }, { arrow: [62, 65, 84, 65] },
+      { shape: 'bar', box: [92, 18, 40, 18] }, { shape: 'circle', box: [92, 50, 30, 30] }, { arrow: [128, 65, 150, 65] }, { shape: 'bar', box: [92, 94, 26, 18] },
+    ],
+    aliases: ['Profiler', 'Profiling and Performance Measurement', 'React Performance Tracks', 'Interaction to Next Paint'],
+    category: 'performance', classification: 'performance-practice', difficulty: 'intermediate', minutes: 25,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['How React Renders', 'useState'],
+    objectives: ['Measure before and after a change, under realistic conditions', 'Find the slow component with the React tools', 'Measure renders in code with Profiler'],
+    related: ['how-react-renders', 'derived-state', 'keys-and-identity'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',

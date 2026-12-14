@@ -33,6 +33,6 @@
 ## Tasks
 
 - [x] **1. Keys and Identity**
-- [ ] **2. Measuring Performance**
+- [x] **2. Measuring Performance**
 - [ ] **3. Code Splitting**
 - [ ] **4. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.
