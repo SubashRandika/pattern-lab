@@ -1,5 +1,7 @@
 import type { Lesson } from '@/content/schema'
+import { lesson as avoidingReRenders } from './avoiding-re-renders/lesson'
 import { lesson as buildingForms } from './building-forms/lesson'
+import { lesson as bundlesAndAssets } from './bundles-and-assets/lesson'
 import { lesson as childrenComposition } from './children-composition/lesson'
 import { lesson as codeSplitting } from './code-splitting/lesson'
 import { lesson as compoundComponents } from './compound-components/lesson'
@@ -14,6 +16,7 @@ import { lesson as howReactRenders } from './how-react-renders/lesson'
 import { lesson as keysAndIdentity } from './keys-and-identity/lesson'
 import { lesson as reducers } from './reducers/lesson'
 import { lesson as measuringPerformance } from './measuring-performance/lesson'
+import { lesson as memoization } from './memoization/lesson'
 import { lesson as refs } from './refs/lesson'
 import { lesson as renderProps } from './render-props/lesson'
 import { lesson as rulesOfReact } from './rules-of-react/lesson'
@@ -23,4 +26,4 @@ import { lesson as structuringState } from './structuring-state/lesson'
 import { lesson as whereStateLives } from './where-state-lives/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, compoundComponents, renderProps, stateReducer]
+export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, compoundComponents, renderProps, stateReducer]

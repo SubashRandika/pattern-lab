@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 22 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 25 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -114,9 +114,9 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **Keys and Identity** | RT | Intermediate | Full | Reconciliation, Component Identity, Keys and List Reconciliation, State Preservation, State Reset through Keys, State Reset, Component State and Identity |
 | **Measuring Performance** | PF | Intermediate | Short | `<Profiler>`, Profiling and Performance Measurement |
 | **Code Splitting** | PF | Intermediate | Full | `React.lazy`, Lazy Loading, Lazy Component Loading, Lazy Route Loading, Dynamic Imports, Dynamic Module Loading |
-| Bundles and Assets | PF | Intermediate | Short | Bundle Optimization, Image and Asset Optimization, Resource and metadata APIs, Reducing Unnecessary Client-Side JavaScript, `preload`, `preconnect`, `preinit` |
-| Avoiding Unnecessary Re-renders | PF | Advanced | Full | Rendering Optimization, Component Isolation, Rendering Isolation, State Colocation for Performance, State Splitting, Efficient Component Composition |
-| Memoization | PF | Advanced | Full | `React.memo`, `useMemo`, `useCallback`, Stable References, Expensive Computation Optimization, Manual memoization before the compiler |
+| **Bundles and Assets** | PF | Intermediate | Short | Bundle Optimization, Image and Asset Optimization, Resource and metadata APIs, Reducing Unnecessary Client-Side JavaScript, `preload`, `preconnect`, `preinit` |
+| **Avoiding Unnecessary Re-renders** | PF | Advanced | Full | Rendering Optimization, Component Isolation, Rendering Isolation, State Colocation for Performance, State Splitting, Efficient Component Composition |
+| **Memoization** | PF | Advanced | Full | `React.memo`, `useMemo`, `useCallback`, Stable References, Expensive Computation Optimization, Manual memoization before the compiler |
 | The React Compiler | PF | Advanced | Short | Automatic memoization, Compiler configuration, Compiler limitations, Existing code and the compiler |
 | Efficient Context | PF | Advanced | Full | Efficient Context Usage, State Management Optimization, Context Splitting, Selective Context Subscription, Context-Driven Re-rendering |
 | List Virtualization | PF | Advanced | Full | Windowing, Virtualized Complex Interfaces, Large-Scale Data-Driven Component Architecture |
@@ -186,6 +186,8 @@ Places where common tutorials are out of date. Lessons follow the right-hand col
 | Memoization | Hand-written by default | When it helps, and how the React Compiler changes the answer |
 | Container/Presentational, HOCs | Best practice | Historical context. Hooks replaced most uses. |
 | State Reducer | "The reducer runs on dispatch" | In our test it ran **during the next render**, after dispatch had returned |
+| Images in Next.js | `priority` on the main image | `loading="eager"` and `fetchPriority="high"`. `priority` is deprecated since Next.js 16 |
+| `<title>` in components | React keeps the last one | React DOM 19 moves every one into the `<head>` and keeps them all. Render one per page |
 
 ## 3. First-release lessons
 
@@ -237,7 +239,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Reusable Logic and Custom Hooks | **Custom Hooks** → Removing Unnecessary Effects → Composing Hooks → **Context Provider** → **Render Props** → Prop Getters → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
 | Advanced React Patterns | **Compound Components** → **Render Props** → Prop Getters → **State Reducer** → Headless Components |
 | React State Architecture | **Where State Lives** → **Derived State** → **Structuring State** → **Reducers with `useReducer`** → **Context Provider** → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
-| Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → Bundles and Assets → Avoiding Unnecessary Re-renders → Memoization → The React Compiler → Efficient Context → List Virtualization → Web Workers |
+| Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → The React Compiler → Efficient Context → List Virtualization → Web Workers |
 | Async UI and Resilience | Suspense → Error Boundaries → Actions → Cancelling Requests → Transitions → Deferred Values → Reading Resources with `use` → Optimistic Updates → Recovering from Failure → View Transitions → Activity → Coordinating Async UI |
 | Forms and Interactive UI | **Events** → **Building Forms** → Form Validation → Keyboard and Focus → Form Actions → Optimistic Updates → Dynamic and Multi-Step Forms |
 | Advanced React APIs | **Refs** → **Effects** → Refs as Props → Portals → Browser APIs → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
@@ -247,7 +249,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Testing React | Testing Components → Testing Hooks, Context and Reducers → Testing Async UI → Visual and Accessibility Testing → Testing Strategy |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations and React Design Patterns Foundations are complete. Advanced React Patterns is published with its first three finished lessons, React State Architecture with its first six (D-67), and Rendering and Performance with its first four (D-69). Adding the other two makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations and React Design Patterns Foundations are complete. Advanced React Patterns is published with its first three finished lessons, React State Architecture with its first six (D-67), and Rendering and Performance with its first seven (D-69, D-71). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -293,6 +295,7 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 3, in Phase 14 | Where State Lives, Derived State, Refs, Effects, Building Forms | Done: completes React Foundations |
 | 4, in Phase 15 | Structuring State, Reducers with `useReducer`, Context Provider, and the guide “`useState` or `useReducer`” | Done: opens React State Architecture with six lessons |
 | 5, in Phase 16 | Keys and Identity, Measuring Performance, Code Splitting | Done: opens Rendering and Performance with four lessons |
+| 6, in Phase 17 | Bundles and Assets, Avoiding Unnecessary Re-renders, Memoization | Done: Rendering and Performance has seven lessons |
 
 After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order of paths is Rendering and Performance, Component Composition Mastery, Reusable Logic and Custom Hooks, Async UI and Resilience, then the rest.
 

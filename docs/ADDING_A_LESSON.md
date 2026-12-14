@@ -46,6 +46,8 @@ Copy these tests from an existing lesson and adapt them. A short lesson needs on
 
 Forms work in the playground and in challenges, but nothing is ever sent (D-66).
 
+Each file in `samples/challenge/wrong/` must stand alone, with no import of another sample: a browser test loads every one of them into the sandbox, which finds files by name only.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide
