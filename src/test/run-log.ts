@@ -18,6 +18,15 @@ export function logged<T extends AnyFunction>(fn: T, name = fn.name): T {
   return wrapped.get(fn) as T
 }
 
+/**
+ * `memo` returns an object, which `logRuns` cannot wrap. In a test: vi.mock('react', (original) => logMemo(original)),
+ * and every component that a sample passes to `memo` is logged under its own name.
+ */
+export async function logMemo(original: () => Promise<unknown>): Promise<Runtime> {
+  const react = (await original()) as Runtime & { memo: (component: AnyFunction, compare?: unknown) => unknown }
+  return { ...react, memo: (component: AnyFunction, compare?: unknown) => react.memo(logged(component), compare) }
+}
+
 export async function logRuns(original: () => Promise<unknown>): Promise<Runtime> {
   const runtime = (await original()) as Runtime
   const wrap = (create: unknown) => (type: unknown, props: Record<string, unknown>, ...rest: unknown[]) => {
