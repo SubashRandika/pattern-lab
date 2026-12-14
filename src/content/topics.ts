@@ -278,6 +278,21 @@ export const topics: Topic[] = [
     related: ['how-react-renders', 'derived-state', 'keys-and-identity'],
   },
   {
+    id: 'code-splitting', slug: 'code-splitting', title: 'Code Splitting',
+    summary: 'Download large parts of a page only when somebody wants them.',
+    pitch: '`lazy` downloads `PdfExport` the first time it is drawn. `Suspense` shows `Loading` in its place, and the note stays.',
+    figure: [
+      { shape: 'square', box: [8, 22, 86, 86] }, { shape: 'circle', box: [30, 44, 42, 42], cut: true },
+      { arrow: [140, 65, 100, 65] }, { shape: 'circle', box: [148, 44, 42, 42] },
+    ],
+    aliases: ['React.lazy', 'lazy', 'Lazy Loading', 'Lazy Component Loading', 'Lazy Route Loading', 'Dynamic Imports', 'Dynamic Module Loading', 'next/dynamic', 'Preloading Components'],
+    category: 'performance', classification: 'performance-practice', difficulty: 'intermediate', minutes: 40,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
+    prerequisites: ['Conditional Rendering', 'useState'],
+    objectives: ['Decide which code can wait, and which belongs in the page', 'Load a component with lazy, and put the Suspense boundary where only that part waits', 'Start the download when the part is likely to be wanted'],
+    related: ['measuring-performance', 'keys-and-identity', 'conditional-rendering'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
