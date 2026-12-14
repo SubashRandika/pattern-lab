@@ -293,6 +293,21 @@ export const topics: Topic[] = [
     related: ['measuring-performance', 'keys-and-identity', 'conditional-rendering'],
   },
   {
+    id: 'bundles-and-assets', slug: 'bundles-and-assets', title: 'Bundles and Assets',
+    summary: 'Send each visitor only what the first screen needs, at the size it needs.',
+    pitch: '`Image` sends the photo at the width of the screen, `Script` waits for the chat, and only `AddToBasket` becomes JavaScript in the browser.',
+    figure: [
+      { shape: 'circle', box: [6, 24, 82, 82] }, { arrow: [96, 65, 124, 65] }, { shape: 'circle', box: [130, 41, 48, 48] },
+      { shape: 'triangle', box: [170, 96, 26, 24] },
+    ],
+    aliases: ['Bundle Optimization', 'Bundle Size', 'Image and Asset Optimization', 'next/image', 'next/font', 'next/script', 'Resource and Metadata APIs', 'Reducing Unnecessary Client-Side JavaScript', 'preload', 'preconnect', 'preinit', 'prefetchDNS', 'Core Web Vitals', 'Largest Contentful Paint'],
+    category: 'performance', classification: 'performance-practice', difficulty: 'intermediate', minutes: 30,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'next' }, reviewed: '2026-12-14', sections: ['discover', 'concept', 'implementation', 'applications', 'mistakes', 'assessment'],
+    prerequisites: ['Code Splitting', 'Measuring Performance'],
+    objectives: ['Send images at the size the screen needs, and load the main one first', 'Keep fonts, scripts from other sites and large libraries from slowing the first screen', 'Start downloads and connections early with React DOM, and tell React DOM and Next.js apart'],
+    related: ['code-splitting', 'measuring-performance', 'avoiding-re-renders'],
+  },
+  {
     id: 'avoiding-re-renders', slug: 'avoiding-re-renders', title: 'Avoiding Unnecessary Re-renders',
     summary: 'Make a fast change run only the small part it concerns, without memo.',
     pitch: '`SplitView` owns the `width`. `Workspace` makes `OrderList` and hands it in, so a drag runs only `SplitView` and its `Divider`.',

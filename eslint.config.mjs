@@ -33,6 +33,8 @@ export default defineConfig([
     rules: { '@typescript-eslint/no-unused-vars': 'off', 'react-hooks/static-components': 'off', 'react-hooks/rules-of-hooks': 'off', 'react-hooks/refs': 'off', 'react-hooks/immutability': 'off', 'react-hooks/globals': 'off', 'react-hooks/purity': 'off', 'react-hooks/set-state-in-effect': 'off', 'react/jsx-key': 'off' },
   },
   { files: ['src/content/lessons/*/samples/challenge/{starter,wrong}/**', 'src/content/lessons/memoization/samples/mistake-stale-wrong.tsx'], rules: { 'react-hooks/exhaustive-deps': 'off' } },
+  // Pages that are slow on purpose, and App Router layouts that rules written for the Pages Router misread.
+  { files: ['src/content/lessons/bundles-and-assets/samples/{product-1,product-2,layout-3,question-chat}.tsx'], rules: { '@next/next/no-img-element': 'off', '@next/next/no-head-element': 'off', '@next/next/no-page-custom-font': 'off', '@next/next/no-before-interactive-script-outside-document': 'off' } },
   { files: ['postcss.config.mjs'], rules: { 'import/no-anonymous-default-export': 'off' } },
   globalIgnores(['.next/**', 'out/**', 'next-env.d.ts', 'test-results/**', 'playwright-report/**']),
 ])
