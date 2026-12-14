@@ -340,6 +340,21 @@ export const topics: Topic[] = [
     related: ['avoiding-re-renders', 'measuring-performance', 'derived-state'],
   },
   {
+    id: 'react-compiler', slug: 'react-compiler', title: 'The React Compiler',
+    summary: 'Let the build memoize for you, and know what it cannot do.',
+    pitch: 'The compiler keeps the `<SalesChart />` element of a plain `Dashboard`, so typing a note skips the chart, with no `memo` in the code.',
+    figure: [
+      { shape: 'square', box: [6, 30, 70, 70] }, { arrow: [84, 65, 112, 65] },
+      { shape: 'square', box: [120, 30, 70, 70] }, { shape: 'circle', box: [137, 47, 36, 36], cut: true },
+    ],
+    aliases: ['React Compiler', 'Automatic Memoization', 'Compiler Configuration', 'Compiler Limitations', 'babel-plugin-react-compiler', 'reactCompiler', 'use memo', 'use no memo', 'React Forget'],
+    category: 'performance', classification: 'performance-practice', difficulty: 'advanced', minutes: 25,
+    secondary: [], standing: 'recommended', source: { from: 'library', since: '1.0' }, reviewed: '2026-12-14', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Memoization', 'Rules of React'],
+    objectives: ['Explain what the compiler memoizes, and turn it on in Next.js', 'Keep code within the Rules of React, so that the compiler can work on it', 'Tell which slow pages the compiler fixes, and which it does not'],
+    related: ['memoization', 'rules-of-react', 'measuring-performance'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
