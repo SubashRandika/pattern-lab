@@ -293,6 +293,21 @@ export const topics: Topic[] = [
     related: ['measuring-performance', 'keys-and-identity', 'conditional-rendering'],
   },
   {
+    id: 'avoiding-re-renders', slug: 'avoiding-re-renders', title: 'Avoiding Unnecessary Re-renders',
+    summary: 'Make a fast change run only the small part it concerns, without memo.',
+    pitch: '`SplitView` owns the `width`. `Workspace` makes `OrderList` and hands it in, so a drag runs only `SplitView` and its `Divider`.',
+    figure: [
+      { shape: 'square', box: [4, 10, 120, 110] }, { shape: 'bar', box: [26, 18, 14, 94] }, { shape: 'circle', box: [56, 37, 56, 56], cut: true },
+      { arrow: [150, 65, 118, 65] }, { shape: 'circle', box: [154, 43, 42, 42] },
+    ],
+    aliases: ['Rendering Optimization', 'Component Isolation', 'Rendering Isolation', 'State Colocation for Performance', 'State Splitting', 'Efficient Component Composition', 'Lifting Content Up', 'Preventing Re-renders', 'Re-render Optimization'],
+    category: 'performance', classification: 'performance-practice', difficulty: 'advanced', minutes: 45,
+    secondary: ['component-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
+    prerequisites: ['How React Renders', 'Passing children', 'Measuring Performance'],
+    objectives: ['Find the state that makes a slow part run, and the component that owns it', 'Keep fast state in a small component, and pass slow parts in as children', 'Give each item of a list the state that only it needs'],
+    related: ['how-react-renders', 'children-composition', 'measuring-performance'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
