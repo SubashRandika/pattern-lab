@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 25 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 29 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -117,9 +117,9 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **Bundles and Assets** | PF | Intermediate | Short | Bundle Optimization, Image and Asset Optimization, Resource and metadata APIs, Reducing Unnecessary Client-Side JavaScript, `preload`, `preconnect`, `preinit` |
 | **Avoiding Unnecessary Re-renders** | PF | Advanced | Full | Rendering Optimization, Component Isolation, Rendering Isolation, State Colocation for Performance, State Splitting, Efficient Component Composition |
 | **Memoization** | PF | Advanced | Full | `React.memo`, `useMemo`, `useCallback`, Stable References, Expensive Computation Optimization, Manual memoization before the compiler |
-| The React Compiler | PF | Advanced | Short | Automatic memoization, Compiler configuration, Compiler limitations, Existing code and the compiler |
-| Efficient Context | PF | Advanced | Full | Efficient Context Usage, State Management Optimization, Context Splitting, Selective Context Subscription, Context-Driven Re-rendering |
-| List Virtualization | PF | Advanced | Full | Windowing, Virtualized Complex Interfaces, Large-Scale Data-Driven Component Architecture |
+| **The React Compiler** | PF | Advanced | Short | Automatic memoization, Compiler configuration, Compiler limitations, Existing code and the compiler |
+| **Efficient Context** | PF | Advanced | Full | Efficient Context Usage, State Management Optimization, Context Splitting, Selective Context Subscription, Context-Driven Re-rendering |
+| **List Virtualization** | PF | Advanced | Full | Windowing, Virtualized Complex Interfaces, Large-Scale Data-Driven Component Architecture |
 
 ### Forms and interaction
 
@@ -146,7 +146,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Modular Frontend Architecture | AR | Expert | Short | Modular Component Architecture, Modular React Architecture, Module Composition, Scalable Frontend Architecture |
 | Monorepos and Packages | AR | Expert | Short | Monorepo Architecture, Package-Based Frontend Architecture, Shared Component Packages |
 | Micro-Frontends | AR | Expert | Short | Micro-Frontend Integration, Micro-Frontend Architecture, Module Federation Concepts |
-| Web Workers | PF | Expert | Short | Worker-Based Computation Integration |
+| **Web Workers** | PF | Expert | Short | Worker-Based Computation Integration |
 
 ### Component libraries and design systems
 
@@ -239,7 +239,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Reusable Logic and Custom Hooks | **Custom Hooks** → Removing Unnecessary Effects → Composing Hooks → **Context Provider** → **Render Props** → Prop Getters → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
 | Advanced React Patterns | **Compound Components** → **Render Props** → Prop Getters → **State Reducer** → Headless Components |
 | React State Architecture | **Where State Lives** → **Derived State** → **Structuring State** → **Reducers with `useReducer`** → **Context Provider** → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
-| Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → The React Compiler → Efficient Context → List Virtualization → Web Workers |
+| Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → **The React Compiler** → **Efficient Context** → **List Virtualization** → **Web Workers** |
 | Async UI and Resilience | Suspense → Error Boundaries → Actions → Cancelling Requests → Transitions → Deferred Values → Reading Resources with `use` → Optimistic Updates → Recovering from Failure → View Transitions → Activity → Coordinating Async UI |
 | Forms and Interactive UI | **Events** → **Building Forms** → Form Validation → Keyboard and Focus → Form Actions → Optimistic Updates → Dynamic and Multi-Step Forms |
 | Advanced React APIs | **Refs** → **Effects** → Refs as Props → Portals → Browser APIs → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
@@ -249,7 +249,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Testing React | Testing Components → Testing Hooks, Context and Reducers → Testing Async UI → Visual and Accessibility Testing → Testing Strategy |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations and React Design Patterns Foundations are complete. Advanced React Patterns is published with its first three finished lessons, React State Architecture with its first six (D-67), and Rendering and Performance with its first seven (D-69, D-71). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations and React Design Patterns Foundations are complete. Advanced React Patterns is published with its first three finished lessons, React State Architecture with its first six (D-67), and Rendering and Performance is complete with eleven (D-69, D-71, D-73). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -275,10 +275,10 @@ Guides in **bold** are published.
 | Controlled or uncontrolled components | **Controlled and Uncontrolled Components**, **Building Forms** |
 | **`useState` or `useReducer`** | **State Basics**, **Reducers with `useReducer`** |
 | State Reducer or state machine | **State Reducer**, State Machines |
-| Context or an external store | **Context Provider**, Efficient Context, External Stores |
+| Context or an external store | **Context Provider**, **Efficient Context**, External Stores |
 | `useTransition` or `useDeferredValue` | Transitions, Deferred Values |
 | Suspense or conditional loading | Suspense, **Conditional Rendering** |
-| Manual memoization or the React Compiler | Memoization, The React Compiler |
+| Manual memoization or the React Compiler | **Memoization**, **The React Compiler** |
 | Server or Client Components | Server and Client Components, The Server-Client Boundary |
 | Headless or pre-styled components | Headless Components, Component Library Architecture |
 | Feature-based or layered architecture | Feature-Based Architecture, Layers and Data Access |
@@ -296,7 +296,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 4, in Phase 15 | Structuring State, Reducers with `useReducer`, Context Provider, and the guide “`useState` or `useReducer`” | Done: opens React State Architecture with six lessons |
 | 5, in Phase 16 | Keys and Identity, Measuring Performance, Code Splitting | Done: opens Rendering and Performance with four lessons |
 | 6, in Phase 17 | Bundles and Assets, Avoiding Unnecessary Re-renders, Memoization | Done: Rendering and Performance has seven lessons |
+| 7, in Phase 18 | The React Compiler, Efficient Context, List Virtualization, Web Workers | Done: completes Rendering and Performance |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order of paths is Rendering and Performance, Component Composition Mastery, Reusable Logic and Custom Hooks, Async UI and Resilience, then the rest.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order of paths is Component Composition Mastery, Reusable Logic and Custom Hooks, Async UI and Resilience, then the rest.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.

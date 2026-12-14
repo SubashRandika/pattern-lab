@@ -31,9 +31,9 @@ export const paths: LearningPath[] = [
   },
   {
     id: 'rendering-and-performance', slug: 'rendering-and-performance', title: 'Rendering and Performance',
-    summary: 'What React runs and keeps, how to find out what is slow, how to download less, and how to make it run less.',
+    summary: 'What React runs and keeps, how to find out what is slow, how to download less, how to make it run less, and how to handle large lists and long work.',
     prerequisites: ['Components and props', 'useState', 'Lists with map'],
-    objectives: ['Say which components run after a change, and why', 'Say when a component keeps its state, and choose keys that make it so', 'Measure before changing anything, and prove that a change helped', 'Download only what the first screen needs, and large parts only when they are wanted', 'Keep fast changes away from slow parts, and memoize only where a measurement shows it is needed'],
-    lessons: ['how-react-renders', 'keys-and-identity', 'measuring-performance', 'code-splitting', 'bundles-and-assets', 'avoiding-re-renders', 'memoization'],
+    objectives: ['Say which components run after a change, and why', 'Say when a component keeps its state, and choose keys that make it so', 'Measure before changing anything, and prove that a change helped', 'Download only what the first screen needs, and large parts only when they are wanted', 'Keep fast changes away from slow parts, and memoize only where a measurement shows it is needed', 'Know what the React Compiler does, share context so that a change runs only its readers, and draw only the rows in view', 'Move a long calculation off the main thread, and know when it is worth it'],
+    lessons: ['how-react-renders', 'keys-and-identity', 'measuring-performance', 'code-splitting', 'bundles-and-assets', 'avoiding-re-renders', 'memoization', 'react-compiler', 'efficient-context', 'list-virtualization', 'web-workers'],
   },
 ]
