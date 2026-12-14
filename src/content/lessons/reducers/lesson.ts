@@ -8,14 +8,13 @@ export const lesson: Lesson = {
   recap: {
     idea: 'Handlers only say what happened, with `dispatch`. One function, the reducer, turns the state and that action into the next state.',
     sample: 'recap.tsx',
-    use: ['One event changes several values that must agree', 'Several handlers change the same state', 'You want to test the rules without rendering anything'],
+    use: ['One event changes several values that must agree', 'Several handlers change the same state'],
     avoid: ['The state is one or two values that change on their own', 'Every change is “set this to that”'],
     remember: [
       'Name actions after what happened, such as “removed”, not after what to set.',
       'A reducer is pure: the same state and action always give the same result. Random numbers and times come in with the action.',
       '`dispatch` only queues the action. React runs the reducer during the next render.',
       'Return the same state when nothing changes. React then skips the children.',
-      'Pass a function as the third argument to build the first state once.',
     ],
   },
 

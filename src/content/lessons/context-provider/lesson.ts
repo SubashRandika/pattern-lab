@@ -8,13 +8,12 @@ export const lesson: Lesson = {
   recap: {
     idea: '`UnitProvider` keeps the unit in state and provides it through `UnitContext`. Any component inside it, however deep, reads it with `use`.',
     sample: 'recap.tsx',
-    use: ['Many components at different depths need the same value', 'The value is a setting of the page, such as a theme, a language or a unit', 'Passing it on would go through components that never use it'],
+    use: ['Many components at different depths need the same value, such as a theme or a language', 'Passing it on would go through components that never use it'],
     avoid: ['The value goes one or two levels down. A prop is clearer', 'Only the layout is in the way. Pass the component as `children`'],
     remember: [
       'A reader gets the value of the nearest provider above it, or the default without one.',
       'A component does not read its own provider. Read the value in a child.',
       'Keep the state in a provider of its own, with `children`. Then only the readers run when it changes.',
-      'Give a default where one makes sense. Start with `null` where none does, and throw a clear error.',
       '`<UnitContext>` is the provider since React 19. Older code writes `<UnitContext.Provider>`.',
     ],
   },

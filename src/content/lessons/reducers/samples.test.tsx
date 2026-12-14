@@ -140,13 +140,12 @@ describe('implementations', () => {
     expect(undoable(playerReducer)(history, { type: 'chosen', id: 's1' })).toBe(history)
     expect(undoable(playerReducer)(history, { type: 'undone' })).toBe(history)
   })
-  test('the recap works', () => {
+  test('the recap adds and clears', () => {
     render(<Tally />)
-    click('Add one')
-    click('Add one')
-    shows('2, last: +1')
+    click('Add one: 0')
+    click('Add one: 1')
     click('Clear')
-    shows('0, last: cleared')
+    expect(screen.getByRole('button', { name: 'Add one: 0' })).toBeVisible()
   })
   test('the challenge starts without a reducer, and the page still works', () => {
     render(<Starter />)

@@ -1,24 +1,22 @@
 import { useReducer } from 'react'
 
-type Tally = { count: number; last: string }
-type Action = { type: 'added'; by: number } | { type: 'cleared' }
+type Action = { type: 'added' } | { type: 'cleared' }
 
-function tallyReducer(tally: Tally, action: Action): Tally {
+function countReducer(count: number, action: Action): number {
   switch (action.type) {
     case 'added':
-      return { count: tally.count + action.by, last: `+${action.by}` }
+      return count + 1
     case 'cleared':
-      return { count: 0, last: 'cleared' }
+      return 0
   }
 }
 
 export function Tally() {
-  const [tally, dispatch] = useReducer(tallyReducer, { count: 0, last: 'nothing yet' })
+  const [count, dispatch] = useReducer(countReducer, 0)
   return (
     <>
-      <button onClick={() => dispatch({ type: 'added', by: 1 })}>Add one</button>
+      <button onClick={() => dispatch({ type: 'added' })}>Add one: {count}</button>
       <button onClick={() => dispatch({ type: 'cleared' })}>Clear</button>
-      <p>{tally.count}, last: {tally.last}</p>
     </>
   )
 }

@@ -8,13 +8,12 @@ export const lesson: Lesson = {
   recap: {
     idea: 'Give state a shape that makes changes easy: what changes together in one value, nested data as a flat table of ids, and what the screen does apart from the data.',
     sample: 'recap.tsx',
-    use: ['Data that is nested, such as replies, folders or comments', 'Many handlers change the same values', 'Fresh data arrives, and the page must keep what people opened or chose'],
+    use: ['Data that is nested, such as replies, folders or comments', 'Fresh data arrives, and the page must keep what people opened or chose'],
     avoid: ['The data is a short list that you only show', 'Nothing is ever changed deep inside it'],
     remember: [
       'Values that always change together belong in one object. Values that change apart belong in separate states.',
       'In a table, a post lists the ids of its replies, not the replies.',
       'Open, closed and chosen are about the screen. Keep them in a `Set` of ids, next to the data.',
-      'Copy a `Set` before you change it. React compares the old value with the new one.',
       'A flat table makes changes simpler. It does not make a render smaller.',
     ],
   },

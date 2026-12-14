@@ -5,12 +5,7 @@ const UnitContext = createContext<Unit>('celsius')
 
 function UnitProvider({ children }: { children: ReactNode }) {
   const [unit, setUnit] = useState<Unit>('celsius')
-  return (
-    <UnitContext value={unit}>
-      <button onClick={() => setUnit('fahrenheit')}>Show in °F</button>
-      {children}
-    </UnitContext>
-  )
+  return <UnitContext value={unit}><button onClick={() => setUnit('fahrenheit')}>Show in °F</button>{children}</UnitContext>
 }
 
 function Temperature({ celsius }: { celsius: number }) {

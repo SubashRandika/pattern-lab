@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { topics } from '../src/content/topics'
-import { countIn, openSections } from './lesson-helpers'
+import { countFor, countIn, openSections } from './lesson-helpers'
 
 const main = (page: Page) => page.getByRole('main')
 const nextStep = (page: Page) => page.getByRole('region', { name: 'Next step' })
@@ -72,7 +72,7 @@ test('typing in the middle of the search keeps the cursor in place', async ({ pa
 
 test('the menu link clears library filters', async ({ page }) => {
   await page.goto('/library?q=reducer')
-  await expect(page.getByText('1 pattern', { exact: true })).toBeVisible()
+  await expect(page.getByText(countFor('reducer'), { exact: true })).toBeVisible()
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Pattern Library' }).click()
   await expect(page.getByText(`${topics.length} patterns`)).toBeVisible()
   await expect(page.getByLabel('Search patterns')).toHaveValue('')

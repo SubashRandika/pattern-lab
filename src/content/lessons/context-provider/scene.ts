@@ -33,7 +33,7 @@ export const scene: Scene = {
   ],
   steps: [
     {
-      id: 'first', title: 'The first render', caption: 'Everything runs once. `UnitProvider` puts “celsius” into `UnitContext`. `Header`, `Dashboard` and the two `CityCard`s pass nothing about units on.',
+      id: 'first', title: 'The first render', caption: 'Everything runs once, and `UnitProvider` puts “celsius” into `UnitContext`. Nobody passes a unit on.',
       set: { app: rendering, provider: rendering, context: { status: 'active', value: 'celsius' }, header: rendering, dashboard: rendering, switch: { status: 'rendering', value: 'Show in °F' }, card: { status: 'rendering', value: '2 cities' }, oslo: { status: 'rendering', value: '4 °C' }, lisbon: { status: 'rendering', value: '18 °C' } },
       flow: ['app-provider', 'provide', 'show-header', 'show-dashboard', 'header-switch', 'dashboard-card', 'card-oslo', 'card-lisbon', 'read-switch', 'read-oslo', 'read-lisbon'], code: page(5, 12),
       runs: ['App', 'UnitProvider', 'Header', 'UnitSwitch', 'Dashboard', 'CityCard', 'Temperature', 'CityCard', 'Temperature'],

@@ -2,9 +2,15 @@ import { expect, type Page } from '@playwright/test'
 import { topics } from '../src/content/topics'
 
 /** What the library says about the number of lessons in a category. */
+const counted = (count: number) => (count === 1 ? '1 pattern' : `${count} patterns`)
+
 export function countIn(category: string) {
-  const count = topics.filter((t) => t.category === category).length
-  return count === 1 ? '1 pattern' : `${count} patterns`
+  return counted(topics.filter((t) => t.category === category).length)
+}
+
+/** How many lessons a search finds. It looks at the title, the summary and the other names. */
+export function countFor(search: string) {
+  return counted(topics.filter((t) => [t.title, t.summary, ...t.aliases].join(' ').toLowerCase().includes(search)).length)
 }
 
 /** Opens the menu of lesson sections and returns its list. */
