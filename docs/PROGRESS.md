@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-**Current phase:** Phase 16, Fifth Batch of Lessons. Finished 2026-12-14, waiting for the product owner’s approval.
+**Current phase:** Phase 17, Sixth Batch of Lessons. Started 2026-12-14 on the branch `phase-17-sixth-batch`.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -23,11 +23,13 @@ Last updated: 2026-12-14
 - **Phase 14, third batch.** Approved 2026-12-13. Five full lessons: Where State Lives, Derived State, Refs, Effects, and Building Forms. They complete the path React Foundations. Learner code can now handle forms in the playground and in challenges, and can never send one (D-66).
 - **Phase 15, fourth batch.** Approved 2026-12-14. Three full intermediate lessons: Structuring State, Reducers with `useReducer`, and Context Provider, and the guide “`useState` or `useReducer`?”. With them, the path React State Architecture opens with six lessons. See D-67 and D-68, and the [plan](superpowers/plans/2026-12-14-phase-15-fourth-batch.md). Also fixed, at the product owner’s request: the Learning Paths page squeezed each title to one letter wide once a path had ten lessons (since Phase 14). A browser test now checks that every title keeps its room at 1024, 1280 and 1550 pixels.
 
+- **Phase 16, fifth batch.** Approved 2026-12-14, merged as pull request #12. Two full intermediate lessons, Keys and Identity and Code Splitting, and the short lesson Measuring Performance. With How React Renders they open the path Rendering and Performance. See D-69 and D-70, and the [plan](superpowers/plans/2026-12-14-phase-16-fifth-batch.md). Code Splitting differs from many tutorials where React 19 does: a `lazy` made inside a component keeps its state but makes React wait again, and preloading helps only together with a transition (D-70).
+
 ## In progress
-- **Phase 16, fifth batch.** Finished, not yet approved. Two full intermediate lessons, Keys and Identity and Code Splitting, and the short lesson Measuring Performance. With How React Renders they open the path Rendering and Performance. See D-69 and D-70, and the [plan](superpowers/plans/2026-12-14-phase-16-fifth-batch.md). Code Splitting differs from many tutorials where React 19 does: a `lazy` made inside a component keeps its state but makes React wait again, and preloading helps only together with a transition (D-70).
+- **Phase 17, sixth batch.** Bundles and Assets (short), Avoiding Unnecessary Re-renders and Memoization (full, advanced), continuing Rendering and Performance. See the [plan](superpowers/plans/2026-12-14-phase-17-sixth-batch.md).
 
 ## Remaining
-- **Phase 17 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 18 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -42,7 +44,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. The product owner reviews Phase 16. After approval: push the branch `phase-16-fifth-batch` and open its pull request.
-2. Then Phase 17. The suggestion is to continue Rendering and Performance with Bundles and Assets, Avoiding Unnecessary Re-renders and Memoization.
+1. Write the Phase 17 lessons, one after another, as in the plan.
+2. Then report Phase 17 and wait for approval.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

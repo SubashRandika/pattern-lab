@@ -16,8 +16,8 @@
 ## Checked against React 19.3.1 and Next.js 16.5.1 before writing
 
 - `lazy` calls its loader when the component first renders, not when `lazy` is called, and only once.
-- With no `<Suspense>` above a lazy component that is still loading, nothing on the page is shown.
-- A `lazy` component created inside a component is new at each render: it loads again and loses its state.
+- With no `<Suspense>` above a lazy component that is still loading, nothing on the page is shown. **Corrected while writing:** this is true of the first render only. After a click, React keeps the page as it was until the code arrives (D-70).
+- A `lazy` component created inside a component is new at each render: it loads again and loses its state. **Corrected while writing:** in React 19 it keeps its state, because React reuses a lazy component that resolves to the same function. It makes React wait again (D-70).
 - With the index as the key, removing the first row moves what was typed in it to the next row.
 - React DOM adds the tracks “Scheduler ⚛” and “Components ⚛” to the browser’s performance panel in its development and profiling builds, and not in its production build. `next build --profile` turns on profiling in production.
 - Next.js splits code by route already; `next/dynamic` combines `lazy` and `<Suspense>`.
