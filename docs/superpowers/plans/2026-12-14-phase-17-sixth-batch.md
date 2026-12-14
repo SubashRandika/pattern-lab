@@ -37,7 +37,7 @@ Rows are counted in the challenges without changing the learner’s code: each o
 
 ## Tasks
 
-- [ ] **1. Avoiding Unnecessary Re-renders**
-- [ ] **2. Memoization**
-- [ ] **3. Bundles and Assets**
-- [ ] **4. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.
+- [x] **1. Avoiding Unnecessary Re-renders**
+- [x] **2. Memoization**
+- [x] **3. Bundles and Assets**
+- [x] **4. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.

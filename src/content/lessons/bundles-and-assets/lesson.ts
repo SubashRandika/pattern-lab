@@ -36,13 +36,13 @@ export const lesson: Lesson = {
   concept: [
     { type: 'prose', text: 'Before people can use a page, the browser downloads its HTML, styles, fonts, images and JavaScript, and runs the JavaScript. Three of Google’s Core Web Vitals say how that feels: **Largest Contentful Paint**, when the main content appears; **Cumulative Layout Shift**, how much the page jumps; and **Interaction to Next Paint**, how quickly it answers.' },
     { type: 'heading', text: 'What to do with each kind of file' },
-    { type: 'table', head: ['File', 'What goes wrong', 'What helps', 'From'], rows: [
-      ['The main photo', 'Too large, or loaded lazily', '`Image` with `sizes`, `loading="eager"` and `fetchPriority="high"`', 'Next.js, HTML'],
-      ['Other images', 'Downloaded before anyone scrolls to them', '`Image`, which is lazy unless told otherwise', 'Next.js'],
-      ['Fonts', 'Another site to connect to', '`next/font`, which serves the files with the rest of the site', 'Next.js'],
-      ['Scripts from other sites', 'They compete with your own code', '`Script` with `strategy="lazyOnload"`', 'Next.js'],
-      ['Your own JavaScript', 'Libraries sent to the browser that only format text', '`\'use client\'` on the interactive parts only', 'Next.js, React'],
-      ['Files and sites found late', 'The browser learns about them too late', '`preconnect`, `prefetchDNS`, `preload` and `preinit`', 'React DOM 19'],
+    { type: 'table', head: ['File', 'What goes wrong', 'What helps'], rows: [
+      ['The main photo', 'Too large, or loaded lazily', '`Image` with `sizes`, `loading="eager"` and `fetchPriority="high"`'],
+      ['Other images', 'Downloaded before anyone scrolls to them', '`Image`, which is lazy unless told otherwise'],
+      ['Fonts', 'Another site to connect to', '`next/font`, which serves the files with the rest of the site'],
+      ['Scripts from other sites', 'They compete with your own code', '`Script` with `strategy="lazyOnload"`'],
+      ['Your own JavaScript', 'Libraries sent to the browser that only format text', '`\'use client\'` on the interactive parts only'],
+      ['Files and sites found late', 'The browser learns about them too late', '`preconnect`, `prefetchDNS`, `preload` and `preinit`, from `react-dom`'],
     ] },
     { type: 'heading', text: 'Images' },
     { type: 'prose', text: '`Image`, from `next/image`, resizes each picture on the server, and offers it in several widths. `width` and `height` give its shape, so the browser keeps the room free. `sizes` says how wide it will be on screen, so a phone picks a small file. Every image is lazy by default: it loads when it comes near the screen. That is right for most images, and wrong for the main one.' },

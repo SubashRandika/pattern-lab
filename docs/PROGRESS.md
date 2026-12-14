@@ -26,7 +26,7 @@ Last updated: 2026-12-14
 - **Phase 16, fifth batch.** Approved 2026-12-14, merged as pull request #12. Two full intermediate lessons, Keys and Identity and Code Splitting, and the short lesson Measuring Performance. With How React Renders they open the path Rendering and Performance. See D-69 and D-70, and the [plan](superpowers/plans/2026-12-14-phase-16-fifth-batch.md). Code Splitting differs from many tutorials where React 19 does: a `lazy` made inside a component keeps its state but makes React wait again, and preloading helps only together with a transition (D-70).
 
 ## In progress
-- **Phase 17, sixth batch.** Bundles and Assets (short), Avoiding Unnecessary Re-renders and Memoization (full, advanced), continuing Rendering and Performance. See the [plan](superpowers/plans/2026-12-14-phase-17-sixth-batch.md).
+- **Phase 17, sixth batch.** Finished, waiting for approval. Bundles and Assets (short, intermediate), Avoiding Unnecessary Re-renders and Memoization (full, advanced). With them, Rendering and Performance has seven lessons. See D-71 and D-72, and the [plan](superpowers/plans/2026-12-14-phase-17-sixth-batch.md). Avoiding Unnecessary Re-renders makes a fast change run only the small component that owns it, without `memo`. Memoization follows, for parts that need the changing value, and teaches `useCallback` with updater functions so that nothing goes stale. Bundles and Assets covers images, fonts, scripts from other sites, `'use client'` and React DOM’s resource hints. A test helper, `logMemo`, was added to count the components that `memo` wraps. Also fixed: a timing test of Measuring Performance (Phase 16) failed about one run in three, because it compared single measurements. It now compares the middle of five, as the lesson teaches, against two thirds.
 
 ## Remaining
 - **Phase 18 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -35,7 +35,7 @@ Last updated: 2026-12-14
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 16 were not checked against react.dev (D-63, D-64, D-68, D-70). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 17 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption was shortened to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -44,7 +44,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. Write the Phase 17 lessons, one after another, as in the plan.
-2. Then report Phase 17 and wait for approval.
+1. Wait for the product owner to approve Phase 17.
+2. After approval: push the branch and open the pull request.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

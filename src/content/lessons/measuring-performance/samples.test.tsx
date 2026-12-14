@@ -78,7 +78,16 @@ describe('implementations', () => {
       log.mockRestore()
       return times.reduce((sum, ms) => sum + ms, 0)
     }
-    expect(updates(Search)).toBeLessThan(updates(Search3) / 2)
+    // One measurement can be disturbed by anything, as the lesson says. Take five of each, in turn, and compare the middle ones.
+    const sorted: number[] = []
+    const unsorted: number[] = []
+    for (let round = 0; round < 5; round++) {
+      sorted.push(updates(Search))
+      unsorted.push(updates(Search3))
+    }
+    const middle = (list: number[]) => list.sort((a, b) => a - b)[2]!
+    // Typically a third to a half of the time, so two thirds leaves room for a busy machine.
+    expect(middle(sorted)).toBeLessThan((middle(unsorted) * 2) / 3)
   })
   test('timed returns the result and logs the time', () => {
     const log = logs()

@@ -22,7 +22,6 @@ export const scene: Scene = {
     { id: 'to-pane', from: 'inbox', to: 'pane', kind: 'renders' },
     { id: 'grace-picks', from: 'grace', to: 'select', kind: 'event' },
     { id: 'alan-picks', from: 'alan', to: 'select', kind: 'event' },
-    { id: 'sets', from: 'select', to: 'selected', kind: 'calls' },
   ],
   steps: [
     {
@@ -34,12 +33,12 @@ export const scene: Scene = {
     {
       id: 'grace', title: 'Select Grace’s message', caption: 'Her row calls `select`, which sets `selectedId` and marks her message as read: a new object for her, the same objects for the others. `Inbox` runs, and `memo` compares each row’s props. Ada’s and Alan’s are all the same, so they are skipped. Grace’s row runs.',
       set: { select: { status: 'active' }, selected: { status: 'active', value: '1002' }, inbox: rendering, ada: skipped, grace: { status: 'rendering', value: 'read, selected' }, alan: skipped, pane: { status: 'rendering', value: 'Slides for Monday' } },
-      flow: ['grace-picks', 'sets', 'state', 'to-grace', 'to-pane'], code: code(33, 36), runs: ['Inbox', 'MessageRow', 'ReadingPane'],
+      flow: ['grace-picks', 'state', 'to-grace', 'to-pane'], code: code(33, 36), runs: ['Inbox', 'MessageRow', 'ReadingPane'],
     },
     {
       id: 'alan', title: 'Select Alan’s message', caption: 'Two rows changed: Grace’s `selected` is now `false`, and Alan’s is `true`. His message was read already, so it is the same object. Two rows run, and Ada’s is skipped. `select` is the same function as before, so it never makes a row run.',
       set: { select: { status: 'active' }, selected: { status: 'active', value: '1003' }, inbox: rendering, ada: skipped, grace: { status: 'rendering', value: 'read' }, alan: { status: 'rendering', value: 'read, selected' }, pane: { status: 'rendering', value: 'Chess club' } },
-      flow: ['alan-picks', 'sets', 'state', 'to-grace', 'to-alan', 'to-pane'], code: code(42, 45), runs: ['Inbox', 'MessageRow', 'MessageRow', 'ReadingPane'],
+      flow: ['alan-picks', 'state', 'to-grace', 'to-alan', 'to-pane'], code: code(42, 45), runs: ['Inbox', 'MessageRow', 'MessageRow', 'ReadingPane'],
     },
     {
       id: 'archive', title: 'Archive Ada’s message', caption: '`archive` filters the latest messages, with an updater function. Ada’s row leaves the page. Grace and Alan get the same props as before, so no row runs at all.',
