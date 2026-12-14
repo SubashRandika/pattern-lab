@@ -12,7 +12,7 @@ export default function PathsPage() {
         {paths.map((path) => {
           const lessons = lessonsIn(path)
           return (
-            <li key={path.id} className="group relative grid items-center gap-x-10 gap-y-5 border-b border-line py-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+            <li key={path.id} className="group relative grid items-center gap-x-10 gap-y-5 border-b border-line py-8 lg:grid-cols-[minmax(16rem,1fr)_minmax(0,2fr)]">
               <div>
                 <h2 className="text-3xl"><Link href={`/paths/${path.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{path.title}</Link></h2>
                 <p className="mt-2 max-w-xl text-lg">{path.summary}</p>

@@ -22,4 +22,11 @@ export const paths: LearningPath[] = [
     objectives: ['Choose the right kind of flexibility for a component', 'Build each pattern in TypeScript'],
     lessons: ['compound-components', 'render-props', 'state-reducer'],
   },
+  {
+    id: 'react-state-architecture', slug: 'react-state-architecture', title: 'React State Architecture',
+    summary: 'Where state lives, what shape it takes, and how a change reaches every component that needs it.',
+    prerequisites: ['Components and props', 'useState'],
+    objectives: ['Give each value one owner, and store no more than you need', 'Give state a shape in which changes are easy', 'Keep the rules of every change in one place', 'Share state with components far apart, and know what then runs', 'Let callers change how a hook updates its state'],
+    lessons: ['where-state-lives', 'derived-state', 'structuring-state', 'reducers', 'context-provider', 'state-reducer'],
+  },
 ]
