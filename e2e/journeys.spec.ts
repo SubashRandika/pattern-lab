@@ -132,6 +132,20 @@ test('a learning path leads to its lessons', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Render Props' })).toBeVisible()
 })
 
+for (const width of [1024, 1280, 1550]) {
+  test(`every path keeps room for its title and summary, however many lessons it has, at ${width} pixels`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/paths')
+    const titles = main(page).getByRole('listitem').getByRole('heading', { level: 2 })
+    await expect(titles).not.toHaveCount(0)
+    for (const title of await titles.all()) {
+      const box = (await title.boundingBox())!
+      expect(box.width, `${await title.textContent()} is squeezed`).toBeGreaterThan(260)
+      expect(box.height, `${await title.textContent()} breaks into many lines`).toBeLessThan(100)
+    }
+  })
+}
+
 test('the overview greets the learner by name', async ({ page }) => {
   await page.goto('/settings')
   await page.getByLabel('Your name').fill('Sam')
