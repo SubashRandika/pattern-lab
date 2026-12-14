@@ -385,6 +385,21 @@ export const topics: Topic[] = [
     related: ['keys-and-identity', 'memoization', 'measuring-performance'],
   },
   {
+    id: 'web-workers', slug: 'web-workers', title: 'Web Workers',
+    summary: 'Run a long calculation on another thread, so the page keeps responding.',
+    pitch: '`ProductSearch` sends the text to a worker, which runs `rank`. The reply lands in `result`, and typing never waits.',
+    figure: [
+      { shape: 'square', box: [6, 30, 70, 70] }, { shape: 'ring', box: [23, 47, 36, 36] },
+      { arrow: [84, 52, 118, 52] }, { arrow: [118, 78, 84, 78] }, { shape: 'bar', box: [126, 51, 68, 28] },
+    ],
+    aliases: ['Worker-Based Computation Integration', 'Web Worker', 'Worker Threads in the Browser', 'postMessage', 'Structured Clone', 'Transferable Objects', 'Off-Main-Thread Work', 'Comlink'],
+    category: 'architecture', classification: 'performance-practice', difficulty: 'expert', minutes: 30,
+    secondary: [], standing: 'situational', source: { from: 'next' }, reviewed: '2026-12-14', sections: ['discover', 'concept', 'implementation', 'applications', 'mistakes', 'assessment'],
+    prerequisites: ['Effects', 'Memoization', 'Measuring Performance'],
+    objectives: ['Explain why a long calculation freezes the page, and what a worker changes', 'Run work in a worker from React: start it in an effect, send data, show its replies, and stop it', 'Decide when work is worth moving to a worker'],
+    related: ['memoization', 'effects', 'measuring-performance'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
