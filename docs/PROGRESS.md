@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-**Current phase:** Phase 17, Sixth Batch of Lessons. Started 2026-12-14 on the branch `phase-17-sixth-batch`.
+**Current phase:** none. Phase 17, Sixth Batch of Lessons, was approved on 2026-12-14 and pushed on the branch `phase-17-sixth-batch`.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -24,9 +24,10 @@ Last updated: 2026-12-14
 - **Phase 15, fourth batch.** Approved 2026-12-14. Three full intermediate lessons: Structuring State, Reducers with `useReducer`, and Context Provider, and the guide “`useState` or `useReducer`?”. With them, the path React State Architecture opens with six lessons. See D-67 and D-68, and the [plan](superpowers/plans/2026-12-14-phase-15-fourth-batch.md). Also fixed, at the product owner’s request: the Learning Paths page squeezed each title to one letter wide once a path had ten lessons (since Phase 14). A browser test now checks that every title keeps its room at 1024, 1280 and 1550 pixels.
 
 - **Phase 16, fifth batch.** Approved 2026-12-14, merged as pull request #12. Two full intermediate lessons, Keys and Identity and Code Splitting, and the short lesson Measuring Performance. With How React Renders they open the path Rendering and Performance. See D-69 and D-70, and the [plan](superpowers/plans/2026-12-14-phase-16-fifth-batch.md). Code Splitting differs from many tutorials where React 19 does: a `lazy` made inside a component keeps its state but makes React wait again, and preloading helps only together with a transition (D-70).
+- **Phase 17, sixth batch.** Approved 2026-12-14. Bundles and Assets (short, intermediate), Avoiding Unnecessary Re-renders and Memoization (full, advanced). With them, Rendering and Performance has seven lessons. See D-71 and D-72, and the [plan](superpowers/plans/2026-12-14-phase-17-sixth-batch.md). Avoiding Unnecessary Re-renders makes a fast change run only the small component that owns it, without `memo`. Memoization follows, for parts that need the changing value, and teaches `useCallback` with updater functions so that nothing goes stale. Bundles and Assets covers images, fonts, scripts from other sites, `'use client'` and React DOM’s resource hints. A test helper, `logMemo`, was added to count the components that `memo` wraps. Also fixed: a timing test of Measuring Performance (Phase 16) failed about one run in three, because it compared single measurements. It now compares the middle of five, as the lesson teaches, against two thirds.
 
 ## In progress
-- **Phase 17, sixth batch.** Finished, waiting for approval. Bundles and Assets (short, intermediate), Avoiding Unnecessary Re-renders and Memoization (full, advanced). With them, Rendering and Performance has seven lessons. See D-71 and D-72, and the [plan](superpowers/plans/2026-12-14-phase-17-sixth-batch.md). Avoiding Unnecessary Re-renders makes a fast change run only the small component that owns it, without `memo`. Memoization follows, for parts that need the changing value, and teaches `useCallback` with updater functions so that nothing goes stale. Bundles and Assets covers images, fonts, scripts from other sites, `'use client'` and React DOM’s resource hints. A test helper, `logMemo`, was added to count the components that `memo` wraps. Also fixed: a timing test of Measuring Performance (Phase 16) failed about one run in three, because it compared single measurements. It now compares the middle of five, as the lesson teaches, against two thirds.
+- Nothing. Phase 18 starts after the product owner chooses its batch.
 
 ## Remaining
 - **Phase 18 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -44,7 +45,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. Wait for the product owner to approve Phase 17.
-2. After approval: push the branch and open the pull request.
+1. Open and merge the pull request for `phase-17-sixth-batch`.
+2. Choose the batch of Phase 18 with the product owner. Discussed and left for later: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
