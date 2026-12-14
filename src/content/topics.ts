@@ -370,6 +370,21 @@ export const topics: Topic[] = [
     related: ['context-provider', 'memoization', 'reducers'],
   },
   {
+    id: 'list-virtualization', slug: 'list-virtualization', title: 'List Virtualization',
+    summary: 'Draw only the rows in view, so a list of thousands stays small on the page.',
+    pitch: '`LogView` keeps `top`, the first line in view. `visibleRows` gives the window, and only those `Row`s are on the page.',
+    figure: [
+      { shape: 'bar', box: [6, 54, 44, 22] }, { arrow: [56, 65, 80, 65] },
+      { shape: 'square', box: [86, 4, 108, 122] }, { shape: 'circle', box: [118, 20, 44, 44], cut: true }, { shape: 'circle', box: [118, 68, 44, 44], cut: true },
+    ],
+    aliases: ['Windowing', 'Virtualized Complex Interfaces', 'Large-Scale Data-Driven Component Architecture', 'Virtual Scrolling', 'react-window', 'TanStack Virtual', 'Overscan'],
+    category: 'performance', classification: 'performance-practice', difficulty: 'advanced', minutes: 45,
+    secondary: ['rendering-technique'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
+    prerequisites: ['Keys and Identity', 'Memoization', 'Measuring Performance'],
+    objectives: ['Explain why a long list is slow, and how a window of rows keeps the page small', 'Build a virtual list with stable keys, the full height and the place of each row', 'Decide when a list is worth virtualizing, and what it costs'],
+    related: ['keys-and-identity', 'memoization', 'measuring-performance'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
