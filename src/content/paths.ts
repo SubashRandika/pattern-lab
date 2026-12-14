@@ -29,4 +29,11 @@ export const paths: LearningPath[] = [
     objectives: ['Give each value one owner, and store no more than you need', 'Give state a shape in which changes are easy', 'Keep the rules of every change in one place', 'Share state with components far apart, and know what then runs', 'Let callers change how a hook updates its state'],
     lessons: ['where-state-lives', 'derived-state', 'structuring-state', 'reducers', 'context-provider', 'state-reducer'],
   },
+  {
+    id: 'rendering-and-performance', slug: 'rendering-and-performance', title: 'Rendering and Performance',
+    summary: 'What React runs and keeps, how to find out what is slow, and how to download less.',
+    prerequisites: ['Components and props', 'useState', 'Lists with map'],
+    objectives: ['Say which components run after a change, and why', 'Say when a component keeps its state, and choose keys that make it so', 'Measure before changing anything, and prove that a change helped', 'Download large parts of a page only when they are wanted'],
+    lessons: ['how-react-renders', 'keys-and-identity', 'measuring-performance', 'code-splitting'],
+  },
 ]
