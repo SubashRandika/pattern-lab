@@ -38,6 +38,6 @@ All three are full, intermediate lessons.
 
 - [x] **1. Structuring State**
 - [x] **2. Reducers with `useReducer`**
-- [ ] **3. Context Provider**
+- [x] **3. Context Provider**
 - [ ] **4. The guide**
 - [ ] **5. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.

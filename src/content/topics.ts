@@ -231,6 +231,22 @@ export const topics: Topic[] = [
     related: ['state-basics', 'structuring-state', 'state-reducer'],
   },
   {
+    id: 'context-provider', slug: 'context-provider', title: 'Context Provider',
+    summary: 'Share a value with every component inside part of the page, without passing props.',
+    pitch: '`UnitProvider` keeps the unit and provides it through `UnitContext`. Each `Temperature` reads it, and `CityCard` in between takes no part.',
+    figure: [
+      { shape: 'square', box: [4, 36, 60, 60] }, { shape: 'ring', box: [17, 49, 34, 34] },
+      { arrow: [70, 50, 146, 26] }, { arrow: [70, 82, 146, 104] }, { shape: 'bar', box: [86, 56, 46, 20] },
+      { shape: 'circle', box: [152, 6, 40, 40] }, { shape: 'circle', box: [152, 84, 40, 40] },
+    ],
+    aliases: ['Provider Pattern', 'Sharing State through Context', 'useContext', 'createContext', 'Context API'],
+    category: 'communication', classification: 'component-pattern', difficulty: 'intermediate', minutes: 45,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
+    prerequisites: ['Props and children', 'useState'],
+    objectives: ['Tell when context helps, and when props or children are better', 'Provide a value with a context, and read it with use', 'Say which components run when the value changes'],
+    related: ['children-composition', 'where-state-lives', 'compound-components'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
