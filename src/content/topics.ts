@@ -355,6 +355,21 @@ export const topics: Topic[] = [
     related: ['memoization', 'rules-of-react', 'measuring-performance'],
   },
   {
+    id: 'efficient-context', slug: 'efficient-context', title: 'Efficient Context',
+    summary: 'Share values through context so that each change reaches only the components that use it.',
+    pitch: '`BasketProvider` gives the `basket` and `add` apart. Adding runs `BasketBadge`, and no `ProductCard`.',
+    figure: [
+      { shape: 'square', box: [70, 4, 60, 56] }, { arrow: [88, 66, 46, 84] }, { arrow: [112, 66, 154, 84] },
+      { shape: 'triangle', box: [14, 84, 50, 42] }, { shape: 'circle', box: [148, 84, 42, 42] }, { shape: 'circle', box: [160, 96, 18, 18], cut: true },
+    ],
+    aliases: ['Efficient Context Usage', 'Context Splitting', 'Selective Context Subscription', 'Context-Driven Re-rendering', 'State Management Optimization', 'Context Performance', 'Dispatch Context'],
+    category: 'performance', classification: 'performance-practice', difficulty: 'advanced', minutes: 45,
+    secondary: ['state-technique'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
+    prerequisites: ['Context Provider', 'Memoization'],
+    objectives: ['Explain which components a change of context runs', 'Split contexts by what changes together, and keep their values the same', 'Choose between splitting a context, keeping state low and an external store'],
+    related: ['context-provider', 'memoization', 'reducers'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
