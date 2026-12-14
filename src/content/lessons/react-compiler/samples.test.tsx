@@ -7,6 +7,7 @@ import { logRuns, takeRuns } from '@/test/run-log'
 import { Dashboard } from './samples/dashboard'
 import { Dashboard as HandMemo } from './samples/dashboard-memo'
 import { Dashboard as WithRef } from './samples/dashboard-ref'
+import { Dashboard as Recap } from './samples/recap'
 import { LogView as ListRight } from './samples/mistake-list-right'
 import { LogView as ListWrong } from './samples/mistake-list-wrong'
 import { Dashboard as OptedOut } from './samples/mistake-opt-out-wrong'
@@ -44,6 +45,15 @@ describe('the problem', () => {
   test('2: the same plain code, compiled, does the same', async () => {
     expect(await report('dashboard.tsx')).toEqual(['CompileSuccess Dashboard'])
     render(<Dashboard sales={sales} year={2026} />)
+    takeRuns()
+    type('Note', 'a')
+    expect(takeRuns()).toEqual(['Dashboard'])
+    fireEvent.click(screen.getByRole('button', { name: 'February: 35' }))
+    expect(screen.getByText('Picked: February')).toBeInTheDocument()
+  })
+  test('recap: compiled, typing a note runs only the dashboard', async () => {
+    expect(await report('recap.tsx')).toEqual(['CompileSuccess Dashboard'])
+    render(<Recap sales={sales} year={2026} />)
     takeRuns()
     type('Note', 'a')
     expect(takeRuns()).toEqual(['Dashboard'])

@@ -5,15 +5,15 @@ export const lesson: Lesson = {
   cast: { square: ['Dashboard'], circle: ['SalesChart'] },
 
   recap: {
-    idea: 'The React Compiler memoizes components and hooks when the app is built, so plain code skips what has not changed. It works only on code that follows the Rules of React, and it cannot make slow work, long lists or large downloads small.',
-    sample: 'dashboard.tsx',
+    idea: 'The React Compiler memoizes components and hooks when the app is built, so plain code skips what has not changed. It needs code that follows the Rules of React, and it cannot make slow work, long lists or large downloads small.',
+    sample: 'recap.tsx',
     use: ['Many components run with the same props, and hand-written memoization is hard to keep right', 'A new project on Next.js 16 or React 19'],
-    avoid: ['The slow part depends on the value that changes. Measure, and change the work itself', 'Code that breaks the Rules of React. Fix it first, or the compiler leaves it as it is'],
+    avoid: ['A slow part that depends on the changing value. Measure, and change the work', 'Code that breaks the Rules of React. Fix it first'],
     remember: [
-      'Turn it on with `reactCompiler: true`, after installing `babel-plugin-react-compiler`. It is off by default.',
-      'It caches values and JSX inside each component, so React finds the same elements and skips them.',
-      'A component that breaks a rule, such as reading a ref while rendering, is left as written. The lint rules report it.',
-      'Hand-written `memo`, `useMemo` and `useCallback` keep working. New code can leave them out.',
+      'Install `babel-plugin-react-compiler` and set `reactCompiler: true`. It is off by default.',
+      'It caches values and JSX inside each component, so React skips the same elements.',
+      'A component that breaks a rule is left as written, and the lint rules report it.',
+      'Existing `memo`, `useMemo` and `useCallback` keep working.',
     ],
   },
 

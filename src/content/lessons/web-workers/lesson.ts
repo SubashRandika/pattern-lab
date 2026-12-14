@@ -5,15 +5,15 @@ export const lesson: Lesson = {
   cast: { square: ['ProductSearch'], bar: ['rank'], ring: ['result'] },
 
   recap: {
-    idea: 'JavaScript on a page runs on one thread, which also handles typing and drawing. A Web Worker runs a script on another thread, so a long calculation no longer freezes the page. The page and the worker talk only through messages, and every message is copied.',
+    idea: 'A Web Worker runs a script on a thread of its own, so a long calculation no longer freezes typing and drawing on the page. The page and the worker talk only through messages, and every message is copied.',
     sample: 'recap.tsx',
-    use: ['A calculation that blocks typing or scrolling, measured as slow, and that depends on what changes', 'Reading large files, searching large data, working on images'],
-    avoid: ['Work that is quick, or that `useMemo` can skip', 'Work that needs the page: the DOM, React state or the elements on screen'],
+    use: ['A calculation that blocks typing or scrolling, measured as slow', 'Reading large files, searching large data, working on images'],
+    avoid: ['Work that is quick, or that `useMemo` can skip', 'Work that needs the DOM or React state'],
     remember: [
-      'Make the worker in an effect with `new Worker(new URL(\'./search.worker.ts\', import.meta.url))`, and `terminate()` it in the cleanup.',
-      'Messages are copied. Send data, never functions or elements, and only what the worker needs.',
-      'A reply comes later. Keep which text it answers, and show that the results are out of date until then.',
-      'Measure first. A worker adds a file, messages and states to handle.',
+      'Make the worker in an effect, and `terminate()` it in the cleanup.',
+      'Send only data: no functions or elements, and no more than the worker needs.',
+      'Keep which text a reply answers, and show when results are out of date.',
+      'Measure first. A worker adds a file, messages and a state for “not yet”.',
     ],
   },
 

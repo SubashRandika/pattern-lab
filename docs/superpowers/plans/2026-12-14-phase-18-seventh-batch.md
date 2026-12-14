@@ -26,8 +26,8 @@
 
 ## Tasks
 
-- [ ] **1. The React Compiler**
-- [ ] **2. Efficient Context**
-- [ ] **3. List Virtualization**
-- [ ] **4. Web Workers**
-- [ ] **5. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.
+- [x] **1. The React Compiler**
+- [x] **2. Efficient Context**
+- [x] **3. List Virtualization**
+- [x] **4. Web Workers**
+- [x] **5. Finish.** The path, every new screen looked at in both themes and at phone width, `npm run check`, documents.

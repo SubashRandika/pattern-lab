@@ -27,16 +27,16 @@ Last updated: 2026-12-14
 - **Phase 17, sixth batch.** Approved 2026-12-14. Bundles and Assets (short, intermediate), Avoiding Unnecessary Re-renders and Memoization (full, advanced). With them, Rendering and Performance has seven lessons. See D-71 and D-72, and the [plan](superpowers/plans/2026-12-14-phase-17-sixth-batch.md). Avoiding Unnecessary Re-renders makes a fast change run only the small component that owns it, without `memo`. Memoization follows, for parts that need the changing value, and teaches `useCallback` with updater functions so that nothing goes stale. Bundles and Assets covers images, fonts, scripts from other sites, `'use client'` and React DOM’s resource hints. A test helper, `logMemo`, was added to count the components that `memo` wraps. Also fixed: a timing test of Measuring Performance (Phase 16) failed about one run in three, because it compared single measurements. It now compares the middle of five, as the lesson teaches, against two thirds.
 
 ## In progress
-- **Phase 18, seventh batch.** The React Compiler and Web Workers (short), Efficient Context and List Virtualization (full), completing Rendering and Performance. `babel-plugin-react-compiler` and `@babel/core` were added as dev dependencies, for the tests of The React Compiler only (approved by the product owner). See the [plan](superpowers/plans/2026-12-14-phase-18-seventh-batch.md).
+- **Phase 18, seventh batch.** Written and checked, waiting for the product owner’s approval. The React Compiler (short, advanced), Efficient Context and List Virtualization (full, advanced), and Web Workers (short, expert). With them, Rendering and Performance is complete with eleven lessons. `babel-plugin-react-compiler` and `@babel/core` were added as dev dependencies, for the tests of The React Compiler only (approved by the product owner). See D-73 and D-74, and the [plan](superpowers/plans/2026-12-14-phase-18-seventh-batch.md).
 
 ## Remaining
-- **Phase 18 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 19 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 17 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 18 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption was shortened to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -45,7 +45,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. Write the Phase 18 lessons, one after another, as in the plan.
-2. Then report Phase 18 and wait for approval. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
+1. Report Phase 18 and wait for approval. Two questions for the product owner are in D-73: a source “The browser” for Web Workers, and its category.
+2. After approval, choose the next batch (CURRICULUM.md section 7). Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
