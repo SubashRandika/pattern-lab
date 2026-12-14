@@ -247,6 +247,22 @@ export const topics: Topic[] = [
     related: ['children-composition', 'where-state-lives', 'compound-components'],
   },
   {
+    id: 'keys-and-identity', slug: 'keys-and-identity', title: 'Keys and Identity',
+    summary: 'How React knows which component is which, and keeps or resets its state.',
+    pitch: '`GuestList` gives each `Row` a `key` from its guest. When the list changes, each row keeps its own state.',
+    figure: [
+      { shape: 'circle', box: [10, 6, 34, 34] }, { shape: 'circle', box: [10, 48, 34, 34] }, { shape: 'triangle', box: [8, 90, 38, 34] },
+      { arrow: [50, 23, 146, 103] }, { arrow: [50, 65, 146, 65] }, { arrow: [50, 107, 146, 27] },
+      { shape: 'triangle', box: [152, 6, 38, 34] }, { shape: 'circle', box: [154, 48, 34, 34] }, { shape: 'circle', box: [154, 90, 34, 34] },
+    ],
+    aliases: ['Reconciliation', 'Component Identity', 'Keys and List Reconciliation', 'State Preservation', 'State Reset through Keys', 'State Reset', 'Component State and Identity'],
+    category: 'performance', classification: 'rendering-technique', difficulty: 'intermediate', minutes: 40,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
+    prerequisites: ['Lists with map', 'useState'],
+    objectives: ['Say when React keeps a component’s state, and when it starts again', 'Choose keys that belong to the data', 'Start a component again on purpose with a key'],
+    related: ['how-react-renders', 'conditional-rendering', 'effects'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
