@@ -1,8 +1,8 @@
 # PatternLab: Progress
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
-**Current phase:** Phase 18, Seventh Batch of Lessons. Started 2026-12-14 on the branch `phase-18-seventh-batch`.
+**Current phase:** Phase 19, Eighth Batch of Lessons. Started 2026-12-16 on the branch `phase-19-eighth-batch`.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -25,12 +25,13 @@ Last updated: 2026-12-14
 
 - **Phase 16, fifth batch.** Approved 2026-12-14, merged as pull request #12. Two full intermediate lessons, Keys and Identity and Code Splitting, and the short lesson Measuring Performance. With How React Renders they open the path Rendering and Performance. See D-69 and D-70, and the [plan](superpowers/plans/2026-12-14-phase-16-fifth-batch.md). Code Splitting differs from many tutorials where React 19 does: a `lazy` made inside a component keeps its state but makes React wait again, and preloading helps only together with a transition (D-70).
 - **Phase 17, sixth batch.** Approved 2026-12-14. Bundles and Assets (short, intermediate), Avoiding Unnecessary Re-renders and Memoization (full, advanced). With them, Rendering and Performance has seven lessons. See D-71 and D-72, and the [plan](superpowers/plans/2026-12-14-phase-17-sixth-batch.md). Avoiding Unnecessary Re-renders makes a fast change run only the small component that owns it, without `memo`. Memoization follows, for parts that need the changing value, and teaches `useCallback` with updater functions so that nothing goes stale. Bundles and Assets covers images, fonts, scripts from other sites, `'use client'` and React DOM’s resource hints. A test helper, `logMemo`, was added to count the components that `memo` wraps. Also fixed: a timing test of Measuring Performance (Phase 16) failed about one run in three, because it compared single measurements. It now compares the middle of five, as the lesson teaches, against two thirds.
+- **Phase 18, seventh batch.** Approved 2026-12-14, merged as pull request #14. The React Compiler (short, advanced), Efficient Context and List Virtualization (full, advanced), and Web Workers (short, expert). With them, Rendering and Performance is complete with eleven lessons. `babel-plugin-react-compiler` and `@babel/core` were added as dev dependencies, for the tests of The React Compiler only (approved by the product owner). See D-73 and D-74, and the [plan](superpowers/plans/2026-12-14-phase-18-seventh-batch.md). Two questions in D-73 are still open.
 
 ## In progress
-- **Phase 18, seventh batch.** Written and checked, waiting for the product owner’s approval. The React Compiler (short, advanced), Efficient Context and List Virtualization (full, advanced), and Web Workers (short, expert). With them, Rendering and Performance is complete with eleven lessons. `babel-plugin-react-compiler` and `@babel/core` were added as dev dependencies, for the tests of The React Compiler only (approved by the product owner). See D-73 and D-74, and the [plan](superpowers/plans/2026-12-14-phase-18-seventh-batch.md).
+- **Phase 19, eighth batch.** Composition over Configuration, Slot Pattern and Recursive Components (full, intermediate). They open the path Component Composition Mastery. See the [plan](superpowers/plans/2026-12-16-phase-19-eighth-batch.md).
 
 ## Remaining
-- **Phase 19 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 20 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -45,7 +46,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. Report Phase 18 and wait for approval. Two questions for the product owner are in D-73: a source “The browser” for Web Workers, and its category.
+1. Write the lessons of Phase 19, then report. Two questions from Phase 18 are still with the product owner (D-73): a source “The browser” for Web Workers, and its category.
 2. After approval, choose the next batch (CURRICULUM.md section 7). Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
