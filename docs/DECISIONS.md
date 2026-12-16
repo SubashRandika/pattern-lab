@@ -251,7 +251,7 @@ Tests count the runs of a component wrapped in `memo` with `logMemo` in `src/tes
 ## D-73 Rendering and Performance is complete, and the React Compiler runs in tests only
 **Accepted, 2026-12-14.** The React Compiler, Efficient Context, List Virtualization and Web Workers join the path after Memoization, in the order of the lesson map, which completes it with eleven lessons. In `topics.ts` they follow Memoization, before Compound Components. Two lessons are short and end at Proficient: The React Compiler, because what it does is shown by compiling, not by a challenge in the playground, and Web Workers, because the playground runs one file set in one sandbox and cannot start a worker. `babel-plugin-react-compiler` 1.0 and `@babel/core` 7 are dev dependencies, approved by the product owner for one use: a Vitest plugin (`src/test/react-compiler.mjs`) compiles the samples of The React Compiler, so its tests see what compiled code does. The app’s own build does not use the compiler.
 
-Two choices the schema forced, to revisit with the product owner:
+Two choices the schema forced, both changed in D-77:
 - Web Workers are a browser API, and the topic schema knows only React, React DOM, Next.js and “a library” as sources. The lesson is marked Next.js, which bundles the worker file from `new Worker(new URL(…, import.meta.url))`, and its text says plainly that workers belong to the browser. A source “The browser” would need a change to the app.
 - The lesson map files Web Workers under Architecture and integration, so its category is `architecture`, although its classification is a performance practice and its path is Rendering and Performance.
 
@@ -277,3 +277,6 @@ How the three differ from Children Composition, which teaches the open place its
 A diagram fills every part whose label is among the names that ran. Seven parts all called `Item` were therefore filled together, also those that did not exist yet. Each part is now labelled with its entry (`src`, `pages`), and the cast lists these names for the square, so the shape still says that it is an `Item`. A test compares the number of filled parts with the number of runs. No change to the diagram was needed.
 
 react.dev could not be opened from the development session (as D-63, D-64, D-68, D-70, D-72 and D-74).
+
+## D-77 A lesson can come from the browser, and Web Workers is a performance lesson
+**Accepted, 2026-12-16.** The product owner left the two open questions of D-73 to the developer. The topic schema has a new source, `browser`, and the lesson page says “Comes from the browser”. Web Workers uses it: Next.js only bundles the worker file. The planned lesson Browser APIs can use it too. Web Workers moves from Architecture and integration to Rendering and performance, in the lesson map and in the library, because its classification and its path are about performance and learners will look for it there. Section 6.4 of CLAUDE.md still lists it under architecture. The lesson map is right where the two differ. The lesson’s address and saved progress do not change.

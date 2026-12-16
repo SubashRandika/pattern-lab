@@ -35,7 +35,7 @@ export const topicSchema = z.object({
   /** Whether to use it in new code. The lesson itself says when a situational one is right. */
   standing: z.enum(['recommended', 'situational', 'legacy']),
   /** What provides it, and since which version when that is newer than React 18. */
-  source: z.object({ from: z.enum(['react', 'react-dom', 'next', 'library']), since: text.optional() }),
+  source: z.object({ from: z.enum(['react', 'react-dom', 'next', 'browser', 'library']), since: text.optional() }),
   /** When the lesson was last checked against the installed React and Next.js. */
   reviewed: day,
   /** The sections the lesson has, in order. All nine make it a full lesson. */

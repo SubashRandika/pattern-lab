@@ -14,7 +14,7 @@ export const classificationLabels: Record<Topic['classification'], string> = {
 export const standingLabels: Record<Topic['standing'], string> = {
   recommended: 'Recommended for new code', situational: 'Right in some cases, which the lesson names', legacy: 'Legacy: for reading existing code, not for writing new code',
 }
-export const sourceLabels: Record<Topic['source']['from'], string> = { react: 'React', 'react-dom': 'React DOM', next: 'Next.js', library: 'A library' }
+export const sourceLabels: Record<Topic['source']['from'], string> = { react: 'React', 'react-dom': 'React DOM', next: 'Next.js', browser: 'the browser', library: 'A library' }
 export const stageLabels: Record<Lesson['implementation'][number]['stage'], string> = {
   basic: 'First attempt', improved: 'Improved', typescript: 'TypeScript', recommended: 'Recommended', 'real-world': 'Real world',
 }

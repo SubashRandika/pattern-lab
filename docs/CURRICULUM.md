@@ -120,6 +120,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **The React Compiler** | PF | Advanced | Short | Automatic memoization, Compiler configuration, Compiler limitations, Existing code and the compiler |
 | **Efficient Context** | PF | Advanced | Full | Efficient Context Usage, State Management Optimization, Context Splitting, Selective Context Subscription, Context-Driven Re-rendering |
 | **List Virtualization** | PF | Advanced | Full | Windowing, Virtualized Complex Interfaces, Large-Scale Data-Driven Component Architecture |
+| **Web Workers** | PF | Expert | Short | Worker-Based Computation Integration |
 
 ### Forms and interaction
 
@@ -146,7 +147,6 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Modular Frontend Architecture | AR | Expert | Short | Modular Component Architecture, Modular React Architecture, Module Composition, Scalable Frontend Architecture |
 | Monorepos and Packages | AR | Expert | Short | Monorepo Architecture, Package-Based Frontend Architecture, Shared Component Packages |
 | Micro-Frontends | AR | Expert | Short | Micro-Frontend Integration, Micro-Frontend Architecture, Module Federation Concepts |
-| **Web Workers** | PF | Expert | Short | Worker-Based Computation Integration |
 
 ### Component libraries and design systems
 
