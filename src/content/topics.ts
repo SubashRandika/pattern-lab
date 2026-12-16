@@ -400,6 +400,21 @@ export const topics: Topic[] = [
     related: ['memoization', 'effects', 'measuring-performance'],
   },
   {
+    id: 'composition-over-configuration', slug: 'composition-over-configuration', title: 'Composition over Configuration',
+    summary: 'Build each kind of a component from small parts, instead of adding a switch for it.',
+    pitch: '`DeleteDialog` and `RenameDialog` are built from one `Dialog`, which knows neither of them.',
+    figure: [
+      { shape: 'square', box: [6, 21, 88, 88] }, { shape: 'circle', box: [25, 40, 50, 50], cut: true },
+      { shape: 'square', box: [106, 21, 88, 88] }, { shape: 'triangle', box: [123, 40, 54, 48], cut: true },
+    ],
+    aliases: ['Component Extension', 'Declarative Component APIs', 'Composition over Inheritance', 'Component Specialisation', 'Too many props'],
+    category: 'composition', classification: 'design-pattern', difficulty: 'intermediate', minutes: 40,
+    secondary: ['component-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-16', sections: full,
+    prerequisites: ['Passing children', 'useState'],
+    objectives: ['Notice when a component has a switch for every kind', 'Build each kind from one general part', 'Choose between a prop and a component'],
+    related: ['children-composition', 'compound-components', 'structuring-state'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
