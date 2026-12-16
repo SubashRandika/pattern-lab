@@ -18,6 +18,7 @@ import { lesson as howReactRenders } from './how-react-renders/lesson'
 import { lesson as keysAndIdentity } from './keys-and-identity/lesson'
 import { lesson as listVirtualization } from './list-virtualization/lesson'
 import { lesson as reactCompiler } from './react-compiler/lesson'
+import { lesson as recursiveComponents } from './recursive-components/lesson'
 import { lesson as reducers } from './reducers/lesson'
 import { lesson as measuringPerformance } from './measuring-performance/lesson'
 import { lesson as memoization } from './memoization/lesson'
@@ -32,4 +33,4 @@ import { lesson as webWorkers } from './web-workers/lesson'
 import { lesson as whereStateLives } from './where-state-lives/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, compoundComponents, renderProps, stateReducer]
+export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, renderProps, stateReducer]

@@ -429,6 +429,20 @@ export const topics: Topic[] = [
     related: ['children-composition', 'composition-over-configuration', 'render-props'],
   },
   {
+    id: 'recursive-components', slug: 'recursive-components', title: 'Recursive Components',
+    summary: 'Show data of any depth with one component that renders itself.',
+    pitch: '`Item` shows one entry, and renders an `Item` for each of its `children`.',
+    figure: [
+      { shape: 'square', box: [42, 6, 118, 118] }, { shape: 'square', box: [66, 30, 80, 80], cut: true }, { shape: 'square', box: [80, 44, 52, 52] }, { shape: 'square', box: [94, 58, 24, 24], cut: true },
+    ],
+    aliases: ['Tree View', 'File Tree', 'Nested Components', 'Recursion'],
+    category: 'composition', classification: 'component-pattern', difficulty: 'intermediate', minutes: 40,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-16', sections: full,
+    prerequisites: ['Lists and keys', 'useState'],
+    objectives: ['Recognise data that has the same shape at every level', 'Write a component that renders itself, and ends', 'Decide where a tree keeps what is open, and say what runs when it changes'],
+    related: ['structuring-state', 'keys-and-identity', 'list-virtualization'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
