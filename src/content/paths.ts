@@ -16,6 +16,13 @@ export const paths: LearningPath[] = [
     lessons: ['children-composition', 'controlled-uncontrolled', 'custom-hooks', 'compound-components', 'render-props'],
   },
   {
+    id: 'component-composition-mastery', slug: 'component-composition-mastery', title: 'Component Composition Mastery',
+    summary: 'Build components from small parts, so that new needs on a page do not become new props.',
+    prerequisites: ['Components and props', 'useState', 'Lists with map'],
+    objectives: ['Let the page decide what a component contains', 'Build each kind of a component from one general part, and know when a prop is enough', 'Keep the layout in one place, with named places that pages fill', 'Show data of any depth with one component', 'Share state between parts that each page arranges'],
+    lessons: ['children-composition', 'composition-over-configuration', 'slot-pattern', 'recursive-components', 'compound-components'],
+  },
+  {
     id: 'advanced-react-patterns', slug: 'advanced-react-patterns', title: 'Advanced React Patterns',
     summary: 'Three ways to make components flexible, from sharing state to handing over control.',
     prerequisites: ['Components and props', 'useState', 'Writing a custom hook'],
