@@ -415,6 +415,20 @@ export const topics: Topic[] = [
     related: ['children-composition', 'compound-components', 'structuring-state'],
   },
   {
+    id: 'slot-pattern', slug: 'slot-pattern', title: 'Slot Pattern',
+    summary: 'Give a component named places, and let each page fill them.',
+    pitch: '`Row` keeps the layout. The page fills `start` and `end`, in any order.',
+    figure: [
+      { shape: 'square', box: [8, 22, 184, 86] }, { shape: 'circle', box: [26, 38, 54, 54], cut: true }, { shape: 'triangle', box: [118, 38, 58, 52], cut: true },
+    ],
+    aliases: ['Named Slots', 'Slot-Based Composition', 'Component Substitution'],
+    category: 'composition', classification: 'component-pattern', difficulty: 'intermediate', minutes: 40,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-16', sections: full,
+    prerequisites: ['Passing children', 'Conditional rendering', 'useState'],
+    objectives: ['Recognise when a component needs named places', 'Build slots that can be empty, have a default, or wait', 'Choose between an element, a function and a component for a slot'],
+    related: ['children-composition', 'composition-over-configuration', 'render-props'],
+  },
+  {
     id: 'compound-components', slug: 'compound-components', title: 'Compound Components',
     summary: 'Let related components share state without passing it through props.',
     pitch: '`Tabs` holds one value. Every `Tab` and `Panel` reads it from `context`.',
