@@ -28,7 +28,7 @@ export const lesson: Lesson = {
     ] },
     { type: 'heading', text: 'Why it gets harder' },
     { type: 'list', items: [
-      '**The switches multiply.** The four optional props of step 3 make 16 combinations. Four or five were ever tried.',
+      '**The switches multiply.** The four optional props of step 3 make 16 combinations. Only a few of them were ever tried.',
       '**Nothing says which props belong together.** The two boxes were never meant to meet. The types allow it, and nobody finds out until a user does.',
       '**Every kind lives in the same place.** To change how deleting works, you edit the code that asks for a new name.',
       '**Every page downloads every kind.** A page that only renames also gets the code for deleting, and for all that comes later.',

@@ -22,7 +22,7 @@ export const guide: Guide = {
 
   approaches: [
     {
-      name: configuration, sample: 'menu-config.tsx', marks: [5, 5],
+      name: configuration, sample: 'menu-config.tsx', marks: [5, 5], lesson: 'composition-over-configuration',
       solves: 'The page describes **what** it needs as data, and `Menu` decides how to show it. Using it takes one line, every menu looks the same, and nobody can put a part in the wrong place.',
       limits: [
         'A page can do only what a prop allows. Anything else needs a change to `Menu` and a new release.',

@@ -35,7 +35,7 @@ Each line is a claim or a check in the lesson that owns it:
 
 ## Tasks
 
-- [ ] **1. Composition over Configuration**
-- [ ] **2. Slot Pattern**
-- [ ] **3. Recursive Components**
-- [ ] **4. Finish.** The path, the guide’s link, every new screen looked at in both themes and at phone width, `npm run check`, documents.
+- [x] **1. Composition over Configuration**
+- [x] **2. Slot Pattern**
+- [x] **3. Recursive Components**
+- [x] **4. Finish.** The path, the guide’s link, every new screen looked at in both themes and at phone width, `npm run check`, documents.

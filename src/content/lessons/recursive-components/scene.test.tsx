@@ -34,4 +34,7 @@ test('React runs what the visualization says it runs', () => {
   expect(screen.getByRole('button', { name: 'pages' })).toHaveAttribute('aria-expanded', 'false')
 })
 
+test('the diagram fills as many parts as React runs', () => {
+  for (const { set, runs } of scene.steps) expect(Object.values(set!).filter((part) => part.status === 'rendering')).toHaveLength(runs!.length)
+})
 test('every step claims what runs', () => expect(scene.steps.filter((s) => !s.runs)).toEqual([]))

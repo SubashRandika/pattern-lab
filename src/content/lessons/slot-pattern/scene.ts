@@ -38,7 +38,7 @@ export const scene: Scene = {
       set: { start: rendering, end: rendering }, code: code(21, 23), runs: ['Cover', 'Stock'],
     },
     {
-      id: 'open', title: 'The user clicks Details', caption: '`open` changes, and `Row` runs again. Now it places `details`, and `Loans` runs **for the first time**. `App` did not run, so `start` and `end` are the same as before, and React skips them.',
+      id: 'open', title: 'Details opens', caption: 'After a click, `Row` runs again. Now it places `details`, and `Loans` runs **for the first time**. `start` and `end` are the same as before, so React skips them.',
       set: { app: skipped, start: skipped, end: skipped, open: { status: 'active', value: 'true' }, row: { status: 'rendering', value: 'open' }, details: { status: 'rendering', value: '<Loans />' } },
       flow: ['open-row', 'details-row'], code: code(14, 16), runs: ['Row', 'Loans'],
     },

@@ -35,11 +35,11 @@ export const scene: Scene = {
       set: { dialog: { status: 'rendering', value: 'Delete Website?' }, actions: { status: 'rendering', value: 'Cancel, Delete' } }, code: code(3, 14), runs: ['Dialog', 'Actions'],
     },
     {
-      id: 'type', title: 'Typing concerns one kind', caption: '`typed` is state of `DeleteDialog`, so that is where the change starts. The parts inside it follow. `App` does not run, and no other kind has to hold a value that means nothing to it.',
+      id: 'type', title: 'The user types', caption: '`typed` is state of `DeleteDialog`, so the change starts there, and the parts inside follow. `App` does not run, and no other kind has to know.',
       set: { app: { status: 'skipped' }, typed: { status: 'active', value: 'Website' }, delete: rendering, dialog: rendering, actions: rendering }, flow: ['state', 'delete-dialog', 'delete-actions'], code: code(17, 22), runs: ['DeleteDialog', 'Dialog', 'Actions'],
     },
     {
-      id: 'other', title: 'Another kind, the same parts', caption: 'Now the user cancels, and clicks “Rename…”. `RenameDialog` has other content and another rule. `Dialog` and `Actions` are the ones from before, **without a change**.',
+      id: 'other', title: 'Another kind', caption: 'The user cancels, and clicks “Rename…”. `RenameDialog` brings other content. `Dialog` and `Actions` serve it **without a change**.',
       set: { app: { status: 'rendering', value: 'open: rename' }, delete: { value: 'closed' }, typed: { value: 'gone' }, rename: rendering, dialog: { status: 'rendering', value: 'Rename Website' }, actions: { status: 'rendering', value: 'Cancel, Rename' } },
       flow: ['app-rename', 'rename-dialog', 'rename-actions'], code: code(27, 35), runs: ['App', 'RenameDialog', 'Dialog', 'Actions'],
     },

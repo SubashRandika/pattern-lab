@@ -28,7 +28,7 @@ Last updated: 2026-12-16
 - **Phase 18, seventh batch.** Approved 2026-12-14, merged as pull request #14. The React Compiler (short, advanced), Efficient Context and List Virtualization (full, advanced), and Web Workers (short, expert). With them, Rendering and Performance is complete with eleven lessons. `babel-plugin-react-compiler` and `@babel/core` were added as dev dependencies, for the tests of The React Compiler only (approved by the product owner). See D-73 and D-74, and the [plan](superpowers/plans/2026-12-14-phase-18-seventh-batch.md). Two questions in D-73 are still open.
 
 ## In progress
-- **Phase 19, eighth batch.** Composition over Configuration, Slot Pattern and Recursive Components (full, intermediate). They open the path Component Composition Mastery. See the [plan](superpowers/plans/2026-12-16-phase-19-eighth-batch.md).
+- **Phase 19, eighth batch.** Written and checked, waiting for the product owner’s approval. Composition over Configuration, Slot Pattern and Recursive Components (full, intermediate). With Children Composition and Compound Components, they open the path Component Composition Mastery with five of its nine lessons. See D-75 and D-76, and the [plan](superpowers/plans/2026-12-16-phase-19-eighth-batch.md).
 
 ## Remaining
 - **Phase 20 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -37,16 +37,17 @@ Last updated: 2026-12-16
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 18 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74). Their reading links were not opened either.
-- In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption was shortened to avoid it; the layout itself was not changed, because a batch changes content only.
+- The lesson map, Rules of React and the lessons of Phases 12 to 19 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76). Their reading links were not opened either.
+- In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption and three captions of Phase 19 were shortened to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
+- On Windows, start the unit tests from a path with a capital drive letter (`C:`). From `c:`, every test file fails with “Vitest failed to find the current suite”.
 - npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
 - With eight browser tests at once, the code editor once needed more than 15 seconds to load, and that test failed. It passed in every run since. If it happens again, run the tests again before looking for a fault.
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. Write the lessons of Phase 19, then report. Two questions from Phase 18 are still with the product owner (D-73): a source “The browser” for Web Workers, and its category.
+1. Report Phase 19 and wait for approval. Two questions from Phase 18 are still with the product owner (D-73): a source “The browser” for Web Workers, and its category.
 2. After approval, choose the next batch (CURRICULUM.md section 7). Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

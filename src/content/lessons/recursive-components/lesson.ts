@@ -3,7 +3,7 @@ import { scene } from './scene'
 
 export const lesson: Lesson = {
   id: 'recursive-components',
-  cast: { frame: ['Tree'], square: ['Item'], circle: ['children'], ring: ['open'] },
+  cast: { frame: ['Tree'], square: ['Item', 'src', 'pages', 'app.tsx', 'blog', 'home.tsx', 'readme.md'], circle: ['children'], ring: ['open'] },
 
   recap: {
     idea: '`Item` shows one entry, and renders an `Item` for each of its `children`. It works for any depth, and ends where there are no `children`.',

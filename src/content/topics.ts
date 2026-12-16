@@ -167,7 +167,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Components and props', 'useState'],
     objectives: ['Notice when props describe content that the page could write itself', 'Build a component that takes any content', 'Use composition to pass less data and run less code'],
-    related: ['compound-components', 'render-props'],
+    related: ['composition-over-configuration', 'slot-pattern', 'compound-components', 'render-props'],
   },
   {
     id: 'controlled-uncontrolled', slug: 'controlled-uncontrolled', title: 'Controlled and Uncontrolled Components',
@@ -455,7 +455,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing children', 'useState', 'Basic context'],
     objectives: ['Spot a component that has outgrown its props', 'Share state between related components with context', 'Type the context and fail helpfully when it is misused'],
-    related: ['children-composition', 'render-props', 'state-reducer'],
+    related: ['composition-over-configuration', 'slot-pattern', 'render-props', 'state-reducer'],
   },
   {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
