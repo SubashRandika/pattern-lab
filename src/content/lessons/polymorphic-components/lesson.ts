@@ -27,7 +27,7 @@ export const lesson: Lesson = {
     ] },
     { type: 'heading', text: 'Why it gets harder' },
     { type: 'list', items: [
-      '**The look belongs to `Button`, and the element to the page.** Only the page knows whether a click goes somewhere or does something.',
+      '**The look belongs to the component, and the element to the page.** Only the page knows whether a click goes somewhere or does something.',
       '**There are many elements.** After the link come a download, a `<summary>` and the link of the router. Each brings props of its own.',
       '**A wrong element looks fine.** You see it only without a mouse, or with a screen reader.',
     ] },
@@ -124,7 +124,7 @@ export const lesson: Lesson = {
     files: ['button.tsx'], entry: 'button.tsx', component: 'App',
     tryThis: [
       'Add a `Button` with `as="a"`, an `href` and `download`. Did you have to change `Button`?',
-      'Click “Tickets” once, so that it has the focus. Then press Tab and the space bar to sell out. Where is the focus now, after Shift and Tab?',
+      'Give the link `onClick={() => setTimeout(() => setSoldOut(true), 2000)}`. Click it, so that it has the focus, and wait. Does anything have the focus now?',
       'Rename `Tag` to `tag` in `Button`. What appears on the page?',
       'Write a `Heading` with `as` for the level and `size` for the look, and use it for the name of the concert.',
     ],

@@ -22,7 +22,7 @@ export const lesson: Lesson = {
     { type: 'evolution', steps: [
       { label: '1. Names to look up', note: 'A colleague writes `value` and `required`, as on every other field, and gets errors. The names are `val`, `setVal`, `txt` and `isReq`. **Everyone has to open the file before they can use it.**', sample: 'page-1.tsx', marks: [6, 6] },
       { label: '2. A field that cannot be reached', note: 'This page wants to move the keyboard to the field with the mistake. `MoneyField` does not take a `ref`, so the page searches for `.money > label > input`. Now **your markup is part of their code**, and you do not know it.', sample: 'page-2.tsx', marks: [6, 7] },
-      { label: '3. Only the inside has changed', note: 'Version 2 writes 1,200 instead of 1200. Its props are the same, and TypeScript is happy. But the page reads the text out of your event. **A hotel for 12,000 is now saved as `NaN`.** You never promised that the text was a number. They used it anyway.', sample: 'page-3.tsx', marks: [8, 9] },
+      { label: '3. Only the inside has changed', note: 'Version 2 writes 1,200 instead of 1200. Its props are the same, and TypeScript is happy. But the page reads the text out of your event. **A hotel for 12,000 is no longer saved as a number.** It becomes `NaN`. You never promised that the text was a number. They used it anyway.', sample: 'page-3.tsx', marks: [8, 9] },
     ] },
     { type: 'heading', text: 'Why it gets harder' },
     { type: 'list', items: [

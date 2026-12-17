@@ -412,7 +412,7 @@ export const topics: Topic[] = [
     secondary: ['component-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-16', sections: full,
     prerequisites: ['Passing children', 'useState'],
     objectives: ['Notice when a component has a switch for every kind', 'Build each kind from one general part', 'Choose between a prop and a component'],
-    related: ['children-composition', 'compound-components', 'structuring-state'],
+    related: ['children-composition', 'compound-components', 'component-api-design', 'structuring-state'],
   },
   {
     id: 'slot-pattern', slug: 'slot-pattern', title: 'Slot Pattern',
@@ -426,7 +426,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-16', sections: full,
     prerequisites: ['Passing children', 'Conditional rendering', 'useState'],
     objectives: ['Recognise when a component needs named places', 'Build slots that can be empty, have a default, or wait', 'Choose between an element, a function and a component for a slot'],
-    related: ['children-composition', 'composition-over-configuration', 'render-props'],
+    related: ['children-composition', 'composition-over-configuration', 'polymorphic-components', 'render-props'],
   },
   {
     id: 'recursive-components', slug: 'recursive-components', title: 'Recursive Components',
@@ -455,7 +455,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing children', 'useState', 'Basic context'],
     objectives: ['Spot a component that has outgrown its props', 'Share state between related components with context', 'Type the context and fail helpfully when it is misused'],
-    related: ['composition-over-configuration', 'slot-pattern', 'render-props', 'state-reducer'],
+    related: ['composition-over-configuration', 'slot-pattern', 'headless-components', 'render-props', 'state-reducer'],
   },
   {
     id: 'polymorphic-components', slug: 'polymorphic-components', title: 'Polymorphic Components',

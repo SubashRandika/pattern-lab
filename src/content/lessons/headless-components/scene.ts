@@ -35,7 +35,7 @@ export const scene: Scene = {
       flow: ['input-combobox', 'page-combobox', 'combobox-list', 'list-lisbon', 'list-london'], code: parts(26, 26), runs: ['CitySearch', 'Combobox', 'Input', 'List', 'Option', 'Option'],
     },
     {
-      id: 'down', title: 'Arrow down', caption: '`Combobox` moves on by one, and every part that reads it follows. **`CitySearch` does not run.** It never hears of the key.',
+      id: 'down', title: 'Arrow down', caption: '`Combobox` moves on by one, and every part that reads it follows. `CitySearch` **does not run**. It never hears of the key.',
       set: { page: { status: 'skipped' }, combobox: runs('open'), active: { status: 'active', value: '1' }, input: rendering, list: rendering, lisbon: runs('Lisbon'), london: runs('London, active') },
       flow: ['input-combobox', 'combobox-active', 'combobox-list'], code: parts(36, 45), runs: ['Combobox', 'Input', 'List', 'Option', 'Option'],
     },

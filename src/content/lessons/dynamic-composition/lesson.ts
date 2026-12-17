@@ -43,7 +43,7 @@ export const lesson: Lesson = {
     { type: 'list', items: [
       '**A component is a value.** You can keep it in an object, choose it and pass it on, like a number or a string.',
       '**A variable can be a tag.** `<Part />` renders the component that `Part` holds. The capital letter tells JSX to read the variable.',
-      '**`kinds` is the only place that knows every kind.** This is called a **registry**.',
+      '**One place knows every kind.** Here it is `kinds`. Such a list is called a **registry**.',
       '**Something is ready for the rest.** Data from outside can always contain a kind that you have not heard of.',
     ] },
     { type: 'callout', title: 'Pattern or API?', text: 'This is a **component pattern**. It uses two older design patterns: a registry, where things are found by name, and a factory, which makes things on request. From React, it needs only that components are values.' },
