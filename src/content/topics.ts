@@ -488,6 +488,22 @@ export const topics: Topic[] = [
     related: ['compound-components', 'polymorphic-components', 'custom-hooks', 'render-props'],
   },
   {
+    id: 'dynamic-composition', slug: 'dynamic-component-composition', title: 'Dynamic Component Composition',
+    summary: 'Let data decide which components make up a page, and have an answer for what nobody knows.',
+    pitch: '`Page` finds a component for each of the `blocks` in one list of `kinds`. For all others, it has a `Fallback`.',
+    figure: [
+      { shape: 'bar', box: [4, 16, 40, 16] }, { shape: 'bar', box: [4, 57, 40, 16] }, { shape: 'bar', box: [4, 98, 40, 16] }, { arrow: [50, 65, 70, 65] },
+      { shape: 'square', box: [76, 43, 44, 44] }, { arrow: [126, 50, 146, 30] }, { arrow: [126, 65, 146, 65] }, { arrow: [126, 80, 146, 100] },
+      { shape: 'circle', box: [154, 4, 36, 36] }, { shape: 'triangle', box: [152, 48, 40, 34] }, { shape: 'ring', box: [154, 90, 36, 36] },
+    ],
+    aliases: ['Component Factories', 'Component Registry', 'Component Map', 'Rendering from Data', 'CMS Blocks'],
+    category: 'composition', classification: 'component-pattern', difficulty: 'advanced', minutes: 45,
+    secondary: ['design-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: full,
+    prerequisites: ['Lists and keys', 'Union types in TypeScript'],
+    objectives: ['Recognise when data should decide which components a page has', 'Build a list of kinds that has an answer for every block', 'Decide what belongs in the data, and what stays in the code'],
+    related: ['slot-pattern', 'keys-and-identity', 'code-splitting'],
+  },
+  {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
     summary: 'Share behaviour while the caller decides what to render.',
     pitch: '`Search` finds the results. `showResults` decides how they look.',
