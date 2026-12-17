@@ -473,6 +473,21 @@ export const topics: Topic[] = [
     related: ['slot-pattern', 'composition-over-configuration', 'keys-and-identity'],
   },
   {
+    id: 'headless-components', slug: 'headless-components', title: 'Headless Components',
+    summary: 'Share keys, focus and state between products, and let each bring its own look.',
+    pitch: '`Combobox` knows what every key does and which `Option` is `active`. It has no colours and no words.',
+    figure: [
+      { shape: 'ring', box: [75, 2, 50, 50] }, { shape: 'square', box: [56, 58, 88, 70] },
+      { shape: 'circle', box: [8, 72, 36, 36] }, { shape: 'triangle', box: [154, 72, 40, 36] },
+    ],
+    aliases: ['Headless UI', 'Headless UI Architecture', 'Reusable Interaction Primitives', 'Unstyled Components', 'Combobox'],
+    category: 'composition', classification: 'component-pattern', difficulty: 'advanced', minutes: 50,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: full,
+    prerequisites: ['Compound components with context', 'Custom hooks', 'Roles and keyboard basics'],
+    objectives: ['Draw the line between how a part behaves and how it looks', 'Build behaviour without looks, and tell the page what is so', 'Choose between the browser, a headless part or hook, and a finished component'],
+    related: ['compound-components', 'polymorphic-components', 'custom-hooks', 'render-props'],
+  },
+  {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
     summary: 'Share behaviour while the caller decides what to render.',
     pitch: '`Search` finds the results. `showResults` decides how they look.',
