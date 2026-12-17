@@ -4,6 +4,7 @@ import { lesson as buildingForms } from './building-forms/lesson'
 import { lesson as bundlesAndAssets } from './bundles-and-assets/lesson'
 import { lesson as childrenComposition } from './children-composition/lesson'
 import { lesson as codeSplitting } from './code-splitting/lesson'
+import { lesson as componentApiDesign } from './component-api-design/lesson'
 import { lesson as compositionOverConfiguration } from './composition-over-configuration/lesson'
 import { lesson as compoundComponents } from './compound-components/lesson'
 import { lesson as conditionalRendering } from './conditional-rendering/lesson'
@@ -36,4 +37,4 @@ import { lesson as webWorkers } from './web-workers/lesson'
 import { lesson as whereStateLives } from './where-state-lives/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, renderProps, stateReducer]
+export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, componentApiDesign, renderProps, stateReducer]

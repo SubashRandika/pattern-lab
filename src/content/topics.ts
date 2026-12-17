@@ -488,7 +488,7 @@ export const topics: Topic[] = [
     related: ['compound-components', 'polymorphic-components', 'custom-hooks', 'render-props'],
   },
   {
-    id: 'dynamic-composition', slug: 'dynamic-component-composition', title: 'Dynamic Component Composition',
+    id: 'dynamic-composition', slug: 'dynamic-composition', title: 'Dynamic Component Composition',
     summary: 'Let data decide which components make up a page, and have an answer for what nobody knows.',
     pitch: '`Page` finds a component for each of the `blocks` in one list of `kinds`. For all others, it has a `Fallback`.',
     figure: [
@@ -502,6 +502,20 @@ export const topics: Topic[] = [
     prerequisites: ['Lists and keys', 'Union types in TypeScript'],
     objectives: ['Recognise when data should decide which components a page has', 'Build a list of kinds that has an answer for every block', 'Decide what belongs in the data, and what stays in the code'],
     related: ['slot-pattern', 'keys-and-identity', 'code-splitting'],
+  },
+  {
+    id: 'component-api-design', slug: 'component-api-design', title: 'Component API Design',
+    summary: 'Decide what a component shows to its pages, so that everything else can still change.',
+    pitch: '`MoneyField` hands out a `value`, and passes the `rest` on to its input. How it works inside stays its own business.',
+    figure: [
+      { shape: 'frame', box: [6, 12, 80, 106] }, { shape: 'square', box: [114, 12, 80, 106] }, { shape: 'bar', box: [60, 36, 80, 20] }, { shape: 'circle', box: [82, 72, 36, 36] },
+    ],
+    aliases: ['Component Delegation', 'Component Contracts', 'Component Extensibility', 'Props Design', 'Deprecating Props'],
+    category: 'composition', classification: 'architecture', difficulty: 'advanced', minutes: 30,
+    secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Spreading props', 'Refs', 'Compound components and slots'],
+    objectives: ['Start from the pages, and choose names that nobody has to look up', 'Promise as little as possible, and pass on what belongs to the element', 'Open a component one step at a time, and change it without breaking pages'],
+    related: ['composition-over-configuration', 'headless-components', 'polymorphic-components', 'controlled-uncontrolled'],
   },
   {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
