@@ -458,6 +458,21 @@ export const topics: Topic[] = [
     related: ['composition-over-configuration', 'slot-pattern', 'render-props', 'state-reducer'],
   },
   {
+    id: 'polymorphic-components', slug: 'polymorphic-components', title: 'Polymorphic Components',
+    summary: 'Let the page choose which element a component is, and keep the look in one place.',
+    pitch: '`Button` owns the `look`. The page says with `as` whether it is a button, a link or something else.',
+    figure: [
+      { shape: 'circle', box: [14, 8, 46, 46] }, { shape: 'triangle', box: [74, 8, 52, 46] }, { shape: 'bar', box: [138, 20, 52, 24] },
+      { shape: 'square', box: [8, 64, 58, 58] }, { shape: 'square', box: [71, 64, 58, 58] }, { shape: 'square', box: [134, 64, 58, 58] },
+    ],
+    aliases: ['Polymorphic Component APIs', 'The as prop', 'asChild'],
+    category: 'composition', classification: 'component-pattern', difficulty: 'advanced', minutes: 45,
+    secondary: [], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-17', sections: full,
+    prerequisites: ['Spreading props', 'Refs', 'Generic types in TypeScript'],
+    objectives: ['Recognise when the look and the element are two decisions', 'Build a component whose element the page chooses, with types that follow', 'Choose between an as prop, the page’s own element, and a shared look'],
+    related: ['slot-pattern', 'composition-over-configuration', 'keys-and-identity'],
+  },
+  {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
     summary: 'Share behaviour while the caller decides what to render.',
     pitch: '`Search` finds the results. `showResults` decides how they look.',
