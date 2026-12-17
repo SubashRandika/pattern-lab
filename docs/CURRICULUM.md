@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 32 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 36 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -26,10 +26,10 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **Slot Pattern** | CP | Intermediate | Full | Slot-Based Composition, Component Substitution |
 | **Composition over Configuration** | DP | Intermediate | Full | Component Extension, Declarative Component APIs |
 | **Recursive Components** | CP | Intermediate | Full |  |
-| Polymorphic Components | CP | Advanced | Full | Polymorphic Component APIs |
-| Headless Components | CP | Advanced | Full | Headless UI Architecture, Reusable Interaction Primitives |
-| Dynamic Component Composition | CP | Advanced | Full | Component Factories |
-| Component API Design | AR | Advanced | Short | Component Delegation, Component Contracts, Component Extensibility |
+| **Polymorphic Components** | CP | Advanced | Full | Polymorphic Component APIs |
+| **Headless Components** | CP | Advanced | Full | Headless UI Architecture, Reusable Interaction Primitives |
+| **Dynamic Component Composition** | CP | Advanced | Full | Component Factories |
+| **Component API Design** | AR | Advanced | Short | Component Delegation, Component Contracts, Component Extensibility |
 
 ### Communication and logic reuse
 
@@ -235,21 +235,21 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | --- | --- |
 | React Foundations | **State Basics** → **How React Renders** → **Conditional Rendering** → **Events** → **Rules of React** → **Where State Lives** → **Derived State** → **Refs** → **Effects** → **Building Forms** |
 | React Design Patterns Foundations | **Children Composition** → **Controlled and Uncontrolled Components** → **Custom Hooks** → **Compound Components** → **Render Props** |
-| Component Composition Mastery | **Children Composition** → **Composition over Configuration** → **Slot Pattern** → **Recursive Components** → **Compound Components** → Polymorphic Components → Headless Components → Dynamic Component Composition → Component API Design |
+| Component Composition Mastery | **Children Composition** → **Composition over Configuration** → **Slot Pattern** → **Recursive Components** → **Compound Components** → **Polymorphic Components** → **Headless Components** → **Dynamic Component Composition** → **Component API Design** |
 | Reusable Logic and Custom Hooks | **Custom Hooks** → Removing Unnecessary Effects → Composing Hooks → **Context Provider** → **Render Props** → Prop Getters → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
-| Advanced React Patterns | **Compound Components** → **Render Props** → Prop Getters → **State Reducer** → Headless Components |
+| Advanced React Patterns | **Compound Components** → **Render Props** → Prop Getters → **State Reducer** → **Headless Components** |
 | React State Architecture | **Where State Lives** → **Derived State** → **Structuring State** → **Reducers with `useReducer`** → **Context Provider** → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
 | Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → **The React Compiler** → **Efficient Context** → **List Virtualization** → **Web Workers** |
 | Async UI and Resilience | Suspense → Error Boundaries → Actions → Cancelling Requests → Transitions → Deferred Values → Reading Resources with `use` → Optimistic Updates → Recovering from Failure → View Transitions → Activity → Coordinating Async UI |
 | Forms and Interactive UI | **Events** → **Building Forms** → Form Validation → Keyboard and Focus → Form Actions → Optimistic Updates → Dynamic and Multi-Step Forms |
 | Advanced React APIs | **Refs** → **Effects** → Refs as Props → Portals → Browser APIs → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
 | Server and Client Rendering | Rendering Strategies → Server and Client Components → The Server-Client Boundary → Fetching Data → Server Functions → Hydration → Streaming |
-| Component Libraries and Design Systems | Component Variants → Tokens and Theming → **Slot Pattern** → Keyboard and Focus → Polymorphic Components → Headless Components → Component API Design → Component Library Architecture → Design System Architecture |
+| Component Libraries and Design Systems | Component Variants → Tokens and Theming → **Slot Pattern** → Keyboard and Focus → **Polymorphic Components** → **Headless Components** → **Component API Design** → Component Library Architecture → Design System Architecture |
 | Scalable React Architecture | Feature-Based Architecture → Layers and Data Access → Routes and App Shell → Provider Composition → Dependency Injection → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
 | Testing React | Testing Components → Testing Hooks, Context and Reducers → Testing Async UI → Visual and Accessibility Testing → Testing Strategy |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations and React Design Patterns Foundations are complete. Advanced React Patterns is published with its first three finished lessons, React State Architecture with its first six (D-67), and Component Composition Mastery with its first five (D-75). Rendering and Performance is complete with eleven (D-69, D-71, D-73). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73) and Component Composition Mastery (D-75, D-78) are complete. React State Architecture is published with its first six lessons (D-67). Advanced React Patterns is published with three, and gets Headless Components together with Prop Getters (D-78). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -280,7 +280,7 @@ Guides in **bold** are published.
 | Suspense or conditional loading | Suspense, **Conditional Rendering** |
 | Manual memoization or the React Compiler | **Memoization**, **The React Compiler** |
 | Server or Client Components | Server and Client Components, The Server-Client Boundary |
-| Headless or pre-styled components | Headless Components, Component Library Architecture |
+| Headless or pre-styled components | **Headless Components**, Component Library Architecture |
 | Feature-based or layered architecture | Feature-Based Architecture, Layers and Data Access |
 
 Composition or inheritance is answered in Composition over Configuration, and local or server state in Server State and Client State. Neither needs a guide of its own.
@@ -298,7 +298,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 6, in Phase 17 | Bundles and Assets, Avoiding Unnecessary Re-renders, Memoization | Done: Rendering and Performance has seven lessons |
 | 7, in Phase 18 | The React Compiler, Efficient Context, List Virtualization, Web Workers | Done: completes Rendering and Performance |
 | 8, in Phase 19 | Composition over Configuration, Slot Pattern, Recursive Components | Done: opens Component Composition Mastery with five lessons |
+| 9, in Phase 20 | Polymorphic Components, Headless Components, Dynamic Component Composition, Component API Design | Done: completes Component Composition Mastery |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order is the four lessons that complete Component Composition Mastery (Polymorphic Components, Headless Components, Dynamic Component Composition, Component API Design), then Reusable Logic and Custom Hooks, Async UI and Resilience, and the rest.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order is Reusable Logic and Custom Hooks, then Async UI and Resilience, and the rest. The first of these can open with Removing Unnecessary Effects, Composing Hooks and Prop Getters, which also complete Advanced React Patterns.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.

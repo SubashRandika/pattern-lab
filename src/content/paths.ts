@@ -19,8 +19,8 @@ export const paths: LearningPath[] = [
     id: 'component-composition-mastery', slug: 'component-composition-mastery', title: 'Component Composition Mastery',
     summary: 'Build components from small parts, so that new needs on a page do not become new props.',
     prerequisites: ['Components and props', 'useState', 'Lists with map'],
-    objectives: ['Let the page decide what a component contains', 'Build each kind of a component from one general part, and know when a prop is enough', 'Keep the layout in one place, with named places that pages fill', 'Show data of any depth with one component', 'Share state between parts that each page arranges'],
-    lessons: ['children-composition', 'composition-over-configuration', 'slot-pattern', 'recursive-components', 'compound-components'],
+    objectives: ['Let the page decide what a component contains', 'Build each kind of a component from one general part, and know when a prop is enough', 'Keep the layout in one place, with named places that pages fill', 'Show data of any depth with one component', 'Share state between parts that each page arranges', 'Let the page choose the element, or the whole look, and keep the behaviour', 'Let data decide what is on a page, and survive what it does not know', 'Decide what a component shows, and change it without breaking pages'],
+    lessons: ['children-composition', 'composition-over-configuration', 'slot-pattern', 'recursive-components', 'compound-components', 'polymorphic-components', 'headless-components', 'dynamic-composition', 'component-api-design'],
   },
   {
     id: 'advanced-react-patterns', slug: 'advanced-react-patterns', title: 'Advanced React Patterns',

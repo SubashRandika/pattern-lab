@@ -1,8 +1,8 @@
 # PatternLab: Progress
 
-Last updated: 2026-12-16
+Last updated: 2026-12-18
 
-**Current phase:** Phase 19, Eighth Batch of Lessons. Approved 2026-12-16, on the branch `phase-19-eighth-batch`.
+**Current phase:** Phase 20, Ninth Batch of Lessons. Approved 2026-12-18, on the branch `phase-20-ninth-batch`.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -26,19 +26,20 @@ Last updated: 2026-12-16
 - **Phase 16, fifth batch.** Approved 2026-12-14, merged as pull request #12. Two full intermediate lessons, Keys and Identity and Code Splitting, and the short lesson Measuring Performance. With How React Renders they open the path Rendering and Performance. See D-69 and D-70, and the [plan](superpowers/plans/2026-12-14-phase-16-fifth-batch.md). Code Splitting differs from many tutorials where React 19 does: a `lazy` made inside a component keeps its state but makes React wait again, and preloading helps only together with a transition (D-70).
 - **Phase 17, sixth batch.** Approved 2026-12-14. Bundles and Assets (short, intermediate), Avoiding Unnecessary Re-renders and Memoization (full, advanced). With them, Rendering and Performance has seven lessons. See D-71 and D-72, and the [plan](superpowers/plans/2026-12-14-phase-17-sixth-batch.md). Avoiding Unnecessary Re-renders makes a fast change run only the small component that owns it, without `memo`. Memoization follows, for parts that need the changing value, and teaches `useCallback` with updater functions so that nothing goes stale. Bundles and Assets covers images, fonts, scripts from other sites, `'use client'` and React DOM’s resource hints. A test helper, `logMemo`, was added to count the components that `memo` wraps. Also fixed: a timing test of Measuring Performance (Phase 16) failed about one run in three, because it compared single measurements. It now compares the middle of five, as the lesson teaches, against two thirds.
 - **Phase 18, seventh batch.** Approved 2026-12-14, merged as pull request #14. The React Compiler (short, advanced), Efficient Context and List Virtualization (full, advanced), and Web Workers (short, expert). With them, Rendering and Performance is complete with eleven lessons. `babel-plugin-react-compiler` and `@babel/core` were added as dev dependencies, for the tests of The React Compiler only (approved by the product owner). See D-73 and D-74, and the [plan](superpowers/plans/2026-12-14-phase-18-seventh-batch.md). The two questions in D-73 were settled in Phase 19 (D-77).
-- **Phase 19, eighth batch.** Approved 2026-12-16. Composition over Configuration, Slot Pattern and Recursive Components (full, intermediate). With Children Composition and Compound Components, they open the path Component Composition Mastery with five of its nine lessons. See D-75 to D-77, and the [plan](superpowers/plans/2026-12-16-phase-19-eighth-batch.md).
+- **Phase 19, eighth batch.** Approved 2026-12-16, merged as pull request #15. Composition over Configuration, Slot Pattern and Recursive Components (full, intermediate). With Children Composition and Compound Components, they open the path Component Composition Mastery with five of its nine lessons. See D-75 to D-77, and the [plan](superpowers/plans/2026-12-16-phase-19-eighth-batch.md).
+- **Phase 20, ninth batch.** Approved 2026-12-18. Polymorphic Components, Headless Components and Dynamic Component Composition (full, advanced), and Component API Design (short, advanced). With them, the path Component Composition Mastery is complete with nine lessons. See D-78 and D-79, and the [plan](superpowers/plans/2026-12-17-phase-20-ninth-batch.md). The full check found one fault before the report: a check of the Dynamic Component Composition challenge read the text of the whole page, which in a real browser includes the scripts of the sandbox, so the right solution could not pass. It is fixed, and the lesson guide warns about it. Also fixed, with the product owner’s approval: code inside bold words showed its backticks, in 11 places of earlier content (D-80).
 
 ## In progress
-- Nothing. Phase 20 starts once Phase 19 is merged.
+- Nothing. Phase 21 starts once Phase 20 is merged.
 
 ## Remaining
-- **Phase 20 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 21 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 19 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 20 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption and three captions of Phase 19 were shortened to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -48,7 +49,8 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. The product owner merges the pull request of Phase 19.
-2. Then plan Phase 20, on a new branch from `main`. Proposed: the four lessons that complete Component Composition Mastery (CURRICULUM.md section 7). Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
+1. The product owner merges the pull request of Phase 20.
+2. Then plan Phase 21, on a new branch from `main`. Proposed: Removing Unnecessary Effects, Composing Hooks and Prop Getters, which open the path Reusable Logic and Custom Hooks and complete Advanced React Patterns (CURRICULUM.md section 7).
+3. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

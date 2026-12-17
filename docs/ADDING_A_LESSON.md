@@ -25,7 +25,7 @@ The exact format, with comments, is `src/content/schema.ts`.
 
 - **Cast.** Give each part of the pattern a shape in `cast`. A part's name in backticks then gets its shape wherever it appears. A lesson has at most six.
 - **Recap.** It has to fit on one screen, 1280 by 760. Keep its code under 25 lines. A browser test checks this.
-- **Text.** Only `code` in backticks and `**bold**` are allowed.
+- **Text.** Only `code` in backticks and `**bold**` are allowed. Bold words may contain code.
 - **Right answers.** List the right option first. The app shuffles them.
 
 ## 3. Publish it
@@ -47,6 +47,8 @@ Copy these tests from an existing lesson and adapt them. A short lesson needs on
 Forms work in the playground and in challenges, but nothing is ever sent (D-66).
 
 Each file in `samples/challenge/wrong/` must stand alone, with no import of another sample: a browser test loads every one of them into the sandbox, which finds files by name only.
+
+In a check, look for text with `screen` or `shown`, and never in `document.body.textContent`. In a real browser the body also holds the scripts of the sandbox, so a check can fail there and pass in our tests.
 
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
