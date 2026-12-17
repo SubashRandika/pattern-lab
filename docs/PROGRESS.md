@@ -1,8 +1,8 @@
 # PatternLab: Progress
 
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
-**Current phase:** Phase 20, Ninth Batch of Lessons, on the branch `phase-20-ninth-batch`.
+**Current phase:** Phase 20, Ninth Batch of Lessons. Finished on the branch `phase-20-ninth-batch`, and waiting for the product owner’s approval.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -29,7 +29,7 @@ Last updated: 2026-12-17
 - **Phase 19, eighth batch.** Approved 2026-12-16, merged as pull request #15. Composition over Configuration, Slot Pattern and Recursive Components (full, intermediate). With Children Composition and Compound Components, they open the path Component Composition Mastery with five of its nine lessons. See D-75 to D-77, and the [plan](superpowers/plans/2026-12-16-phase-19-eighth-batch.md).
 
 ## In progress
-- **Phase 20, ninth batch.** Polymorphic Components, Headless Components, Dynamic Component Composition and Component API Design, which complete the path Component Composition Mastery. See the [plan](superpowers/plans/2026-12-17-phase-20-ninth-batch.md).
+- **Phase 20, ninth batch.** Written and checked, waiting for approval. Polymorphic Components, Headless Components and Dynamic Component Composition (full, advanced), and Component API Design (short, advanced). With them, the path Component Composition Mastery is complete with nine lessons. See D-78 and D-79, and the [plan](superpowers/plans/2026-12-17-phase-20-ninth-batch.md). The full check found one fault before the report: a check of the Dynamic Component Composition challenge read the text of the whole page, which in a real browser includes the scripts of the sandbox, so the right solution could not pass. It is fixed, and the lesson guide warns about it.
 
 ## Remaining
 - **Phase 21 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -38,8 +38,9 @@ Last updated: 2026-12-17
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 19 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 20 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption and three captions of Phase 19 were shortened to avoid it; the layout itself was not changed, because a batch changes content only.
+- Lesson text cannot have code inside bold words: the backticks then appear as typed. This is so in 11 places of earlier content, one of them in a guide, such as “Every entry has its own `Item`” in Recursive Components. Either `src/lib/inline.ts` learns it, which is a change to the app, or the 11 texts are reworded. The lessons of Phase 20 avoid it.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
 - On Windows, start the unit tests from a path with a capital drive letter (`C:`). From `c:`, every test file fails with “Vitest failed to find the current suite”.
@@ -48,7 +49,9 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
 
 ## Next actions
-1. Finish the lessons of Phase 20, and report to the product owner.
-2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
+1. The product owner approves Phase 20. Then push the branch and open the pull request.
+2. Decide how to repair the backticks inside bold words (see the known issues).
+3. Then plan Phase 21, on a new branch from `main`. Proposed: Removing Unnecessary Effects, Composing Hooks and Prop Getters, which open the path Reusable Logic and Custom Hooks and complete Advanced React Patterns (CURRICULUM.md section 7).
+4. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

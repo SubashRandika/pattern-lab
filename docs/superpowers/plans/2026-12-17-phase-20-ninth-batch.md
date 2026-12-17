@@ -37,8 +37,8 @@ Each line is a claim or a check in the lesson that owns it:
 
 ## Tasks
 
-- [ ] **1. Polymorphic Components**
-- [ ] **2. Headless Components**
-- [ ] **3. Dynamic Component Composition**
-- [ ] **4. Component API Design**
-- [ ] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, `npm run check`, documents.
+- [x] **1. Polymorphic Components**
+- [x] **2. Headless Components**
+- [x] **3. Dynamic Component Composition**
+- [x] **4. Component API Design**
+- [x] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, `npm run check`, documents.

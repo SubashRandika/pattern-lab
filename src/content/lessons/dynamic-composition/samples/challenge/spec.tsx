@@ -29,10 +29,10 @@ export default function checks({ Dashboard }: typeof Parts): Check[] {
     },
     {
       name: 'Is not fooled by names that every object has',
-      run({ render, shown, expect }) {
+      run({ render, screen, shown, expect }) {
         const strange = (kind: string) => `A widget of the kind “${kind}” is not one of yours, but every object has something with this name. Ask with \`Object.hasOwn\` first.`
         render(<Dashboard widgets={[{ id: 'x', kind: 'toString', title: 'Strange' }, total]} />)
-        expect(shown('412') && !(document.body.textContent ?? '').includes('[object'), strange('toString'))
+        expect(shown('412') && screen.queryAllByText(/\[object/).length === 0, strange('toString'))
         render(<Dashboard widgets={[{ id: 'x', kind: 'constructor', title: 'Strange' }, { ...total, value: 413 }]} />)
         expect(shown('413'), strange('constructor'))
       },

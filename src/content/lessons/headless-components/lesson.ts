@@ -41,13 +41,11 @@ export const lesson: Lesson = {
     { type: 'prose', text: 'The staff tool uses the same parts. It puts the list above the field, shows codes, and has the arrow keys without writing a line for them.' },
     { type: 'code', sample: 'staff-search.tsx', marks: [10, 15] },
     { type: 'heading', text: 'Where to draw the line' },
-    { type: 'table', head: ['Question', 'Headless part', 'Page'], rows: [
-      ['What happens on a key or a click?', 'Yes', ''],
-      ['What is open, chosen or active?', 'Yes', ''],
-      ['Which roles, and which ids belong together?', 'Yes', ''],
-      ['Which colours, distances and icons?', '', 'Yes'],
-      ['Which words, and in which language?', '', 'Yes'],
-      ['Which data, and what does each option show?', '', 'Yes'],
+    { type: 'table', head: ['The headless part decides', 'The page decides'], rows: [
+      ['What happens on a key or a click', 'Colours, distances and icons'],
+      ['What is open, chosen or active', 'What an active option looks like'],
+      ['Which roles there are, and which ids belong together', 'Every word, and its language'],
+      ['Where the focus goes', 'Which data there is, and what each option shows'],
     ] },
     { type: 'heading', text: 'How it works' },
     { type: 'list', items: [

@@ -24,6 +24,9 @@ export const lesson: Lesson = {
       { label: '2. A field that cannot be reached', note: 'This page wants to move the keyboard to the field with the mistake. `MoneyField` does not take a `ref`, so the page searches for `.money > label > input`. Now **your markup is part of their code**, and you do not know it.', sample: 'page-2.tsx', marks: [6, 7] },
       { label: '3. Only the inside has changed', note: 'Version 2 writes 1,200 instead of 1200. Its props are the same, and TypeScript is happy. But the page reads the text out of your event. **A hotel for 12,000 is no longer saved as a number.** It becomes `NaN`. You never promised that the text was a number. They used it anyway.', sample: 'page-3.tsx', marks: [8, 9] },
     ] },
+    { type: 'heading', text: 'Look inside' },
+    { type: 'prose', text: 'This is the first `MoneyField`. It is short, and nothing in it is wrong. But every name in line 3 is a word that only its author knows, and `setVal` hands out the browser’s event with everything in it.' },
+    { type: 'code', sample: 'money-1.tsx', marks: [3, 5] },
     { type: 'heading', text: 'Why it gets harder' },
     { type: 'list', items: [
       '**Whatever can be seen will be used.** Not only the props: also the elements, the event and the order in which things happen.',
