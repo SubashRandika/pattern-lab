@@ -25,7 +25,7 @@ The exact format, with comments, is `src/content/schema.ts`.
 
 - **Cast.** Give each part of the pattern a shape in `cast`. A part's name in backticks then gets its shape wherever it appears. A lesson has at most six.
 - **Recap.** It has to fit on one screen, 1280 by 760. Keep its code under 25 lines. A browser test checks this.
-- **Text.** Only `code` in backticks and `**bold**` are allowed.
+- **Text.** Only `code` in backticks and `**bold**` are allowed. Bold words may contain code.
 - **Right answers.** List the right option first. The app shuffles them.
 
 ## 3. Publish it
