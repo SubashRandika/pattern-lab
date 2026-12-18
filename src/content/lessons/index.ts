@@ -28,6 +28,7 @@ import { lesson as measuringPerformance } from './measuring-performance/lesson'
 import { lesson as memoization } from './memoization/lesson'
 import { lesson as refs } from './refs/lesson'
 import { lesson as renderProps } from './render-props/lesson'
+import { lesson as removingEffects } from './removing-effects/lesson'
 import { lesson as rulesOfReact } from './rules-of-react/lesson'
 import { lesson as slotPattern } from './slot-pattern/lesson'
 import { lesson as stateBasics } from './state-basics/lesson'
@@ -37,4 +38,4 @@ import { lesson as webWorkers } from './web-workers/lesson'
 import { lesson as whereStateLives } from './where-state-lives/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, componentApiDesign, renderProps, stateReducer]
+export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, removingEffects, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, componentApiDesign, renderProps, stateReducer]

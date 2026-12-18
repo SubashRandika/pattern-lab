@@ -200,6 +200,21 @@ export const topics: Topic[] = [
     related: ['effects', 'render-props', 'state-reducer'],
   },
   {
+    id: 'removing-effects', slug: 'removing-effects', title: 'Removing Unnecessary Effects',
+    summary: 'Give the work of a click back to its handler, and keep effects for what is outside React.',
+    pitch: '`finishSet` does the whole step of a click. A `key` starts `Workout` again, and `useEffect` is left for what has to follow from outside React.',
+    figure: [
+      { shape: 'square', box: [60, 6, 80, 80] }, { shape: 'circle', box: [4, 76, 48, 48] }, { arrow: [34, 72, 56, 56] },
+      { shape: 'triangle', box: [150, 82, 44, 40] }, { arrow: [144, 56, 166, 78] },
+    ],
+    aliases: ['Avoiding Unnecessary Effects', 'You Might Not Need an Effect', 'Chains of Effects', 'Resetting State When a Prop Changes', 'set-state-in-effect'],
+    category: 'apis', classification: 'react-api', difficulty: 'intermediate', minutes: 45,
+    secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
+    prerequisites: ['Effects', 'Derived State', 'Keys that start a component again'],
+    objectives: ['Ask why each piece of code runs, and put it in a handler, in rendering or in an effect', 'Do the whole work of a click in its handler, and start state again with a key, all of it or a part', 'Keep the effects that keep something outside React in step, and know when a chain of them is right'],
+    related: ['effects', 'derived-state', 'keys-and-identity', 'where-state-lives'],
+  },
+  {
     id: 'structuring-state', slug: 'structuring-state', title: 'Structuring State',
     summary: 'Give state a shape in which changes are easy and mistakes are hard.',
     pitch: '`Thread` keeps `posts` as a flat table, where each post lists its `replyIds`. Which replies are hidden lives apart, in `closed`.',
