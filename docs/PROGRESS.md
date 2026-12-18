@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-18
 
-**Current phase:** Phase 22, Eleventh Batch of Lessons, on the branch `phase-22-eleventh-batch`. See the [plan](superpowers/plans/2026-12-18-phase-22-eleventh-batch.md).
+**Current phase:** Phase 23, Twelfth Batch of Lessons, on the branch `phase-23-twelfth-batch`. See the [plan](superpowers/plans/2026-12-18-phase-23-twelfth-batch.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -29,12 +29,13 @@ Last updated: 2026-12-18
 - **Phase 19, eighth batch.** Approved 2026-12-16, merged as pull request #15. Composition over Configuration, Slot Pattern and Recursive Components (full, intermediate). With Children Composition and Compound Components, they open the path Component Composition Mastery with five of its nine lessons. See D-75 to D-77, and the [plan](superpowers/plans/2026-12-16-phase-19-eighth-batch.md).
 - **Phase 20, ninth batch.** Approved 2026-12-18, merged as pull request #16. Polymorphic Components, Headless Components and Dynamic Component Composition (full, advanced), and Component API Design (short, advanced). With them, the path Component Composition Mastery is complete with nine lessons. See D-78 and D-79, and the [plan](superpowers/plans/2026-12-17-phase-20-ninth-batch.md). The full check found one fault before the report: a check of the Dynamic Component Composition challenge read the text of the whole page, which in a real browser includes the scripts of the sandbox, so the right solution could not pass. It is fixed, and the lesson guide warns about it. Also fixed, with the product owner’s approval: code inside bold words showed its backticks, in 11 places of earlier content (D-80).
 - **Phase 21, tenth batch.** Approved 2026-12-18, merged as pull request #17. Removing Unnecessary Effects and Composing Hooks (full, intermediate) and Prop Getters (full, advanced). They open the path Reusable Logic and Custom Hooks with seven lessons, and complete Advanced React Patterns. See D-81 and D-82, and the [plan](superpowers/plans/2026-12-18-phase-21-tenth-batch.md). The full check passed (1,648 unit tests, 404 browser tests) after one fault in a test helper was fixed: the helper found a lesson in Mastery Tracker by a part of its name, so “Effects” also matched “Removing Unnecessary Effects”. It now matches the whole name.
+- **Phase 22, eleventh batch.** Approved 2026-12-18, merged as pull request #18. Suspense, Error Boundaries and Actions (full, intermediate). They open the path Async UI and Resilience with three of its twelve lessons. See D-83 to D-85, and the [plan](superpowers/plans/2026-12-18-phase-22-eleventh-batch.md). One change to the app, approved by the product owner: an error that a boundary catches is a line in the playground’s console, not an error of the code (D-83). The test helper `logRuns` now logs class components too.
 
 ## In progress
-- **Phase 22, eleventh batch.** Written, checked and committed, waiting for approval. Suspense, Error Boundaries and Actions (full, intermediate). They open the path Async UI and Resilience with three of its twelve lessons. See D-83 to D-85, and the [plan](superpowers/plans/2026-12-18-phase-22-eleventh-batch.md). One change to the app, approved by the product owner: an error that a boundary catches is a line in the playground’s console, not an error of the code (D-83). The test helper `logRuns` now logs class components too.
+- **Phase 23, twelfth batch.** Cancelling Requests (full, intermediate), Transitions and Deferred Values (full, advanced), and the comparison guide “`useTransition` or `useDeferredValue`”. They continue the path Async UI and Resilience.
 
 ## Remaining
-- **Phase 23 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 24 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -52,7 +53,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. The product owner reviews Phase 22. After approval, push the branch and open the pull request.
+1. Write the three lessons of Phase 23 and the guide, one commit each, then the path, the full check and the report.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
