@@ -623,4 +623,19 @@ export const topics: Topic[] = [
     objectives: ['Tell which errors a boundary catches, and handle the others where they happen', 'Place boundaries so that a failing part takes only itself off the page', 'Report each error once, and start a boundary again with Try again or a key'],
     related: ['render-props', 'dynamic-composition', 'suspense'],
   },
+  {
+    id: 'actions', slug: 'actions', title: 'Actions',
+    summary: 'Send a change to the server, wait for its answer and show it, in order, without flags written by hand.',
+    pitch: '`RenameForm` passes `renameAction` to `useActionState`, which runs it one call at a time, keeps what it returns as `state`, and says with `isPending` that `renameChannel` is still working.',
+    figure: [
+      { shape: 'circle', box: [8, 20, 40, 40] }, { shape: 'circle', box: [8, 72, 40, 40] },
+      { arrow: [54, 66, 88, 66] }, { shape: 'square', box: [94, 24, 82, 82] }, { shape: 'ring', box: [118, 48, 34, 34] },
+    ],
+    aliases: ['Async Actions', 'useActionState', 'Pending UI States', 'Async UI State Management', 'useTransition with async functions', 'isPending', 'Form action functions'],
+    category: 'async', classification: 'react-api', difficulty: 'intermediate', minutes: 45,
+    secondary: ['state-technique'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
+    prerequisites: ['Building Forms', 'Error Boundaries'],
+    objectives: ['Run an async function as an action, and show that it is running with isPending', 'Return the answers you expect as state, keep what was typed, and let other errors reach a boundary', 'Explain why calls of useActionState run one after another, and when that matters'],
+    related: ['building-forms', 'error-boundaries', 'effects'],
+  },
 ]
