@@ -215,6 +215,21 @@ export const topics: Topic[] = [
     related: ['effects', 'derived-state', 'keys-and-identity', 'where-state-lives'],
   },
   {
+    id: 'composing-hooks', slug: 'composing-hooks', title: 'Composing Hooks',
+    summary: 'Build behaviour from small hooks that hand values to each other, and keep what they hand on steady.',
+    pitch: '`usePlanner` calls `useHistory`, `useShortcut` and `useAutosave` in order. The `plants` from the first go into the last.',
+    figure: [
+      { shape: 'circle', box: [4, 41, 48, 48] }, { arrow: [56, 65, 76, 65] }, { shape: 'ring', box: [80, 47, 36, 36] },
+      { arrow: [120, 65, 140, 65] }, { shape: 'triangle', box: [144, 42, 52, 46] },
+    ],
+    aliases: ['Custom Hook Composition', 'Behavior Composition', 'Hooks Calling Hooks', 'Dependent Hooks', 'useEffectEvent in Custom Hooks'],
+    category: 'communication', classification: 'logic-reuse', difficulty: 'intermediate', minutes: 45,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
+    prerequisites: ['Custom hooks', 'Effects and their lists', 'useCallback, in outline'],
+    objectives: ['Hand the values of one hook to the next, in the order they are needed', 'Give each value one owner, and a combination of hooks a name', 'Hand on functions that keep their identity, or receive them as events'],
+    related: ['custom-hooks', 'effects', 'removing-effects', 'memoization'],
+  },
+  {
     id: 'structuring-state', slug: 'structuring-state', title: 'Structuring State',
     summary: 'Give state a shape in which changes are easy and mistakes are hard.',
     pitch: '`Thread` keeps `posts` as a flat table, where each post lists its `replyIds`. Which replies are hidden lives apart, in `closed`.',
