@@ -65,6 +65,12 @@ export function report(thrown: unknown) {
   const result: CodeError = { file: where?.file ?? '', line: where?.line ?? null, column: where?.column ?? null, message: `${error.name}: ${error.message}` }
   send({ type: 'error', runId, error: result })
 }
+/** An error that a boundary caught is the code working as meant. It is said in the console, not reported as a fault (D-83). */
+function caught(thrown: unknown) {
+  if (silent) return
+  const error = thrown instanceof Error ? thrown : new Error(String(thrown))
+  send({ type: 'console', runId, level: 'info', text: `An error boundary caught ${error.name}: ${error.message}` })
+}
 addEventListener('error', (event) => { event.preventDefault(); report(event.error ?? event.message) })
 addEventListener('unhandledrejection', (event) => { event.preventDefault(); report(event.reason) })
 
@@ -107,7 +113,7 @@ function run(message: RunMessage) {
   document.body.innerHTML = '<div id="root"></div>'
   root = ReactDOMClient.createRoot(document.getElementById('root')!, {
     onUncaughtError: (error) => report(error),
-    onCaughtError: (error) => report(error),
+    onCaughtError: (error) => caught(error),
   })
   try {
     const exports = load(message.files, message.entry)

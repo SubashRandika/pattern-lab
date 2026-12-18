@@ -28,6 +28,30 @@ test('a runtime error points at the right line', async ({ page }) => {
   await expect(output(page).getByRole('button', { name: 'tabs.tsx, line 2' }).first()).toBeVisible()
 })
 
+test('an error that a boundary catches is a message in the console, not an error of the code', async ({ page }) => {
+  await openPlayground(page)
+  await replaceCode(page, [
+    "import { Component, type ReactNode } from 'react'",
+    '',
+    'class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {',
+    'state = { failed: false }',
+    'static getDerivedStateFromError() { return { failed: true } }',
+    'render() { return this.state.failed ? <p>Caught</p> : this.props.children }',
+    '}',
+    '',
+    'function Broken(): never {',
+    'throw new Error("Out of milk")',
+    '}',
+    '',
+    'export function App() {',
+    'return <Boundary><Broken /></Boundary>',
+    '}',
+  ].join('\n'))
+  await expect(preview(page).getByText('Caught')).toBeVisible()
+  await expect(output(page)).toContainText('An error boundary caught Error: Out of milk')
+  await expect(page.getByRole('main').getByRole('status').filter({ hasText: 'Up to date' })).toBeVisible()
+})
+
 test('only React can be imported', async ({ page }) => {
   await openPlayground(page)
   await replaceCode(page, "import _ from 'lodash'\nexport function App() { return <p>{String(_)}</p> }")
