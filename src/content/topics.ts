@@ -593,4 +593,19 @@ export const topics: Topic[] = [
     objectives: ['Explain inversion of control', 'Let callers change state transitions without copying the hook', 'Design a typed set of actions'],
     related: ['custom-hooks', 'render-props', 'prop-getters', 'compound-components'],
   },
+  {
+    id: 'suspense', slug: 'suspense', title: 'Suspense',
+    summary: 'Let each part say what data it needs, and decide in one place what appears together.',
+    pitch: '`Route` and `Reports` read their data with `use`. While they wait, `Suspense` shows `Loading`, and the boundaries decide what appears together.',
+    figure: [
+      { shape: 'square', box: [8, 22, 86, 86] }, { shape: 'bar', box: [26, 58, 50, 14] },
+      { arrow: [102, 65, 136, 65] }, { shape: 'circle', box: [146, 20, 42, 42] }, { shape: 'triangle', box: [146, 70, 42, 42] },
+    ],
+    aliases: ['Suspense Boundaries', 'Nested Suspense Boundaries', 'Suspense Composition', 'Suspense-Based Loading', 'Suspense Rendering Behavior', 'Suspense for Data Fetching', 'Loading States'],
+    category: 'async', classification: 'rendering-technique', difficulty: 'intermediate', minutes: 45,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
+    prerequisites: ['Effects', 'Code Splitting'],
+    objectives: ['Read data with use, from promises that stay the same between renders', 'Place Suspense boundaries so that parts appear together, or on their own', 'Start the loads of a page together, and show another page’s loading message instead of the last page'],
+    related: ['code-splitting', 'effects', 'keys-and-identity'],
+  },
 ]
