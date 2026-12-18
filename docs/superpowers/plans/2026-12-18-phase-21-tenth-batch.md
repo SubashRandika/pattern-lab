@@ -44,7 +44,7 @@ Each line is a claim or a check in the lesson that owns it:
 
 ## Tasks
 
-- [ ] **1. Removing Unnecessary Effects**
-- [ ] **2. Composing Hooks**
-- [ ] **3. Prop Getters**
-- [ ] **4. Finish.** The paths, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents.
+- [x] **1. Removing Unnecessary Effects**
+- [x] **2. Composing Hooks**
+- [x] **3. Prop Getters**
+- [x] **4. Finish.** The paths, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents.

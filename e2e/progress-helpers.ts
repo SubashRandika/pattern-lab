@@ -32,5 +32,5 @@ export async function importProgress(page: Page, events: Event[]) {
   await expect(saved(page)).toContainText('Imported')
 }
 
-export const lessonIn = (page: Page, title: string) => page.getByRole('main').locator('div').filter({ has: page.getByRole('list', { name: `${title} levels` }) }).last().locator('..')
-export const levelIn = (page: Page, title: string) => page.getByRole('list', { name: `${title} levels` }).locator('[aria-current=step]')
+export const lessonIn = (page: Page, title: string) => page.getByRole('main').locator('div').filter({ has: page.getByRole('list', { name: `${title} levels`, exact: true }) }).last().locator('..')
+export const levelIn = (page: Page, title: string) => page.getByRole('list', { name: `${title} levels`, exact: true }).locator('[aria-current=step]')

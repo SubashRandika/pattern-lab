@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 36 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 39 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -36,12 +36,12 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
 | **Custom Hooks** | LR | Beginner | Full | Logic Encapsulation, State Management through Custom Hooks, `useDebugValue` |
-| Composing Hooks | LR | Intermediate | Full | Custom Hook Composition, Behavior Composition |
+| **Composing Hooks** | LR | Intermediate | Full | Custom Hook Composition, Behavior Composition |
 | **Context Provider** | CP | Intermediate | Full | Provider Pattern, Sharing State through Context, `useContext`, `createContext` |
 | **Render Props** | CP | Intermediate | Full | Function as Children |
 | Higher-Order Components (legacy) | LR | Intermediate | Full | HOCs |
 | Container and Presentational Components (legacy) | CP | Intermediate | Short | Container and Presentational Architecture, Controller Components, Separation of Concerns |
-| Prop Getters | CP | Advanced | Full | Prop Getters with State Management |
+| **Prop Getters** | CP | Advanced | Full | Prop Getters with State Management |
 | Dependency Injection | DP | Advanced | Full | Dependency Injection through Context, Dependency Passing through Context, Component Injection |
 | Provider Composition | AR | Advanced | Short | Provider Architecture, Provider Composition Architecture, Application-Level Provider Architecture |
 | Observer and Pub/Sub | DP | Advanced | Full | Observer Pattern in React Integrations, Observer Pattern Integrations, Pub/Sub Integrations, Subscription-Based Component Communication, Event-Driven UI Architecture, Cross-Boundary Communication |
@@ -69,7 +69,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **Rules of React** | EP | Beginner | Short | `<StrictMode>`, Render Purity |
 | **Refs** | API | Beginner | Full | `useRef`, Ref Lifecycle, `createRef`, `flushSync` |
 | **Effects** | API | Beginner | Full | `useEffect`, Effect Lifecycle, Effect Cleanup, Subscription Cleanup, Memory Leak Prevention |
-| Removing Unnecessary Effects | API | Intermediate | Full | Avoiding Unnecessary Effects |
+| **Removing Unnecessary Effects** | API | Intermediate | Full | Avoiding Unnecessary Effects |
 | Refs as Props | API | Intermediate | Short | Ref Forwarding, Legacy Ref APIs |
 | Portals | API | Intermediate | Full | Portal-Based UI Architecture, `createPortal` |
 | Imperative Handles | API | Advanced | Full | `useImperativeHandle`, Imperative Interaction through Refs |
@@ -236,8 +236,8 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | React Foundations | **State Basics** → **How React Renders** → **Conditional Rendering** → **Events** → **Rules of React** → **Where State Lives** → **Derived State** → **Refs** → **Effects** → **Building Forms** |
 | React Design Patterns Foundations | **Children Composition** → **Controlled and Uncontrolled Components** → **Custom Hooks** → **Compound Components** → **Render Props** |
 | Component Composition Mastery | **Children Composition** → **Composition over Configuration** → **Slot Pattern** → **Recursive Components** → **Compound Components** → **Polymorphic Components** → **Headless Components** → **Dynamic Component Composition** → **Component API Design** |
-| Reusable Logic and Custom Hooks | **Custom Hooks** → Removing Unnecessary Effects → Composing Hooks → **Context Provider** → **Render Props** → Prop Getters → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
-| Advanced React Patterns | **Compound Components** → **Render Props** → Prop Getters → **State Reducer** → **Headless Components** |
+| Reusable Logic and Custom Hooks | **Custom Hooks** → **Removing Unnecessary Effects** → **Composing Hooks** → **Context Provider** → **Render Props** → **Prop Getters** → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
+| Advanced React Patterns | **Compound Components** → **Render Props** → **Prop Getters** → **State Reducer** → **Headless Components** |
 | React State Architecture | **Where State Lives** → **Derived State** → **Structuring State** → **Reducers with `useReducer`** → **Context Provider** → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
 | Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → **The React Compiler** → **Efficient Context** → **List Virtualization** → **Web Workers** |
 | Async UI and Resilience | Suspense → Error Boundaries → Actions → Cancelling Requests → Transitions → Deferred Values → Reading Resources with `use` → Optimistic Updates → Recovering from Failure → View Transitions → Activity → Coordinating Async UI |
@@ -249,7 +249,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Testing React | Testing Components → Testing Hooks, Context and Reducers → Testing Async UI → Visual and Accessibility Testing → Testing Strategy |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73) and Component Composition Mastery (D-75, D-78) are complete. React State Architecture is published with its first six lessons (D-67). Advanced React Patterns is published with three, and gets Headless Components together with Prop Getters (D-78). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78) and Advanced React Patterns (D-81) are complete. React State Architecture is published with its first six lessons (D-67), and Reusable Logic and Custom Hooks with seven of its nine (D-81). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -299,7 +299,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 7, in Phase 18 | The React Compiler, Efficient Context, List Virtualization, Web Workers | Done: completes Rendering and Performance |
 | 8, in Phase 19 | Composition over Configuration, Slot Pattern, Recursive Components | Done: opens Component Composition Mastery with five lessons |
 | 9, in Phase 20 | Polymorphic Components, Headless Components, Dynamic Component Composition, Component API Design | Done: completes Component Composition Mastery |
+| 10, in Phase 21 | Removing Unnecessary Effects, Composing Hooks, Prop Getters | Done: opens Reusable Logic and Custom Hooks with seven lessons, and completes Advanced React Patterns |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order is Reusable Logic and Custom Hooks, then Async UI and Resilience, and the rest. The first of these can open with Removing Unnecessary Effects, Composing Hooks and Prop Getters, which also complete Advanced React Patterns.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order is Async UI and Resilience, then the rest. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.
