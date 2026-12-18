@@ -608,4 +608,19 @@ export const topics: Topic[] = [
     objectives: ['Read data with use, from promises that stay the same between renders', 'Place Suspense boundaries so that parts appear together, or on their own', 'Start the loads of a page together, and show another page’s loading message instead of the last page'],
     related: ['code-splitting', 'effects', 'keys-and-identity'],
   },
+  {
+    id: 'error-boundaries', slug: 'error-boundaries', title: 'Error Boundaries',
+    summary: 'Keep a page on screen when one of its parts fails, say what is missing, and tell the team.',
+    pitch: '`Suggestions` throws while rendering. The nearest `ErrorBoundary` keeps the `error` and shows its `fallback`, and the rest of `ParcelPage` stays.',
+    figure: [
+      { shape: 'square', box: [8, 22, 86, 86] }, { shape: 'circle', box: [30, 44, 42, 42], cut: true },
+      { arrow: [102, 65, 136, 65] }, { shape: 'bar', box: [144, 58, 50, 14] },
+    ],
+    aliases: ['Error Boundary Composition', 'Error Boundary Strategies', 'Nested Error Boundaries', 'Error Boundary Behavior', 'Error Handling with Error Boundaries', 'Route-Level Error Handling', 'Error Handling Architecture', 'componentDidCatch', 'getDerivedStateFromError', 'react-error-boundary', 'error.js'],
+    category: 'async', classification: 'react-api', difficulty: 'intermediate', minutes: 40,
+    secondary: ['architecture'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
+    prerequisites: ['Components and props', 'Effects'],
+    objectives: ['Tell which errors a boundary catches, and handle the others where they happen', 'Place boundaries so that a failing part takes only itself off the page', 'Report each error once, and start a boundary again with Try again or a key'],
+    related: ['render-props', 'dynamic-composition', 'suspense'],
+  },
 ]

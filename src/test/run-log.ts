@@ -12,9 +12,24 @@ export const log = (name: string) => void runs.push(name)
 /** Everything run since the last call. */
 export const takeRuns = () => runs.splice(0)
 
+type ClassComponent = new (...args: never[]) => { render(): unknown }
+const isClass = (fn: AnyFunction) => Boolean((fn.prototype as { isReactComponent?: unknown } | undefined)?.isReactComponent)
+
+/** A class is logged each time React calls its render. It keeps its name, and its static methods are inherited. */
+function loggedClass(Base: ClassComponent, name: string): AnyFunction {
+  const Logged = class extends Base {
+    render() {
+      log(name)
+      return super.render()
+    }
+  }
+  Object.defineProperty(Logged, 'name', { value: name })
+  return Logged as unknown as AnyFunction
+}
+
 /** Same function every time, so React sees a stable component type. */
 export function logged<T extends AnyFunction>(fn: T, name = fn.name): T {
-  if (!wrapped.has(fn)) wrapped.set(fn, (...args: never[]) => { log(name); return fn(...args) })
+  if (!wrapped.has(fn)) wrapped.set(fn, isClass(fn) ? loggedClass(fn as unknown as ClassComponent, name) : (...args: never[]) => { log(name); return fn(...args) })
   return wrapped.get(fn) as T
 }
 
