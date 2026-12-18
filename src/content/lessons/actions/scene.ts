@@ -24,17 +24,17 @@ export const scene: Scene = {
   ],
   steps: [
     {
-      id: 'submit', title: 'Rename to design-team', caption: 'The form hands its data to `useActionState`, which runs `renameAction` in a transition. `isPending` becomes true, and `RenameForm` runs to say “Saving…”.',
+      id: 'submit', title: 'A first rename', caption: '`useActionState` runs `renameAction` with the form’s data, in a transition. `isPending` is true, so the form says “Saving…”.',
       set: { form: rendering, hook: active, action: active, server: { status: 'active', value: 'design-team: 1.1 s' }, state: { value: 'general' }, pending: { status: 'active', value: 'true' } },
       flow: ['submit', 'run', 'ask', 'busy'], code: code(6, 8), runs: ['renameChannel', 'RenameForm', 'RenameForm'],
     },
     {
-      id: 'queue', title: 'Rename to design, quickly', caption: 'A second rename, before the first answer. `useActionState` queues it: `renameAction` does not run yet, so the answers cannot cross.',
+      id: 'queue', title: 'A second, quickly', caption: '“design” is sent before the first answer. `useActionState` queues it, so the answers cannot cross.',
       set: { form: rendering, hook: { status: 'active', value: 'queue: design' }, pending: { status: 'active', value: 'true' } },
       flow: ['submit'], code: code(14, 14), runs: ['RenameForm', 'RenameForm'],
     },
     {
-      id: 'first', title: 'The first answer', caption: '“design-team” is renamed. The queued call starts, with that state as its `previous`. The heading still says #general: React shows the result once the queue is done.',
+      id: 'first', title: 'The first answer', caption: 'The queued call starts, with the first answer as `previous`. The heading still says #general: React shows the result when the queue is done.',
       set: { form: rendering, hook: { status: 'active', value: 'queue empty' }, action: active, server: { status: 'active', value: 'design: 0.6 s' }, pending: { status: 'active', value: 'true' } },
       flow: ['answer', 'next', 'run', 'ask'], code: code(9, 10), runs: ['renameChannel', 'RenameForm'],
     },
@@ -44,7 +44,7 @@ export const scene: Scene = {
       flow: ['answer', 'next', 'keep', 'busy'], code: code(18, 21), runs: ['RenameForm'],
     },
     {
-      id: 'taken', title: 'A name that is taken', caption: 'The server answers that #random is taken. `renameAction` returns the answer and what was typed. The form shows the answer, and the field keeps “random”.',
+      id: 'taken', title: 'A taken name', caption: '#random is taken. `renameAction` returns the answer and the typed name, so the field keeps “random”.',
       set: { form: rendering, hook: active, action: active, server: { status: 'active', value: 'random is taken' }, state: { status: 'active', value: 'design, random is taken' }, pending: { value: 'false' } },
       flow: ['submit', 'run', 'ask', 'answer', 'next', 'keep'], code: code(19, 22), runs: ['renameChannel', 'RenameForm', 'RenameForm', 'RenameForm'],
     },

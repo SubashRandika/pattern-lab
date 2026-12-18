@@ -20,8 +20,8 @@ test('React runs and shows what the visualization says', () => {
   vi.spyOn(console, 'info').mockImplementation(() => {})
 
   render(<ParcelPage />)
-  // One render: the steps “open” and “report” share it, in this order.
-  expect(takeRuns()).toEqual([...step('open').runs!, ...step('report').runs!])
+  // One render: these steps share it, in this order.
+  expect(takeRuns()).toEqual(['throws', 'again', 'once-more', 'fallback', 'report'].flatMap((id) => step(id).runs!))
   expect(screen.getByText('Out for delivery, 14:00–16:00')).toBeInTheDocument()
   expect(screen.getByRole('figure', { name: 'Van' })).toBeInTheDocument()
   expect(alerts()).toEqual(['Suggestions are not available.Try again'])
@@ -32,11 +32,6 @@ test('React runs and shows what the visualization says', () => {
   expect(alerts()).toEqual(['Suggestions are not available.Try again'])
   expect(reported).toHaveLength(2)
 
-  fireEvent.click(screen.getByRole('button', { name: 'PX-2210' }))
-  expect(takeRuns()).toEqual(step('another').runs)
-  expect(screen.getByRole('region', { name: 'Suggestions' })).toBeInTheDocument()
-  expect(alerts()).toEqual(['The map is not available.Try again'])
-  expect(reported.at(-1)!.message).toBe('No position for this van')
 })
 
 test('every step claims what runs', () => expect(scene.steps.filter((s) => !s.runs)).toEqual([]))

@@ -152,7 +152,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Use what the browser gives you: forms, labels and names', 'Decide where the values live, and turn them into what you need', 'Give an answer for waiting, success and failure'],
-    related: ['events', 'controlled-uncontrolled', 'conditional-rendering'],
+    related: ['events', 'controlled-uncontrolled', 'conditional-rendering', 'actions'],
   },
   {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
@@ -320,7 +320,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['Conditional Rendering', 'useState'],
     objectives: ['Decide which code can wait, and which belongs in the page', 'Load a component with lazy, and put the Suspense boundary where only that part waits', 'Start the download when the part is likely to be wanted'],
-    related: ['measuring-performance', 'keys-and-identity', 'conditional-rendering'],
+    related: ['measuring-performance', 'keys-and-identity', 'conditional-rendering', 'suspense'],
   },
   {
     id: 'bundles-and-assets', slug: 'bundles-and-assets', title: 'Bundles and Assets',
@@ -560,7 +560,7 @@ export const topics: Topic[] = [
     secondary: ['logic-reuse'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing functions as props'],
     objectives: ['Separate behaviour from rendering', 'Recognise function as children as the same idea', 'Choose between a render prop and a custom hook'],
-    related: ['custom-hooks', 'compound-components', 'state-reducer'],
+    related: ['custom-hooks', 'compound-components', 'state-reducer', 'error-boundaries'],
   },
   {
     id: 'prop-getters', slug: 'prop-getters', title: 'Prop Getters',
@@ -606,7 +606,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Effects', 'Code Splitting'],
     objectives: ['Read data with use, from promises that stay the same between renders', 'Place Suspense boundaries so that parts appear together, or on their own', 'Start the loads of a page together, and show another page’s loading message instead of the last page'],
-    related: ['code-splitting', 'effects', 'keys-and-identity'],
+    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity'],
   },
   {
     id: 'error-boundaries', slug: 'error-boundaries', title: 'Error Boundaries',

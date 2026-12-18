@@ -32,10 +32,27 @@ export const scene: Scene = {
   ],
   steps: [
     {
-      id: 'open', title: 'Suggestions throws', caption: '`Suggestions` throws while rendering. React tries the page again, then the nearest `ErrorBoundary` keeps the error in `error` and shows `fallback`. `Status` and `VanMap` stay.',
-      set: { page: rendering, status: rendering, 'map-boundary': active, 'van-map': rendering, boundary: { status: 'active', value: 'shows fallback' }, suggestions: skipped, error: { status: 'active', value: 'TypeError' }, fallback: rendering },
-      flow: ['show-boundary', 'show-suggestions', 'throw', 'keep', 'show-fallback'], code: boundary(13, 15),
-      runs: ['ParcelPage', 'Details', 'Status', 'ErrorBoundary', 'VanMap', 'ErrorBoundary', 'Suggestions', 'Suggestions', 'Details', 'ParcelPage', 'ErrorBoundary', 'ParcelPage', 'Details', 'Status', 'ErrorBoundary', 'VanMap', 'ErrorBoundary', 'Suggestions', 'ErrorBoundary'],
+      id: 'throws', title: 'Suggestions throws', caption: '`ParcelPage` renders its parts. `Suggestions` throws: the shop’s answer has no `items`.',
+      set: { page: rendering, status: rendering, 'map-boundary': active, 'van-map': rendering, boundary: active, suggestions: { status: 'active', value: 'throws' } },
+      flow: ['show-boundary', 'show-suggestions', 'throw'], code: page(14, 16),
+      runs: ['ParcelPage', 'Details', 'Status', 'ErrorBoundary', 'VanMap', 'ErrorBoundary', 'Suggestions'],
+    },
+    {
+      id: 'again', title: 'Called again', caption: 'In development, React then calls `Suggestions` and the components above it once more. Nothing is on screen yet.',
+      set: { suggestions: { status: 'active', value: 'throws' } },
+      flow: ['throw'], code: page(14, 16),
+      runs: ['Suggestions', 'Details', 'ParcelPage', 'ErrorBoundary'],
+    },
+    {
+      id: 'once-more', title: 'Once more', caption: 'React renders the page once more. `Suggestions` throws again.',
+      set: { page: rendering, status: rendering, 'map-boundary': active, 'van-map': rendering, boundary: active, suggestions: { status: 'active', value: 'throws' } },
+      flow: ['show-boundary', 'show-suggestions', 'throw'], code: page(14, 16),
+      runs: ['ParcelPage', 'Details', 'Status', 'ErrorBoundary', 'VanMap', 'ErrorBoundary', 'Suggestions'],
+    },
+    {
+      id: 'fallback', title: 'The fallback', caption: 'Now the nearest `ErrorBoundary` keeps the error in `error`, and shows `fallback` instead of `Suggestions`. `Status` and `VanMap` stay.',
+      set: { boundary: { status: 'active', value: 'shows fallback' }, suggestions: skipped, error: { status: 'active', value: 'TypeError' }, fallback: rendering },
+      flow: ['keep', 'show-fallback'], code: boundary(13, 15), runs: ['ErrorBoundary'],
     },
     {
       id: 'report', title: 'Reported once', caption: 'The page is on screen. Now `componentDidCatch` runs, once, and sends the error with the component stack to `report`.',
@@ -43,16 +60,10 @@ export const scene: Scene = {
       flow: ['send'], code: boundary(17, 19), runs: ['report'],
     },
     {
-      id: 'retry', title: 'Try again', caption: 'Try again empties `error`, so `Suggestions` runs again. The shop’s answer is still wrong: it throws again, and is reported again.',
+      id: 'retry', title: 'Try again', caption: 'Try again empties `error`, so `Suggestions` runs again. The shop’s answer is still wrong: it throws, and is reported, again.',
       set: { boundary: { status: 'active', value: 'shows fallback' }, suggestions: skipped, error: { status: 'active', value: 'TypeError again' }, fallback: rendering, report: rendering },
       flow: ['show-suggestions', 'throw', 'keep', 'show-fallback', 'send'], code: boundary(26, 26),
       runs: ['ErrorBoundary', 'Suggestions', 'ErrorBoundary', 'ErrorBoundary', 'Suggestions', 'ErrorBoundary', 'report'],
-    },
-    {
-      id: 'another', title: 'Another parcel', caption: '`key={id}` gives parcel PX-2210 new boundaries, with `error` empty. Its suggestions work, but it was delivered: `VanMap` has no van, and only the map’s boundary shows its fallback.',
-      set: { page: rendering, status: rendering, 'map-boundary': { status: 'active', value: 'shows fallback' }, 'van-map': skipped, boundary: { status: 'active', value: 'shows Suggestions' }, suggestions: rendering, error: { status: 'active', value: 'empty' }, fallback: skipped, report: rendering },
-      flow: ['show-map-boundary', 'show-map', 'map-throw', 'show-boundary', 'show-suggestions'], code: page(31, 31),
-      runs: ['ParcelPage', 'Details', 'Status', 'ErrorBoundary', 'VanMap', 'VanMap', 'ErrorBoundary', 'ErrorBoundary', 'Suggestions', 'ParcelPage', 'Details', 'Status', 'ErrorBoundary', 'VanMap', 'ErrorBoundary', 'ErrorBoundary', 'Suggestions', 'report'],
     },
   ],
 }

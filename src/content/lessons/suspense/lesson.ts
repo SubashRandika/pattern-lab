@@ -63,6 +63,7 @@ export const lesson: Lesson = {
       '**Code Splitting** waits for code with the same boundaries.',
       '**Effects** loads data in an effect, and shows how to ignore old answers. A part that reads the promise for its own walk cannot show another walk’s answer.',
       '**Keys and Identity** explains why a new key makes a new boundary.',
+      '**Error Boundaries** catches a promise that fails: `use` throws its error, and the nearest boundary shows its fallback.',
     ] },
   ],
 

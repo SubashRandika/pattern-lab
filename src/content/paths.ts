@@ -50,4 +50,11 @@ export const paths: LearningPath[] = [
     objectives: ['Say which components run after a change, and why', 'Say when a component keeps its state, and choose keys that make it so', 'Measure before changing anything, and prove that a change helped', 'Download only what the first screen needs, and large parts only when they are wanted', 'Keep fast changes away from slow parts, and memoize only where a measurement shows it is needed', 'Know what the React Compiler does, share context so that a change runs only its readers, and draw only the rows in view', 'Move a long calculation off the main thread, and know when it is worth it'],
     lessons: ['how-react-renders', 'keys-and-identity', 'measuring-performance', 'code-splitting', 'bundles-and-assets', 'avoiding-re-renders', 'memoization', 'react-compiler', 'efficient-context', 'list-virtualization', 'web-workers'],
   },
+  {
+    id: 'async-ui-and-resilience', slug: 'async-ui-and-resilience', title: 'Async UI and Resilience',
+    summary: 'Wait for data in a planned order, keep the page when a part fails, and send changes to the server without flags written by hand.',
+    prerequisites: ['useState', 'useEffect', 'Forms'],
+    objectives: ['Decide with Suspense boundaries what appears together while data loads', 'Keep a page on screen when one of its parts fails, and report the error', 'Run changes as actions, with a pending state, answers in order and errors that reach a boundary'],
+    lessons: ['suspense', 'error-boundaries', 'actions'],
+  },
 ]

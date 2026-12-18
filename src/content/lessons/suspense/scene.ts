@@ -30,9 +30,14 @@ export const scene: Scene = {
   ],
   steps: [
     {
-      id: 'open', title: 'The page opens', caption: '`Route` asks for its data and suspends, so React shows the title and `Loading`. Then it tries `Weather` and `Reports` in the background, which starts their loads too.',
-      set: { page: rendering, walks: { status: 'active', value: 'all three on their way' }, suspense: { status: 'active', value: 'shows Loading' }, loading: rendering, route: skipped, weather: skipped, reports: skipped },
-      flow: ['draw', 'fallback'], code: code(21, 27), runs: ['WalkPage', 'Route', 'Loading', 'Route', 'Weather', 'Reports', 'Loading'],
+      id: 'open', title: 'The page opens', caption: '`Route` asks for its data and suspends. React shows the title and `Loading` at once.',
+      set: { page: rendering, walks: { status: 'active', value: 'route on its way' }, suspense: { status: 'active', value: 'shows Loading' }, loading: rendering, route: skipped },
+      flow: ['draw', 'fallback'], code: code(21, 22), runs: ['WalkPage', 'Route', 'Loading'],
+    },
+    {
+      id: 'warm', title: 'The rest, in the background', caption: 'Then React tries the rest of the boundary, unseen. `Weather` and `Reports` ask for their data, so their loads start too.',
+      set: { walks: { status: 'active', value: 'all three on their way' }, route: skipped, weather: skipped, inner: { status: 'active', value: 'would show Loading' }, reports: skipped },
+      code: code(21, 27), runs: ['Route', 'Weather', 'Reports', 'Loading'],
     },
     {
       id: 'route', title: 'The route arrives', caption: 'React tries the boundary again. `Route` has its data now, but `Weather` suspends, so `Loading` stays. Nothing appears alone.',

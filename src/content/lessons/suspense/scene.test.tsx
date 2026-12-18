@@ -19,7 +19,8 @@ async function after(ms: number) {
 
 test('React runs and shows what the visualization says', async () => {
   await act(async () => { render(<WalkPage />) })
-  expect(takeRuns()).toEqual(step('open').runs)
+  // One render, then the work in the background: the steps “open” and “warm”, in this order.
+  expect(takeRuns()).toEqual([...step('open').runs!, ...step('warm').runs!])
   expect(status()).toEqual(['Loading the walk…'])
 
   await after(650)
