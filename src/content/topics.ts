@@ -137,7 +137,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Describe when an effect starts and stops', 'Write an effect that leaves nothing behind', 'Recognise when no effect is needed'],
-    related: ['refs', 'derived-state', 'custom-hooks', 'events'],
+    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events'],
   },
   {
     id: 'building-forms', slug: 'building-forms', title: 'Building Forms',
@@ -197,7 +197,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useState', 'useEffect'],
     objectives: ['Explain what a hook shares, and what it does not', 'Tell when to write a hook, a function or a component', 'Write a hook that cleans up after itself'],
-    related: ['effects', 'render-props', 'state-reducer'],
+    related: ['effects', 'composing-hooks', 'render-props', 'state-reducer'],
   },
   {
     id: 'removing-effects', slug: 'removing-effects', title: 'Removing Unnecessary Effects',
@@ -515,7 +515,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: full,
     prerequisites: ['Compound components with context', 'Custom hooks', 'Roles and keyboard basics'],
     objectives: ['Draw the line between how a part behaves and how it looks', 'Build behaviour without looks, and tell the page what is so', 'Choose between the browser, a headless part or hook, and a finished component'],
-    related: ['compound-components', 'polymorphic-components', 'custom-hooks', 'render-props'],
+    related: ['compound-components', 'polymorphic-components', 'prop-getters', 'custom-hooks', 'render-props'],
   },
   {
     id: 'dynamic-composition', slug: 'dynamic-composition', title: 'Dynamic Component Composition',
@@ -567,8 +567,9 @@ export const topics: Topic[] = [
     summary: 'Hand out props as functions, so that the page can add its own and keep yours.',
     pitch: '`getTriggerProps` takes the page’s own props, and returns one set: `callAll` runs both handlers, and the descriptions are joined. `useTooltip` keeps `open`.',
     figure: [
-      { shape: 'square', box: [6, 14, 100, 102] }, { shape: 'circle', box: [30, 40, 50, 50], cut: true },
-      { arrow: [112, 65, 138, 65] }, { shape: 'circle', box: [144, 41, 48, 48] },
+      { shape: 'circle', box: [8, 8, 46, 46] }, { shape: 'square', box: [8, 76, 46, 46] },
+      { arrow: [60, 34, 96, 56] }, { arrow: [60, 98, 96, 76] },
+      { shape: 'circle', box: [104, 41, 48, 48] }, { shape: 'bar', box: [158, 55, 36, 20] },
     ],
     aliases: ['Prop Getters with State Management', 'Prop Collections', 'getRootProps', 'callAll', 'Merging Props'],
     category: 'communication', classification: 'component-pattern', difficulty: 'advanced', minutes: 45,
@@ -590,6 +591,6 @@ export const topics: Topic[] = [
     secondary: ['state-technique'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useReducer', 'Custom hooks'],
     objectives: ['Explain inversion of control', 'Let callers change state transitions without copying the hook', 'Design a typed set of actions'],
-    related: ['custom-hooks', 'render-props', 'compound-components'],
+    related: ['custom-hooks', 'render-props', 'prop-getters', 'compound-components'],
   },
 ]

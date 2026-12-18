@@ -7,9 +7,9 @@ export const scene: Scene = {
   nodes: [
     { id: 'page', kind: 'component', label: 'GardenPlanner', shape: 'frame', at: [1, 0], about: 'The page. It calls usePlanner, and shows what comes back. The state of every hook below belongs to it.' },
     { id: 'planner', kind: 'function', label: 'usePlanner', shape: 'square', at: [1, 1], about: 'Calls the three hooks in order, and hands what one returns to the next. It keeps nothing of its own.' },
-    { id: 'history', kind: 'function', label: 'useHistory', shape: 'circle', at: [0, 2], about: 'Owns the plants, and the steps back and forward. Its functions never change, because they only dispatch.' },
+    { id: 'history', kind: 'function', label: 'useHistory', shape: 'circle', at: [-0.15, 2], about: 'Owns the plants, and the steps back and forward. Its functions never change, because they only dispatch.' },
     { id: 'shortcut', kind: 'function', label: 'useShortcut', shape: 'bar', at: [1, 2], about: 'Listens for Ctrl+Z on the window. It receives undo from useHistory, and calls it.' },
-    { id: 'autosave', kind: 'function', label: 'useAutosave', shape: 'triangle', at: [2, 2], about: 'Receives the plants, and saves them once they have not changed for two seconds.' },
+    { id: 'autosave', kind: 'function', label: 'useAutosave', shape: 'triangle', at: [2.15, 2], about: 'Receives the plants, and saves them once they have not changed for two seconds.' },
     { id: 'plants', kind: 'state', label: 'plants', shape: 'ring', at: [1, 3], about: 'What is in the bed now. useHistory returns it, and useAutosave receives it.' },
   ],
   edges: [

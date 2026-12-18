@@ -23,11 +23,18 @@ export const paths: LearningPath[] = [
     lessons: ['children-composition', 'composition-over-configuration', 'slot-pattern', 'recursive-components', 'compound-components', 'polymorphic-components', 'headless-components', 'dynamic-composition', 'component-api-design'],
   },
   {
+    id: 'reusable-logic-and-custom-hooks', slug: 'reusable-logic-and-custom-hooks', title: 'Reusable Logic and Custom Hooks',
+    summary: 'Share behaviour between components: write hooks, combine them, keep effects for what needs them, and let pages adapt what you share.',
+    prerequisites: ['Components and props', 'useState', 'useEffect'],
+    objectives: ['Share behaviour with a hook, and keep effects for what is outside React', 'Build behaviour from small hooks that hand values to each other', 'Share values with a context, and rendering with a function', 'Let pages add their own props, and change what a hook decides'],
+    lessons: ['custom-hooks', 'removing-effects', 'composing-hooks', 'context-provider', 'render-props', 'prop-getters', 'state-reducer'],
+  },
+  {
     id: 'advanced-react-patterns', slug: 'advanced-react-patterns', title: 'Advanced React Patterns',
-    summary: 'Three ways to make components flexible, from sharing state to handing over control.',
+    summary: 'Five ways to make components flexible, from sharing state to handing over control and leaving the looks to the page.',
     prerequisites: ['Components and props', 'useState', 'Writing a custom hook'],
-    objectives: ['Choose the right kind of flexibility for a component', 'Build each pattern in TypeScript'],
-    lessons: ['compound-components', 'render-props', 'state-reducer'],
+    objectives: ['Choose the right kind of flexibility for a component', 'Let pages add their own props to elements that a hook controls', 'Hand over decisions and looks, and keep the behaviour', 'Build each pattern in TypeScript'],
+    lessons: ['compound-components', 'render-props', 'prop-getters', 'state-reducer', 'headless-components'],
   },
   {
     id: 'react-state-architecture', slug: 'react-state-architecture', title: 'React State Architecture',
