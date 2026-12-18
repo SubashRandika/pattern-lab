@@ -34,7 +34,7 @@ export const lesson: Lesson = {
   ],
 
   concept: [
-    { type: 'prose', text: 'An `AbortController` comes from the browser. Hand its `signal` to a request, and `abort()` stops it: `fetch` gives up, the server is told, and the promise rejects with an `AbortError`. In an effect, make a new controller in each run, and abort it in the cleanup.' },
+    { type: 'prose', text: 'An `AbortController` comes from the browser. Hand its `signal` to a request, and `abort()` stops it: `fetch` stops the download and closes the request, and the promise rejects with an `AbortError`. A server that watches for closed requests can stop its work too. In an effect, make a new controller in each run, and abort it in the cleanup.' },
     { type: 'code', sample: 'basic.tsx', marks: [9, 15] },
     { type: 'list', items: [
       'The cleanup runs before the next run of the effect, so **each new letter stops the search before it**.',
@@ -58,7 +58,7 @@ export const lesson: Lesson = {
     { type: 'callout', title: 'Pattern or API?', text: '`AbortController` and `AbortSignal` come from **the browser**, and work in Node too. Stopping the requests that the page no longer waits for is a **state technique**: what the page asks for stays in step with what it shows.' },
     { type: 'heading', text: 'What you gain and what you give up' },
     { type: 'table', head: ['You gain', 'You give up'], rows: [
-      ['A server that stops work nobody wants', 'A controller and a cleanup in each effect'],
+      ['Requests that end when nobody wants them', 'A controller and a cleanup in each effect'],
       ['Less data on slow networks', 'Every function on the way must hand the signal on'],
       ['A time limit, with its own message', 'Rejections to tell apart: stopped, too slow, or failed'],
     ] },
