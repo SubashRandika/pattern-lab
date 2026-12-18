@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 39 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 42 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -82,9 +82,9 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
-| Suspense | RT | Intermediate | Full | Suspense Boundaries, Nested Suspense Boundaries, Suspense Composition, Suspense-Based Loading, Suspense Rendering Behavior |
-| Error Boundaries | API | Intermediate | Full | Error Boundary Composition, Error Boundary Strategies, Nested Error Boundaries, Error Boundary Behavior, Error Handling with Error Boundaries, Route-Level Error Handling, Error Handling Architecture |
-| Actions | API | Intermediate | Full | Async Actions, `useActionState`, Pending UI States, Async UI State Management |
+| **Suspense** | RT | Intermediate | Full | Suspense Boundaries, Nested Suspense Boundaries, Suspense Composition, Suspense-Based Loading, Suspense Rendering Behavior |
+| **Error Boundaries** | API | Intermediate | Full | Error Boundary Composition, Error Boundary Strategies, Nested Error Boundaries, Error Boundary Behavior, Error Handling with Error Boundaries, Route-Level Error Handling, Error Handling Architecture |
+| **Actions** | API | Intermediate | Full | Async Actions, `useActionState`, Pending UI States, Async UI State Management |
 | Cancelling Requests | ST | Intermediate | Full | Request Cancellation |
 | Optimistic Updates | ST | Advanced | Full | `useOptimistic`, Optimistic UI, Optimistic State Updates, Optimistic Form Submission |
 | Transitions | RT | Advanced | Full | `useTransition`, `startTransition`, Concurrent Rendering Concepts, Transition-Based UI Optimization |
@@ -240,7 +240,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Advanced React Patterns | **Compound Components** → **Render Props** → **Prop Getters** → **State Reducer** → **Headless Components** |
 | React State Architecture | **Where State Lives** → **Derived State** → **Structuring State** → **Reducers with `useReducer`** → **Context Provider** → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
 | Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → **The React Compiler** → **Efficient Context** → **List Virtualization** → **Web Workers** |
-| Async UI and Resilience | Suspense → Error Boundaries → Actions → Cancelling Requests → Transitions → Deferred Values → Reading Resources with `use` → Optimistic Updates → Recovering from Failure → View Transitions → Activity → Coordinating Async UI |
+| Async UI and Resilience | **Suspense** → **Error Boundaries** → **Actions** → Cancelling Requests → Transitions → Deferred Values → Reading Resources with `use` → Optimistic Updates → Recovering from Failure → View Transitions → Activity → Coordinating Async UI |
 | Forms and Interactive UI | **Events** → **Building Forms** → Form Validation → Keyboard and Focus → Form Actions → Optimistic Updates → Dynamic and Multi-Step Forms |
 | Advanced React APIs | **Refs** → **Effects** → Refs as Props → Portals → Browser APIs → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
 | Server and Client Rendering | Rendering Strategies → Server and Client Components → The Server-Client Boundary → Fetching Data → Server Functions → Hydration → Streaming |
@@ -249,7 +249,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Testing React | Testing Components → Testing Hooks, Context and Reducers → Testing Async UI → Visual and Accessibility Testing → Testing Strategy |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78) and Advanced React Patterns (D-81) are complete. React State Architecture is published with its first six lessons (D-67), and Reusable Logic and Custom Hooks with seven of its nine (D-81). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78) and Advanced React Patterns (D-81) are complete. React State Architecture is published with its first six lessons (D-67), Reusable Logic and Custom Hooks with seven of its nine (D-81), and Async UI and Resilience with three of its twelve (D-84). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -277,7 +277,7 @@ Guides in **bold** are published.
 | State Reducer or state machine | **State Reducer**, State Machines |
 | Context or an external store | **Context Provider**, **Efficient Context**, External Stores |
 | `useTransition` or `useDeferredValue` | Transitions, Deferred Values |
-| Suspense or conditional loading | Suspense, **Conditional Rendering** |
+| Suspense or conditional loading | **Suspense**, **Conditional Rendering** |
 | Manual memoization or the React Compiler | **Memoization**, **The React Compiler** |
 | Server or Client Components | Server and Client Components, The Server-Client Boundary |
 | Headless or pre-styled components | **Headless Components**, Component Library Architecture |
@@ -300,7 +300,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 8, in Phase 19 | Composition over Configuration, Slot Pattern, Recursive Components | Done: opens Component Composition Mastery with five lessons |
 | 9, in Phase 20 | Polymorphic Components, Headless Components, Dynamic Component Composition, Component API Design | Done: completes Component Composition Mastery |
 | 10, in Phase 21 | Removing Unnecessary Effects, Composing Hooks, Prop Getters | Done: opens Reusable Logic and Custom Hooks with seven lessons, and completes Advanced React Patterns |
+| 11, in Phase 22 | Suspense, Error Boundaries, Actions | Done: opens Async UI and Resilience with three lessons |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order is Async UI and Resilience, then the rest. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order is to continue Async UI and Resilience with Cancelling Requests, Transitions, Deferred Values and Reading Resources with `use`, then the rest. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.

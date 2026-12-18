@@ -64,7 +64,16 @@ Each line is a claim or a check in the lesson that owns it:
 
 ## Tasks
 
-- [ ] **1. Suspense**
-- [ ] **2. Error Boundaries**
-- [ ] **3. Actions**
-- [ ] **4. Finish.** The path and its place in the Pattern Library, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents.
+- [x] **1. Suspense**
+- [x] **2. Error Boundaries**
+- [x] **3. Actions**
+- [x] **4. Finish.** The path and its place in the Pattern Library, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents.
+
+## Changes during the work
+
+- The waterfall of Suspense is the one measured in its own page, after a switch in a transition, not a child that waits for its parent. The click starts all three loads (D-84).
+- “Moving to another walk in a transition … shows one walk’s name above another walk’s route” was wrong: in a transition nothing changes until the new walk is ready, so the click seems to do nothing. The lesson says so.
+- The mistake about state set after an `await` was dropped: no visible fault in React 19.3.1. Actions has a mistake about calling the action outside a transition instead.
+- The path goes after Rendering and Performance, as in CLAUDE.md section 7.7.
+- The sandbox shows an error that a boundary catches in the console, with the product owner’s approval (D-83).
+- Long visualization steps were split, so that the step buttons do not cover their text at 1280 by 760.

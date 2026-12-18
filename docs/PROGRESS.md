@@ -31,7 +31,7 @@ Last updated: 2026-12-18
 - **Phase 21, tenth batch.** Approved 2026-12-18, merged as pull request #17. Removing Unnecessary Effects and Composing Hooks (full, intermediate) and Prop Getters (full, advanced). They open the path Reusable Logic and Custom Hooks with seven lessons, and complete Advanced React Patterns. See D-81 and D-82, and the [plan](superpowers/plans/2026-12-18-phase-21-tenth-batch.md). The full check passed (1,648 unit tests, 404 browser tests) after one fault in a test helper was fixed: the helper found a lesson in Mastery Tracker by a part of its name, so “Effects” also matched “Removing Unnecessary Effects”. It now matches the whole name.
 
 ## In progress
-- **Phase 22, eleventh batch.** Suspense, Error Boundaries and Actions (full, intermediate). They open the path Async UI and Resilience.
+- **Phase 22, eleventh batch.** Written, checked and committed, waiting for approval. Suspense, Error Boundaries and Actions (full, intermediate). They open the path Async UI and Resilience with three of its twelve lessons. See D-83 to D-85, and the [plan](superpowers/plans/2026-12-18-phase-22-eleventh-batch.md). One change to the app, approved by the product owner: an error that a boundary catches is a line in the playground’s console, not an error of the code (D-83). The test helper `logRuns` now logs class components too.
 
 ## Remaining
 - **Phase 23 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -40,18 +40,19 @@ Last updated: 2026-12-18
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 21 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82). Their reading links were not opened either.
-- In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption and three captions of Phase 19 were shortened to avoid it; the layout itself was not changed, because a batch changes content only.
+- The lesson map, Rules of React and the lessons of Phases 12 to 22 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85). Their reading links were not opened either.
+- In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
 - On Windows, start the unit tests from a path with a capital drive letter (`C:`). From `c:`, every test file fails with “Vitest failed to find the current suite”.
 - npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
 - With eight browser tests at once, the code editor once needed more than 15 seconds to load, and that test failed. It passed in every run since. If it happens again, run the tests again before looking for a fault.
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
+- On a playground page at 1280 by 760, axe reports `scrollable-region-focusable` for the text panel (`.ws-text`): it scrolls, but cannot take the focus. It happens on published lessons too: Code Splitting also at 900 pixels high. The browser tests check one playground page only, at 900 pixels high, where it passes. Found in Phase 22; it needs a change to the app.
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Write the three lessons of Phase 22, one commit each, then the path, the full check and the report.
+1. The product owner reviews Phase 22. After approval, push the branch and open the pull request.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
