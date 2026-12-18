@@ -638,4 +638,19 @@ export const topics: Topic[] = [
     objectives: ['Run an async function as an action, and show that it is running with isPending', 'Return the answers you expect as state, keep what was typed, and let other errors reach a boundary', 'Explain why calls of useActionState run one after another, and when that matters'],
     related: ['building-forms', 'error-boundaries', 'effects'],
   },
+  {
+    id: 'cancelling-requests', slug: 'cancelling-requests', title: 'Cancelling Requests',
+    summary: 'Stop the requests that the page no longer waits for: on the page, on the network and on the server.',
+    pitch: 'Each run of the effect in `DepartureSearch` makes an `AbortController` and hands its `signal` to `searchFlights`. The cleanup aborts it when `query` changes, so only the last search runs.',
+    figure: [
+      { shape: 'circle', box: [8, 14, 34, 34] }, { shape: 'circle', box: [8, 82, 34, 34] }, { shape: 'square', box: [58, 40, 50, 50] },
+      { arrow: [114, 65, 146, 65] }, { shape: 'circle', box: [154, 44, 42, 42] },
+    ],
+    aliases: ['Request Cancellation', 'AbortController', 'AbortSignal', 'AbortSignal.timeout', 'Request Timeouts', 'Search as You Type'],
+    category: 'async', classification: 'state-technique', difficulty: 'intermediate', minutes: 40,
+    secondary: [], standing: 'recommended', source: { from: 'browser' }, reviewed: '2026-12-18', sections: full,
+    prerequisites: ['Effects'],
+    objectives: ['Stop a request that is no longer wanted, with a new AbortController for each run of an effect', 'Tell a stopped request from a failed one, and hand the signal on through your own functions', 'Give up after a time, and know which requests not to stop'],
+    related: ['effects', 'actions', 'suspense'],
+  },
 ]
