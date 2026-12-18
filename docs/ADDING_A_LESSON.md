@@ -50,6 +50,12 @@ Each file in `samples/challenge/wrong/` must stand alone, with no import of anot
 
 In a check, look for text with `screen` or `shown`, and never in `document.body.textContent`. In a real browser the body also holds the scripts of the sandbox, so a check can fail there and pass in our tests.
 
+When a check renders or clicks something that makes a component wait for a promise, do it inside an awaited `act` from React: `await act(async () => { render(<Page />) })`. The `render` of the check tools runs in a synchronous `act`, and there React never shows what arrives. Suspense has an example.
+
+An action that still waits when a test or a check ends holds back the actions of every later one, because React ties pending async actions together. Let each test, and each check, answer everything it started. Actions has an example.
+
+To count the renders of a class component, such as an error boundary, `logRuns` logs it under its name, each time React calls its `render`.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide
