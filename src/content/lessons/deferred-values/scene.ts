@@ -24,7 +24,7 @@ export const scene: Scene = {
   ],
   steps: [
     {
-      id: 'b', title: 'The key “b”', caption: 'The page renders with `query` “b”, and the field shows it. In this urgent render, `useDeferredValue` returns the old value, so `memo` skips `EntryList`.',
+      id: 'b', title: 'The key “b”', caption: 'The field shows “b” at once. In this urgent render, `useDeferredValue` returns the old value, so `memo` skips `EntryList`.',
       set: { page: rendering, search: rendering, entries: rendering, hook: { status: 'active' }, deferred: { status: 'active', value: '(empty)' }, list: skipped },
       flow: ['show-search', 'show-entries', 'ask', 'answer'], code: code(6, 7), runs: ['DictionaryPage', 'SearchBox', 'Entries'],
     },

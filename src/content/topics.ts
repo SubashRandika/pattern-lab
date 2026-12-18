@@ -137,7 +137,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Describe when an effect starts and stops', 'Write an effect that leaves nothing behind', 'Recognise when no effect is needed'],
-    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events'],
+    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests'],
   },
   {
     id: 'building-forms', slug: 'building-forms', title: 'Building Forms',
@@ -350,7 +350,7 @@ export const topics: Topic[] = [
     secondary: ['component-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['How React Renders', 'Passing children', 'Measuring Performance'],
     objectives: ['Find the state that makes a slow part run, and the component that owns it', 'Keep fast state in a small component, and pass slow parts in as children', 'Give each item of a list the state that only it needs'],
-    related: ['how-react-renders', 'children-composition', 'memoization'],
+    related: ['how-react-renders', 'children-composition', 'memoization', 'transitions'],
   },
   {
     id: 'memoization', slug: 'memoization', title: 'Memoization',
@@ -367,7 +367,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['Avoiding Unnecessary Re-renders', 'Measuring Performance', 'useState'],
     objectives: ['Explain what memo compares, and which props are new at every render', 'Keep props the same with useCallback, useMemo and updater functions, without stale values', 'Decide from a measurement whether memoization is worth it'],
-    related: ['avoiding-re-renders', 'measuring-performance', 'derived-state'],
+    related: ['avoiding-re-renders', 'measuring-performance', 'derived-state', 'transitions', 'deferred-values'],
   },
   {
     id: 'react-compiler', slug: 'react-compiler', title: 'The React Compiler',
@@ -427,7 +427,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'situational', source: { from: 'browser' }, reviewed: '2026-12-14', sections: ['discover', 'concept', 'implementation', 'applications', 'mistakes', 'assessment'],
     prerequisites: ['Effects', 'Memoization', 'Measuring Performance'],
     objectives: ['Explain why a long calculation freezes the page, and what a worker changes', 'Run work in a worker from React: start it in an effect, send data, show its replies, and stop it', 'Decide when work is worth moving to a worker'],
-    related: ['memoization', 'effects', 'measuring-performance'],
+    related: ['memoization', 'effects', 'measuring-performance', 'transitions'],
   },
   {
     id: 'composition-over-configuration', slug: 'composition-over-configuration', title: 'Composition over Configuration',
