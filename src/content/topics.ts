@@ -653,4 +653,20 @@ export const topics: Topic[] = [
     objectives: ['Stop a request that is no longer wanted, with a new AbortController for each run of an effect', 'Tell a stopped request from a failed one, and hand the signal on through your own functions', 'Give up after a time, and know which requests not to stop'],
     related: ['effects', 'actions', 'suspense'],
   },
+  {
+    id: 'transitions', slug: 'transitions', title: 'Transitions',
+    summary: 'Keep typing and clicking quick while a slow part of the page follows behind.',
+    pitch: '`PhotoLibrary` sets the field’s text at once, and `filter` in `startTransition`. React renders `Grid` one `PhotoTile` at a time, drops it for a newer key, and `isPending` says that the grid is behind.',
+    figure: [
+      { shape: 'bar', box: [8, 30, 54, 14] }, { shape: 'square', box: [76, 16, 42, 42] },
+      { arrow: [124, 37, 150, 37] }, { shape: 'circle', box: [156, 16, 40, 40] },
+      { shape: 'triangle', box: [76, 74, 42, 42] },
+    ],
+    aliases: ['useTransition', 'startTransition', 'Concurrent Rendering Concepts', 'Transition-Based UI Optimization', 'Concurrent Rendering', 'Urgent and Non-Urgent Updates'],
+    category: 'async', classification: 'rendering-technique', difficulty: 'advanced', minutes: 45,
+    secondary: ['performance-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
+    prerequisites: ['useState', 'Memoization'],
+    objectives: ['Split an update into an urgent part and a part that can wait', 'Show with isPending that the screen is behind, and keep the old content', 'Explain what a transition cannot do, and where it needs memo and small components'],
+    related: ['memoization', 'web-workers', 'actions', 'suspense'],
+  },
 ]
