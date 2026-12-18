@@ -669,4 +669,19 @@ export const topics: Topic[] = [
     objectives: ['Split an update into an urgent part and a part that can wait', 'Show with isPending that the screen is behind, and keep the old content', 'Explain what a transition cannot do, and where it needs memo and small components'],
     related: ['memoization', 'web-workers', 'actions', 'suspense'],
   },
+  {
+    id: 'deferred-values', slug: 'deferred-values', title: 'Deferred Values',
+    summary: 'Let a slow part follow a value one step behind, when you receive the value and do not set it.',
+    pitch: '`DictionaryPage` owns the query. Your part keeps `deferredQuery` with `useDeferredValue`: the urgent render skips `EntryList`, and React renders each `Entry` in the background, dropping the work when a newer query comes.',
+    figure: [
+      { shape: 'ring', box: [8, 20, 40, 40] }, { shape: 'ring', box: [8, 72, 40, 40], cut: true },
+      { arrow: [56, 92, 92, 92] }, { shape: 'circle', box: [100, 66, 52, 52] }, { shape: 'square', box: [100, 12, 40, 40] },
+    ],
+    aliases: ['useDeferredValue', 'Deferred Rendering', 'Stale Results', 'Showing Stale Content', 'initialValue'],
+    category: 'async', classification: 'rendering-technique', difficulty: 'advanced', minutes: 40,
+    secondary: ['performance-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
+    prerequisites: ['Transitions', 'Memoization'],
+    objectives: ['Give a slow part a deferred copy of a value it receives, and wrap it in memo', 'Show that the part is behind, and keep old results instead of a loading message', 'Explain what a deferred value does not do, and keep its props the same between renders'],
+    related: ['transitions', 'memoization', 'suspense'],
+  },
 ]
