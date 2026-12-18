@@ -56,6 +56,8 @@ An action that still waits when a test or a check ends holds back the actions of
 
 To count the renders of a class component, such as an error boundary, `logRuns` logs it under its name, each time React calls its `render`.
 
+What React does between tasks, such as dropping a transition for a newer key, cannot be seen inside `act`, which finishes every render first. Render with `createRoot` in a root of your own, with `IS_REACT_ACT_ENVIRONMENT` set to `false`, and set it back after. Make each slow item take longer than React’s 5 ms slice, so that React yields after each one and the test sees the same thing every time. Transitions has an example, for tests, a visualization and a challenge. Checks of this kind take about a second each: give their test file a longer limit.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide

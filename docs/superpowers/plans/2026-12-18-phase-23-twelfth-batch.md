@@ -62,8 +62,15 @@ Each line is a claim or a check in the part that owns it:
 
 ## Tasks
 
-- [ ] **1. Cancelling Requests**
-- [ ] **2. Transitions**
-- [ ] **3. Deferred Values**
-- [ ] **4. The guide `useTransition` or `useDeferredValue`**
-- [ ] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents.
+- [x] **1. Cancelling Requests**
+- [x] **2. Transitions**
+- [x] **3. Deferred Values**
+- [x] **4. The guide `useTransition` or `useDeferredValue`**
+- [x] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents.
+
+## Changes during the work
+
+- The time limit of Cancelling Requests is a parameter (`giveUpAfter`), because fake timers do not drive `AbortSignal.timeout`.
+- Transitions, Deferred Values and the guide are tested without `act`, in a root of their own (D-86).
+- Deferred Values left out the mistake “deferring the value that the field shows”, which Transitions teaches; it has “a new object at every render” instead.
+- Transitions has three mistakes: the field’s own value in a transition, hiding the old grid, and one long component.
