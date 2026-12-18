@@ -563,6 +563,21 @@ export const topics: Topic[] = [
     related: ['custom-hooks', 'compound-components', 'state-reducer'],
   },
   {
+    id: 'prop-getters', slug: 'prop-getters', title: 'Prop Getters',
+    summary: 'Hand out props as functions, so that the page can add its own and keep yours.',
+    pitch: '`getTriggerProps` takes the page’s own props, and returns one set: `callAll` runs both handlers, and the descriptions are joined. `useTooltip` keeps `open`.',
+    figure: [
+      { shape: 'square', box: [6, 14, 100, 102] }, { shape: 'circle', box: [30, 40, 50, 50], cut: true },
+      { arrow: [112, 65, 138, 65] }, { shape: 'circle', box: [144, 41, 48, 48] },
+    ],
+    aliases: ['Prop Getters with State Management', 'Prop Collections', 'getRootProps', 'callAll', 'Merging Props'],
+    category: 'communication', classification: 'component-pattern', difficulty: 'advanced', minutes: 45,
+    secondary: ['logic-reuse'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
+    prerequisites: ['Custom hooks', 'Spreading props', 'Headless components'],
+    objectives: ['Tell a prop collection from a prop getter, and when each is enough', 'Write getters that call both handlers, join what must be joined, and let the page say no', 'Choose between prop getters, headless parts and a finished component'],
+    related: ['headless-components', 'state-reducer', 'custom-hooks', 'render-props'],
+  },
+  {
     id: 'state-reducer', slug: 'state-reducer', title: 'State Reducer',
     summary: 'Let callers change how a hook updates its state.',
     pitch: '`useToggle` proposes a change. `limitReducer` has the last word.',
