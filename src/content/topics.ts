@@ -716,4 +716,19 @@ export const topics: Topic[] = [
     objectives: ['Show the result of an action at once with useOptimistic, and mark what is not saved yet', 'Let the real state decide what stays when the action ends: what the server kept, a refusal, and changes from elsewhere', 'Choose when to be optimistic, and keep ids, keys and messages right'],
     related: ['actions', 'transitions', 'building-forms', 'error-boundaries'],
   },
+  {
+    id: 'recovering-from-failure', slug: 'recovering-from-failure', title: 'Recovering from Failure',
+    summary: 'Retry what can pass, make Try again ask again, and keep what you have when a refresh fails.',
+    pitch: '`StationNumbers` reads the `snapshot` that `StationPage` keeps. `withRetries` asks `fetchStation` again after a 503, waiting longer each time. When it gives up, `Boundary` says what failed, with a Try again that makes a new promise.',
+    figure: [
+      { shape: 'square', box: [8, 18, 52, 52] }, { arrow: [34, 74, 34, 92] }, { shape: 'bar', box: [8, 98, 52, 16] },
+      { arrow: [66, 44, 96, 44] }, { shape: 'frame', box: [100, 10, 94, 110] }, { shape: 'circle', box: [124, 42, 46, 46] },
+    ],
+    aliases: ['Retry and Recovery Patterns', 'Fallback UI Design', 'Async Error Handling', 'Resource Loading and Failure States', 'Resilient Component Composition', 'Graceful Degradation', 'Exponential Backoff', 'Retries', 'Stale Data on Error', 'Idempotency Keys'],
+    category: 'async', classification: 'component-pattern', difficulty: 'advanced', minutes: 45,
+    secondary: ['state-technique'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-19', sections: full,
+    prerequisites: ['Error Boundaries', 'Reading Resources with use', 'Transitions'],
+    objectives: ['Retry the failures that can pass, a few times with growing waits, and give up on the others at once', 'Make Try again really try again, and keep the last good data when a refresh fails', 'Catch the failures that no boundary sees, and say what failed and what to do'],
+    related: ['error-boundaries', 'suspense', 'cancelling-requests', 'effects'],
+  },
 ]
