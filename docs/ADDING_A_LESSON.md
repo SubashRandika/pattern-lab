@@ -58,6 +58,10 @@ To count the renders of a class component, such as an error boundary, `logRuns` 
 
 What React does between tasks, such as dropping a transition for a newer key, cannot be seen inside `act`, which finishes every render first. Render with `createRoot` in a root of your own, with `IS_REACT_ACT_ENVIRONMENT` set to `false`, and set it back after. Make each slow item take longer than React’s 5 ms slice, so that React yields after each one and the test sees the same thing every time. Transitions has an example, for tests, a visualization and a challenge. Checks of this kind take about a second each: give their test file a longer limit.
 
+A promise that fails while nothing reads it is an unhandled rejection, and Vitest fails the whole run for it, even when every test passes. Read every promise you make. A timer in a parent that makes promises behind an error boundary leaves them unread: start it in the part that reads them, as Recovering from Failure does. When a test makes a promise that will fail, give it a `.catch` of its own. A test that expects an unhandled rejection swaps Vitest’s `unhandledRejection` listeners for its own while it runs, and one that expects an uncaught error from an action listens for `error` on the window and prevents it; Recovering from Failure and Optimistic Updates have examples.
+
+`useOptimistic` takes its type from the real state. When the reducer adds a field, such as `saving`, name the types: `useOptimistic<Shown[], Change>(chores, withChange)`.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide

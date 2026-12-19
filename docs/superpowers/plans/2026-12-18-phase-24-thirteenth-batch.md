@@ -73,8 +73,23 @@ Each line is a claim or a check in the part that owns it:
 
 ## Tasks
 
-- [ ] **1. Reading Resources with `use`** (short)
-- [ ] **2. Optimistic Updates**
-- [ ] **3. Recovering from Failure**
-- [ ] **4. The guide “Suspense or conditional loading”**
-- [ ] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents.
+- [x] **1. Reading Resources with `use`** (short)
+- [x] **2. Optimistic Updates**
+- [x] **3. Recovering from Failure**
+- [x] **4. The guide “Suspense or conditional loading”**
+- [x] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents.
+
+## Changes during the work
+
+- The product owner approved the plan on 2026-12-19, without changes.
+- **An async component** showed its content in the tests; the plan said that the fallback stayed. What goes wrong is that each later render brings the loading message back for a moment, and React logs an error. Reading a context after the `await` throws. The lesson teaches that.
+- **A promise read for the first time** shows the fallback once, for about 0.3 seconds, even when it arrived long ago. Opening it in a transition keeps the button instead. This became the recommended stage of Reading Resources with `use`, which therefore relates to Transitions instead of Deferred Values.
+- **Reading Resources with `use`** has four mistakes: `use` inside `try`/`catch`, an async component, every failure taken for an answer, and waiting before showing the episode. `use` in a click handler became a question.
+- **An optimistic value set outside a transition** still shows when a transition starts in the same event; only with no transition at all does nothing show. The question uses that case.
+- **An error thrown in an action** reaches the nearest error boundary only with the `startTransition` of `useTransition`. With the one imported from React it is reported as uncaught, and the optimistic value falls back. The lesson says so.
+- **A form’s `action`** leaves the typed text in the field until the action ends. The chores form empties its field in the submit event, and the queue mistake says why.
+- **`useOptimistic`** takes its type from the real state, so the samples name it: `useOptimistic<Shown[], Change>`.
+- **A temporary id as the key** is shown with a link in each row, which a keyboard user can reach; the focus is lost when the saved row replaces it. The server keeps an id it is given, or makes one.
+- **Recovering from Failure** shows one station, not a list. The problem section holds the Try again that reads the same promise, the refresh that throws the numbers away, and the loop that tries for ever; the mistakes are a failure in an effect, “Something went wrong”, and unlocking a bike twice when a retry has no request id.
+- **The refresh timer** lives in the part that shows the numbers. In the page, it made new promises behind an error, which nothing read, and their failures were unhandled.
+- **The browser review** found three things, fixed in the content: the suggestions of Reading Resources with `use` made its text panel scroll (axe, `scrollable-region-focusable`); three captions of Recovering from Failure moved the step buttons at 1280 by 760; and values of the Optimistic Updates diagram were wider than their shape.

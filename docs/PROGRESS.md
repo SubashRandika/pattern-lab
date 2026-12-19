@@ -1,6 +1,6 @@
 # PatternLab: Progress
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 **Current phase:** Phase 24, Thirteenth Batch of Lessons, on the branch `phase-24-thirteenth-batch`. See the [plan](superpowers/plans/2026-12-18-phase-24-thirteenth-batch.md).
 
@@ -33,7 +33,7 @@ Last updated: 2026-12-18
 - **Phase 23, twelfth batch.** Approved 2026-12-18, merged as pull request #19. Cancelling Requests (full, intermediate), Transitions and Deferred Values (full, advanced), and the comparison guide “`useTransition` or `useDeferredValue`”. Async UI and Resilience has six of its twelve lessons. See D-86 and D-87, and the [plan](superpowers/plans/2026-12-18-phase-23-twelfth-batch.md). Content only. The full check passed (1,808 unit tests, 441 browser tests).
 
 ## In progress
-- **Phase 24, thirteenth batch.** Reading Resources with `use` (short, advanced), Optimistic Updates and Recovering from Failure (full, advanced), and the comparison guide “Suspense or conditional loading”. They continue the path Async UI and Resilience.
+- **Phase 24, thirteenth batch.** Plan approved 2026-12-19. Written, checked and reported; waiting for the product owner’s approval. Reading Resources with `use` (short, advanced), Optimistic Updates and Recovering from Failure (full, advanced), and the comparison guide “Suspense or conditional loading”. Async UI and Resilience has nine of its twelve lessons. See D-88 and D-89, and the [plan](superpowers/plans/2026-12-18-phase-24-thirteenth-batch.md). Content only. The full check passed (1,894 unit tests, 456 browser tests).
 
 ## Remaining
 - **Phase 25 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -42,7 +42,7 @@ Last updated: 2026-12-18
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 23 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 24 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -50,12 +50,14 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
 - With eight browser tests at once, the code editor once needed more than 15 seconds to load, and that test failed. It passed in every run since. If it happens again, run the tests again before looking for a fault.
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
-- The tests of Transitions and Deferred Values measure time without `act` (D-86). On a heavily loaded computer, or one that slept, one of them can fail; run it again before looking for a fault.
-- On a playground page at 1280 by 760, axe reports `scrollable-region-focusable` for the text panel (`.ws-text`): it scrolls, but cannot take the focus. It happens on published lessons too: Code Splitting also at 900 pixels high. The browser tests check one playground page only, at 900 pixels high, where it passes. Found in Phase 22; it needs a change to the app.
+- The tests of Transitions and Deferred Values measure time without `act` (D-86), and the checks of the Recovering from Failure challenge wait in real time (D-88). On a heavily loaded computer, or one that slept, one of them can fail; run it again before looking for a fault.
+- In a visualization, a long name in a circle is wider than the circle: `StationNumbers` (Phase 24) and `getTriggerProps` (Phase 21). The shapes do not grow with their names; that needs a change to the app.
+- On a playground page at 1280 by 760, axe reports `scrollable-region-focusable` for the text panel (`.ws-text`): it scrolls, but cannot take the focus. It happens on published lessons too: Code Splitting also at 900 pixels high. In Phase 24 the suggestions of Reading Resources with `use` were shortened so that its panel fits at 900 pixels. The browser tests check one playground page only, at 900 pixels high, where it passes. Found in Phase 22; it needs a change to the app.
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. The product owner reviews the plan of Phase 24. After approval, write the three lessons and the guide, one commit each, then the path, the full check and the report.
-2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
+1. The product owner reviews Phase 24. After approval, push the branch `phase-24-thirteenth-batch`; the product owner opens and merges the pull request.
+2. Next batch, as CURRICULUM.md suggests: View Transitions, Activity and Coordinating Async UI, which complete Async UI and Resilience.
+3. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
