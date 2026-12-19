@@ -25,6 +25,7 @@ import { lesson as headlessComponents } from './headless-components/lesson'
 import { lesson as howReactRenders } from './how-react-renders/lesson'
 import { lesson as keysAndIdentity } from './keys-and-identity/lesson'
 import { lesson as listVirtualization } from './list-virtualization/lesson'
+import { lesson as optimisticUpdates } from './optimistic-updates/lesson'
 import { lesson as polymorphicComponents } from './polymorphic-components/lesson'
 import { lesson as propGetters } from './prop-getters/lesson'
 import { lesson as reactCompiler } from './react-compiler/lesson'
@@ -47,4 +48,4 @@ import { lesson as webWorkers } from './web-workers/lesson'
 import { lesson as whereStateLives } from './where-state-lives/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, removingEffects, composingHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, componentApiDesign, renderProps, propGetters, stateReducer, suspense, errorBoundaries, actions, cancellingRequests, transitions, deferredValues, readingResources]
+export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, removingEffects, composingHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, componentApiDesign, renderProps, propGetters, stateReducer, suspense, errorBoundaries, actions, cancellingRequests, transitions, deferredValues, readingResources, optimisticUpdates]

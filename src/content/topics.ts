@@ -700,4 +700,20 @@ export const topics: Topic[] = [
     objectives: ['Read a promise or a context with use, also in a condition or after an early return', 'Start loading where the need begins, hand the promise down, and turn an answer you expect into a value where the promise is made', 'Know where use cannot go, and why a promise read for the first time shows the fallback'],
     related: ['suspense', 'context-provider', 'error-boundaries', 'transitions'],
   },
+  {
+    id: 'optimistic-updates', slug: 'optimistic-updates', title: 'Optimistic Updates',
+    summary: 'Show a change at once, mark it as not saved, and fall back to what the server says by itself.',
+    pitch: '`tick` adds a change in a transition and asks `tickChore`. `useOptimistic` shows `chores` with the change as `shown`, and drops it when the action ends: what stays is what the server kept.',
+    figure: [
+      { shape: 'circle', box: [8, 10, 38, 38] }, { shape: 'ring', box: [8, 82, 38, 38] },
+      { arrow: [50, 32, 76, 52] }, { arrow: [50, 98, 76, 78] },
+      { shape: 'square', box: [80, 34, 62, 62] }, { arrow: [146, 65, 158, 65] }, { shape: 'triangle', box: [160, 44, 38, 42] },
+    ],
+    aliases: ['useOptimistic', 'Optimistic UI', 'Optimistic State Updates', 'Optimistic Form Submission', 'Rollback', 'Pending Items'],
+    category: 'async', classification: 'state-technique', difficulty: 'advanced', minutes: 45,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-19', sections: full,
+    prerequisites: ['Actions', 'Transitions'],
+    objectives: ['Show the result of an action at once with useOptimistic, and mark what is not saved yet', 'Let the real state decide what stays when the action ends: what the server kept, a refusal, and changes from elsewhere', 'Choose when to be optimistic, and keep ids, keys and messages right'],
+    related: ['actions', 'transitions', 'building-forms', 'error-boundaries'],
+  },
 ]
