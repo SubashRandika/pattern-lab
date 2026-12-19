@@ -684,4 +684,20 @@ export const topics: Topic[] = [
     objectives: ['Give a slow part a deferred copy of a value it receives, and wrap it in memo', 'Show that the part is behind, and keep old results instead of a loading message', 'Explain what a deferred value does not do, and keep its props the same between renders'],
     related: ['transitions', 'memoization', 'suspense'],
   },
+  {
+    id: 'reading-resources', slug: 'reading-resources', title: 'Reading Resources with use',
+    summary: 'Read a promise or a context where a part needs it, and turn an answer you expect into a value.',
+    pitch: '`Podcast` starts loading the `transcript` with `loadTranscript` when an episode opens. `Transcript` reads it with `use` only once the listener opens it, after an early return, with the size from `TextSizeContext`.',
+    figure: [
+      { shape: 'frame', box: [4, 34, 56, 88] }, { shape: 'circle', box: [14, 60, 36, 36] },
+      { arrow: [66, 78, 88, 78] }, { shape: 'ring', box: [92, 64, 28, 28] }, { arrow: [126, 78, 146, 78] },
+      { shape: 'square', box: [150, 56, 44, 44] }, { shape: 'triangle', box: [154, 4, 36, 32] }, { arrow: [172, 40, 172, 52] },
+    ],
+    aliases: ['use', 'use API', 'use(Promise)', 'use(Context)', 'Reading Promises', 'Conditional Context', 'Promises from Server Components', 'Async Client Components'],
+    category: 'async', classification: 'react-api', difficulty: 'advanced', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-19', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['Suspense', 'Error Boundaries', 'Context Provider'],
+    objectives: ['Read a promise or a context with use, also in a condition or after an early return', 'Start loading where the need begins, hand the promise down, and turn an answer you expect into a value where the promise is made', 'Know where use cannot go, and why a promise read for the first time shows the fallback'],
+    related: ['suspense', 'context-provider', 'error-boundaries', 'transitions'],
+  },
 ]
