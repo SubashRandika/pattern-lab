@@ -29,7 +29,7 @@ export const scene: Scene = {
   steps: [
     {
       id: 'tick', title: 'A tick, at once', caption: 'The click starts `tick` in a transition. It adds a change and asks `tickChore`. `withChange` applies it: `shown` has the bins ticked, “Saving…”.',
-      set: { list: rendering, action: active, server: { status: 'active', value: 'bins: 0.8 s' }, hook: { status: 'active', value: '1 change' }, reducer: active, chores: { value: 'bins not done' }, shown: { status: 'active', value: 'bins done, saving' } },
+      set: { list: rendering, action: active, server: { status: 'active', value: 'bins: 0.8 s' }, hook: { status: 'active', value: '1 change' }, reducer: active, chores: { value: 'bins not done' }, shown: { status: 'active', value: 'bins saving' } },
       flow: ['click', 'change', 'ask', 'apply', 'show'], code: code(20, 24), runs: ['tickChore', 'ChoreList', 'withChange', 'ChoreList'],
     },
     {
@@ -39,17 +39,17 @@ export const scene: Scene = {
     },
     {
       id: 'refuse', title: 'A tick that will be refused', caption: 'The bathroom is Sam’s chore, but the page cannot know that. It shows the tick at once, as before.',
-      set: { list: rendering, action: active, server: { status: 'active', value: 'bathroom: 0.8 s' }, hook: { status: 'active', value: '1 change' }, reducer: active, shown: { status: 'active', value: 'bathroom done, saving' } },
+      set: { list: rendering, action: active, server: { status: 'active', value: 'bathroom: 0.8 s' }, hook: { status: 'active', value: '1 change' }, reducer: active, shown: { status: 'active', value: 'bathroom saving' } },
       flow: ['click', 'change', 'ask', 'apply', 'show'], code: code(20, 24), runs: ['tickChore', 'ChoreList', 'withChange', 'ChoreList'],
     },
     {
       id: 'kettle', title: 'A flatmate’s chore', caption: 'Kofi’s chore arrives in `chores`. React runs `withChange` again on the new list: the kettle appears, and the bathroom stays ticked.',
-      set: { list: rendering, kofi: active, chores: { status: 'active', value: '+ kettle' }, hook: { status: 'active', value: '1 change' }, reducer: active, shown: { status: 'active', value: 'bathroom saving, + kettle' } },
+      set: { list: rendering, kofi: active, chores: { status: 'active', value: '+ kettle' }, hook: { status: 'active', value: '1 change' }, reducer: active, shown: { status: 'active', value: '+ kettle' } },
       flow: ['push', 'base', 'apply', 'show'], code: code(11, 11), runs: ['ChoreList', 'withChange', 'ChoreList'],
     },
     {
       id: 'refused', title: 'The server says no', caption: '`tick` sets the message and leaves `chores` alone. The action ends, and `shown` is `chores` again: the tick goes back, the kettle stays.',
-      set: { list: rendering, action: active, server: { value: 'bathroom: Sam’s turn' }, hook: { status: 'active', value: 'no changes' }, shown: { status: 'active', value: 'bathroom not done, + kettle' } },
+      set: { list: rendering, action: active, server: { value: 'bathroom: Sam’s turn' }, hook: { status: 'active', value: 'no changes' }, shown: { status: 'active', value: 'bathroom back' } },
       flow: ['answer', 'base', 'show'], code: code(16, 16), runs: ['ChoreList'],
     },
   ],

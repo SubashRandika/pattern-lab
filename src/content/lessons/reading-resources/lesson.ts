@@ -128,10 +128,10 @@ export const lesson: Lesson = {
   playground: {
     files: ['podcast.tsx', 'transcript.tsx', 'podcast-data.ts', 'parts.tsx'], entry: 'podcast.tsx', component: 'Podcast',
     tryThis: [
-      'Open “Live from the allotment”, then its transcript. Which line turns the server’s answer into “No transcript for this episode.”?',
-      'In `transcript.tsx`, move the two `use` lines above `if (!open)`. What does an episode show before you open its transcript?',
-      'Open an episode, wait two seconds, and open its transcript. Then replace `startTransition(() => setOpen(true))` with `setOpen(true)`, and do it again. What shows for a moment?',
-      'In `podcast-data.ts`, set `server.down` to `true`, and open a transcript. Which message appears, and what stays on the page?',
+      'Open “Live from the allotment” and its transcript. Which line gives “No transcript for this episode.”?',
+      'In `transcript.tsx`, move the two `use` lines above `if (!open)`. What does an episode show now?',
+      'Wait two seconds before you open a transcript. Then replace `startTransition(() => setOpen(true))` with `setOpen(true)`. What flashes by?',
+      'In `podcast-data.ts`, set `server.down` to `true`, and open a transcript. What stays on the page?',
     ],
   },
 

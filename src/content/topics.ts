@@ -274,7 +274,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['Props and children', 'useState'],
     objectives: ['Tell when context helps, and when props or children are better', 'Provide a value with a context, and read it with use', 'Say which components run when the value changes'],
-    related: ['children-composition', 'where-state-lives', 'compound-components'],
+    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources'],
   },
   {
     id: 'keys-and-identity', slug: 'keys-and-identity', title: 'Keys and Identity',
@@ -606,7 +606,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Effects', 'Code Splitting'],
     objectives: ['Read data with use, from promises that stay the same between renders', 'Place Suspense boundaries so that parts appear together, or on their own', 'Start the loads of a page together, and show another page’s loading message instead of the last page'],
-    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity'],
+    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity', 'reading-resources'],
   },
   {
     id: 'error-boundaries', slug: 'error-boundaries', title: 'Error Boundaries',
@@ -621,7 +621,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Components and props', 'Effects'],
     objectives: ['Tell which errors a boundary catches, and handle the others where they happen', 'Place boundaries so that a failing part takes only itself off the page', 'Report each error once, and start a boundary again with Try again or a key'],
-    related: ['render-props', 'dynamic-composition', 'suspense'],
+    related: ['render-props', 'dynamic-composition', 'suspense', 'recovering-from-failure'],
   },
   {
     id: 'actions', slug: 'actions', title: 'Actions',
@@ -636,7 +636,7 @@ export const topics: Topic[] = [
     secondary: ['state-technique'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Building Forms', 'Error Boundaries'],
     objectives: ['Run an async function as an action, and show that it is running with isPending', 'Return the answers you expect as state, keep what was typed, and let other errors reach a boundary', 'Explain why calls of useActionState run one after another, and when that matters'],
-    related: ['building-forms', 'error-boundaries', 'effects'],
+    related: ['building-forms', 'error-boundaries', 'effects', 'optimistic-updates'],
   },
   {
     id: 'cancelling-requests', slug: 'cancelling-requests', title: 'Cancelling Requests',

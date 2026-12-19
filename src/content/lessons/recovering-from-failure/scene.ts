@@ -28,12 +28,12 @@ export const scene: Scene = {
   ],
   steps: [
     {
-      id: 'load', title: 'The page opens', caption: '`StationPage` starts the load and keeps the promise. `StationNumbers` reads it with `use` and suspends: “Loading the station…”.',
+      id: 'load', title: 'The page opens', caption: '`StationPage` starts the load. `StationNumbers` reads the promise with `use`, and suspends.',
       set: { page: rendering, retries: { status: 'active', value: 'try 1' }, server: active, snapshot: { value: 'waiting' }, boundary: rendering, numbers: { status: 'rendering', value: 'suspended' } },
       flow: ['load', 'ask', 'show', 'inside'], code: page(36, 36), runs: ['StationPage', 'fetchStation', 'Boundary', 'StationNumbers', 'StationNumbers'],
     },
     {
-      id: 'busy', title: 'Busy: wait 1 second', caption: 'The server answers 503, which can pass. `withRetries` waits 1 second, then asks again. The page goes on saying “Loading the station…”.',
+      id: 'busy', title: 'Busy: wait 1 second', caption: 'A 503, which can pass. `withRetries` waits 1 second, and asks again. The page still says “Loading the station…”.',
       set: { retries: { status: 'active', value: 'try 2, after 1 s' }, server: { status: 'active', value: '503' } },
       flow: ['answer', 'ask'], code: { sample: 'retry.ts', lines: [13, 15] }, runs: ['fetchStation'],
     },
@@ -48,7 +48,7 @@ export const scene: Scene = {
       flow: ['answer', 'keep', 'read'], code: { sample: 'retry.ts', lines: [11, 12] }, runs: ['StationNumbers'],
     },
     {
-      id: 'refresh', title: 'A refresh', caption: '30 seconds after the numbers appeared, `StationNumbers` starts `refreshStation` in a transition. React keeps the numbers on screen meanwhile.',
+      id: 'refresh', title: 'A refresh', caption: '30 seconds later, `StationNumbers` starts a refresh in a transition. The numbers stay on screen.',
       set: { page: rendering, server: { status: 'active', value: 'busy' }, refresh: { status: 'active', value: 'one try' }, boundary: rendering, numbers: { status: 'rendering', value: '6 bikes, kept' } },
       flow: ['timer', 'again', 'show', 'inside'], code: page(10, 14), runs: ['fetchStation', 'StationPage', 'Boundary', 'StationNumbers'],
     },
