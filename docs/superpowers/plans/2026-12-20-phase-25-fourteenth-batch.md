@@ -85,7 +85,7 @@ Each line is a claim or a check in the part that owns it:
 - [x] **1. View Transitions** (short)
 - [x] **2. Activity** (short)
 - [x] **3. Coordinating Async UI**
-- [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-90 and D-91, CURRICULUM, ADDING_A_LESSON when a new trap is found, README counts).
+- [x] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-90 and D-91, CURRICULUM, ADDING_A_LESSON when a new trap is found, README counts).
 
 ## Changes during the work
 
@@ -108,3 +108,5 @@ Each line is a claim or a check in the part that owns it:
 - **The problem section** shows one part for the page, then a part for each, rather than a boundary for every component, which Suspense teaches as a mistake. The mistakes are waiting on purpose, code after data, and one error boundary for two parts; a key on the page’s part is a question, as planned.
 - **The recap** first did not fit at 1280 by 760: its text column was 796 pixels high. The text was shortened.
 - **The diagram** first marked waiting parts as “skipped”, which in the legend means that React skipped them. They now say “loading”, with no status.
+- **The browser review** of every new screen, in both themes and at six sizes, found three things, fixed in the content: the View Transitions sample rendered a second `main` in the playground (axe `landmark-unique`); two four-column tables, in Activity and Coordinating Async UI, scrolled sideways on a phone in a region that cannot take the focus (axe `scrollable-region-focusable`), and became lists; and one caption each in View Transitions and Activity moved the step buttons at 1280 by 760.
+- **The next batch** suggested in CURRICULUM.md opens Forms and Interactive UI: Form Validation, Keyboard and Focus and Form Actions.

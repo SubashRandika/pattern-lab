@@ -60,6 +60,10 @@ What React does between tasks, such as dropping a transition for a newer key, ca
 
 A promise that fails while nothing reads it is an unhandled rejection, and Vitest fails the whole run for it, even when every test passes. Read every promise you make. A timer in a parent that makes promises behind an error boundary leaves them unread: start it in the part that reads them, as Recovering from Failure does. When a test makes a promise that will fail, give it a `.catch` of its own. A test that expects an unhandled rejection swaps Vitest’s `unhandledRejection` listeners for its own while it runs, and one that expects an uncaught error from an action listens for `error` on the window and prevents it; Recovering from Failure and Optimistic Updates have examples.
 
+jsdom has no View Transition API, and without one React starts no view transitions and calls none of the `ViewTransition` callbacks. View Transitions has a stand-in, `view-transition-api.ts`, that runs React’s update and records what React named; React also reads `document.fonts` and element animations, which it gives. What only a browser shows, such as an animation or reduced motion, needs a browser test, as `e2e/view-transitions.spec.ts` does.
+
+`Activity` behaves differently inside `act`, which renders hidden parts at once: render as a browser does, as for transitions. Testing Library gives a part that is not displayed no accessible name, so find hidden parts by an attribute, not by role and name.
+
 `useOptimistic` takes its type from the real state. When the reducer adds a field, such as `saving`, name the types: `useOptimistic<Shown[], Change>(chores, withChange)`.
 
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
