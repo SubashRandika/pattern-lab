@@ -1,8 +1,8 @@
 # PatternLab: Progress
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
-**Current phase:** Phase 24, Thirteenth Batch of Lessons, on the branch `phase-24-thirteenth-batch`. See the [plan](superpowers/plans/2026-12-18-phase-24-thirteenth-batch.md).
+**Current phase:** Phase 25, Fourteenth Batch of Lessons, on the branch `phase-25-fourteenth-batch`. See the [plan](superpowers/plans/2026-12-20-phase-25-fourteenth-batch.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -31,18 +31,19 @@ Last updated: 2026-12-19
 - **Phase 21, tenth batch.** Approved 2026-12-18, merged as pull request #17. Removing Unnecessary Effects and Composing Hooks (full, intermediate) and Prop Getters (full, advanced). They open the path Reusable Logic and Custom Hooks with seven lessons, and complete Advanced React Patterns. See D-81 and D-82, and the [plan](superpowers/plans/2026-12-18-phase-21-tenth-batch.md). The full check passed (1,648 unit tests, 404 browser tests) after one fault in a test helper was fixed: the helper found a lesson in Mastery Tracker by a part of its name, so “Effects” also matched “Removing Unnecessary Effects”. It now matches the whole name.
 - **Phase 22, eleventh batch.** Approved 2026-12-18, merged as pull request #18. Suspense, Error Boundaries and Actions (full, intermediate). They open the path Async UI and Resilience with three of its twelve lessons. See D-83 to D-85, and the [plan](superpowers/plans/2026-12-18-phase-22-eleventh-batch.md). One change to the app, approved by the product owner: an error that a boundary catches is a line in the playground’s console, not an error of the code (D-83). The test helper `logRuns` now logs class components too.
 - **Phase 23, twelfth batch.** Approved 2026-12-18, merged as pull request #19. Cancelling Requests (full, intermediate), Transitions and Deferred Values (full, advanced), and the comparison guide “`useTransition` or `useDeferredValue`”. Async UI and Resilience has six of its twelve lessons. See D-86 and D-87, and the [plan](superpowers/plans/2026-12-18-phase-23-twelfth-batch.md). Content only. The full check passed (1,808 unit tests, 441 browser tests).
+- **Phase 24, thirteenth batch.** Approved 2026-12-20, merged as pull request #20. Reading Resources with `use` (short, advanced), Optimistic Updates and Recovering from Failure (full, advanced), and the comparison guide “Suspense or conditional loading”. Async UI and Resilience has nine of its twelve lessons. See D-88 and D-89, and the [plan](superpowers/plans/2026-12-18-phase-24-thirteenth-batch.md). Content only. The full check passed (1,894 unit tests, 456 browser tests).
 
 ## In progress
-- **Phase 24, thirteenth batch.** Plan approved 2026-12-19. Written, checked and reported; waiting for the product owner’s approval. Reading Resources with `use` (short, advanced), Optimistic Updates and Recovering from Failure (full, advanced), and the comparison guide “Suspense or conditional loading”. Async UI and Resilience has nine of its twelve lessons. See D-88 and D-89, and the [plan](superpowers/plans/2026-12-18-phase-24-thirteenth-batch.md). Content only. The full check passed (1,894 unit tests, 456 browser tests).
+- **Phase 25, fourteenth batch.** Plan approved 2026-12-20. Written, checked and reported; waiting for the product owner’s approval. View Transitions and Activity (short, advanced) and Coordinating Async UI (full, expert). With them, the path Async UI and Resilience is complete with twelve lessons. See D-90 and D-91, and the [plan](superpowers/plans/2026-12-20-phase-25-fourteenth-batch.md). Content, with one new browser test of the lesson View Transitions. The full check passed (1,963 unit tests, 472 browser tests).
 
 ## Remaining
-- **Phase 25 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 26 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 24 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 25 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -53,11 +54,13 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - The tests of Transitions and Deferred Values measure time without `act` (D-86), and the checks of the Recovering from Failure challenge wait in real time (D-88). On a heavily loaded computer, or one that slept, one of them can fail; run it again before looking for a fault.
 - In a visualization, a long name in a circle is wider than the circle: `StationNumbers` (Phase 24) and `getTriggerProps` (Phase 21). The shapes do not grow with their names; that needs a change to the app.
 - On a playground page at 1280 by 760, axe reports `scrollable-region-focusable` for the text panel (`.ws-text`): it scrolls, but cannot take the focus. It happens on published lessons too: Code Splitting also at 900 pixels high. In Phase 24 the suggestions of Reading Resources with `use` were shortened so that its panel fits at 900 pixels. The browser tests check one playground page only, at 900 pixels high, where it passes. Found in Phase 22; it needs a change to the app.
+- A table with many columns scrolls sideways on a phone, in a region that cannot take the focus (axe `scrollable-region-focusable`). In Phase 25, two four-column tables became lists to avoid it. Making the region focusable needs a change to the app.
+- The tests of Coordinating Async UI run in real time, about 20 seconds, because the 0.3 s between reveals is what they check. On a heavily loaded computer one can fail; run it again before looking for a fault.
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. The product owner reviews Phase 24. After approval, push the branch `phase-24-thirteenth-batch`; the product owner opens and merges the pull request.
-2. Next batch, as CURRICULUM.md suggests: View Transitions, Activity and Coordinating Async UI, which complete Async UI and Resilience.
+1. The product owner reviews Phase 25. After approval, push the branch `phase-25-fourteenth-batch`; the product owner opens and merges the pull request.
+2. Next batch, as CURRICULUM.md suggests: Form Validation, Keyboard and Focus and Form Actions, which open Forms and Interactive UI.
 3. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

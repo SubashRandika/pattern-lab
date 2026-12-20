@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 48 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 51 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -75,8 +75,8 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Imperative Handles | API | Advanced | Full | `useImperativeHandle`, Imperative Interaction through Refs |
 | Layout and Insertion Effects | API | Advanced | Short | `useLayoutEffect`, `useInsertionEffect` |
 | Effect Events | API | Advanced | Short | `useEffectEvent` |
-| Activity | API | Advanced | Short |  |
-| View Transitions | API | Advanced | Short | `<ViewTransition>`, `addTransitionType` |
+| **Activity** | API | Advanced | Short |  |
+| **View Transitions** | API | Advanced | Short | `<ViewTransition>`, `addTransitionType` |
 
 ### Async UI and resilience
 
@@ -91,7 +91,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **Deferred Values** | RT | Advanced | Full | `useDeferredValue`, Deferred Rendering |
 | **Reading Resources with `use`** | API | Advanced | Short | `use(Promise)`, `use(Context)` |
 | **Recovering from Failure** | CP | Advanced | Full | Retry and Recovery Patterns, Fallback UI Design, Async Error Handling, Resource Loading and Failure States, Resilient Component Composition, Graceful Degradation |
-| Coordinating Async UI | RT | Expert | Full | Coordinating Asynchronous UI Updates, Suspense and Error Boundary Coordination, Lazy Loading and Suspense Composition |
+| **Coordinating Async UI** | RT | Expert | Full | Coordinating Asynchronous UI Updates, Suspense and Error Boundary Coordination, Lazy Loading and Suspense Composition |
 
 ### Server and client rendering
 
@@ -240,7 +240,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Advanced React Patterns | **Compound Components** → **Render Props** → **Prop Getters** → **State Reducer** → **Headless Components** |
 | React State Architecture | **Where State Lives** → **Derived State** → **Structuring State** → **Reducers with `useReducer`** → **Context Provider** → Server State and Client State → Persisting State → **State Reducer** → External Stores → State Machines → Composing State Management |
 | Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → **The React Compiler** → **Efficient Context** → **List Virtualization** → **Web Workers** |
-| Async UI and Resilience | **Suspense** → **Error Boundaries** → **Actions** → **Cancelling Requests** → **Transitions** → **Deferred Values** → **Reading Resources with `use`** → **Optimistic Updates** → **Recovering from Failure** → View Transitions → Activity → Coordinating Async UI |
+| Async UI and Resilience | **Suspense** → **Error Boundaries** → **Actions** → **Cancelling Requests** → **Transitions** → **Deferred Values** → **Reading Resources with `use`** → **Optimistic Updates** → **Recovering from Failure** → **View Transitions** → **Activity** → **Coordinating Async UI** |
 | Forms and Interactive UI | **Events** → **Building Forms** → Form Validation → Keyboard and Focus → Form Actions → **Optimistic Updates** → Dynamic and Multi-Step Forms |
 | Advanced React APIs | **Refs** → **Effects** → Refs as Props → Portals → Browser APIs → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
 | Server and Client Rendering | Rendering Strategies → Server and Client Components → The Server-Client Boundary → Fetching Data → Server Functions → Hydration → Streaming |
@@ -249,7 +249,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Testing React | Testing Components → Testing Hooks, Context and Reducers → Testing Async UI → Visual and Accessibility Testing → Testing Strategy |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78) and Advanced React Patterns (D-81) are complete. React State Architecture is published with its first six lessons (D-67), Reusable Logic and Custom Hooks with seven of its nine (D-81), and Async UI and Resilience with nine of its twelve (D-84, D-86, D-88). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81) and Async UI and Resilience (D-84, D-86, D-88, D-90) are complete. React State Architecture is published with its first six lessons (D-67), and Reusable Logic and Custom Hooks with seven of its nine (D-81). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -303,7 +303,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 11, in Phase 22 | Suspense, Error Boundaries, Actions | Done: opens Async UI and Resilience with three lessons |
 | 12, in Phase 23 | Cancelling Requests, Transitions, Deferred Values, and the guide `useTransition` or `useDeferredValue` | Done: Async UI and Resilience has six lessons |
 | 13, in Phase 24 | Reading Resources with `use`, Optimistic Updates, Recovering from Failure, and the guide “Suspense or conditional loading” | Done: Async UI and Resilience has nine lessons |
+| 14, in Phase 25 | View Transitions, Activity, Coordinating Async UI | Done: completes Async UI and Resilience |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested order is to complete Async UI and Resilience with View Transitions and Activity (short, advanced) and Coordinating Async UI (full, expert): the installed React 19.3.1 exports `ViewTransition`, `addTransitionType` and `Activity` as stable APIs. Then the rest. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch opens Forms and Interactive UI with Form Validation, Keyboard and Focus and Form Actions (full, intermediate): they build on Events, Building Forms and Actions, and with Optimistic Updates give that path six of its seven lessons. React State Architecture could come instead, with Server State and Client State, Persisting State and External Stores. Then the rest. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.
