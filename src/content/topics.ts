@@ -745,6 +745,22 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react', since: '19.3' }, reviewed: '2026-12-20', sections: ['discover', 'concept', 'visualize', 'implementation', 'playground', 'mistakes', 'assessment'],
     prerequisites: ['Transitions', 'Suspense', 'CSS animations'],
     objectives: ['Say which updates animate with ViewTransition, and make the ones you want animate', 'Move an element from one view to another with a shared name, and give each kind of change its own animation with types and classes', 'Respect reduced motion, and keep the page clear where the browser cannot animate'],
-    related: ['transitions', 'deferred-values', 'suspense'],
+    related: ['transitions', 'deferred-values', 'suspense', 'activity'],
+  },
+  {
+    id: 'activity', slug: 'activity', title: 'Activity',
+    summary: 'Hide a part without losing it, stop its effects while nobody sees it, and prepare what comes next.',
+    pitch: '`SupportDesk` puts each `Conversation` in an `Activity`. Hidden, it keeps its `draft` and its DOM, and its effect closes the connection that `connect` opened, until the agent comes back.',
+    figure: [
+      { shape: 'square', box: [6, 34, 66, 66] }, { shape: 'circle', box: [20, 48, 38, 38] },
+      { arrow: [78, 67, 112, 67] }, { shape: 'triangle', box: [84, 6, 30, 26] }, { shape: 'ring', box: [84, 98, 26, 26] },
+      { shape: 'square', box: [118, 34, 66, 66] }, { shape: 'circle', box: [132, 48, 38, 38], cut: true },
+    ],
+    aliases: ['<Activity>', 'Offscreen', 'Keep-Alive', 'Hidden Tabs', 'Keeping State While Hidden', 'Pre-rendering', 'Background Rendering'],
+    category: 'apis', classification: 'react-api', difficulty: 'advanced', minutes: 25,
+    secondary: [], standing: 'recommended', source: { from: 'react', since: '19.2' }, reviewed: '2026-12-20', sections: ['discover', 'concept', 'visualize', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['Effects', 'Conditional Rendering', 'Suspense'],
+    objectives: ['Hide a part with Activity, keep its state and DOM, and say what happens to its effects and renders', 'Write effects whose cleanups undo everything, so that hiding and showing again works', 'Prepare what the user will open next, and choose between Activity, leaving a part out and keeping work outside'],
+    related: ['conditional-rendering', 'where-state-lives', 'effects', 'view-transitions'],
   },
 ]

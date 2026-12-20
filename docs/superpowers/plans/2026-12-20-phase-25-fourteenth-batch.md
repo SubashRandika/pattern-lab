@@ -83,7 +83,7 @@ Each line is a claim or a check in the part that owns it:
 ## Tasks
 
 - [x] **1. View Transitions** (short)
-- [ ] **2. Activity** (short)
+- [x] **2. Activity** (short)
 - [ ] **3. Coordinating Async UI**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-90 and D-91, CURRICULUM, ADDING_A_LESSON when a new trap is found, README counts).
 
@@ -97,3 +97,8 @@ Each line is a claim or a check in the part that owns it:
 - **`className`** is rejected by TypeScript, so its question has no sample: a comment about the type error would give the answer away. A test checks that React logs the message and does not use the class.
 - **A browser test** of the lesson, `e2e/view-transitions.spec.ts`, checks in the playground in Edge that the picture moves, that Next and Previous slide with their classes, and that nothing animates for reduced motion.
 - The diagram first had the browser below, where the call to it crossed `ViewTransition`; it now sits beside `Collection`.
+- **Activity inside `act`** behaves differently: the hidden conversations and the next history were rendered at once, not after the visible part. Its tests render as a browser does, with a root of their own and real timers, as Transitions does (D-86). React renders hidden parts at idle priority, about 50 ms after the first render in jsdom.
+- **A hidden element has no accessible name** for Testing Library, so the tests find hidden conversations by their label, not by role and name.
+- **Switching tabs** renders the desk and the newly visible conversation first, then the hidden conversations in a later pass. With the attribute `hidden`, all three render in the same pass. The visualization shows both passes.
+- **Scroll position and cursor** were left out of the text: a browser may reset them for an element that is not displayed, and nothing here tested them. The lesson claims the elements and the text in a field.
+- **The right timer** catches up on the next frame with `requestAnimationFrame`: setting the state directly in the effect breaks the lint rule `set-state-in-effect`, and a right sample should not.
