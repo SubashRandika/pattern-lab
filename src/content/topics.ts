@@ -795,4 +795,19 @@ export const topics: Topic[] = [
     objectives: ['Check a field at the right moment: after it is left, then as it is corrected, and every field on Send', 'Keep the rules in one module that the page and the server run, with rules across fields and answers from the server', 'Make every message easy to notice: linked to its field, marked invalid, and with the focus on the first field to fix'],
     related: ['building-forms', 'derived-state', 'actions', 'events'],
   },
+  {
+    id: 'keyboard-and-focus', slug: 'keyboard-and-focus', title: 'Keyboard and Focus',
+    summary: 'Make a page work with the keyboard: one stop for each group, and a focus that always goes somewhere sensible.',
+    pitch: '`Toolbar` keeps its one stop in `active`. `Board` opens `CardDialog` with `showModal`, and gives the focus to a new `Card`, or to the next one when a card is deleted.',
+    figure: [
+      { shape: 'square', box: [6, 40, 52, 52] }, { shape: 'ring', box: [17, 4, 30, 30] }, { arrow: [64, 66, 88, 66] },
+      { shape: 'circle', box: [94, 40, 52, 52] }, { arrow: [152, 66, 166, 66] }, { shape: 'triangle', box: [170, 48, 28, 28] },
+    ],
+    aliases: ['Keyboard Interaction Patterns', 'Focus Management', 'Accessible Interaction Patterns', 'Accessible Component Architecture', 'useId', 'Keyboard Navigation', 'Roving tabIndex', 'tabIndex', 'Modal Dialog', 'dialog', 'showModal', 'inert', 'autoFocus', 'focus-visible'],
+    category: 'forms', classification: 'engineering-practice', difficulty: 'intermediate', minutes: 45,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-20', sections: full,
+    prerequisites: ['Events', 'Refs'],
+    objectives: ['Make a group of controls one stop of the Tab key, with the arrows, Home and End inside', 'Decide where the focus goes when the page changes: a dialog that opens and closes, a card added or deleted, a part out of view', 'Let everyone find their way: a focus they can see, and labels and descriptions joined with ids from `useId`'],
+    related: ['events', 'refs', 'headless-components', 'compound-components'],
+  },
 ]

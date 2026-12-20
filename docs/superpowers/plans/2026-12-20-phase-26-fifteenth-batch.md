@@ -70,7 +70,7 @@ Each line is a claim or a check in the part that owns it:
 ## Tasks
 
 - [x] **1. Form Validation**
-- [ ] **2. Keyboard and Focus**
+- [x] **2. Keyboard and Focus**
 - [ ] **3. Form Actions**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-92 and D-93, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
@@ -81,3 +81,8 @@ Each line is a claim or a check in the part that owns it:
 - **A message inside the label** became part of the field’s name (“Email Enter an email…”), so the messages stand after their labels.
 - **The challenge’s checks** first overlapped: “Removes a message as soon as the field is right” passed for the starter, which never showed one, and two other checks tested the linking and the timing again. Each check now tests only its own claim; the starter passes one check out of seven.
 - The browser review of every Form Validation screen, in both themes and at six sizes, passed at the first run.
+- **Keyboard and Focus** has three tools, Add a card, Only mine and Hide Done, instead of six: every tool must work in the playground, and three are enough for the arrows, Home and End. The source is React DOM (`flushSync`, `autoFocus`, `inert`), with `useId` from React and `<dialog>` from the browser.
+- **The stand-in for `<dialog>`** lives in the challenge’s checks, which may import only React, and the lesson’s tests import it from there. It gives jsdom `showModal` and `close`, and only where they are missing.
+- **Escape** first closed the dialog in jsdom and not in Edge: a browser cancels a modal dialog only for a real key, never for one sent by a script. The lesson’s browser test found it, with the solution at 6 of 7. `pressEscape` now sends the key and then does what the browser would, unless the page prevented it, in jsdom and in Edge alike.
+- **A check passed for nothing.** “Escape and Cancel give the focus back” passed its first half for the starter, which has no dialog to close. It now requires the dialog to be open first.
+- Also checked in Edge, by the lesson’s browser test: the page behind an open dialog cannot take the focus and is not under the mouse, `:focus-visible` matches after a key and not after a click, and nothing inside `inert` takes the focus.
