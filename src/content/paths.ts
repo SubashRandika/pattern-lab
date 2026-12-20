@@ -54,7 +54,7 @@ export const paths: LearningPath[] = [
     id: 'async-ui-and-resilience', slug: 'async-ui-and-resilience', title: 'Async UI and Resilience',
     summary: 'Wait for data in a planned order, keep the page when a part fails, and send changes to the server without flags written by hand.',
     prerequisites: ['useState', 'useEffect', 'Forms'],
-    objectives: ['Decide with Suspense boundaries what appears together while data loads', 'Keep a page on screen when one of its parts fails, and report the error', 'Run changes as actions, with a pending state, answers in order and errors that reach a boundary', 'Stop the requests that the page no longer waits for', 'Keep fields quick while slow parts follow, with transitions and deferred values'],
-    lessons: ['suspense', 'error-boundaries', 'actions', 'cancelling-requests', 'transitions', 'deferred-values'],
+    objectives: ['Decide with Suspense boundaries what appears together while data loads', 'Keep a page on screen when one of its parts fails, and report the error', 'Run changes as actions, with a pending state, answers in order and errors that reach a boundary', 'Stop the requests that the page no longer waits for', 'Keep fields quick while slow parts follow, with transitions and deferred values', 'Read promises and contexts with use, and show changes at once while the server answers', 'Retry what can pass, and keep what the page has when a request fails'],
+    lessons: ['suspense', 'error-boundaries', 'actions', 'cancelling-requests', 'transitions', 'deferred-values', 'reading-resources', 'optimistic-updates', 'recovering-from-failure'],
   },
 ]
