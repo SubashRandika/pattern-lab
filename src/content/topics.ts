@@ -731,4 +731,20 @@ export const topics: Topic[] = [
     objectives: ['Retry the failures that can pass, a few times with growing waits, and give up on the others at once', 'Make Try again really try again, and keep the last good data when a refresh fails', 'Catch the failures that no boundary sees, and say what failed and what to do'],
     related: ['error-boundaries', 'suspense', 'cancelling-requests', 'effects'],
   },
+  {
+    id: 'view-transitions', slug: 'view-transitions', title: 'View Transitions',
+    summary: 'Animate between what was and what is, with the browser, without holding back an update.',
+    pitch: '`Collection` changes the page in `startTransition`. A `ViewTransition` around each picture gives the card and the `ObjectPage` the same `name`, so the browser moves one into the other, and `addTransitionType` picks the slide for Next and Previous.',
+    figure: [
+      { shape: 'square', box: [6, 40, 60, 60] }, { shape: 'circle', box: [20, 54, 32, 32] },
+      { arrow: [72, 70, 124, 70] }, { shape: 'triangle', box: [82, 10, 34, 30] }, { shape: 'ring', box: [86, 84, 26, 26] },
+      { shape: 'square', box: [130, 22, 66, 96] }, { shape: 'circle', box: [140, 34, 46, 46] },
+    ],
+    aliases: ['ViewTransition', 'addTransitionType', 'View Transition API', 'startViewTransition', 'Shared Element Transitions', 'Page Transitions', 'Animated Navigation', 'Enter and Exit Animations'],
+    category: 'apis', classification: 'react-api', difficulty: 'advanced', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'react', since: '19.3' }, reviewed: '2026-12-20', sections: ['discover', 'concept', 'visualize', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['Transitions', 'Suspense', 'CSS animations'],
+    objectives: ['Say which updates animate with ViewTransition, and make the ones you want animate', 'Move an element from one view to another with a shared name, and give each kind of change its own animation with types and classes', 'Respect reduced motion, and keep the page clear where the browser cannot animate'],
+    related: ['transitions', 'deferred-values', 'suspense'],
+  },
 ]
