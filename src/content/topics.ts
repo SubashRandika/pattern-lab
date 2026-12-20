@@ -47,7 +47,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
     prerequisites: ['Components and props', 'useState'],
     objectives: ['Write a condition that shows nothing when there is nothing', 'Handle loading, failure and empty in the right order', 'Know what is lost when a part leaves the page'],
-    related: ['how-react-renders', 'state-basics', 'children-composition'],
+    related: ['how-react-renders', 'state-basics', 'children-composition', 'activity'],
   },
   {
     id: 'events', slug: 'events', title: 'Events',
@@ -137,7 +137,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Describe when an effect starts and stops', 'Write an effect that leaves nothing behind', 'Recognise when no effect is needed'],
-    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests'],
+    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests', 'activity'],
   },
   {
     id: 'building-forms', slug: 'building-forms', title: 'Building Forms',
@@ -606,7 +606,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Effects', 'Code Splitting'],
     objectives: ['Read data with use, from promises that stay the same between renders', 'Place Suspense boundaries so that parts appear together, or on their own', 'Start the loads of a page together, and show another page’s loading message instead of the last page'],
-    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity', 'reading-resources'],
+    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity', 'reading-resources', 'coordinating-async-ui'],
   },
   {
     id: 'error-boundaries', slug: 'error-boundaries', title: 'Error Boundaries',
@@ -667,7 +667,7 @@ export const topics: Topic[] = [
     secondary: ['performance-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['useState', 'Memoization'],
     objectives: ['Split an update into an urgent part and a part that can wait', 'Show with isPending that the screen is behind, and keep the old content', 'Explain what a transition cannot do, and where it needs memo and small components'],
-    related: ['memoization', 'web-workers', 'actions', 'suspense'],
+    related: ['memoization', 'web-workers', 'actions', 'suspense', 'view-transitions'],
   },
   {
     id: 'deferred-values', slug: 'deferred-values', title: 'Deferred Values',

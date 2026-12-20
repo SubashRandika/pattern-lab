@@ -15,7 +15,7 @@ export function Collection() {
   }
 
   return (
-    <main>
+    <div>
       <style>{css}</style>
       {object ? (
         <ViewTransition key={object.id} enter={enterFrom} exit={exitTo}>
@@ -28,6 +28,6 @@ export function Collection() {
       ) : (
         <Grid onOpen={(id) => go(id)} />
       )}
-    </main>
+    </div>
   )
 }

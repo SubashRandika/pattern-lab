@@ -35,11 +35,11 @@ export const lesson: Lesson = {
 
   concept: [
     { type: 'prose', text: 'Coordinating async UI means planning the whole screen instead of each part on its own. For each part, decide when it appears, what happens when it fails, and what happens when the screen changes.' },
-    { type: 'table', head: ['The part', 'Appears', 'If it fails', 'On another match'], rows: [
-      ['Score and line-ups', 'Together, first', 'The page says so', 'The old ones stay until the new ones are ready'],
-      ['Commentary', 'On its own, later', 'It says so in its place', 'A loading message, never the old commentary'],
-      ['Statistics', 'On its own, later', 'It says so in its place', 'A loading message'],
-      ['List of matches', 'At once', 'Nothing to load', 'Marked as busy'],
+    { type: 'list', items: [
+      '**Score and line-ups** appear together, first. If they fail, the page says so. On another match, the old ones stay until the new ones are ready.',
+      '**Commentary** appears on its own, later, and says so in its place if it fails. On another match, it says that it is loading, and never shows the old commentary.',
+      '**Statistics** appear on their own, later, and fail on their own. On another match, they say that they are loading.',
+      '**The list of matches** is there at once. While another match loads, it is marked as busy.',
     ] },
     { type: 'prose', text: 'Then build the plan from three tools you know: a part that pairs a Suspense boundary with an error boundary, loads that all start together, and a transition for changes.' },
     { type: 'heading', text: 'A part loads and fails on its own' },

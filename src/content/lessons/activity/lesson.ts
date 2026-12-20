@@ -35,11 +35,10 @@ export const lesson: Lesson = {
 
   concept: [
     { type: 'prose', text: '`Activity` shows or hides the part inside it, without removing it. Its `mode` is `visible` or `hidden`. It came with React 19.2.' },
-    { type: 'table', head: ['The part', 'Left out', 'Hidden with `hidden`', 'In a hidden `Activity`'], rows: [
-      ['State and DOM', 'Lost', 'Kept', 'Kept'],
-      ['Effects', 'Cleaned up', 'Keep running', 'Cleaned up, and run again when shown'],
-      ['Renders', 'Never', 'With everything else', 'After everything visible'],
-      ['Shown again', 'From the start', 'As it was', 'As it was, with its effects started again'],
+    { type: 'list', items: [
+      '**Left out**, the part loses its state and its DOM, and its effects are cleaned up. Shown again, it starts from the start.',
+      '**Hidden with `hidden`**, it keeps its state and its DOM, its effects keep running, and it renders with everything else.',
+      '**In a hidden `Activity`**, it keeps its state and its DOM, its effects are cleaned up, and it renders after everything visible. Shown again, it is as it was, and its effects start again.',
     ] },
     { type: 'heading', text: 'What hidden means' },
     { type: 'list', items: [

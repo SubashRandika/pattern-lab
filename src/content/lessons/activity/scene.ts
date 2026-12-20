@@ -33,7 +33,7 @@ export const scene: Scene = {
       flow: ['keep'], code: conversation(21, 21), runs: ['Conversation'],
     },
     {
-      id: 'hide', title: 'Hidden', caption: 'The agent opens Jonas. React renders the desk and Jonas first. Amara’s effect is cleaned up, so the connection closes, and her `section` gets `display: none`.',
+      id: 'hide', title: 'Hidden', caption: 'The agent opens Jonas, whom React renders first. Amara’s effect is cleaned up: her connection closes, and her `section` gets `display: none`.',
       set: { desk: rendering, activity: { status: 'active', value: 'hidden' }, dom: { status: 'active', value: 'display: none' }, connect: { status: 'active', value: 'closed' } },
       flow: ['wrap', 'place'], code: desk(13, 13), runs: ['SupportDesk', 'Tabs', 'Conversation'],
     },

@@ -48,7 +48,7 @@ export const scene: Scene = {
       set: { browser: { status: 'active', value: 'animating' }, name: { value: '(none)' } },
     },
     {
-      id: 'plain', title: 'Without a transition', caption: 'The same click, with the state set directly: React renders and changes the page at once. No names, no pictures, no animation.',
+      id: 'plain', title: 'Without a transition', caption: 'Without a transition, React changes the page at once: nothing is named, and nothing animates.',
       set: { page: rendering, object: rendering, start: { status: 'skipped' }, browser: { status: 'skipped', value: 'not asked' } },
       flow: ['show'], code: { sample: 'collection-1.tsx', lines: [10, 11] }, runs: ['Collection', 'ObjectPage', 'Picture'],
     },
