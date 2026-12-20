@@ -84,7 +84,7 @@ Each line is a claim or a check in the part that owns it:
 
 - [x] **1. View Transitions** (short)
 - [x] **2. Activity** (short)
-- [ ] **3. Coordinating Async UI**
+- [x] **3. Coordinating Async UI**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at phone width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-90 and D-91, CURRICULUM, ADDING_A_LESSON when a new trap is found, README counts).
 
 ## Changes during the work
@@ -102,3 +102,9 @@ Each line is a claim or a check in the part that owns it:
 - **Switching tabs** renders the desk and the newly visible conversation first, then the hidden conversations in a later pass. With the attribute `hidden`, all three render in the same pass. The visualization shows both passes.
 - **Scroll position and cursor** were left out of the text: a browser may reset them for an element that is not displayed, and nothing here tested them. The lesson claims the elements and the text in a field.
 - **The right timer** catches up on the next frame with `requestAnimationFrame`: setting the state directly in the effect breaks the lint rule `set-state-in-effect`, and a right sample should not.
+- **Coordinating Async UI** measured, with the server times of the lesson (score 0.3 s, line-ups 0.5 s, chart code 0.6 s, statistics 0.7 s, commentary 0.9 s): score and line-ups at 0.51 s, statistics at 0.82 s, commentary at 1.13 s; a new match in a transition kept the old page, marked busy, until its score and line-ups at 0.5 s, then showed the new parts’ loading messages. These timings are the visualization, and its test checks them in real time.
+- **Its tests run in real time**, because the 0.3 s between reveals is what they check: about 20 seconds for the file, with a longer limit per test.
+- **The challenge’s seven checks** run inside `act`, as every challenge does, and test what the page shows and when the server was asked; none depends on the 0.3 s. The first version of “A failed commentary says so” read the statistics the moment the alert appeared, so a slower but right page failed it; the check now waits for them.
+- **The problem section** shows one part for the page, then a part for each, rather than a boundary for every component, which Suspense teaches as a mistake. The mistakes are waiting on purpose, code after data, and one error boundary for two parts; a key on the page’s part is a question, as planned.
+- **The recap** first did not fit at 1280 by 760: its text column was 796 pixels high. The text was shortened.
+- **The diagram** first marked waiting parts as “skipped”, which in the legend means that React skipped them. They now say “loading”, with no status.

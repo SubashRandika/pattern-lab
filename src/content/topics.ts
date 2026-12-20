@@ -763,4 +763,20 @@ export const topics: Topic[] = [
     objectives: ['Hide a part with Activity, keep its state and DOM, and say what happens to its effects and renders', 'Write effects whose cleanups undo everything, so that hiding and showing again works', 'Prepare what the user will open next, and choose between Activity, leaving a part out and keeping work outside'],
     related: ['conditional-rendering', 'where-state-lives', 'effects', 'view-transitions'],
   },
+  {
+    id: 'coordinating-async-ui', slug: 'coordinating-async-ui', title: 'Coordinating Async UI',
+    summary: 'Plan a whole screen that loads, fails and changes in its own time: what appears together, what fails alone, and what stays.',
+    pitch: '`MatchPage` starts every load of a `match` at once. The `Score` and the line-ups wait in one `Part`. `Commentary` and `Statistics` each have their own, keyed by the match, so another match keeps the old page until its score is ready.',
+    figure: [
+      { shape: 'square', box: [6, 30, 66, 66] }, { shape: 'circle', box: [20, 44, 38, 38] },
+      { arrow: [78, 63, 100, 63] }, { shape: 'triangle', box: [106, 44, 40, 36] },
+      { arrow: [152, 63, 166, 63] }, { shape: 'bar', box: [170, 54, 26, 18] },
+    ],
+    aliases: ['Coordinating Asynchronous UI Updates', 'Suspense and Error Boundary Coordination', 'Lazy Loading and Suspense Composition', 'Loading Sequence', 'Reveal Order', 'Popcorn Loading', 'Request Waterfalls'],
+    category: 'async', classification: 'rendering-technique', difficulty: 'expert', minutes: 50,
+    secondary: ['component-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-20', sections: full,
+    prerequisites: ['Suspense', 'Error Boundaries', 'Transitions', 'Code Splitting'],
+    objectives: ['Plan which parts of a screen appear together, later or on their own, and know what React adds to the timing', 'Pair a loading boundary with an error boundary for each part, and change the screen in a transition through new boundaries', 'Start every load of a screen at once, code included, and place the boundaries'],
+    related: ['suspense', 'error-boundaries', 'transitions', 'code-splitting', 'recovering-from-failure'],
+  },
 ]
