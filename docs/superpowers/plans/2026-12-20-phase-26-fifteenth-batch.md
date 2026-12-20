@@ -69,9 +69,15 @@ Each line is a claim or a check in the part that owns it:
 
 ## Tasks
 
-- [ ] **1. Form Validation**
+- [x] **1. Form Validation**
 - [ ] **2. Keyboard and Focus**
 - [ ] **3. Form Actions**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-92 and D-93, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
+
+- The product owner approved the plan on 2026-12-20, without changes.
+- **Form Validation** keeps the values in state and sends with `onSubmit`, so React’s reset after an action does not touch them; the lesson does not teach that reset again. Its rules live in `rules.ts`, which the fake server imports too. The real-world stage writes the same rules with Zod 4.6.7, already a dependency of the project; a test checks that both give the same messages for nine entries, the empty one included.
+- **A message inside the label** became part of the field’s name (“Email Enter an email…”), so the messages stand after their labels.
+- **The challenge’s checks** first overlapped: “Removes a message as soon as the field is right” passed for the starter, which never showed one, and two other checks tested the linking and the timing again. Each check now tests only its own claim; the starter passes one check out of seven.
+- The browser review of every Form Validation screen, in both themes and at six sizes, passed at the first run.

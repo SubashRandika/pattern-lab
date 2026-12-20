@@ -779,4 +779,20 @@ export const topics: Topic[] = [
     objectives: ['Plan which parts of a screen appear together, later or on their own, and know what React adds to the timing', 'Pair a loading boundary with an error boundary for each part, and change the screen in a transition through new boundaries', 'Start every load of a screen at once, code included, and place the boundaries'],
     related: ['suspense', 'error-boundaries', 'transitions', 'code-splitting', 'recovering-from-failure'],
   },
+  {
+    id: 'form-validation', slug: 'form-validation', title: 'Form Validation',
+    summary: 'Check a form with one set of rules, speak at the right moment, and make every message easy to find.',
+    pitch: '`EntryForm` runs `checkEntry` at every render, and shows a message once its field is in `left` or the form was sent. Each `Field` links its message, and `submitEntry` runs the same rules on the server.',
+    figure: [
+      { shape: 'square', box: [6, 40, 52, 52] }, { arrow: [64, 66, 88, 66] },
+      { shape: 'circle', box: [94, 40, 52, 52] }, { shape: 'ring', box: [104, 4, 30, 30] },
+      { arrow: [152, 66, 166, 66] }, { shape: 'triangle', box: [170, 48, 28, 28] },
+    ],
+    aliases: ['Form Validation Architecture', 'Field-Level Validation', 'Cross-Field Validation', 'Error and Success State Management', 'Validation Timing', 'Inline Validation', 'Server-Side Validation', 'Accessible Error Messages', 'aria-invalid', 'aria-describedby', 'Zod', 'React Hook Form'],
+    category: 'forms', classification: 'state-technique', difficulty: 'intermediate', minutes: 45,
+    secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-20', sections: full,
+    prerequisites: ['Building Forms', 'Derived State', 'Events'],
+    objectives: ['Check a field at the right moment: after it is left, then as it is corrected, and every field on Send', 'Keep the rules in one module that the page and the server run, with rules across fields and answers from the server', 'Make every message easy to notice: linked to its field, marked invalid, and with the focus on the first field to fix'],
+    related: ['building-forms', 'derived-state', 'actions', 'events'],
+  },
 ]
