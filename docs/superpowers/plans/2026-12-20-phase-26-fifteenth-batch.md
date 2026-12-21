@@ -71,7 +71,7 @@ Each line is a claim or a check in the part that owns it:
 
 - [x] **1. Form Validation**
 - [x] **2. Keyboard and Focus**
-- [ ] **3. Form Actions**
+- [x] **3. Form Actions**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-92 and D-93, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
@@ -86,3 +86,8 @@ Each line is a claim or a check in the part that owns it:
 - **Escape** first closed the dialog in jsdom and not in Edge: a browser cancels a modal dialog only for a real key, never for one sent by a script. The lesson’s browser test found it, with the solution at 6 of 7. `pressEscape` now sends the key and then does what the browser would, unless the page prevented it, in jsdom and in Edge alike.
 - **A check passed for nothing.** “Escape and Cancel give the focus back” passed its first half for the starter, which has no dialog to close. It now requires the dialog to be open first.
 - Also checked in Edge, by the lesson’s browser test: the page behind an open dialog cannot take the focus and is not under the mouse, `:focus-visible` matches after a key and not after a click, and nothing inside `inert` takes the focus.
+- **Form Actions teaches a different rule about the reset than planned.** The plan said that a level kept in state stays after the reset. It is true for text only. In jsdom and in Edge, a `<select>` with `value` from state shows its first option after the reset, a radio with `checked` its first choice, and a checkbox is unticked, while the state still holds the choice: the page and the state disagree, and the next proposal is sent at the wrong level. The lesson teaches that the reset puts every field back to its default, with a table of what each kind of field does. The level is a group of radios with `defaultChecked` from the state, because a `<select>` keeps the `defaultValue` it was first given.
+- **The problem** changed with it: first a draft that empties the form, then everything in state, which sends the talk at the wrong level. “Start again empties nothing” was dropped.
+- **A button whose `formAction` is a function cannot have a name.** React keeps the name for itself and writes an error, and the data has none. So the name and value of the form’s own button tell which one was pressed.
+- **An action that never ended held back the reset of every later test**, through a test helper that kept only the last of its waiting calls. Each check of the challenge now answers everything it started, also when it fails.
+- **user-event does not notice a form reset**, and types after the old text. Tests and checks clear a field before they type in it again.

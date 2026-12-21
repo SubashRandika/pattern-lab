@@ -810,4 +810,19 @@ export const topics: Topic[] = [
     objectives: ['Make a group of controls one stop of the Tab key, with the arrows, Home and End inside', 'Decide where the focus goes when the page changes: a dialog that opens and closes, a card added or deleted, a part out of view', 'Let everyone find their way: a focus they can see, and labels and descriptions joined with ids from `useId`'],
     related: ['events', 'refs', 'headless-components', 'compound-components'],
   },
+  {
+    id: 'form-actions', slug: 'form-actions', title: 'Form Actions',
+    summary: 'Buttons that know what their form is doing, a second button with its own action, and a reset that leaves what it should.',
+    pitch: '`ProposalForm` runs `send` for `SendButton` and `save` for `DraftButton`. After each action React puts the fields back to their defaults, and the saved `draft` is one.',
+    figure: [
+      { shape: 'circle', box: [8, 12, 44, 44] }, { arrow: [58, 34, 92, 34] }, { shape: 'square', box: [98, 10, 48, 48] },
+      { shape: 'bar', box: [8, 84, 44, 22] }, { arrow: [58, 95, 92, 95] }, { shape: 'triangle', box: [98, 72, 48, 46] }, { shape: 'ring', box: [160, 78, 32, 32] },
+    ],
+    aliases: ['useFormStatus', 'React DOM form APIs', 'Pending Form States', 'requestFormReset', 'formAction', 'Form Reset', 'Submit Button Pattern', 'Save Draft', 'Double Submission', 'defaultValue', 'defaultChecked'],
+    category: 'forms', classification: 'react-api', difficulty: 'intermediate', minutes: 45,
+    secondary: [], standing: 'recommended', source: { from: 'react-dom', since: '19' }, reviewed: '2026-12-21', sections: full,
+    prerequisites: ['Building Forms', 'Actions'],
+    objectives: ['Show in the buttons of a form that it is busy, and which one was pressed, with `useFormStatus`', 'Give a second button an action of its own with `formAction`, and keep a form from being sent twice', 'Decide what is left in the fields after an action, with their defaults and `requestFormReset`'],
+    related: ['actions', 'building-forms', 'optimistic-updates', 'form-validation'],
+  },
 ]
