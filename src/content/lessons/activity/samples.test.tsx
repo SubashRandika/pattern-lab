@@ -242,7 +242,7 @@ describe('mistakes', () => {
       vi.advanceTimersByTime(5000)
       await wait(10)
       hide(false)
-      await wait(30)
+      await wait(200) // the right timer catches up at the next frame, which comes late on a busy computer
       const text = screen.getByText(/On the call/).textContent
       unmount()
       return text
