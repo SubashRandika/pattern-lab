@@ -1,8 +1,9 @@
 import type { Guide } from '@/content/schema'
 import { guide as compoundOrConfiguration } from './compound-or-configuration/guide'
+import { guide as contextOrStore } from './context-or-store/guide'
 import { guide as stateOrReducer } from './state-or-reducer/guide'
 import { guide as suspenseOrConditional } from './suspense-or-conditional/guide'
 import { guide as transitionOrDeferred } from './transition-or-deferred/guide'
 
 /** Every published comparison guide. */
-export const guides: Guide[] = [compoundOrConfiguration, stateOrReducer, transitionOrDeferred, suspenseOrConditional]
+export const guides: Guide[] = [compoundOrConfiguration, stateOrReducer, transitionOrDeferred, suspenseOrConditional, contextOrStore]
