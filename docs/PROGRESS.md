@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-21
 
-**Current phase:** Phase 26, Fifteenth Batch of Lessons, on the branch `phase-26-fifteenth-batch`. See the [plan](superpowers/plans/2026-12-20-phase-26-fifteenth-batch.md).
+**Current phase:** Phase 27, Sixteenth Batch of Lessons, on the branch `phase-27-sixteenth-batch`. See the [plan](superpowers/plans/2026-12-21-phase-27-sixteenth-batch.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -33,25 +33,26 @@ Last updated: 2026-12-21
 - **Phase 23, twelfth batch.** Approved 2026-12-18, merged as pull request #19. Cancelling Requests (full, intermediate), Transitions and Deferred Values (full, advanced), and the comparison guide “`useTransition` or `useDeferredValue`”. Async UI and Resilience has six of its twelve lessons. See D-86 and D-87, and the [plan](superpowers/plans/2026-12-18-phase-23-twelfth-batch.md). Content only. The full check passed (1,808 unit tests, 441 browser tests).
 - **Phase 24, thirteenth batch.** Approved 2026-12-20, merged as pull request #20. Reading Resources with `use` (short, advanced), Optimistic Updates and Recovering from Failure (full, advanced), and the comparison guide “Suspense or conditional loading”. Async UI and Resilience has nine of its twelve lessons. See D-88 and D-89, and the [plan](superpowers/plans/2026-12-18-phase-24-thirteenth-batch.md). Content only. The full check passed (1,894 unit tests, 456 browser tests).
 - **Phase 25, fourteenth batch.** Approved 2026-12-20, merged as pull request #21. View Transitions and Activity (short, advanced) and Coordinating Async UI (full, expert). With them, the path Async UI and Resilience is complete with twelve lessons. See D-90 and D-91, and the [plan](superpowers/plans/2026-12-20-phase-25-fourteenth-batch.md). Content, with one new browser test of the lesson View Transitions. The full check passed (1,963 unit tests, 472 browser tests).
+- **Phase 26, fifteenth batch.** Approved 2026-12-21, merged as pull request #22. Form Validation, Keyboard and Focus and Form Actions (full, intermediate). They open the path Forms and Interactive UI with six of its seven lessons. See D-92 and D-93. Content, with one new browser test for each of the last two lessons. The full check passed (2,041 unit tests, 496 browser tests) after one fault was fixed: a test of the lesson Activity (Phase 25) waited 30 ms for a timer that catches up after 32 to 48 ms. See the [plan](superpowers/plans/2026-12-20-phase-26-fifteenth-batch.md).
 
 ## In progress
-- **Phase 26, fifteenth batch.** Written and checked 2026-12-21, waiting for the product owner’s approval. Form Validation, Keyboard and Focus and Form Actions (full, intermediate). They open the path Forms and Interactive UI with six of its seven lessons. See D-92 and D-93. Content, with one new browser test for each of the last two lessons. The full check passed (2,041 unit tests, 496 browser tests) after one fault was fixed: a test of the lesson Activity (Phase 25) waited 30 ms for a timer that catches up after 32 to 48 ms. See the [plan](superpowers/plans/2026-12-20-phase-26-fifteenth-batch.md).
+- **Phase 27, sixteenth batch.** Written and checked 2026-12-21, waiting for the product owner’s approval. Server State and Client State (short, intermediate), Persisting State (full, intermediate) and External Stores (full, advanced), and the guide “Context or an external store”. With them, React State Architecture has nine of its eleven lessons. See D-94 and D-95. TanStack Query and Zustand were added as dev dependencies, for the tests of samples only. The full check passed (2,117 unit tests, 518 browser tests). The browser tests were run twice: the first time the computer went into standby several times, and 22 tests ran out of time.
 
 ## Remaining
-- **Phase 27 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 28 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 26 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 27 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
 - On Windows, start the unit tests from a path with a capital drive letter (`C:`). From `c:`, every test file fails with “Vitest failed to find the current suite”.
 - npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
 - With eight browser tests at once, the code editor once needed more than 15 seconds to load, and that test failed. It passed in every run since. If it happens again, run the tests again before looking for a fault.
-- If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again.
+- If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again. The Windows event log (Kernel-Power, events 506 and 507) shows whether it slept. A process that calls `SetThreadExecutionState` keeps it awake while the tests run.
 - The tests of Transitions and Deferred Values measure time without `act` (D-86), and the checks of the Recovering from Failure challenge wait in real time (D-88). On a heavily loaded computer, or one that slept, one of them can fail; run it again before looking for a fault.
 - In a visualization, a long name in a circle is wider than the circle: `StationNumbers` (Phase 24) and `getTriggerProps` (Phase 21). The shapes do not grow with their names; that needs a change to the app.
 - On a playground page at 1280 by 760, axe reports `scrollable-region-focusable` for the text panel (`.ws-text`): it scrolls, but cannot take the focus. It happens on published lessons too: Code Splitting also at 900 pixels high. In Phase 24 the suggestions of Reading Resources with `use` were shortened so that its panel fits at 900 pixels. The browser tests check one playground page only, at 900 pixels high, where it passes. Found in Phase 22; it needs a change to the app.
