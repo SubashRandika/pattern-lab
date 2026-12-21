@@ -1,6 +1,6 @@
 # PatternLab: Progress
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 **Current phase:** Phase 26, Fifteenth Batch of Lessons, on the branch `phase-26-fifteenth-batch`. See the [plan](superpowers/plans/2026-12-20-phase-26-fifteenth-batch.md).
 
@@ -35,7 +35,7 @@ Last updated: 2026-12-20
 - **Phase 25, fourteenth batch.** Approved 2026-12-20, merged as pull request #21. View Transitions and Activity (short, advanced) and Coordinating Async UI (full, expert). With them, the path Async UI and Resilience is complete with twelve lessons. See D-90 and D-91, and the [plan](superpowers/plans/2026-12-20-phase-25-fourteenth-batch.md). Content, with one new browser test of the lesson View Transitions. The full check passed (1,963 unit tests, 472 browser tests).
 
 ## In progress
-- **Phase 26, fifteenth batch.** Planned 2026-12-20, waiting for the product owner’s approval of the plan. Form Validation, Keyboard and Focus and Form Actions (full, intermediate). They open the path Forms and Interactive UI with six of its seven lessons.
+- **Phase 26, fifteenth batch.** Written and checked 2026-12-21, waiting for the product owner’s approval. Form Validation, Keyboard and Focus and Form Actions (full, intermediate). They open the path Forms and Interactive UI with six of its seven lessons. See D-92 and D-93. Content, with one new browser test for each of the last two lessons. The full check passed (2,041 unit tests, 496 browser tests) after one fault was fixed: a test of the lesson Activity (Phase 25) waited 30 ms for a timer that catches up after 32 to 48 ms. See the [plan](superpowers/plans/2026-12-20-phase-26-fifteenth-batch.md).
 
 ## Remaining
 - **Phase 27 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -44,7 +44,7 @@ Last updated: 2026-12-20
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 25 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 26 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.

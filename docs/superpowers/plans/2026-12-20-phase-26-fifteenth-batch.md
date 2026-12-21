@@ -72,7 +72,7 @@ Each line is a claim or a check in the part that owns it:
 - [x] **1. Form Validation**
 - [x] **2. Keyboard and Focus**
 - [x] **3. Form Actions**
-- [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-92 and D-93, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-92 and D-93, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
@@ -91,3 +91,5 @@ Each line is a claim or a check in the part that owns it:
 - **A button whose `formAction` is a function cannot have a name.** React keeps the name for itself and writes an error, and the data has none. So the name and value of the form’s own button tell which one was pressed.
 - **An action that never ended held back the reset of every later test**, through a test helper that kept only the last of its waiting calls. Each check of the challenge now answers everything it started, also when it fails.
 - **user-event does not notice a form reset**, and types after the old text. Tests and checks clear a field before they type in it again.
+- **Found by looking at the screens:** the pictures of Form Validation and Keyboard and Focus were nearly the same, so the second was drawn again; and the objectives of the two new lessons showed their backticks, because objectives are plain text (now in ADDING_A_LESSON).
+- **The full check found a test of the lesson Activity (Phase 25) that failed every time.** It gave a timer 30 ms to catch up at the next frame, and the frame comes after 32 to 48 ms. It waits 200 ms now. The lesson itself is right, and was not changed.
