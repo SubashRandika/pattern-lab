@@ -78,13 +78,17 @@ Each line is a claim, a mistake or a check in the part that owns it:
 ## Tasks
 
 - [x] **1. Server State and Client State**
-- [ ] **2. Persisting State**, with a browser test for two tabs and a storage that refuses
-- [ ] **3. External Stores**, with a browser test for one page that must not show two prices
-- [ ] **4. The guide “Context or an external store”**
-- [ ] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-94 and D-95, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **2. Persisting State**, with a browser test for two tabs and a storage that refuses
+- [x] **3. External Stores**, with a browser test for one page that must not show two prices
+- [x] **4. The guide “Context or an external store”**
+- [x] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-94 and D-95, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
 - The product owner approved the plan on 2026-12-21, and allowed libraries to be installed where they help. The constraint on libraries was changed.
 - **Server State and Client State** cancels an appointment instead of moving one: the count in the header then shows the disagreement at once, and no second form is needed. Its real-world stage is the same page with TanStack Query, run by our tests, with its defaults checked: a copy is never fresh unless `staleTime` says so, and it is read again when the window gets the focus back.
 - The page’s own provider drops an older answer that arrives late, and reads after the change has been made. Reading before it brings the old day back; that is a question of the lesson.
+- **Persisting State:** opening the app again in the playground first lost what was typed in the last half second, because React renders the new puzzle before the old one has saved in its cleanup. The playground now closes it first, as a reload does. The table of six places to keep state scrolled sideways on a phone, and became a list.
+- **External Stores:** a bid that is missed shows at the next bid for any lot, so the text says “until the next one”. The challenge asks for a store and its hook, and leaves out the total and the filtered list, which test the caller and not the store; what a new list does is a mistake and a question of the lesson. The value for the server is tested in the lesson only, because checks may import only React.
+- **Pictures:** a shape drawn with `cut` alone cannot be seen, because it has the colour of the background. Two new pictures were drawn again.
+- Persisting State, External Stores and the guide are in one commit, because they share the lists of topics and links.

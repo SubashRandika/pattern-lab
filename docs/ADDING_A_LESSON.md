@@ -68,6 +68,14 @@ React resets a form after its `action`, and user-event does not notice: it types
 
 A check that fails stops at once, and an action it started then waits for ever and holds back every later check. Answer everything in a `finally`, as the checks of Form Actions do.
 
+The sandbox has no storage: `localStorage`, `sessionStorage`, `indexedDB` and `history.replaceState` throw a `SecurityError`. A lesson that saves something takes its storage as a parameter, as Persisting State does, and a browser test checks the real one.
+
+A sample may use a library that is a dev dependency, such as TanStack Query or Zustand (D-94). Our tests run it. The playground and the challenges cannot, so keep it to a stage of the implementation.
+
+`act` shows new state only when it ends. To see something that repeats, such as a request after each render, wait in several short `act` calls and not in one long one. React also writes some warnings only once for each page, such as the one about a new `getSnapshot` result, so the test that expects it must come first in its file.
+
+In a browser test that replaces the playground’s code, wait for something that only the new code shows. The old preview stays until the new code has run. A pattern’s picture draws a shape with `cut` in the colour of the background: use it on another shape, never alone.
+
 `Activity` behaves differently inside `act`, which renders hidden parts at once: render as a browser does, as for transitions. Testing Library gives a part that is not displayed no accessible name, so find hidden parts by an attribute, not by role and name.
 
 `useOptimistic` takes its type from the real state. When the reducer adds a field, such as `saving`, name the types: `useOptimistic<Shown[], Change>(chores, withChange)`.
