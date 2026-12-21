@@ -62,7 +62,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Components and props', 'useState'],
     objectives: ['Pass a handler, and give your own components events', 'Follow an event from where it began to the top of the page', 'Decide what the browser may do, and what the page should hear'],
-    related: ['building-forms', 'state-basics', 'controlled-uncontrolled'],
+    related: ['building-forms', 'state-basics', 'controlled-uncontrolled', 'keyboard-and-focus'],
   },
   {
     id: 'rules-of-react', slug: 'rules-of-react', title: 'Rules of React',
@@ -122,7 +122,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers'],
     objectives: ['Choose between a ref and state', 'Reach an element, and leave the rest to React', 'Give every component a memory of its own'],
-    related: ['effects', 'state-basics', 'controlled-uncontrolled'],
+    related: ['effects', 'state-basics', 'controlled-uncontrolled', 'keyboard-and-focus'],
   },
   {
     id: 'effects', slug: 'effects', title: 'Effects',
@@ -152,7 +152,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Use what the browser gives you: forms, labels and names', 'Decide where the values live, and turn them into what you need', 'Give an answer for waiting, success and failure'],
-    related: ['events', 'controlled-uncontrolled', 'conditional-rendering', 'actions'],
+    related: ['events', 'controlled-uncontrolled', 'conditional-rendering', 'actions', 'form-validation', 'form-actions'],
   },
   {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
@@ -515,7 +515,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: full,
     prerequisites: ['Compound components with context', 'Custom hooks', 'Roles and keyboard basics'],
     objectives: ['Draw the line between how a part behaves and how it looks', 'Build behaviour without looks, and tell the page what is so', 'Choose between the browser, a headless part or hook, and a finished component'],
-    related: ['compound-components', 'polymorphic-components', 'prop-getters', 'custom-hooks', 'render-props'],
+    related: ['compound-components', 'polymorphic-components', 'prop-getters', 'custom-hooks', 'render-props', 'keyboard-and-focus'],
   },
   {
     id: 'dynamic-composition', slug: 'dynamic-composition', title: 'Dynamic Component Composition',
@@ -636,7 +636,7 @@ export const topics: Topic[] = [
     secondary: ['state-technique'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Building Forms', 'Error Boundaries'],
     objectives: ['Run an async function as an action, and show that it is running with isPending', 'Return the answers you expect as state, keep what was typed, and let other errors reach a boundary', 'Explain why calls of useActionState run one after another, and when that matters'],
-    related: ['building-forms', 'error-boundaries', 'effects', 'optimistic-updates'],
+    related: ['building-forms', 'error-boundaries', 'effects', 'optimistic-updates', 'form-actions'],
   },
   {
     id: 'cancelling-requests', slug: 'cancelling-requests', title: 'Cancelling Requests',
@@ -714,7 +714,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-19', sections: full,
     prerequisites: ['Actions', 'Transitions'],
     objectives: ['Show the result of an action at once with useOptimistic, and mark what is not saved yet', 'Let the real state decide what stays when the action ends: what the server kept, a refusal, and changes from elsewhere', 'Choose when to be optimistic, and keep ids, keys and messages right'],
-    related: ['actions', 'transitions', 'building-forms', 'error-boundaries'],
+    related: ['actions', 'transitions', 'building-forms', 'error-boundaries', 'form-actions'],
   },
   {
     id: 'recovering-from-failure', slug: 'recovering-from-failure', title: 'Recovering from Failure',
@@ -793,21 +793,21 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-20', sections: full,
     prerequisites: ['Building Forms', 'Derived State', 'Events'],
     objectives: ['Check a field at the right moment: after it is left, then as it is corrected, and every field on Send', 'Keep the rules in one module that the page and the server run, with rules across fields and answers from the server', 'Make every message easy to notice: linked to its field, marked invalid, and with the focus on the first field to fix'],
-    related: ['building-forms', 'derived-state', 'actions', 'events'],
+    related: ['building-forms', 'derived-state', 'actions', 'events', 'keyboard-and-focus', 'form-actions'],
   },
   {
     id: 'keyboard-and-focus', slug: 'keyboard-and-focus', title: 'Keyboard and Focus',
     summary: 'Make a page work with the keyboard: one stop for each group, and a focus that always goes somewhere sensible.',
     pitch: '`Toolbar` keeps its one stop in `active`. `Board` opens `CardDialog` with `showModal`, and gives the focus to a new `Card`, or to the next one when a card is deleted.',
     figure: [
-      { shape: 'square', box: [6, 40, 52, 52] }, { shape: 'ring', box: [17, 4, 30, 30] }, { arrow: [64, 66, 88, 66] },
-      { shape: 'circle', box: [94, 40, 52, 52] }, { arrow: [152, 66, 166, 66] }, { shape: 'triangle', box: [170, 48, 28, 28] },
+      { shape: 'square', box: [8, 8, 48, 48] }, { shape: 'ring', box: [20, 20, 24, 24] }, { arrow: [62, 32, 138, 32] },
+      { shape: 'circle', box: [144, 8, 48, 48] }, { arrow: [152, 62, 126, 92] }, { shape: 'triangle', box: [76, 76, 48, 46] }, { arrow: [74, 92, 48, 62] },
     ],
     aliases: ['Keyboard Interaction Patterns', 'Focus Management', 'Accessible Interaction Patterns', 'Accessible Component Architecture', 'useId', 'Keyboard Navigation', 'Roving tabIndex', 'tabIndex', 'Modal Dialog', 'dialog', 'showModal', 'inert', 'autoFocus', 'focus-visible'],
     category: 'forms', classification: 'engineering-practice', difficulty: 'intermediate', minutes: 45,
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-20', sections: full,
     prerequisites: ['Events', 'Refs'],
-    objectives: ['Make a group of controls one stop of the Tab key, with the arrows, Home and End inside', 'Decide where the focus goes when the page changes: a dialog that opens and closes, a card added or deleted, a part out of view', 'Let everyone find their way: a focus they can see, and labels and descriptions joined with ids from `useId`'],
+    objectives: ['Make a group of controls one stop of the Tab key, with the arrows, Home and End inside', 'Decide where the focus goes when the page changes: a dialog that opens and closes, a card added or deleted, a part out of view', 'Let everyone find their way: a focus they can see, and labels and descriptions joined with ids from useId'],
     related: ['events', 'refs', 'headless-components', 'compound-components'],
   },
   {
@@ -822,7 +822,7 @@ export const topics: Topic[] = [
     category: 'forms', classification: 'react-api', difficulty: 'intermediate', minutes: 45,
     secondary: [], standing: 'recommended', source: { from: 'react-dom', since: '19' }, reviewed: '2026-12-21', sections: full,
     prerequisites: ['Building Forms', 'Actions'],
-    objectives: ['Show in the buttons of a form that it is busy, and which one was pressed, with `useFormStatus`', 'Give a second button an action of its own with `formAction`, and keep a form from being sent twice', 'Decide what is left in the fields after an action, with their defaults and `requestFormReset`'],
+    objectives: ['Show in the buttons of a form that it is busy, and which one was pressed, with useFormStatus', 'Give a second button an action of its own with formAction, and keep a form from being sent twice', 'Decide what is left in the fields after an action, with their defaults and requestFormReset'],
     related: ['actions', 'building-forms', 'optimistic-updates', 'form-validation'],
   },
 ]

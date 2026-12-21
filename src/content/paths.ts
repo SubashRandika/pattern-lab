@@ -57,4 +57,11 @@ export const paths: LearningPath[] = [
     objectives: ['Decide with Suspense boundaries what appears together while data loads', 'Keep a page on screen when one of its parts fails, and report the error', 'Run changes as actions, with a pending state, answers in order and errors that reach a boundary', 'Stop the requests that the page no longer waits for', 'Keep fields quick while slow parts follow, with transitions and deferred values', 'Read promises and contexts with use, and show changes at once while the server answers', 'Retry what can pass, and keep what the page has when a request fails', 'Animate changes with view transitions, and keep hidden parts ready with Activity', 'Plan how a whole screen loads, fails and changes'],
     lessons: ['suspense', 'error-boundaries', 'actions', 'cancelling-requests', 'transitions', 'deferred-values', 'reading-resources', 'optimistic-updates', 'recovering-from-failure', 'view-transitions', 'activity', 'coordinating-async-ui'],
   },
+  {
+    id: 'forms-and-interactive-ui', slug: 'forms-and-interactive-ui', title: 'Forms and Interactive UI',
+    summary: 'From the first click to a form that checks, sends and answers, and a page that works as well with the keyboard as with the mouse.',
+    prerequisites: ['Components and props', 'useState', 'Refs', 'Actions'],
+    objectives: ['Respond to clicks and keys, and know which ones are meant for you', 'Build a form that people can fill in, send and correct', 'Check what was typed at the right moment, with one set of rules for the page and the server', 'Decide where the focus goes, and make a group of controls one stop of the Tab key', 'Say what a form is doing, and decide what is left in it afterwards', 'Show a change at once, and take it back when the server says no'],
+    lessons: ['events', 'building-forms', 'form-validation', 'keyboard-and-focus', 'form-actions', 'optimistic-updates'],
+  },
 ]
