@@ -25,7 +25,7 @@ The exact format, with comments, is `src/content/schema.ts`.
 
 - **Cast.** Give each part of the pattern a shape in `cast`. A part's name in backticks then gets its shape wherever it appears. A lesson has at most six.
 - **Recap.** It has to fit on one screen, 1280 by 760. Keep its code under 25 lines. A browser test checks this.
-- **Text.** Only `code` in backticks and `**bold**` are allowed. Bold words may contain code.
+- **Text.** Only `code` in backticks and `**bold**` are allowed. Bold words may contain code. The summary and the objectives in `topics.ts`, and the titles of mistakes, are plain text: backticks show as they are.
 - **Right answers.** List the right option first. The app shuffles them.
 
 ## 3. Publish it
@@ -61,6 +61,12 @@ What React does between tasks, such as dropping a transition for a newer key, ca
 A promise that fails while nothing reads it is an unhandled rejection, and Vitest fails the whole run for it, even when every test passes. Read every promise you make. A timer in a parent that makes promises behind an error boundary leaves them unread: start it in the part that reads them, as Recovering from Failure does. When a test makes a promise that will fail, give it a `.catch` of its own. A test that expects an unhandled rejection swaps Vitest’s `unhandledRejection` listeners for its own while it runs, and one that expects an uncaught error from an action listens for `error` on the window and prevents it; Recovering from Failure and Optimistic Updates have examples.
 
 jsdom has no View Transition API, and without one React starts no view transitions and calls none of the `ViewTransition` callbacks. View Transitions has a stand-in, `view-transition-api.ts`, that runs React’s update and records what React named; React also reads `document.fonts` and element animations, which it gives. What only a browser shows, such as an animation or reduced motion, needs a browser test, as `e2e/view-transitions.spec.ts` does.
+
+jsdom has no `showModal` for a `<dialog>`, and never matches `:modal`. Keyboard and Focus has a stand-in for `showModal` and `close` in the checks of its challenge, used only where the browser has none, and its tests import it from there. Escape needs care in a real browser too: a browser closes a dialog only for a real key, never for one sent by user-event. `pressEscape`, in the same file, sends the key and then does what the browser would. A check that tests that something closes must first require it to be open.
+
+React resets a form after its `action`, and user-event does not notice: it types after the text that was there before. Use `user.clear` before you type in the same field again. jsdom also puts a radio with a fixed `defaultChecked` back when another one is chosen after a reset, which a browser does not do. Form Actions has examples, and a browser test of what the reset leaves.
+
+A check that fails stops at once, and an action it started then waits for ever and holds back every later check. Answer everything in a `finally`, as the checks of Form Actions do.
 
 `Activity` behaves differently inside `act`, which renders hidden parts at once: render as a browser does, as for transitions. Testing Library gives a part that is not displayed no accessible name, so find hidden parts by an attribute, not by role and name.
 

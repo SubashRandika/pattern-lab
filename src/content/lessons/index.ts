@@ -35,6 +35,9 @@ import { lesson as readingResources } from './reading-resources/lesson'
 import { lesson as viewTransitions } from './view-transitions/lesson'
 import { lesson as activity } from './activity/lesson'
 import { lesson as coordinatingAsyncUi } from './coordinating-async-ui/lesson'
+import { lesson as formValidation } from './form-validation/lesson'
+import { lesson as keyboardAndFocus } from './keyboard-and-focus/lesson'
+import { lesson as formActions } from './form-actions/lesson'
 import { lesson as reducers } from './reducers/lesson'
 import { lesson as measuringPerformance } from './measuring-performance/lesson'
 import { lesson as memoization } from './memoization/lesson'
@@ -52,4 +55,4 @@ import { lesson as webWorkers } from './web-workers/lesson'
 import { lesson as whereStateLives } from './where-state-lives/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, removingEffects, composingHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, componentApiDesign, renderProps, propGetters, stateReducer, suspense, errorBoundaries, actions, cancellingRequests, transitions, deferredValues, readingResources, optimisticUpdates, recoveringFromFailure, viewTransitions, activity, coordinatingAsyncUi]
+export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, removingEffects, composingHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, componentApiDesign, renderProps, propGetters, stateReducer, suspense, errorBoundaries, actions, cancellingRequests, transitions, deferredValues, readingResources, optimisticUpdates, recoveringFromFailure, viewTransitions, activity, coordinatingAsyncUi, formValidation, keyboardAndFocus, formActions]
