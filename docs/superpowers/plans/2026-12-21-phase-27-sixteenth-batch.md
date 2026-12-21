@@ -8,8 +8,8 @@
 
 ## Constraints
 
-- Content only. No new dependency and no change to the app. If a lesson needs one, ask first. A browser test of a lesson is allowed.
-- **Libraries are named, not run.** TanStack Query, SWR, Zustand and Redux Toolkit are not installed, so no sample uses them, and what the lessons say about them follows their documentation from knowledge. The lessons build the idea in a few lines of plain React.
+- Content only. No change to the app, and no dependency of the app. If a lesson needs one, ask first. A browser test of a lesson is allowed.
+- **Two libraries run in tests only.** With the product owner’s permission, TanStack Query and Zustand are dev dependencies. They appear in real-world samples that our tests run. The app never imports them, and the playground cannot. Each lesson first builds the idea in a few lines of plain React. SWR and Redux Toolkit are named only.
 - Existing lessons, addresses and saved progress stay as they are.
 - **The sandbox has no `localStorage`.** It throws a `SecurityError` there (measured below). The playground and the challenge of Persisting State get their storage as a parameter: a pretend one that lives as long as the page, with a button that opens the app again. That a storage can be missing is also a claim of the lesson. Servers and feeds are modules with timers, and their waits are parameters.
 - No example or mistake is taught twice. Already taught: `useStored`, a small hook that saves (Custom Hooks); a copy of a chosen object that goes stale (Derived State); who owns state (Where State Lives); a list by id (Structuring State); splitting contexts, and the pointer to external stores (Efficient Context); `useSyncExternalStore` for `navigator.onLine` in one sample (Recovering from Failure); a promise cache for Suspense (Suspense); retries and old data after a failure (Recovering from Failure); answers out of order (Effects, Cancelling Requests); the default values of a form’s fields and a draft on the server (Form Actions).
@@ -77,10 +77,14 @@ Each line is a claim, a mistake or a check in the part that owns it:
 
 ## Tasks
 
-- [ ] **1. Server State and Client State**
+- [x] **1. Server State and Client State**
 - [ ] **2. Persisting State**, with a browser test for two tabs and a storage that refuses
 - [ ] **3. External Stores**, with a browser test for one page that must not show two prices
 - [ ] **4. The guide “Context or an external store”**
 - [ ] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-94 and D-95, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
+
+- The product owner approved the plan on 2026-12-21, and allowed libraries to be installed where they help. The constraint on libraries was changed.
+- **Server State and Client State** cancels an appointment instead of moving one: the count in the header then shows the disagreement at once, and no second form is needed. Its real-world stage is the same page with TanStack Query, run by our tests, with its defaults checked: a copy is never fresh unless `staleTime` says so, and it is read again when the window gets the focus back.
+- The page’s own provider drops an older answer that arrives late, and reads after the change has been made. Reading before it brings the old day back; that is a question of the lesson.

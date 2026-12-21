@@ -825,4 +825,19 @@ export const topics: Topic[] = [
     objectives: ['Show in the buttons of a form that it is busy, and which one was pressed, with useFormStatus', 'Give a second button an action of its own with formAction, and keep a form from being sent twice', 'Decide what is left in the fields after an action, with their defaults and requestFormReset'],
     related: ['actions', 'building-forms', 'optimistic-updates', 'form-validation'],
   },
+  {
+    id: 'server-and-client-state', slug: 'server-and-client-state', title: 'Server State and Client State',
+    summary: 'Tell apart what the page owns and what it only has a copy of, and keep one copy that every part can trust.',
+    pitch: '`BookProvider` asks `loadDay` once and keeps the answer in `copies`, with its age. `DayHeader` and `DayList` read the same copy, and `DayPage` keeps only what is its own.',
+    figure: [
+      { shape: 'bar', box: [6, 54, 40, 22] }, { arrow: [52, 65, 72, 65] }, { shape: 'square', box: [78, 36, 58, 58] }, { shape: 'ring', box: [92, 50, 30, 30] },
+      { arrow: [140, 52, 158, 36] }, { arrow: [140, 78, 158, 94] }, { shape: 'triangle', box: [160, 4, 36, 34] }, { shape: 'circle', box: [160, 90, 36, 36] },
+    ],
+    aliases: ['Shared State versus Server State', 'Server State and Client State Separation', 'Server and Client State Boundaries', 'Data Fetching Libraries', 'TanStack Query', 'React Query', 'SWR', 'Stale-While-Revalidate', 'Query Cache', 'Invalidation', 'staleTime'],
+    category: 'state', classification: 'state-technique', difficulty: 'intermediate', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-21', sections: ['discover', 'concept', 'visualize', 'implementation', 'playground', 'applications', 'mistakes', 'assessment'],
+    prerequisites: ['Where State Lives', 'Effects', 'Context Provider'],
+    objectives: ['Say who owns a value, and keep client state where it is used', 'Share one copy of server data between every part that shows it, with its age', 'Decide when a copy is read again: when it is too old, and after a change'],
+    related: ['where-state-lives', 'suspense', 'actions', 'recovering-from-failure'],
+  },
 ]
