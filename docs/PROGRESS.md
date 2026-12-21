@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-21
 
-**Current phase:** Phase 26, Fifteenth Batch of Lessons, on the branch `phase-26-fifteenth-batch`. See the [plan](superpowers/plans/2026-12-20-phase-26-fifteenth-batch.md).
+**Current phase:** Phase 27, Sixteenth Batch of Lessons, on the branch `phase-27-sixteenth-batch`. See the [plan](superpowers/plans/2026-12-21-phase-27-sixteenth-batch.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -33,12 +33,13 @@ Last updated: 2026-12-21
 - **Phase 23, twelfth batch.** Approved 2026-12-18, merged as pull request #19. Cancelling Requests (full, intermediate), Transitions and Deferred Values (full, advanced), and the comparison guide “`useTransition` or `useDeferredValue`”. Async UI and Resilience has six of its twelve lessons. See D-86 and D-87, and the [plan](superpowers/plans/2026-12-18-phase-23-twelfth-batch.md). Content only. The full check passed (1,808 unit tests, 441 browser tests).
 - **Phase 24, thirteenth batch.** Approved 2026-12-20, merged as pull request #20. Reading Resources with `use` (short, advanced), Optimistic Updates and Recovering from Failure (full, advanced), and the comparison guide “Suspense or conditional loading”. Async UI and Resilience has nine of its twelve lessons. See D-88 and D-89, and the [plan](superpowers/plans/2026-12-18-phase-24-thirteenth-batch.md). Content only. The full check passed (1,894 unit tests, 456 browser tests).
 - **Phase 25, fourteenth batch.** Approved 2026-12-20, merged as pull request #21. View Transitions and Activity (short, advanced) and Coordinating Async UI (full, expert). With them, the path Async UI and Resilience is complete with twelve lessons. See D-90 and D-91, and the [plan](superpowers/plans/2026-12-20-phase-25-fourteenth-batch.md). Content, with one new browser test of the lesson View Transitions. The full check passed (1,963 unit tests, 472 browser tests).
+- **Phase 26, fifteenth batch.** Approved 2026-12-21, merged as pull request #22. Form Validation, Keyboard and Focus and Form Actions (full, intermediate). They open the path Forms and Interactive UI with six of its seven lessons. See D-92 and D-93. Content, with one new browser test for each of the last two lessons. The full check passed (2,041 unit tests, 496 browser tests) after one fault was fixed: a test of the lesson Activity (Phase 25) waited 30 ms for a timer that catches up after 32 to 48 ms. See the [plan](superpowers/plans/2026-12-20-phase-26-fifteenth-batch.md).
 
 ## In progress
-- **Phase 26, fifteenth batch.** Written and checked 2026-12-21, waiting for the product owner’s approval. Form Validation, Keyboard and Focus and Form Actions (full, intermediate). They open the path Forms and Interactive UI with six of its seven lessons. See D-92 and D-93. Content, with one new browser test for each of the last two lessons. The full check passed (2,041 unit tests, 496 browser tests) after one fault was fixed: a test of the lesson Activity (Phase 25) waited 30 ms for a timer that catches up after 32 to 48 ms. See the [plan](superpowers/plans/2026-12-20-phase-26-fifteenth-batch.md).
+- **Phase 27, sixteenth batch.** Planned 2026-12-21, waiting for the product owner’s approval of the plan. Server State and Client State (short, intermediate), Persisting State (full, intermediate) and External Stores (full, advanced), and the guide “Context or an external store”. With them, React State Architecture has nine of its eleven lessons.
 
 ## Remaining
-- **Phase 27 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 28 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
