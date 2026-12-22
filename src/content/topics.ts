@@ -901,4 +901,20 @@ export const topics: Topic[] = [
     objectives: ['Give each value one home, chosen by who owns it, who reads it, how long it lasts and how often it changes', 'Let features reach each other only through hooks, and work everything else out from the homes', 'Change two homes in one event without a moment in which the page is wrong'],
     related: ['server-and-client-state', 'external-stores', 'efficient-context', 'persisting-state'],
   },
+  {
+    id: 'multi-step-forms', slug: 'multi-step-forms', title: 'Dynamic and Multi-Step Forms',
+    summary: 'Split a long form into steps that check, move and send correctly, with questions that follow from the answers.',
+    pitch: '`AdoptionForm` keeps the `answers` above the steps. `stepsFor` works the steps out from them, each `StepForm` is a form of its own, `HomeFields` asks only what applies, and `whatApplies` sends only that.',
+    figure: [
+      { shape: 'bar', box: [6, 20, 40, 22] }, { shape: 'bar', box: [6, 54, 40, 22] }, { arrow: [52, 48, 80, 48] },
+      { shape: 'triangle', box: [86, 20, 56, 48] }, { arrow: [148, 48, 170, 48] }, { shape: 'circle', box: [174, 30, 36, 36] },
+      { shape: 'bar', box: [6, 88, 40, 22] },
+    ],
+    aliases: ['Dynamic Forms', 'Multi-Step Forms', 'Form Composition', 'Compound Form Components', 'Wizards', 'Form Wizard', 'Stepper', 'Conditional Fields', 'Field Arrays', 'Check Your Answers'],
+    category: 'forms', classification: 'component-pattern', difficulty: 'advanced', minutes: 50,
+    secondary: ['state-technique'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: full,
+    prerequisites: ['Where State Lives', 'Form Validation', 'Keyboard and Focus', 'Keys and Identity'],
+    objectives: ['Split a form into steps, each a form of its own, with the answers kept above the steps', 'Work the steps and questions out from the answers, keep the step by its name, and send only what applies', 'Move between steps so that the keyboard, a screen reader and a double click all land in the right place'],
+    related: ['where-state-lives', 'form-validation', 'keyboard-and-focus', 'state-machines'],
+  },
 ]

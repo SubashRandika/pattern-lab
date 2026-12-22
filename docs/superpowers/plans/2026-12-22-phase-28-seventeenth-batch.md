@@ -76,7 +76,7 @@ Each line is a claim, a mistake or a check in the part that owns it:
 
 - [x] **1. State Machines**, with XState installed as a dev dependency
 - [x] **2. Composing State Management**
-- [ ] **3. Dynamic and Multi-Step Forms**, with a browser test for a hidden required field and for the buttons between steps
+- [x] **3. Dynamic and Multi-Step Forms**, with a browser test for a hidden required field and for the buttons between steps
 - [ ] **4. The guide “State Reducer or state machine”**
 - [ ] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-96 and D-97, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
@@ -88,3 +88,5 @@ Each line is a claim, a mistake or a check in the part that owns it:
 - The first browser run timed out on 11 screens: the computer went into standby from 23:47 to 23:57 (Kernel-Power 506 and 507). Run again with the computer kept awake, all passed.
 - **Composing State Management:** the ticks of the week page live in a context with a reducer around that page, so a tick runs its provider and the list, and nothing else. The total is never kept: it is worked out from the week and the timer. `stopTimer` keeps the timer until the week has been read again, and changes both homes in one task: a test that renders without `act` sees one render, and the total right at every change. TanStack Query with Zustand, clearing the timer after `invalidateQueries`, also keeps the total right at every change.
 - `copies.tsx` sets state in an effect on purpose, so it joins the samples that ESLint knows are wrong.
+- **Dynamic and Multi-Step Forms:** a step that appears after the current one never moves the person, so the plan’s example was wrong. A step kept as a number goes astray in one flow: Change from the check page, untick “I have other pets”, and Next points past the end. The lesson teaches that flow, and the challenge’s fourth check tests it. The challenge’s check on removing the right pet was replaced by “Enter in a field goes to the next step”: with controlled fields, a pet removed by index also works, so the check proved nothing. A wrong solution that forgot answers on Back also broke Change from the check page, so it was replaced by one that asks about the fence for any house.
+- TypeScript refuses to send the raw answers where the rescue expects what applies. The pretend inbox takes any JSON, so the wrong sample compiles.
