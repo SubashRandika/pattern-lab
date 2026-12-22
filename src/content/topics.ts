@@ -871,4 +871,19 @@ export const topics: Topic[] = [
     objectives: ['Read a value outside React with useSyncExternalStore, in the browser and on the server, and miss no change', 'Let each part choose what it needs, so that a change runs only the parts whose choice changed', 'Say what a store costs, and when state, a context or a store is right'],
     related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state'],
   },
+  {
+    id: 'state-machines', slug: 'state-machines', title: 'State Machines',
+    summary: 'Name the states of a part and the events each one takes, so that an event at the wrong moment changes nothing.',
+    pitch: '`SubmitFilm` sends events to `submission`, which says for each `state` which events it takes. The work of a state, such as `upload`, starts when the state begins and stops when it ends.',
+    figure: [
+      { shape: 'square', box: [8, 10, 40, 40] }, { arrow: [54, 30, 114, 30] }, { shape: 'square', box: [120, 10, 40, 40] },
+      { arrow: [132, 56, 100, 88] }, { shape: 'square', box: [64, 90, 40, 40] }, { arrow: [68, 88, 36, 56] },
+    ],
+    aliases: ['Finite State Machines', 'Statecharts', 'State Transition Modeling', 'XState', 'FSM', 'Guards', 'Impossible States'],
+    category: 'state', classification: 'state-technique', difficulty: 'advanced', minutes: 50,
+    secondary: ['design-pattern'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-22', sections: full,
+    prerequisites: ['Structuring State', 'Reducers with useReducer', 'Effects'],
+    objectives: ['List the states of a part and the events each one takes, so that every other event changes nothing', 'Keep the data and the work of a state with it: an effect that starts when the state begins and stops when it ends', 'Say when a machine is worth it, and when a status or a library is the better choice'],
+    related: ['reducers', 'state-reducer', 'effects', 'structuring-state'],
+  },
 ]
