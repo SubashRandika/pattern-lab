@@ -423,3 +423,23 @@ react.dev could not be opened from the development session (as D-63 to D-91). Th
 - **A new key opens before the old part has closed.** React renders the new component before the cleanup of the old one runs, so it reads the storage too early for what the cleanup saves. The playground closes the puzzle first, as a real reload does.
 - **TanStack Query.** Two parts with one key make one request. A copy is never fresh unless `staleTime` says so, and is then read again when the window gets the focus back. `invalidateQueries` reads it again.
 react.dev could not be opened from the development session (as D-63 to D-93). The size of about 5 MB, how long each storage lasts and what an `HttpOnly` cookie does are from knowledge of the browsers’ documentation.
+
+## D-96 The seventeenth batch: states that refuse events, an app's homes for state, and forms in steps
+**Accepted, 2026-12-22.** The product owner approved the plan: State Machines (full, advanced), Composing State Management (short, advanced), Dynamic and Multi-Step Forms (full, advanced), and the guide “State Reducer or state machine”. With them, React State Architecture (eleven lessons) and Forms and Interactive UI (seven lessons) are complete.
+
+- **Libraries run in tests.** XState 5.33.5 and `@xstate/react` 6.1.0 are dev dependencies, with exact versions, as TanStack Query and Zustand are (D-94). They appear in the real-world stage of State Machines only. The app does not import them, and the playground cannot. Composing State Management uses TanStack Query and Zustand, which were already installed.
+- **State Machines** owns the states and the events each one takes, refused events, data and work that belong to one state, guards, and states inside states, which libraries add. Its problem starts from a page that already has one `status`, which Structuring State teaches. Its standing is situational.
+- **Composing State Management** owns the homes of an app's values, chosen by four questions, values worked out instead of copied, features that show hooks and not homes, a provider around the part whose state it holds, and one event that changes two homes. It has a visualization and no playground, and ends at Proficient.
+- **Dynamic and Multi-Step Forms** owns a form for each step, steps and questions that follow from the answers, the step kept by its name, the check page and its changes, what is sent, and the buttons and focus between steps. It builds on Where State Lives, Keys and Identity, Keyboard and Focus and Form Validation.
+- **The guide** uses a hook for online exams shared by several schools: extra time is a state reducer, handing in once is a machine, and the hook needs both.
+- **Testing.** That two homes change in one render is tested without `act`, in a root of the test's own, as for transitions (D-86). Each full lesson has a browser test in Edge that requires every wrong solution to fail its own check; the one for forms also proves the double click and the hidden required field.
+
+## D-97 What the seventeenth batch rests on
+**Accepted, 2026-12-23.** Tested against the installed React 19.3.1 and React DOM 19.3.1, in jsdom and in Edge, and kept as tests:
+- **A refused event.** With `useReducer`, the reducer returns the same state, React runs the component once more and stops: no child and no effect runs. It does so for every refused event.
+- **Work of a state.** An effect that depends on the state's name and where the upload starts is not run again by progress reports. Strict Mode runs effects twice only when a component first appears, so work that starts in a later state starts once.
+- **XState.** A refused event keeps the same snapshot, and `useMachine` renders nothing. `can` says whether an event would be taken. A guard stops a fourth try. An invoked upload stops when its state ends and when the component goes. A report sent by an upload that XState has stopped is dropped.
+- **Two homes in one task** render once. TanStack Query with Zustand, clearing the timer after `invalidateQueries`, shows the right total at every change.
+- **Forms, in jsdom and Edge.** A required field in a hidden step stops the form; Edge writes “An invalid form control with name='…' is not focusable.” and shows nothing. `FormData` includes hidden fields and leaves out those in `<fieldset disabled>`. Enter in a field submits its form. `autoFocus` on a heading does nothing.
+- **Buttons, in Edge.** A double click on Next presses Back when Back appears where Next was. Without a key, React reuses a button in the same place: it keeps the focus while it says Back.
+react.dev could not be opened from the development session (as D-63 to D-95).

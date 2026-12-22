@@ -80,6 +80,12 @@ In a browser test that replaces the playground’s code, wait for something that
 
 `useOptimistic` takes its type from the real state. When the reducer adds a field, such as `saving`, name the types: `useOptimistic<Shown[], Change>(chores, withChange)`.
 
+A second `render` in a check adds a page beside the first, and does not take the first away. To test what happens when a component goes, render a page of the check's own with a button that removes it and brings it back, as the checks of State Machines do.
+
+A wrong solution can fail a check that is not its own through a path they share: a field that forgets its answer on Back also forgets it after Change. Run every wrong solution against every check before you choose it.
+
+To see the text of a page after each render, including those between tasks, Composing State Management has `renderLive`: it renders without `act` and records every change.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide

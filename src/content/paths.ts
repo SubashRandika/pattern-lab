@@ -41,7 +41,7 @@ export const paths: LearningPath[] = [
     summary: 'Where state lives, what shape it takes, who owns it, how long it lasts, and how a change reaches every component that needs it.',
     prerequisites: ['Components and props', 'useState'],
     objectives: ['Give each value one owner, and store no more than you need', 'Give state a shape in which changes are easy', 'Keep the rules of every change in one place', 'Share state with components far apart, and know what then runs', 'Tell your own state from a copy of the server’s, and keep one copy that every part shares', 'Keep state after the page closes, and survive old and broken saves', 'Let callers change how a hook updates its state', 'Read state that lives outside React, and run only the parts that need it'],
-    lessons: ['where-state-lives', 'derived-state', 'structuring-state', 'reducers', 'context-provider', 'server-and-client-state', 'persisting-state', 'state-reducer', 'external-stores'],
+    lessons: ['where-state-lives', 'derived-state', 'structuring-state', 'reducers', 'context-provider', 'server-and-client-state', 'persisting-state', 'state-reducer', 'external-stores', 'state-machines', 'composing-state'],
   },
   {
     id: 'rendering-and-performance', slug: 'rendering-and-performance', title: 'Rendering and Performance',
@@ -62,6 +62,6 @@ export const paths: LearningPath[] = [
     summary: 'From the first click to a form that checks, sends and answers, and a page that works as well with the keyboard as with the mouse.',
     prerequisites: ['Components and props', 'useState', 'Refs', 'Actions'],
     objectives: ['Respond to clicks and keys, and know which ones are meant for you', 'Build a form that people can fill in, send and correct', 'Check what was typed at the right moment, with one set of rules for the page and the server', 'Decide where the focus goes, and make a group of controls one stop of the Tab key', 'Say what a form is doing, and decide what is left in it afterwards', 'Show a change at once, and take it back when the server says no'],
-    lessons: ['events', 'building-forms', 'form-validation', 'keyboard-and-focus', 'form-actions', 'optimistic-updates'],
+    lessons: ['events', 'building-forms', 'form-validation', 'keyboard-and-focus', 'form-actions', 'optimistic-updates', 'multi-step-forms'],
   },
 ]

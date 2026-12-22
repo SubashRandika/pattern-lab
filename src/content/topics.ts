@@ -258,7 +258,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['useState', 'Changing objects and lists in state', 'switch statements in JavaScript'],
     objectives: ['Move the update logic from handlers into one reducer', 'Write actions that say what happened, and a reducer that stays pure', 'Say when the reducer runs, and when a reducer is worth it'],
-    related: ['state-basics', 'structuring-state', 'state-reducer'],
+    related: ['state-basics', 'structuring-state', 'state-reducer', 'state-machines'],
   },
   {
     id: 'context-provider', slug: 'context-provider', title: 'Context Provider',
@@ -591,7 +591,7 @@ export const topics: Topic[] = [
     secondary: ['state-technique'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useReducer', 'Custom hooks'],
     objectives: ['Explain inversion of control', 'Let callers change state transitions without copying the hook', 'Design a typed set of actions'],
-    related: ['custom-hooks', 'render-props', 'prop-getters', 'compound-components'],
+    related: ['custom-hooks', 'render-props', 'prop-getters', 'compound-components', 'state-machines'],
   },
   {
     id: 'suspense', slug: 'suspense', title: 'Suspense',
@@ -793,7 +793,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-20', sections: full,
     prerequisites: ['Building Forms', 'Derived State', 'Events'],
     objectives: ['Check a field at the right moment: after it is left, then as it is corrected, and every field on Send', 'Keep the rules in one module that the page and the server run, with rules across fields and answers from the server', 'Make every message easy to notice: linked to its field, marked invalid, and with the focus on the first field to fix'],
-    related: ['building-forms', 'derived-state', 'actions', 'events', 'keyboard-and-focus', 'form-actions'],
+    related: ['building-forms', 'derived-state', 'actions', 'events', 'keyboard-and-focus', 'form-actions', 'multi-step-forms'],
   },
   {
     id: 'keyboard-and-focus', slug: 'keyboard-and-focus', title: 'Keyboard and Focus',
@@ -808,7 +808,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-20', sections: full,
     prerequisites: ['Events', 'Refs'],
     objectives: ['Make a group of controls one stop of the Tab key, with the arrows, Home and End inside', 'Decide where the focus goes when the page changes: a dialog that opens and closes, a card added or deleted, a part out of view', 'Let everyone find their way: a focus they can see, and labels and descriptions joined with ids from useId'],
-    related: ['events', 'refs', 'headless-components', 'compound-components'],
+    related: ['events', 'refs', 'headless-components', 'compound-components', 'multi-step-forms'],
   },
   {
     id: 'form-actions', slug: 'form-actions', title: 'Form Actions',
@@ -838,7 +838,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-21', sections: ['discover', 'concept', 'visualize', 'implementation', 'playground', 'applications', 'mistakes', 'assessment'],
     prerequisites: ['Where State Lives', 'Effects', 'Context Provider'],
     objectives: ['Say who owns a value, and keep client state where it is used', 'Share one copy of server data between every part that shows it, with its age', 'Decide when a copy is read again: when it is too old, and after a change'],
-    related: ['where-state-lives', 'suspense', 'actions', 'recovering-from-failure'],
+    related: ['where-state-lives', 'suspense', 'actions', 'recovering-from-failure', 'composing-state'],
   },
   {
     id: 'persisting-state', slug: 'persisting-state', title: 'Persisting State',
@@ -869,7 +869,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'situational', source: { from: 'react', since: '18' }, reviewed: '2026-12-21', sections: full,
     prerequisites: ['Efficient Context', 'Effects', 'Transitions'],
     objectives: ['Read a value outside React with useSyncExternalStore, in the browser and on the server, and miss no change', 'Let each part choose what it needs, so that a change runs only the parts whose choice changed', 'Say what a store costs, and when state, a context or a store is right'],
-    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state'],
+    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state'],
   },
   {
     id: 'state-machines', slug: 'state-machines', title: 'State Machines',
@@ -884,7 +884,7 @@ export const topics: Topic[] = [
     secondary: ['design-pattern'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-22', sections: full,
     prerequisites: ['Structuring State', 'Reducers with useReducer', 'Effects'],
     objectives: ['List the states of a part and the events each one takes, so that every other event changes nothing', 'Keep the data and the work of a state with it: an effect that starts when the state begins and stops when it ends', 'Say when a machine is worth it, and when a status or a library is the better choice'],
-    related: ['reducers', 'state-reducer', 'effects', 'structuring-state'],
+    related: ['reducers', 'state-reducer', 'effects', 'structuring-state', 'multi-step-forms'],
   },
   {
     id: 'composing-state', slug: 'composing-state', title: 'Composing State Management',

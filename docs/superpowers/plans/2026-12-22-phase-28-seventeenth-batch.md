@@ -77,8 +77,8 @@ Each line is a claim, a mistake or a check in the part that owns it:
 - [x] **1. State Machines**, with XState installed as a dev dependency
 - [x] **2. Composing State Management**
 - [x] **3. Dynamic and Multi-Step Forms**, with a browser test for a hidden required field and for the buttons between steps
-- [ ] **4. The guide “State Reducer or state machine”**
-- [ ] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-96 and D-97, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **4. The guide “State Reducer or state machine”**
+- [x] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-96 and D-97, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
@@ -90,3 +90,4 @@ Each line is a claim, a mistake or a check in the part that owns it:
 - `copies.tsx` sets state in an effect on purpose, so it joins the samples that ESLint knows are wrong.
 - **Dynamic and Multi-Step Forms:** a step that appears after the current one never moves the person, so the plan’s example was wrong. A step kept as a number goes astray in one flow: Change from the check page, untick “I have other pets”, and Next points past the end. The lesson teaches that flow, and the challenge’s fourth check tests it. The challenge’s check on removing the right pet was replaced by “Enter in a field goes to the next step”: with controlled fields, a pet removed by index also works, so the check proved nothing. A wrong solution that forgot answers on Back also broke Change from the check page, so it was replaced by one that asks about the fence for any house.
 - TypeScript refuses to send the raw answers where the rescue expects what applies. The pretend inbox takes any JSON, so the wrong sample compiles.
+- **The full check** found two browser tests that the new content broke, and no fault in the app or the lessons. A search for “state reducer” with Advanced now also finds Composing State Management (its alias “Context + Reducer”) and the new guide, so the test looks for the State Reducer result by its exact name. The test that steps through every visualization at 1280 by 760 ran out of its 90 seconds at the last step of the last lesson, and now has 180.

@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 57 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 60 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -58,9 +58,9 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **Server State and Client State** | ST | Intermediate | Short | Shared State versus Server State, Server State and Client State Separation, Server and Client State Boundaries, Data Fetching Libraries |
 | **Persisting State** | ST | Intermediate | Full | State Persistence and Rehydration |
 | **State Reducer** | CP | Advanced | Full | Inversion of Control |
-| State Machines | ST | Advanced | Full | Finite State Machines, Statecharts, State Transition Modeling |
+| **State Machines** | ST | Advanced | Full | Finite State Machines, Statecharts, State Transition Modeling |
 | **External Stores** | ST | Advanced | Full | `useSyncExternalStore`, External Store Integration, Subscription-Based State, Selective Subscription, External Store Subscription Behavior, External Store Subscription Optimization, External Store Adapters |
-| Composing State Management | ST | Advanced | Short | State Management Composition, Context + Reducer, State Management Architecture, Shared State Across Application Modules |
+| **Composing State Management** | ST | Advanced | Short | State Management Composition, Context + Reducer, State Management Architecture, Shared State Across Application Modules |
 
 ### Hooks and React APIs
 
@@ -131,7 +131,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **Form Validation** | ST | Intermediate | Full | Form Validation Architecture, Field-Level Validation, Cross-Field Validation, Error and Success State Management |
 | **Form Actions** | API | Intermediate | Full | `useFormStatus`, React DOM form APIs, Pending Form States, `requestFormReset` |
 | **Keyboard and Focus** | EP | Intermediate | Full | Keyboard Interaction Patterns, Focus Management, Accessible Interaction Patterns, Accessible Component Architecture, `useId` |
-| Dynamic and Multi-Step Forms | CP | Advanced | Full | Dynamic Forms, Multi-Step Forms, Form Composition, Compound Form Components |
+| **Dynamic and Multi-Step Forms** | CP | Advanced | Full | Dynamic Forms, Multi-Step Forms, Form Composition, Compound Form Components |
 
 ### Architecture and integration
 
@@ -238,10 +238,10 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Component Composition Mastery | **Children Composition** → **Composition over Configuration** → **Slot Pattern** → **Recursive Components** → **Compound Components** → **Polymorphic Components** → **Headless Components** → **Dynamic Component Composition** → **Component API Design** |
 | Reusable Logic and Custom Hooks | **Custom Hooks** → **Removing Unnecessary Effects** → **Composing Hooks** → **Context Provider** → **Render Props** → **Prop Getters** → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
 | Advanced React Patterns | **Compound Components** → **Render Props** → **Prop Getters** → **State Reducer** → **Headless Components** |
-| React State Architecture | **Where State Lives** → **Derived State** → **Structuring State** → **Reducers with `useReducer`** → **Context Provider** → **Server State and Client State** → **Persisting State** → **State Reducer** → **External Stores** → State Machines → Composing State Management |
+| React State Architecture | **Where State Lives** → **Derived State** → **Structuring State** → **Reducers with `useReducer`** → **Context Provider** → **Server State and Client State** → **Persisting State** → **State Reducer** → **External Stores** → **State Machines** → **Composing State Management** |
 | Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → **The React Compiler** → **Efficient Context** → **List Virtualization** → **Web Workers** |
 | Async UI and Resilience | **Suspense** → **Error Boundaries** → **Actions** → **Cancelling Requests** → **Transitions** → **Deferred Values** → **Reading Resources with `use`** → **Optimistic Updates** → **Recovering from Failure** → **View Transitions** → **Activity** → **Coordinating Async UI** |
-| Forms and Interactive UI | **Events** → **Building Forms** → **Form Validation** → **Keyboard and Focus** → **Form Actions** → **Optimistic Updates** → Dynamic and Multi-Step Forms |
+| Forms and Interactive UI | **Events** → **Building Forms** → **Form Validation** → **Keyboard and Focus** → **Form Actions** → **Optimistic Updates** → **Dynamic and Multi-Step Forms** |
 | Advanced React APIs | **Refs** → **Effects** → Refs as Props → Portals → Browser APIs → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
 | Server and Client Rendering | Rendering Strategies → Server and Client Components → The Server-Client Boundary → Fetching Data → Server Functions → Hydration → Streaming |
 | Component Libraries and Design Systems | Component Variants → Tokens and Theming → **Slot Pattern** → **Keyboard and Focus** → **Polymorphic Components** → **Headless Components** → **Component API Design** → Component Library Architecture → Design System Architecture |
@@ -249,7 +249,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Testing React | Testing Components → Testing Hooks, Context and Reducers → Testing Async UI → Visual and Accessibility Testing → Testing Strategy |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81) and Async UI and Resilience (D-84, D-86, D-88, D-90) are complete. React State Architecture is published with nine of its eleven lessons (D-67, D-94), Reusable Logic and Custom Hooks with seven of its nine (D-81), and Forms and Interactive UI with six of its seven (D-92). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81), Async UI and Resilience (D-84, D-86, D-88, D-90), React State Architecture (D-67, D-94, D-96) and Forms and Interactive UI (D-92, D-96) are complete. Reusable Logic and Custom Hooks is published with seven of its nine lessons (D-81). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -274,7 +274,7 @@ Guides in **bold** are published.
 | **Compound Components or configuration props** | **Compound Components**, **Composition over Configuration** |
 | Controlled or uncontrolled components | **Controlled and Uncontrolled Components**, **Building Forms** |
 | **`useState` or `useReducer`** | **State Basics**, **Reducers with `useReducer`** |
-| State Reducer or state machine | **State Reducer**, State Machines |
+| **State Reducer or state machine** | **State Reducer**, **State Machines** |
 | **Context or an external store** | **Context Provider**, **Efficient Context**, **External Stores** |
 | **`useTransition` or `useDeferredValue`** | **Transitions**, **Deferred Values** |
 | **Suspense or conditional loading** | **Suspense**, **Conditional Rendering** |
@@ -306,7 +306,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 14, in Phase 25 | View Transitions, Activity, Coordinating Async UI | Done: completes Async UI and Resilience |
 | 15, in Phase 26 | Form Validation, Keyboard and Focus, Form Actions | Done: opens Forms and Interactive UI with six lessons |
 | 16, in Phase 27 | Server State and Client State, Persisting State, External Stores, and the guide “Context or an external store” | Done: React State Architecture has nine of its eleven lessons |
+| 17, in Phase 28 | State Machines, Composing State Management, Dynamic and Multi-Step Forms, and the guide “State Reducer or state machine” | Done: completes React State Architecture and Forms and Interactive UI |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch completes React State Architecture with State Machines (full, advanced) and Composing State Management (short, advanced), and adds the guide “State Reducer or state machine”. XState could then run in tests, as TanStack Query and Zustand do (D-94). Dynamic and Multi-Step Forms (full, advanced), which completes Forms and Interactive UI, fits the same batch: a form in steps is the classic state machine. Then the rest. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch opens Advanced React APIs, after Refs and Effects, with three intermediate lessons: Refs as Props (short), Portals (full) and Browser APIs (full). Testing Components, the last lesson for beginners, would open Testing React in the same or the next batch. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.
