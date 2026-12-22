@@ -74,12 +74,17 @@ Each line is a claim, a mistake or a check in the part that owns it:
 
 ## Tasks
 
-- [ ] **1. State Machines**, with XState installed as a dev dependency
-- [ ] **2. Composing State Management**
+- [x] **1. State Machines**, with XState installed as a dev dependency
+- [x] **2. Composing State Management**
 - [ ] **3. Dynamic and Multi-Step Forms**, with a browser test for a hidden required field and for the buttons between steps
 - [ ] **4. The guide “State Reducer or state machine”**
 - [ ] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-96 and D-97, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
-None yet.
+- The product owner approved the plan on 2026-12-22.
+- **State Machines:** XState drops a report from an upload that it has already stopped, so the part that was on its way does not count, and Resume sends it again. The page built with `useReducer` counts it. Both are safe; the lesson says so, and a test holds each. A refused event reaches the XState page only from code, because its buttons ask `can` first: it is tested with the machine directly, and renders nothing.
+- The challenge's seventh check also requires the festival's check to stop when the page leaves. A check renders its own page with a button that leaves and comes back, because a second `render` would not take the first page away.
+- The first browser run timed out on 11 screens: the computer went into standby from 23:47 to 23:57 (Kernel-Power 506 and 507). Run again with the computer kept awake, all passed.
+- **Composing State Management:** the ticks of the week page live in a context with a reducer around that page, so a tick runs its provider and the list, and nothing else. The total is never kept: it is worked out from the week and the timer. `stopTimer` keeps the timer until the week has been read again, and changes both homes in one task: a test that renders without `act` sees one render, and the total right at every change. TanStack Query with Zustand, clearing the timer after `invalidateQueries`, also keeps the total right at every change.
+- `copies.tsx` sets state in an effect on purpose, so it joins the samples that ESLint knows are wrong.

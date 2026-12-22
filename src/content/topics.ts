@@ -886,4 +886,19 @@ export const topics: Topic[] = [
     objectives: ['List the states of a part and the events each one takes, so that every other event changes nothing', 'Keep the data and the work of a state with it: an effect that starts when the state begins and stops when it ends', 'Say when a machine is worth it, and when a status or a library is the better choice'],
     related: ['reducers', 'state-reducer', 'effects', 'structuring-state'],
   },
+  {
+    id: 'composing-state', slug: 'composing-state', title: 'Composing State Management',
+    summary: 'Give each value of an app one home, work the rest out, and let features reach each other only through hooks.',
+    pitch: '`TimesheetApp` keeps the note in its field, the ticks around the week page, the `timer` in a store and the week as the server’s copy. `Total` works its number out from them, and `stopTimer` changes two homes in one moment.',
+    figure: [
+      { shape: 'square', box: [6, 8, 44, 44] }, { shape: 'ring', box: [62, 8, 44, 44] }, { shape: 'circle', box: [118, 8, 44, 44] },
+      { arrow: [28, 58, 76, 92] }, { arrow: [84, 58, 84, 92] }, { arrow: [140, 58, 92, 92] }, { shape: 'triangle', box: [58, 98, 52, 40] },
+    ],
+    aliases: ['State Management Composition', 'Context + Reducer', 'State Management Architecture', 'Shared State Across Application Modules', 'Where to Put State'],
+    category: 'state', classification: 'state-technique', difficulty: 'advanced', minutes: 30,
+    secondary: ['architecture'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'applications', 'mistakes', 'assessment'],
+    prerequisites: ['Server State and Client State', 'External Stores', 'Efficient Context'],
+    objectives: ['Give each value one home, chosen by who owns it, who reads it, how long it lasts and how often it changes', 'Let features reach each other only through hooks, and work everything else out from the homes', 'Change two homes in one event without a moment in which the page is wrong'],
+    related: ['server-and-client-state', 'external-stores', 'efficient-context', 'persisting-state'],
+  },
 ]
