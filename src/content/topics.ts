@@ -636,7 +636,7 @@ export const topics: Topic[] = [
     secondary: ['state-technique'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Building Forms', 'Error Boundaries'],
     objectives: ['Run an async function as an action, and show that it is running with isPending', 'Return the answers you expect as state, keep what was typed, and let other errors reach a boundary', 'Explain why calls of useActionState run one after another, and when that matters'],
-    related: ['building-forms', 'error-boundaries', 'effects', 'optimistic-updates', 'form-actions'],
+    related: ['building-forms', 'error-boundaries', 'effects', 'optimistic-updates', 'form-actions', 'server-functions'],
   },
   {
     id: 'cancelling-requests', slug: 'cancelling-requests', title: 'Cancelling Requests',
@@ -698,7 +698,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-19', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
     prerequisites: ['Suspense', 'Error Boundaries', 'Context Provider'],
     objectives: ['Read a promise or a context with use, also in a condition or after an early return', 'Start loading where the need begins, hand the promise down, and turn an answer you expect into a value where the promise is made', 'Know where use cannot go, and why a promise read for the first time shows the fallback'],
-    related: ['suspense', 'context-provider', 'error-boundaries', 'transitions', 'server-client-boundary'],
+    related: ['suspense', 'context-provider', 'error-boundaries', 'transitions', 'server-client-boundary', 'fetching-data'],
   },
   {
     id: 'optimistic-updates', slug: 'optimistic-updates', title: 'Optimistic Updates',
@@ -823,7 +823,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react-dom', since: '19' }, reviewed: '2026-12-21', sections: full,
     prerequisites: ['Building Forms', 'Actions'],
     objectives: ['Show in the buttons of a form that it is busy, and which one was pressed, with useFormStatus', 'Give a second button an action of its own with formAction, and keep a form from being sent twice', 'Decide what is left in the fields after an action, with their defaults and requestFormReset'],
-    related: ['actions', 'building-forms', 'optimistic-updates', 'form-validation'],
+    related: ['actions', 'building-forms', 'optimistic-updates', 'form-validation', 'server-functions'],
   },
   {
     id: 'server-and-client-state', slug: 'server-and-client-state', title: 'Server State and Client State',
@@ -838,7 +838,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-21', sections: ['discover', 'concept', 'visualize', 'implementation', 'playground', 'applications', 'mistakes', 'assessment'],
     prerequisites: ['Where State Lives', 'Effects', 'Context Provider'],
     objectives: ['Say who owns a value, and keep client state where it is used', 'Share one copy of server data between every part that shows it, with its age', 'Decide when a copy is read again: when it is too old, and after a change'],
-    related: ['where-state-lives', 'suspense', 'actions', 'recovering-from-failure', 'composing-state'],
+    related: ['where-state-lives', 'suspense', 'actions', 'recovering-from-failure', 'composing-state', 'fetching-data'],
   },
   {
     id: 'persisting-state', slug: 'persisting-state', title: 'Persisting State',
@@ -854,7 +854,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'browser' }, reviewed: '2026-12-21', sections: full,
     prerequisites: ['Effects', 'Refs', 'Custom Hooks'],
     objectives: ['Decide what is worth keeping, and where: the address, the browser or a server', 'Read a save that may be missing, broken or old, and move old versions to the new shape', 'Save once and in time, together with other tabs, and with a page the server renders'],
-    related: ['custom-hooks', 'server-and-client-state', 'structuring-state', 'effects'],
+    related: ['custom-hooks', 'server-and-client-state', 'structuring-state', 'effects', 'hydration'],
   },
   {
     id: 'external-stores', slug: 'external-stores', title: 'External Stores',
@@ -869,7 +869,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'situational', source: { from: 'react', since: '18' }, reviewed: '2026-12-21', sections: full,
     prerequisites: ['Efficient Context', 'Effects', 'Transitions'],
     objectives: ['Read a value outside React with useSyncExternalStore, in the browser and on the server, and miss no change', 'Let each part choose what it needs, so that a change runs only the parts whose choice changed', 'Say what a store costs, and when state, a context or a store is right'],
-    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state', 'browser-apis'],
+    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state', 'browser-apis', 'hydration'],
   },
   {
     id: 'state-machines', slug: 'state-machines', title: 'State Machines',
@@ -1020,7 +1020,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'recommended', source: { from: 'next' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Effects', 'Suspense'],
     objectives: ['Say when a page is made, what the visitor sees first, and how old it may be', 'Choose for each page: at the build, after a time, for each visit, or in the browser', 'Keep one personal or changing part from slowing the whole page'],
-    related: ['suspense', 'bundles-and-assets', 'effects'],
+    related: ['suspense', 'bundles-and-assets', 'effects', 'fetching-data', 'hydration'],
   },
   {
     id: 'server-and-client-components', slug: 'server-and-client-components', title: 'Server and Client Components',
@@ -1035,7 +1035,7 @@ export const topics: Topic[] = [
     secondary: ['react-api', 'rendering-technique'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Children Composition', 'Effects', 'Rendering Strategies'],
     objectives: ['Say where each kind of component runs, what it may use, and what is sent to the browser', 'Start on the server, and make only the smallest part that needs it a Client Component', 'Hand server parts to client parts as children, and put providers around them'],
-    related: ['rendering-strategies', 'children-composition', 'bundles-and-assets', 'context-provider'],
+    related: ['rendering-strategies', 'children-composition', 'bundles-and-assets', 'context-provider', 'hydration'],
   },
   {
     id: 'server-client-boundary', slug: 'server-client-boundary', title: 'The Server-Client Boundary',
@@ -1050,7 +1050,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Server and Client Components'],
     objectives: ['Say what crosses the boundary: code through imports, data through props, and what cannot cross', 'Send only what is shown, and keep private data and keys on the server', 'Put the boundary where little has to cross it'],
-    related: ['server-and-client-components', 'reading-resources', 'compound-components', 'bundles-and-assets'],
+    related: ['server-and-client-components', 'reading-resources', 'compound-components', 'bundles-and-assets', 'fetching-data', 'server-functions'],
   },
   {
     id: 'fetching-data', slug: 'fetching-data', title: 'Fetching Data',

@@ -98,7 +98,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 - [x] **1. Fetching Data**
 - [x] **2. Server Functions**
 - [x] **3. Hydration**, with its visualization
-- [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 

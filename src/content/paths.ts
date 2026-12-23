@@ -80,9 +80,9 @@ export const paths: LearningPath[] = [
   },
   {
     id: 'server-and-client-rendering', slug: 'server-and-client-rendering', title: 'Server and Client Rendering',
-    summary: 'When a page is made, which parts of it run on the server, which in the browser, and what is sent between them.',
+    summary: 'When a page is made, which parts of it run on the server and which in the browser, how data travels between them, and how the page comes alive.',
     prerequisites: ['Children Composition', 'Effects', 'Suspense'],
-    objectives: ['Choose for each page when its HTML is made', 'Keep the client parts of a page small', 'Send the browser only what it shows'],
-    lessons: ['rendering-strategies', 'server-and-client-components', 'server-client-boundary'],
+    objectives: ['Choose for each page when its HTML is made', 'Keep the client parts of a page small', 'Send the browser only what it shows', 'Load data without needless waiting, and change it with a function on the server', 'Let React take over the page without an error'],
+    lessons: ['rendering-strategies', 'server-and-client-components', 'server-client-boundary', 'fetching-data', 'server-functions', 'hydration'],
   },
 ]

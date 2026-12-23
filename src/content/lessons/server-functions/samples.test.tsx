@@ -23,7 +23,7 @@ import { TakeButton } from './samples/take-button-1'
 import { TakeForm } from './samples/take-form'
 import { takeShift } from './samples/take-shift'
 
-// Requests made by hand, forms without JavaScript, the new list and production errors were checked in real builds: see D-104.
+// Requests made by hand, forms without JavaScript, the new list and production errors were checked in real builds: see D-105.
 // Here Next.js only lends its names.
 const visitor = vi.hoisted(() => ({ id: 'cem' as string | undefined }))
 // The visitor of the moment in which the request arrives, so that two people can call at once.

@@ -41,7 +41,7 @@ Last updated: 2026-12-23
 - **Phase 31, twentieth batch.** Approved 2026-12-23 and merged as #27. Rendering Strategies, Server and Client Components and The Server-Client Boundary open the path Server and Client Rendering.
 
 ## In progress
-- **Phase 32, twenty-first batch.** Plan approved 2026-12-23. Fetching Data, Server Functions and Hydration are written; the finish follows. See the [plan](superpowers/plans/2026-12-23-phase-32-twenty-first-batch.md).
+- **Phase 32, twenty-first batch.** Plan approved 2026-12-23. Fetching Data, Server Functions and Hydration (short, advanced) are written, and the path Server and Client Rendering has six of its seven lessons. See D-104 and D-105. Content only. The full check passed (2,478 unit tests and 39 samples that must fail, 601 browser tests). Waiting for approval. See the [plan](superpowers/plans/2026-12-23-phase-32-twenty-first-batch.md).
 
 ## Remaining
 - **Phase 33 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -50,7 +50,7 @@ Last updated: 2026-12-23
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 31 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99, D-101, D-103). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 32 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99, D-101, D-103, D-105). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -67,7 +67,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Finish Phase 32: task 4 of its plan.
+1. Phase 32: approval by the product owner, then the push and the pull request. After that, plan Phase 33. The suggestion is in [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

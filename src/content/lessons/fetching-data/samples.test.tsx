@@ -18,7 +18,7 @@ import ShelvesPage from './samples/question-inside'
 import * as recap from './samples/recap'
 import { db } from './samples/studio'
 
-// What `'use cache'` does, and the times, were checked in real builds: see D-104. Here Next.js only lends its names.
+// What `'use cache'` does, and the times, were checked in real builds: see D-105. Here Next.js only lends its names.
 const visitor = vi.hoisted(() => ({ id: 'm1' }))
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => ({ value: visitor.id }) }) }))
 const kept = vi.hoisted(() => ({ cacheLife: vi.fn(), cacheTag: vi.fn() }))
