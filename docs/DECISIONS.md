@@ -492,4 +492,21 @@ The lessons were not compared with the official documentation: the pages could n
 - **Components, in builds.** A library is in the browser's files only where a client file imports it. `window` while rendering, a handler in a Server Component and a context read in one each stop the build.
 - **Boundary, in builds.** A passport number in a whole record is in the HTML file, also when the type leaves it out or a client part hides it. A key read in a Client Component is in the HTML and in none of the browser's files. A function or an instance of a class as a prop stops a page made at the build, and so does a client file that imports `server-only` code.
 - **Kept as tests:** what is in the payload, what may cross, the errors for what may not, hydration, and that a `URL` arrives as text and an `Error` without its message.
-The lessons were not compared with the official documentation: the pages could not be read from the development session.
+The Next.js documentation inside the installed package was read while the phase was planned. The finished lessons were not compared with it line by line, and not with react.dev, whose pages could not be read from the development session.
+
+## D-104 The twenty-first batch: data, functions and hydration
+**Accepted, 2026-12-23.**
+- **As in D-102:** no playground and no challenge, because the sandbox has no server. The three lessons end at Proficient, and say so. What React does is a test; what Next.js does was built by hand, outside the project.
+- **Fetching Data** owns asking for data where it is needed, needless waiting, `cache` for one request, and data kept with `'use cache'`. **Server Functions** owns `'use server'`, checking who asks and what they send, and showing the change. **Hydration** owns what React expects of the first render, what a difference costs, and hydrating in pieces.
+- **`use(browser())` is taught** beside `useSyncExternalStore`, because it is stable in the installed React DOM. The lesson says that it is new in React 19.3.
+- **`cacheSignal` is only an alias** of Fetching Data. No part of the lesson needs it.
+- **The path** Server and Client Rendering has six of its seven lessons. Streaming and the guide “Server or Client Components” are left.
+
+## D-105 What the twenty-first batch rests on
+**Accepted, 2026-12-23.** Seen with Next.js 16.5.1 and React 19.3.1, in builds used by hand and in Edge. Look at it again after a large update of either. The details are in the [plan](superpowers/plans/2026-12-23-phase-32-twenty-first-batch.md).
+- **Fetching Data.** With 200 ms for each answer, the first version took 617 ms and the recommended one 203 ms. A variable at the top of a server file gave the second visitor the member of the first. Reading a cookie in `'use cache'` stops the build. After a change, `updateTag` shows the new data at once; `revalidateTag(tag, 'max')` still gives the old data to the first visit after it.
+- **Server Functions.** A request made by hand runs a function, also when no button shows it. An unused export can be called when a Server Component imports its file. An argument given with `bind` can be changed by the visitor. `refresh` leaves data kept with `'use cache'` old. In production, the message of an error does not arrive. A form in the first HTML works before the scripts and without JavaScript.
+- **Hydration.** Text or an element that differs makes the page again up to the nearest `Suspense`; typed text is lost, and so is a theme set by a script. A click on a button before the scripts is lost. `suppressHydrationWarning` keeps the text of the server.
+- **Seen in tests only:** the order in which pieces are hydrated, an early click that brings its piece to the front, and an attribute that differs, which React leaves as it is.
+- **Not repeated in a build:** after the Hydration app was used, `mistake-silence-right.tsx` was corrected and a component was renamed. Both have tests.
+The Next.js documentation inside the installed package was read. The lessons were not compared with react.dev, whose pages could not be read from the development session.

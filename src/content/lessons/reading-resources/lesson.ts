@@ -34,7 +34,7 @@ export const lesson: Lesson = {
 
   concept: [
     { type: 'prose', text: '`use` reads a **resource** while a component renders: a promise, or a context. It came with React 19. What it does depends on what you pass it.' },
-    { type: 'table', head: ['You pass', '`use`'], rows: [
+    { type: 'table', head: ['You pass', 'What use does'], rows: [
       ['A context', 'Returns the value of the nearest provider above, as `useContext` does'],
       ['A promise that has arrived', 'Returns its value'],
       ['A promise still on its way', 'Suspends the component. The nearest `Suspense` shows its fallback until the promise settles'],

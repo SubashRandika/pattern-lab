@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 69 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 72 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -100,9 +100,9 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **Rendering Strategies** | RT | Intermediate | Short | Client-Side Rendering (CSR), Server-Side Rendering (SSR), Static Site Generation (SSG), Incremental Static Regeneration (ISR), Hybrid Rendering, Server and Client Rendering Trade-offs, Partial Prerendering (Next.js) |
 | **Server and Client Components** | AR | Advanced | Short | React Server Components, React Client Components, Server and Client Component Composition, `"use client"`, RSC Payload |
 | **The Server-Client Boundary** | AR | Advanced | Short | Server-to-Client Component Boundaries, Serialization and Data Passing Boundaries, Code and Data Placement Decisions |
-| Server Functions | API | Advanced | Short | Server Actions, `"use server"`, Client-to-Server Integration, Progressive Enhancement |
-| Fetching Data | RT | Advanced | Short | Data Fetching and Component Composition, Suspense-Based Data Loading, `cache`, `cacheSignal`, Caching and Revalidation, `"use cache"` (Next.js) |
-| Hydration | RT | Advanced | Short | Hydration Behavior, Selective Hydration, Partial and Selective Hydration, `hydrateRoot` |
+| **Server Functions** | API | Advanced | Short | Server Actions, `"use server"`, Client-to-Server Integration, Progressive Enhancement |
+| **Fetching Data** | RT | Advanced | Short | Data Fetching and Component Composition, Suspense-Based Data Loading, `cache`, `cacheSignal`, Caching and Revalidation, `"use cache"` (Next.js) |
+| **Hydration** | RT | Advanced | Short | Hydration Behavior, Selective Hydration, Partial and Selective Hydration, `hydrateRoot` |
 | Streaming | RT | Expert | Short | Streaming Rendering, Streaming Server Rendering, `renderToReadableStream`, `prerender`, `resume` |
 
 ### Rendering and performance
@@ -243,7 +243,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Async UI and Resilience | **Suspense** → **Error Boundaries** → **Actions** → **Cancelling Requests** → **Transitions** → **Deferred Values** → **Reading Resources with `use`** → **Optimistic Updates** → **Recovering from Failure** → **View Transitions** → **Activity** → **Coordinating Async UI** |
 | Forms and Interactive UI | **Events** → **Building Forms** → **Form Validation** → **Keyboard and Focus** → **Form Actions** → **Optimistic Updates** → **Dynamic and Multi-Step Forms** |
 | Advanced React APIs | **Refs** → **Effects** → **Refs as Props** → **Portals** → **Browser APIs** → Imperative Handles → Layout and Insertion Effects → Effect Events → Third-Party Widgets → Real-Time UI |
-| Server and Client Rendering | **Rendering Strategies** → **Server and Client Components** → **The Server-Client Boundary** → Fetching Data → Server Functions → Hydration → Streaming |
+| Server and Client Rendering | **Rendering Strategies** → **Server and Client Components** → **The Server-Client Boundary** → **Fetching Data** → **Server Functions** → **Hydration** → Streaming |
 | Component Libraries and Design Systems | Component Variants → Tokens and Theming → **Slot Pattern** → **Keyboard and Focus** → **Polymorphic Components** → **Headless Components** → **Component API Design** → Component Library Architecture → Design System Architecture |
 | Scalable React Architecture | Feature-Based Architecture → Layers and Data Access → Routes and App Shell → Provider Composition → Dependency Injection → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
 | Testing React | **Testing Components** → **Testing Hooks, Context and Reducers** → **Testing Async UI** → Visual and Accessibility Testing → Testing Strategy |
@@ -310,7 +310,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 18, in Phase 29 | Refs as Props, Portals, Browser APIs | Done: opens Advanced React APIs with five of its ten lessons |
 | 19, in Phase 30 | Testing Components, Testing Hooks, Context and Reducers, Testing Async UI | Done: opens Testing React with three of its five lessons. Every lesson for beginners is published |
 | 20, in Phase 31 | Rendering Strategies, Server and Client Components, The Server-Client Boundary | Done: opens Server and Client Rendering with three of its seven lessons. Every path but three now has lessons |
+| 21, in Phase 32 | Fetching Data, Server Functions, Hydration | Done: Server and Client Rendering has six of its seven lessons |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch continues Server and Client Rendering with Fetching Data, Server Functions and Hydration. They build on the three lessons just published, and leave only Streaming, the expert lesson of the path. The guide “Server or Client Components” fits after them. Testing React continues later with Visual and Accessibility Testing and Testing Strategy. Advanced React APIs continues later with Imperative Handles, Layout and Insertion Effects and Effect Events, all advanced. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch completes Server and Client Rendering with Streaming, its expert lesson, and the guide “Server or Client Components”, whose lessons are all published now. It can continue Advanced React APIs with Imperative Handles, Layout and Insertion Effects and Effect Events, all advanced. Testing React continues later with Visual and Accessibility Testing and Testing Strategy. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.
