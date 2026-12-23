@@ -932,4 +932,19 @@ export const topics: Topic[] = [
     objectives: ['Hand a ref through the components between a page and its element, and see where it stops', 'Give one element to two refs with a single ref callback, made once', 'Read and move older ref code: forwardRef, class refs, string refs and element.ref'],
     related: ['refs', 'keyboard-and-focus', 'component-api-design', 'headless-components'],
   },
+  {
+    id: 'portals', slug: 'portals', title: 'Portals',
+    summary: 'Put a menu, tooltip or notice where nothing cuts it off, and keep it working in both of the trees it now belongs to.',
+    pitch: '`RoomMenu` renders its menu with `createPortal` into `document.body`. For the page it is outside the panel. For React it is still a child of `RoomRow`, so `ShiftContext` reaches it, and so do its clicks the row.',
+    figure: [
+      { shape: 'frame', box: [6, 10, 70, 110] }, { shape: 'triangle', box: [20, 50, 42, 36] }, { shape: 'square', box: [28, 90, 26, 26] },
+      { arrow: [80, 103, 118, 103] }, { shape: 'circle', box: [124, 12, 68, 68] }, { shape: 'bar', box: [130, 92, 56, 22] },
+    ],
+    aliases: ['Portal-Based UI Architecture', 'createPortal', 'Overlays', 'Popovers', 'Top Layer', 'Floating Menus'],
+    category: 'apis', classification: 'react-api', difficulty: 'intermediate', minutes: 45,
+    secondary: [], standing: 'situational', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: full,
+    prerequisites: ['Events', 'Refs', 'Context Provider'],
+    objectives: ['Move a floating part out of a box that cuts it off, and know when the top layer does it without a portal', 'Tell what follows React’s tree from what follows the page’s, and handle clicks, presses outside and forms in both', 'Keep a portal usable with the keyboard, and safe on the server'],
+    related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters'],
+  },
 ]
