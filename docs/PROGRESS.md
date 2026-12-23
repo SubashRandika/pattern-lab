@@ -39,7 +39,7 @@ Last updated: 2026-12-23
 - **Phase 29, eighteenth batch.** Approved 2026-12-23, merged as pull request #25. Refs as Props (short, intermediate), Portals and Browser APIs (full, intermediate). With Refs and Effects they open the path Advanced React APIs with five of its ten lessons. See D-98 and D-99, and the [plan](superpowers/plans/2026-12-23-phase-29-eighteenth-batch.md). Content, with a browser test for each lesson. The full check passed (2,316 unit tests, 572 browser tests) after one browser test of State Machines (Phase 28) was run again: it measures time, and on a loaded computer it can read the paused upload after its last part has arrived.
 
 ## In progress
-- **Phase 30, nineteenth batch.** Plan approved 2026-12-23, with MSW as a dev dependency. All three lessons are written; the finish of the phase follows. Testing Components, Testing Hooks, Context and Reducers, and Testing Async UI (all short). They open the path Testing React.
+- **Phase 30, nineteenth batch.** Written and checked 2026-12-23, waiting for the product owner’s approval. Testing Components (short, beginner), Testing Hooks, Context and Reducers (short, intermediate) and Testing Async UI (short, advanced). They open the path Testing React with three of its five lessons, and every lesson for beginners is now published. See D-100 and D-101, and the [plan](superpowers/plans/2026-12-23-phase-30-nineteenth-batch.md). MSW was added as a dev dependency, for the tests of samples only. The full check passed (2,429 unit tests, of which 39 are samples that must fail, and 581 browser tests).
 
 ## Remaining
 - **Phase 31 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -48,7 +48,7 @@ Last updated: 2026-12-23
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 29 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 30 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99, D-101). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -65,7 +65,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Finish the phase: the path Testing React, links back, the full check and the documents, as in its plan.
+1. The product owner reviews Phase 30. After approval, push the branch and open the pull request.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

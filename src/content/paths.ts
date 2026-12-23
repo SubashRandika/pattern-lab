@@ -71,4 +71,11 @@ export const paths: LearningPath[] = [
     objectives: ['Remember values without rendering, and reach the elements React made', 'Connect to things outside React, and leave nothing behind', 'Hand a ref through components, and give one element to two refs', 'Put a part where nothing cuts it off, and keep it working in both of its trees', 'Give each browser API the shape React needs'],
     lessons: ['refs', 'effects', 'refs-as-props', 'portals', 'browser-apis'],
   },
+  {
+    id: 'testing-react', slug: 'testing-react', title: 'Testing React',
+    summary: 'Tests that fail when something is broken, and only then: for components, for the hooks and rules behind them, and for pages that wait for a server.',
+    prerequisites: ['Components and props', 'useState', 'Forms', 'Custom hooks, reducers and context for the second lesson', 'Suspense and error boundaries for the third'],
+    objectives: ['Test a component as a person uses it', 'Test each rule at the smallest part that holds it', 'Decide what the server answers in a test, and wait for the page, not for the clock'],
+    lessons: ['testing-components', 'testing-hooks', 'testing-async-ui'],
+  },
 ]

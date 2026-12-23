@@ -152,7 +152,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Use what the browser gives you: forms, labels and names', 'Decide where the values live, and turn them into what you need', 'Give an answer for waiting, success and failure'],
-    related: ['events', 'controlled-uncontrolled', 'conditional-rendering', 'actions', 'form-validation', 'form-actions'],
+    related: ['events', 'controlled-uncontrolled', 'conditional-rendering', 'actions', 'form-validation', 'form-actions', 'testing-components'],
   },
   {
     id: 'children-composition', slug: 'children-composition', title: 'Children Composition',
@@ -197,7 +197,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useState', 'useEffect'],
     objectives: ['Explain what a hook shares, and what it does not', 'Tell when to write a hook, a function or a component', 'Write a hook that cleans up after itself'],
-    related: ['effects', 'composing-hooks', 'render-props', 'state-reducer', 'persisting-state'],
+    related: ['effects', 'composing-hooks', 'render-props', 'state-reducer', 'persisting-state', 'testing-hooks'],
   },
   {
     id: 'removing-effects', slug: 'removing-effects', title: 'Removing Unnecessary Effects',
@@ -258,7 +258,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['useState', 'Changing objects and lists in state', 'switch statements in JavaScript'],
     objectives: ['Move the update logic from handlers into one reducer', 'Write actions that say what happened, and a reducer that stays pure', 'Say when the reducer runs, and when a reducer is worth it'],
-    related: ['state-basics', 'structuring-state', 'state-reducer', 'state-machines'],
+    related: ['state-basics', 'structuring-state', 'state-reducer', 'state-machines', 'testing-hooks'],
   },
   {
     id: 'context-provider', slug: 'context-provider', title: 'Context Provider',
@@ -274,7 +274,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['Props and children', 'useState'],
     objectives: ['Tell when context helps, and when props or children are better', 'Provide a value with a context, and read it with use', 'Say which components run when the value changes'],
-    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores'],
+    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores', 'testing-hooks'],
   },
   {
     id: 'keys-and-identity', slug: 'keys-and-identity', title: 'Keys and Identity',
@@ -606,7 +606,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Effects', 'Code Splitting'],
     objectives: ['Read data with use, from promises that stay the same between renders', 'Place Suspense boundaries so that parts appear together, or on their own', 'Start the loads of a page together, and show another page’s loading message instead of the last page'],
-    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity', 'reading-resources', 'coordinating-async-ui', 'server-and-client-state'],
+    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity', 'reading-resources', 'coordinating-async-ui', 'server-and-client-state', 'testing-async-ui'],
   },
   {
     id: 'error-boundaries', slug: 'error-boundaries', title: 'Error Boundaries',
@@ -621,7 +621,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Components and props', 'Effects'],
     objectives: ['Tell which errors a boundary catches, and handle the others where they happen', 'Place boundaries so that a failing part takes only itself off the page', 'Report each error once, and start a boundary again with Try again or a key'],
-    related: ['render-props', 'dynamic-composition', 'suspense', 'recovering-from-failure'],
+    related: ['render-props', 'dynamic-composition', 'suspense', 'recovering-from-failure', 'testing-async-ui'],
   },
   {
     id: 'actions', slug: 'actions', title: 'Actions',
@@ -975,7 +975,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['State Basics', 'Events', 'Building Forms'],
     objectives: ['Find the parts of a page as a person does: by role, label and text', 'Act on a page with user-event, wait for it, and check what the page says', 'Write tests that can fail and that do not depend on each other, for components that are easy to test'],
-    related: ['events', 'building-forms', 'keyboard-and-focus'],
+    related: ['events', 'building-forms', 'keyboard-and-focus', 'testing-hooks', 'testing-async-ui'],
   },
   {
     id: 'testing-hooks', slug: 'testing-hooks', title: 'Testing Hooks, Context and Reducers',

@@ -96,6 +96,10 @@ A portal's elements are in the body, where `screen` finds them, and Testing Libr
 
 In a browser test, `toHaveText` ignores repeated spaces, so a marker made of spaces cannot tell new code from old. Mark the new code with an attribute, such as `data-run`, and wait for it. A role name also matches part of a longer name: “Room 102” finds “More for room 102” too, unless the query says `exact: true`.
 
+A sample that is itself a test is named `*.test.tsx` when it must pass: it then runs with our tests. Name one that shows a mistake `mistake-…-wrong.tsx`, without `.test`. `describeSample`, in `src/test/describe-sample.ts`, runs either kind and says of each test in it whether it must pass or fail. Mock a module in its `load` to give the sample a broken component. Show too that the same sample passes with the real one: a mistake in the mock also makes a test fail. A sample that hangs goes last in its file, with a short `testTimeout`.
+
+In a test with MSW 3, set `onUnhandledFrame: 'error'`. The older name `onUnhandledRequest` is ignored, and the request goes out to the network, or to a server that runs on your computer.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide

@@ -84,10 +84,11 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 - [x] **1. Testing Components**, with the way to prove that a sample test fails for a broken component
 - [x] **2. Testing Hooks, Context and Reducers**
 - [x] **3. Testing Async UI**, with MSW
-- [ ] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS D-100 and D-101, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS D-100 and D-101, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
 - **Testing Components:** `src/test/describe-sample.ts` runs a sample that holds tests, and says of each one whether it must pass or fail, so our tests prove that a sample notices a broken component. Samples that show a mistake are named `mistake-…-wrong.tsx`, without `.test`, so they run only there. This project's `restoreMocks` empties a shared `vi.fn()` between tests, so the mistake about sharing uses a list. The three ways to find a part became a list, because as a table they scrolled sideways on a phone.
 - **Testing Hooks, Context and Reducers:** the problem has three tests that one wrong rule fails, not nine: three show it, and more would only be longer. A reducer that changes its state in place never shows the new score on the page, also not after another click; a test keeps this.
 - **Testing Async UI:** the sample that hangs runs last in its file, with a limit of one second. The tests of the MSW settings call an address that does not exist, because an unknown request really goes out to the network with the old setting.
+- **The finish:** the full check passed at the first attempt. The review was a self-review.

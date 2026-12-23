@@ -459,3 +459,20 @@ react.dev could not be opened from the development session (as D-63 to D-95).
 - **Browser APIs.** In Edge, an observer reports every element it begins to watch once, in one call, in view or not; `observe(null)` throws a `TypeError`; a ref callback in the JSX that makes an observer renders about 60 times a second, without end; in a frame from another origin, the window as root ignores `rootMargin`, and `root: document` keeps it; the playground's frame refuses `share` and the clipboard; a container query changes the columns without JavaScript.
 - **From MDN, not tested:** closing the share sheet rejects with `AbortError`; `share` needs a recent click; some browsers have no `navigator.share`; Escape takes a page out of full screen and fires `fullscreenchange`.
 react.dev could not be opened from the development session (as D-63 to D-97).
+
+## D-100 The nineteenth batch: tests as samples
+**Accepted, 2026-12-23.** The product owner approved the plan: Testing Components (short, beginner), Testing Hooks, Context and Reducers (short, intermediate) and Testing Async UI (short, advanced). They open the path Testing React with three of its five lessons.
+
+- **No playground and no challenge.** The sandbox runs components, not Vitest. The three lessons end at Proficient, and say so.
+- **The samples are real tests.** They run with ours. `describeSample` also runs them with a broken component, or runs a mistake, and says which of their tests must pass and which must fail. A test that cannot fail proves nothing.
+- **MSW runs in tests.** MSW 3.0.13 is a dev dependency with an exact version, approved by the product owner, as TanStack Query, Zustand and XState are (D-94, D-96). It was installed without install scripts. The app does not import it.
+- **Testing Components** owns queries, user-event, `await`, tests that do not depend on each other, and what `act` is. **Testing Hooks, Context and Reducers** owns the smallest part that holds a rule, `renderHook`, the real provider and a frozen state. **Testing Async UI** owns waiting, answers held back, failures, Suspense, error boundaries and fake timers.
+- **Left for later lessons:** screenshots, axe, Storybook, Playwright, test data, and how many tests of each kind to write.
+
+## D-101 What the nineteenth batch rests on
+**Accepted, 2026-12-23.** Tested with React 19.3.1, Vitest 5.1.2, Testing Library for React 16.3.3, user-event 14.6.15, jsdom 31.2.0 and MSW 3.0.13, and kept as tests:
+- **Components.** A `<div>` with `onClick` has no role and the Tab key passes it. `getBy` throws for none and for several, `queryBy` gives `null`, `findBy` waits about a second. `fireEvent.change` passes over `maxLength`; `user.type` does not. Without `await`, a click has not happened on the next line. React writes “not wrapped in act” only where `IS_REACT_ACT_ENVIRONMENT` is set; this project does not set it. In jsdom a covered message still counts as visible.
+- **Hooks.** A value taken out of `result.current` stays old. `rerender` keeps the state. A hook called outside a component throws “Invalid hook call”. A reducer that changes its state in place passes a comparison, throws on a frozen list, and on the page the new score never appears.
+- **Async.** A plain `render` of a component that reads a promise with `use` stays at the fallback, also with `findBy`; an awaited `act` does not. `onCaughtError` takes the report of an error boundary. A click in `waitFor` runs more than once. With `vi.useFakeTimers()` alone, `user.click` never ends; with `shouldAdvanceTime` it does. MSW 3 ignores `onUnhandledRequest`; `onUnhandledFrame` stops the request.
+- **Not tested:** that Testing Library cleans up, and sets the `act` environment, by itself when Vitest's `globals` are on. That is read from its installed code.
+The lessons were not compared with the official documentation: the pages could not be read from the development session.
