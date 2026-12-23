@@ -6,9 +6,9 @@
 
 **Method:** As in Phases 12 to 29. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check. Types, lint and unit tests do not depend on each other and run at the same time. The browser tests run alone, after the build, with the computer kept awake, because some of them measure time.
 
-**Status:** waiting for the product owner's approval. No lesson is written before it.
+**Status:** approved by the product owner on 2026-12-23, with MSW 3.0.13 as a dev dependency.
 
-## To decide
+## Decided: MSW
 
 **May MSW be added as a dev dependency?** Testing Async UI has to answer requests in a test. CLAUDE.md section 6.4 names MSW for this. It would be `msw` 3.0.13 (MIT), an exact version, for the tests of samples only, as TanStack Query, Zustand and XState are (D-94, D-96). The app does not import it, and learners download nothing more. It brings about 49 packages and 17 MB to `node_modules`. It is installed without its install scripts, which our tests do not need.
 
@@ -81,11 +81,11 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 
 ## Tasks
 
-- [ ] **1. Testing Components**, with the way to prove that a sample test fails for a broken component
+- [x] **1. Testing Components**, with the way to prove that a sample test fails for a broken component
 - [ ] **2. Testing Hooks, Context and Reducers**
 - [ ] **3. Testing Async UI**, with MSW if it is approved
 - [ ] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS D-100 and D-101, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
-None yet.
+- **Testing Components:** `src/test/describe-sample.ts` runs a sample that holds tests, and says of each one whether it must pass or fail, so our tests prove that a sample notices a broken component. Samples that show a mistake are named `mistake-…-wrong.tsx`, without `.test`, so they run only there. This project's `restoreMocks` empties a shared `vi.fn()` between tests, so the mistake about sharing uses a list. The three ways to find a part became a list, because as a table they scrolled sideways on a phone.

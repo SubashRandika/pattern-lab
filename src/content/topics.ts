@@ -962,4 +962,19 @@ export const topics: Topic[] = [
     objectives: ['Choose the shape a browser API needs in React: a value it keeps, something to start and stop, a watcher for elements or a request to the person', 'Watch elements with one observer, handed each element by a ref callback that starts and stops it', 'Ask the person from a click, check that the API exists, and answer a refusal and a cancel differently'],
     related: ['effects', 'external-stores', 'refs', 'custom-hooks'],
   },
+  {
+    id: 'testing-components', slug: 'testing-components', title: 'Testing Components',
+    summary: 'Test a component as a person uses it, so that a test fails when something is broken, and only then.',
+    pitch: 'The `test` calls `render` with `SignUp`, finds its parts on `screen` by role and label, and lets `user` type and click. Then it checks what the page says, and what `save` was given.',
+    figure: [
+      { shape: 'frame', box: [6, 10, 188, 110] }, { shape: 'circle', box: [20, 48, 34, 34] }, { arrow: [58, 65, 76, 65] },
+      { shape: 'square', box: [80, 43, 44, 44] }, { arrow: [128, 65, 146, 65] }, { shape: 'triangle', box: [150, 51, 28, 28] },
+    ],
+    aliases: ['Component Testing', 'Testing Library', 'User-Centric Testing', 'Testing User Interactions', 'Component Test Isolation', 'Testable Component Architecture', 'act', 'user-event'],
+    category: 'testing', classification: 'engineering-practice', difficulty: 'beginner', minutes: 25,
+    secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['State Basics', 'Events', 'Building Forms'],
+    objectives: ['Find the parts of a page as a person does: by role, label and text', 'Act on a page with user-event, wait for it, and check what the page says', 'Write tests that can fail and that do not depend on each other, for components that are easy to test'],
+    related: ['events', 'building-forms', 'keyboard-and-focus'],
+  },
 ]
