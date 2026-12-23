@@ -39,7 +39,7 @@ Versions are the current npm releases, checked 2026-12-11.
 | Resizable panels | react-resizable-panels | 4.27.2 |
 | Storage | IndexedDB through `idb` | 8.0.4 |
 | Content validation | Zod, build and test only | 4.6.7 |
-| Tests | Vitest, React Testing Library, Playwright, axe | 5.1.2, 16.3.3, 1.66.0, 4.14.1 |
+| Tests | Vitest, React Testing Library, Playwright, axe, MSW (samples only) | 5.1.2, 16.3.3, 1.66.0, 4.14.1, 3.0.13 |
 
 Runtime: Node 22.23.4 (installed), npm.
 
