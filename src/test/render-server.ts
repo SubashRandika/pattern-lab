@@ -8,6 +8,7 @@ import type { ReactNode } from 'react'
 type Reference = { id: string; chunks: string[]; name: string }
 type Renderer = {
   registerClientReference(part: unknown, id: string, name: string): unknown
+  registerServerReference(run: unknown, id: string, name: null): unknown
   renderToPipeableStream(tree: ReactNode, manifest: Record<string, Reference>, options: { onError(error: unknown): void }): { pipe(to: PassThrough): void }
 }
 type Reader = { createFromNodeStream(from: PassThrough, manifest: object): Promise<ReactNode> }
@@ -42,14 +43,19 @@ export const serverCache = (load(`${compiled}react/react.react-server.js`) as ty
 
 /**
  * Renders `tree` as a server would. `client` names the parts whose file starts with 'use client': the server only refers to them.
+ * `functions` names the Server Functions in it. The payload refers to them by name, and in the page they run.
  * `page` is what the browser makes of the payload, to give to `render`, `renderToString` or `hydrateRoot`.
  */
-export async function renderServer(tree: ReactNode, client: Record<string, unknown> = {}) {
+export async function renderServer(tree: ReactNode, client: Record<string, unknown> = {}, functions: Record<string, unknown> = {}) {
   const manifest: Record<string, Reference> = {}
   for (const [name, part] of Object.entries(client)) {
     parts[name] = part
     renderer.registerClientReference(part, name, name)
     manifest[`${name}#${name}`] = { id: name, chunks: [], name }
+  }
+  for (const [name, run] of Object.entries(functions)) {
+    parts[name] = run
+    renderer.registerServerReference(run, name, null)
   }
   const errors: string[] = []
   const out = new PassThrough()
@@ -61,5 +67,6 @@ export async function renderServer(tree: ReactNode, client: Record<string, unkno
   await ended
   copy.end()
   const moduleMap = Object.fromEntries(Object.keys(client).map((name) => [name, { '*': { id: name, chunks: [], name }, [name]: { id: name, chunks: [], name } }]))
-  return { payload, errors, page: () => reader.createFromNodeStream(copy, { moduleMap, moduleLoading: null, serverModuleMap: null }) }
+  const serverModuleMap = Object.fromEntries(Object.keys(functions).map((name) => [name, { id: name, chunks: [], name }]))
+  return { payload, errors, page: () => reader.createFromNodeStream(copy, { moduleMap, moduleLoading: null, serverModuleMap }) }
 }

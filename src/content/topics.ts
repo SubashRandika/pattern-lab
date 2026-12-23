@@ -1068,4 +1068,19 @@ export const topics: Topic[] = [
     objectives: ['Ask for data in the part that shows it, and start together what does not depend on each other', 'Ask once for each visit with cache, however many parts need the answer', 'Decide what may be kept for all visitors, for how long, and when to ask again'],
     related: ['rendering-strategies', 'server-client-boundary', 'reading-resources', 'server-and-client-state'],
   },
+  {
+    id: 'server-functions', slug: 'server-functions', title: 'Server Functions',
+    summary: 'Let a form or a click call a function on your server, check everything there, and show the change at once.',
+    pitch: '`TakeForm` calls `takeShift`, which runs on the server. It asks who is calling, takes the place, and sends back an `answer`. `refresh` brings the new `ShiftList` in the same request.',
+    figure: [
+      { shape: 'circle', box: [8, 36, 56, 56] }, { shape: 'square', box: [136, 36, 56, 56] },
+      { arrow: [72, 50, 128, 50] }, { arrow: [128, 78, 72, 78] }, { shape: 'ring', box: [88, 92, 24, 24] },
+    ],
+    aliases: ['Server Actions', 'use server', 'Client-to-Server Integration', 'Progressive Enhancement', 'Mutations', 'Mutating Data', 'refresh', 'revalidatePath', 'Forms without JavaScript'],
+    category: 'server', classification: 'react-api', difficulty: 'advanced', minutes: 35,
+    secondary: [], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['The Server-Client Boundary', 'Actions', 'Fetching Data'],
+    objectives: ['Turn a function on the server into something that a form or a click can call, and say what the browser gets', 'Check in the function itself who is calling, what was sent, and whether it is allowed', 'Answer what you expect, and show the change without loading the page again'],
+    related: ['actions', 'form-actions', 'server-client-boundary', 'fetching-data'],
+  },
 ]

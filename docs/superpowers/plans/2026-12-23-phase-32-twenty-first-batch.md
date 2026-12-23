@@ -96,7 +96,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 ## Tasks
 
 - [x] **1. Fetching Data**
-- [ ] **2. Server Functions**
+- [x] **2. Server Functions**
 - [ ] **3. Hydration**, with its visualization
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
@@ -107,3 +107,14 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
   - `cache` called twice with **the same function** shared its answer in the installed React. Only a new function starts empty, so the question about `cache` inside a component wraps a new one.
   - `serverCache` in `src/test/render-server.ts` gives the tests React's real `cache`. The one that `react` gives in Vitest remembers nothing.
   - `cacheSignal` is found by search, and not taught: no part of the lesson needs it.
+- **Server Functions:** its samples ran in two small Next.js apps, one of them with Cache Components, and were called by hand and in Edge.
+  - **Unused functions.** The documentation says in one place that they can be called, and in another that they are removed. Both happen: when only Client Components import the file, an unused export gets no id. When a Server Component imports it, every export can be called, also one that is only used while rendering.
+  - **A hidden button is no check.** With the button in a Client Component, the id was in a file that a volunteer's browser loaded, though their page showed no button. The request by hand closed the shift. With the check in the function, it did not.
+  - **A changed `bind`.** Ben's form, with `ben` changed to `ada` in the hidden field, cancelled Ada's shift.
+  - **The last place.** With “look, then write”, two requests at once both got it. With one step, one did.
+  - **After the change.** The answer and the new list came in one request, without loading the page. `refresh` left data kept with `'use cache'` old; `updateTag` did not. On a page made at the build, `refresh` showed the new number and the next visit the old one; `revalidatePath` kept the new one.
+  - **Errors.** The browser got the message in development. In production it got “Minified React error #441” and a digest, which was also in the log of the server.
+  - **Before the scripts.** With the scripts held back for 2.5 seconds, a click on the form still took the shift: the browser sent it, and the page loaded again with the answer. The same with JavaScript off.
+  - An id that the server does not know is answered with 409.
+  - The mistake about thrown messages stays, although Actions has one about throwing: there the form disappears, here the message does.
+  - `renderServer` takes a third argument, the Server Functions of a sample. Mention it in ADDING_A_LESSON with `serverCache`.
