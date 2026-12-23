@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-23
 
-**Current phase:** Phase 30, Nineteenth Batch of Lessons, on the branch `phase-30-nineteenth-batch`. See the [plan](superpowers/plans/2026-12-23-phase-30-nineteenth-batch.md).
+**Current phase:** Phase 31, Twentieth Batch of Lessons, on the branch `phase-31-twentieth-batch`. See the [plan](superpowers/plans/2026-12-23-phase-31-twentieth-batch.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -37,12 +37,13 @@ Last updated: 2026-12-23
 - **Phase 27, sixteenth batch.** Approved 2026-12-21, merged as pull request #23. Server State and Client State (short, intermediate), Persisting State (full, intermediate) and External Stores (full, advanced), and the guide “Context or an external store”. With them, React State Architecture has nine of its eleven lessons. See D-94 and D-95. TanStack Query and Zustand were added as dev dependencies, for the tests of samples only. The full check passed (2,117 unit tests, 518 browser tests). The browser tests were run twice: the first time the computer went into standby several times, and 22 tests ran out of time.
 - **Phase 28, seventeenth batch.** Approved 2026-12-23, merged as pull request #24. State Machines (full, advanced), Composing State Management (short, advanced) and Dynamic and Multi-Step Forms (full, advanced), and the guide “State Reducer or state machine”. With them, React State Architecture and Forms and Interactive UI are complete. See D-96 and D-97, and the [plan](superpowers/plans/2026-12-22-phase-28-seventeenth-batch.md). XState was added as a dev dependency, for the tests of samples only. The full check passed (2,208 unit tests, 541 browser tests) after two browser tests were corrected: a search for “state reducer” now also finds Composing State Management and the new guide, and the test that steps through every visualization needed more time.
 - **Phase 29, eighteenth batch.** Approved 2026-12-23, merged as pull request #25. Refs as Props (short, intermediate), Portals and Browser APIs (full, intermediate). With Refs and Effects they open the path Advanced React APIs with five of its ten lessons. See D-98 and D-99, and the [plan](superpowers/plans/2026-12-23-phase-29-eighteenth-batch.md). Content, with a browser test for each lesson. The full check passed (2,316 unit tests, 572 browser tests) after one browser test of State Machines (Phase 28) was run again: it measures time, and on a loaded computer it can read the paused upload after its last part has arrived.
+- **Phase 30, nineteenth batch.** Approved 2026-12-23, merged as pull request #26. Testing Components (short, beginner), Testing Hooks, Context and Reducers (short, intermediate) and Testing Async UI (short, advanced). They open the path Testing React with three of its five lessons, and every lesson for beginners is now published. See D-100 and D-101, and the [plan](superpowers/plans/2026-12-23-phase-30-nineteenth-batch.md). MSW was added as a dev dependency, for the tests of samples only. The full check passed (2,429 unit tests, of which 39 are samples that must fail, and 581 browser tests).
 
 ## In progress
-- **Phase 30, nineteenth batch.** Written and checked 2026-12-23, waiting for the product owner’s approval. Testing Components (short, beginner), Testing Hooks, Context and Reducers (short, intermediate) and Testing Async UI (short, advanced). They open the path Testing React with three of its five lessons, and every lesson for beginners is now published. See D-100 and D-101, and the [plan](superpowers/plans/2026-12-23-phase-30-nineteenth-batch.md). MSW was added as a dev dependency, for the tests of samples only. The full check passed (2,429 unit tests, of which 39 are samples that must fail, and 581 browser tests).
+- **Phase 31, twentieth batch.** Planned 2026-12-23, waiting for the product owner’s approval. See the [plan](superpowers/plans/2026-12-23-phase-31-twentieth-batch.md).
 
 ## Remaining
-- **Phase 31 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 32 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -65,7 +66,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. The product owner reviews Phase 30. After approval, push the branch and open the pull request.
+1. The product owner approves the plan of Phase 31. Then write Rendering Strategies.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
