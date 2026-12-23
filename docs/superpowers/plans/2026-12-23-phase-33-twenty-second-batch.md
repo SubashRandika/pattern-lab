@@ -96,7 +96,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 - [x] **1. Streaming**, with its visualization
 - [x] **2. The guide “Server or Client Components”**
 - [x] **3. Imperative Handles**, with its visualization, playground and challenge
-- [ ] **4. Layout and Insertion Effects**, with its playground
+- [x] **4. Layout and Insertion Effects**, with its playground
 - [ ] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
@@ -119,3 +119,10 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
   - A call to `clear()` and then `focus()` in one click still sees the old digits. So `clear` moves the focus itself, and this became a question.
   - The lesson says that one `<input>` for the whole code would need no handle.
   - Seen in Edge: where the focus goes, the lost focus after a new `key`, and the scrolling of the wall. The film was tested with a stand-in for `play` and `pause`; no video was played.
+- **Layout and Insertion Effects:** what Edge 159 paints was measured with a small production build of React, and again in the playground.
+  - **The jump.** After a click or a focus, an effect that sets state painted the wrong place first in all 5 runs. After a hover or a timer it did so only when the effect was slow, and on the first load in 4 of 5 runs. A layout effect never did.
+  - **A slow effect holds the page back too.** With 300 ms of work, the page came after about 300 ms with a layout effect and also with an effect: after a click in 8 of 8 runs, after a timer in 8 of 8. A timer started in the effect helped after a click, but only in 2 of 8 runs after a timer. Work started from the next frame never held it back. So the mistake about unseen work does not say that `useEffect` is enough.
+  - **CSS that comes late.** A sign measured 44 pixels when its parent added the CSS in a layout effect, and 144 with an insertion effect.
+  - Two mistakes were added: measuring where the label stands now, which leaves it on the wrong side, and CSS that comes after the measuring.
+  - CSS anchor positioning turned a label round at the edge in Edge. Other browsers were not tried, so the lesson only says that newer browsers have it.
+  - Its recap shows `tank-label.tsx` itself. The browser test of the recaps no longer asks for a file named `recap.tsx`.

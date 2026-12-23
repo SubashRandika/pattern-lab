@@ -48,7 +48,7 @@ for (const { slug, title } of topics) {
     await page.goto(`/patterns/${slug}/recap`)
     const assess = page.getByRole('link', { name: 'Take the assessment' })
     await expect(assess).toBeInViewport({ ratio: 1 })
-    await expect(page.getByRole('region', { name: 'Code: recap.tsx' })).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole('region', { name: /^Code: / })).toBeInViewport({ ratio: 1 })
     await assess.click()
     await expect(page).toHaveURL(`/patterns/${slug}/assessment`)
     // Reading a recap is not progress. Only the assessment was opened.

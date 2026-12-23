@@ -1128,4 +1128,19 @@ export const topics: Topic[] = [
     objectives: ['Give a page a few methods for what a component must do now, and keep the rest inside', 'Keep a handle up to date with its list of dependencies, and call it only when it is there', 'Choose between a handle, a ref to an element, a prop and a new key'],
     related: ['refs', 'refs-as-props', 'controlled-uncontrolled', 'keys-and-identity'],
   },
+  {
+    id: 'layout-effects', slug: 'layout-effects', title: 'Layout and Insertion Effects',
+    summary: 'Measure a part and put it in its place before the browser paints, so that nobody sees it jump.',
+    pitch: 'On an `AquariumMap`, `TankLabel` stands beside its `tank`. Near the edge it has to change its `side`. A `useLayoutEffect` measures it and moves it before anybody can look.',
+    figure: [
+      { shape: 'frame', box: [8, 12, 184, 106] }, { shape: 'square', box: [46, 43, 44, 44] },
+      { arrow: [132, 65, 98, 65] }, { shape: 'circle', box: [140, 48, 34, 34] },
+    ],
+    aliases: ['useLayoutEffect', 'useInsertionEffect', 'Measuring the DOM', 'Layout Flicker', 'Tooltip Positioning', 'CSS-in-JS'],
+    category: 'apis', classification: 'react-api', difficulty: 'advanced', minutes: 30,
+    secondary: ['rendering-technique'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['Refs', 'Effects'],
+    objectives: ['Measure a part of the page and place it before the browser paints', 'Say when each of the three effects runs, and choose the right one', 'Say what a layout effect costs, and what happens on the server'],
+    related: ['effects', 'removing-effects', 'portals', 'browser-apis'],
+  },
 ]
