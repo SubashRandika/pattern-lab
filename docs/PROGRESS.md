@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-23
 
-**Current phase:** Phase 28, Seventeenth Batch of Lessons, on the branch `phase-28-seventeenth-batch`. See the [plan](superpowers/plans/2026-12-22-phase-28-seventeenth-batch.md).
+**Current phase:** Phase 29, Eighteenth Batch of Lessons, on the branch `phase-29-eighteenth-batch`. See the [plan](superpowers/plans/2026-12-23-phase-29-eighteenth-batch.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -35,18 +35,19 @@ Last updated: 2026-12-23
 - **Phase 25, fourteenth batch.** Approved 2026-12-20, merged as pull request #21. View Transitions and Activity (short, advanced) and Coordinating Async UI (full, expert). With them, the path Async UI and Resilience is complete with twelve lessons. See D-90 and D-91, and the [plan](superpowers/plans/2026-12-20-phase-25-fourteenth-batch.md). Content, with one new browser test of the lesson View Transitions. The full check passed (1,963 unit tests, 472 browser tests).
 - **Phase 26, fifteenth batch.** Approved 2026-12-21, merged as pull request #22. Form Validation, Keyboard and Focus and Form Actions (full, intermediate). They open the path Forms and Interactive UI with six of its seven lessons. See D-92 and D-93. Content, with one new browser test for each of the last two lessons. The full check passed (2,041 unit tests, 496 browser tests) after one fault was fixed: a test of the lesson Activity (Phase 25) waited 30 ms for a timer that catches up after 32 to 48 ms. See the [plan](superpowers/plans/2026-12-20-phase-26-fifteenth-batch.md).
 - **Phase 27, sixteenth batch.** Approved 2026-12-21, merged as pull request #23. Server State and Client State (short, intermediate), Persisting State (full, intermediate) and External Stores (full, advanced), and the guide “Context or an external store”. With them, React State Architecture has nine of its eleven lessons. See D-94 and D-95. TanStack Query and Zustand were added as dev dependencies, for the tests of samples only. The full check passed (2,117 unit tests, 518 browser tests). The browser tests were run twice: the first time the computer went into standby several times, and 22 tests ran out of time.
+- **Phase 28, seventeenth batch.** Approved 2026-12-23, merged as pull request #24. State Machines (full, advanced), Composing State Management (short, advanced) and Dynamic and Multi-Step Forms (full, advanced), and the guide “State Reducer or state machine”. With them, React State Architecture and Forms and Interactive UI are complete. See D-96 and D-97, and the [plan](superpowers/plans/2026-12-22-phase-28-seventeenth-batch.md). XState was added as a dev dependency, for the tests of samples only. The full check passed (2,208 unit tests, 541 browser tests) after two browser tests were corrected: a search for “state reducer” now also finds Composing State Management and the new guide, and the test that steps through every visualization needed more time.
 
 ## In progress
-- **Phase 28, seventeenth batch.** Written and checked 2026-12-23, waiting for the product owner’s approval. State Machines (full, advanced), Composing State Management (short, advanced) and Dynamic and Multi-Step Forms (full, advanced), and the guide “State Reducer or state machine”. With them, React State Architecture and Forms and Interactive UI are complete. See D-96 and D-97, and the [plan](superpowers/plans/2026-12-22-phase-28-seventeenth-batch.md). XState was added as a dev dependency, for the tests of samples only. The full check passed (2,208 unit tests, 541 browser tests) after two browser tests were corrected: a search for “state reducer” now also finds Composing State Management and the new guide, and the test that steps through every visualization needed more time.
+- **Phase 29, eighteenth batch.** Written and checked 2026-12-23, waiting for the product owner’s approval. Refs as Props (short, intermediate), Portals and Browser APIs (full, intermediate). With Refs and Effects they open the path Advanced React APIs with five of its ten lessons. See D-98 and D-99, and the [plan](superpowers/plans/2026-12-23-phase-29-eighteenth-batch.md). Content, with a browser test for each lesson. The full check passed (2,316 unit tests, 572 browser tests) after one browser test of State Machines (Phase 28) was run again: it measures time, and on a loaded computer it can read the paused upload after its last part has arrived.
 
 ## Remaining
-- **Phase 29 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 30 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 28 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 29 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -58,11 +59,12 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - In a visualization, a long name in a circle is wider than the circle: `StationNumbers` (Phase 24) and `getTriggerProps` (Phase 21). The shapes do not grow with their names; that needs a change to the app.
 - On a playground page at 1280 by 760, axe reports `scrollable-region-focusable` for the text panel (`.ws-text`): it scrolls, but cannot take the focus. It happens on published lessons too: Code Splitting also at 900 pixels high. In Phase 24 the suggestions of Reading Resources with `use` were shortened so that its panel fits at 900 pixels. The browser tests check one playground page only, at 900 pixels high, where it passes. Found in Phase 22; it needs a change to the app.
 - A table with many columns scrolls sideways on a phone, in a region that cannot take the focus (axe `scrollable-region-focusable`). In Phase 25, two four-column tables became lists to avoid it. Making the region focusable needs a change to the app.
+- The browser test of State Machines that pauses an upload reads the percentage after the pause, and expects the part on its way to add 10. On a loaded computer that part can arrive before the test reads, and the test fails. It passed when run again. A test that records every change of the status would not depend on the timing.
 - The tests of Coordinating Async UI run in real time, about 20 seconds, because the 0.3 s between reveals is what they check. On a heavily loaded computer one can fail; run it again before looking for a fault.
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. The product owner reviews Phase 28. After approval, push the branch and open the pull request.
+1. The product owner reviews Phase 29. After approval, push the branch and open the pull request.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
