@@ -62,7 +62,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Components and props', 'useState'],
     objectives: ['Pass a handler, and give your own components events', 'Follow an event from where it began to the top of the page', 'Decide what the browser may do, and what the page should hear'],
-    related: ['building-forms', 'state-basics', 'controlled-uncontrolled', 'keyboard-and-focus'],
+    related: ['building-forms', 'state-basics', 'controlled-uncontrolled', 'keyboard-and-focus', 'portals'],
   },
   {
     id: 'rules-of-react', slug: 'rules-of-react', title: 'Rules of React',
@@ -122,7 +122,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers'],
     objectives: ['Choose between a ref and state', 'Reach an element, and leave the rest to React', 'Give every component a memory of its own'],
-    related: ['effects', 'state-basics', 'controlled-uncontrolled', 'keyboard-and-focus'],
+    related: ['effects', 'state-basics', 'controlled-uncontrolled', 'keyboard-and-focus', 'refs-as-props'],
   },
   {
     id: 'effects', slug: 'effects', title: 'Effects',
@@ -137,7 +137,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Describe when an effect starts and stops', 'Write an effect that leaves nothing behind', 'Recognise when no effect is needed'],
-    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests', 'activity'],
+    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests', 'activity', 'browser-apis'],
   },
   {
     id: 'building-forms', slug: 'building-forms', title: 'Building Forms',
@@ -808,7 +808,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-20', sections: full,
     prerequisites: ['Events', 'Refs'],
     objectives: ['Make a group of controls one stop of the Tab key, with the arrows, Home and End inside', 'Decide where the focus goes when the page changes: a dialog that opens and closes, a card added or deleted, a part out of view', 'Let everyone find their way: a focus they can see, and labels and descriptions joined with ids from useId'],
-    related: ['events', 'refs', 'headless-components', 'compound-components', 'multi-step-forms'],
+    related: ['events', 'refs', 'headless-components', 'compound-components', 'multi-step-forms', 'portals'],
   },
   {
     id: 'form-actions', slug: 'form-actions', title: 'Form Actions',
@@ -869,7 +869,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'situational', source: { from: 'react', since: '18' }, reviewed: '2026-12-21', sections: full,
     prerequisites: ['Efficient Context', 'Effects', 'Transitions'],
     objectives: ['Read a value outside React with useSyncExternalStore, in the browser and on the server, and miss no change', 'Let each part choose what it needs, so that a change runs only the parts whose choice changed', 'Say what a store costs, and when state, a context or a store is right'],
-    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state'],
+    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state', 'browser-apis'],
   },
   {
     id: 'state-machines', slug: 'state-machines', title: 'State Machines',
@@ -946,5 +946,20 @@ export const topics: Topic[] = [
     prerequisites: ['Events', 'Refs', 'Context Provider'],
     objectives: ['Move a floating part out of a box that cuts it off, and know when the top layer does it without a portal', 'Tell what follows React’s tree from what follows the page’s, and handle clicks, presses outside and forms in both', 'Keep a portal usable with the keyboard, and safe on the server'],
     related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters'],
+  },
+  {
+    id: 'browser-apis', slug: 'browser-apis', title: 'Browser APIs',
+    summary: 'Give each browser API the shape React needs: a ref callback for watchers of elements, and a click with an answer for no for requests to the person.',
+    pitch: '`LongReadPage` gives each section `watch`, a ref callback from `useCurrentSection` that hands it to one `IntersectionObserver`, which sets `current`. `useShare` asks for the share sheet from a click, and copies the link when the answer is no.',
+    figure: [
+      { shape: 'frame', box: [6, 8, 188, 114] }, { shape: 'bar', box: [20, 22, 160, 18] },
+      { shape: 'square', box: [20, 54, 42, 42] }, { arrow: [66, 75, 92, 75] }, { shape: 'circle', box: [96, 54, 42, 42] }, { shape: 'ring', box: [146, 60, 30, 30] },
+    ],
+    aliases: ['Browser API Integration', 'IntersectionObserver', 'ResizeObserver', 'Web Share API', 'Clipboard API', 'Scrollspy', 'useInView'],
+    category: 'architecture', classification: 'logic-reuse', difficulty: 'intermediate', minutes: 45,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'browser' }, reviewed: '2026-12-23', sections: full,
+    prerequisites: ['Refs', 'Effects', 'Custom Hooks'],
+    objectives: ['Choose the shape a browser API needs in React: a value it keeps, something to start and stop, a watcher for elements or a request to the person', 'Watch elements with one observer, handed each element by a ref callback that starts and stops it', 'Ask the person from a click, check that the API exists, and answer a refusal and a cancel differently'],
+    related: ['effects', 'external-stores', 'refs', 'custom-hooks'],
   },
 ]
