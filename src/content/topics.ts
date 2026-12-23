@@ -917,4 +917,19 @@ export const topics: Topic[] = [
     objectives: ['Split a form into steps, each a form of its own, with the answers kept above the steps', 'Work the steps and questions out from the answers, keep the step by its name, and send only what applies', 'Move between steps so that the keyboard, a screen reader and a double click all land in the right place'],
     related: ['where-state-lives', 'form-validation', 'keyboard-and-focus', 'state-machines'],
   },
+  {
+    id: 'refs-as-props', slug: 'refs-as-props', title: 'Refs as Props',
+    summary: 'Hand a ref through your components to the element that needs it, and share one element between two refs.',
+    pitch: '`Practice` hands its `field` to `AnswerField`, which hands it on to `TextField`. `TextField` needs the `<input>` as well, so one callback gives it to `field` and to `own`.',
+    figure: [
+      { shape: 'frame', box: [4, 47, 36, 36] }, { arrow: [44, 65, 56, 65] }, { shape: 'bar', box: [60, 55, 30, 20] }, { arrow: [94, 65, 106, 65] },
+      { shape: 'square', box: [110, 25, 80, 80] }, { shape: 'circle', box: [128, 43, 44, 44], cut: true }, { shape: 'ring', box: [134, 49, 32, 32] },
+    ],
+    aliases: ['Ref Forwarding', 'Legacy Ref APIs', 'forwardRef', 'Forwarding Refs', 'ref as a Prop', 'Merging Refs', 'String Refs', 'findDOMNode'],
+    category: 'apis', classification: 'react-api', difficulty: 'intermediate', minutes: 25,
+    secondary: [], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['Refs', 'Components and props'],
+    objectives: ['Hand a ref through the components between a page and its element, and see where it stops', 'Give one element to two refs with a single ref callback, made once', 'Read and move older ref code: forwardRef, class refs, string refs and element.ref'],
+    related: ['refs', 'keyboard-and-focus', 'component-api-design', 'headless-components'],
+  },
 ]
