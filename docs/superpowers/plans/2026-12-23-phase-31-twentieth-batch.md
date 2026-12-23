@@ -93,7 +93,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 
 - [x] **1. Rendering Strategies**
 - [x] **2. Server and Client Components**, with its visualization and `src/test/render-server.ts`
-- [ ] **3. The Server-Client Boundary**
+- [x] **3. The Server-Client Boundary**
 - [ ] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
@@ -109,3 +109,9 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
   - The helper uses React's production build, because the development build also puts the props of Server Components into the payload, for debugging. That would make a test of what is sent useless.
   - The samples were also built in six small Next.js apps. The library that formats the text is in the browser's files only where a client file imports it. `window` while rendering, a handler in a Server Component and a context read in one each stop the build.
   - The lesson has three mistakes. The planned provider example is a stage of the implementation instead.
+- **The Server-Client Boundary:** its samples were built in four small Next.js apps, and the HTML files and the browser's files were searched for the passport number and the key.
+  - A type with fewer fields does not help: the passport number is in the page. This became the first mistake, because it is the likeliest one in TypeScript.
+  - The key read in a Client Component is in the HTML, and in none of the browser's files.
+  - A function or an instance of a class as a prop, and a client file that imports `server-only` code, each stop the build.
+  - The page with filters hands over cards made on the server, and the lesson says that hidden cards are sent too.
+  - A date needs a fixed time zone, or the server and the browser may write different times.

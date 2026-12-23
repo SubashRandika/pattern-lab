@@ -1037,4 +1037,19 @@ export const topics: Topic[] = [
     objectives: ['Say where each kind of component runs, what it may use, and what is sent to the browser', 'Start on the server, and make only the smallest part that needs it a Client Component', 'Hand server parts to client parts as children, and put providers around them'],
     related: ['rendering-strategies', 'children-composition', 'bundles-and-assets', 'context-provider'],
   },
+  {
+    id: 'server-client-boundary', slug: 'server-client-boundary', title: 'The Server-Client Boundary',
+    summary: 'Know what crosses from the server to the browser, and send only what the page shows.',
+    pitch: '`getArrivals` runs on the server and picks four fields of each guest. `CheckInPage` hands them to `ArrivalList`, and only they are in the `payload`. `server-only` keeps the rest where it is.',
+    figure: [
+      { shape: 'square', box: [6, 38, 54, 54] }, { arrow: [66, 65, 88, 65] }, { shape: 'bar', box: [96, 10, 10, 110] },
+      { arrow: [112, 65, 134, 65] }, { shape: 'circle', box: [140, 38, 54, 54] },
+    ],
+    aliases: ['Server-to-Client Component Boundaries', 'Serialization and Data Passing Boundaries', 'Serializable Props', 'Code and Data Placement Decisions', 'server-only', 'client-only', 'Data Transfer Object', 'DTO', 'Data Access Layer', 'NEXT_PUBLIC', 'Environment Variables', 'Leaking Data'],
+    category: 'server', classification: 'architecture', difficulty: 'advanced', minutes: 30,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Server and Client Components'],
+    objectives: ['Say what crosses the boundary: code through imports, data through props, and what cannot cross', 'Send only what is shown, and keep private data and keys on the server', 'Put the boundary where little has to cross it'],
+    related: ['server-and-client-components', 'reading-resources', 'compound-components', 'bundles-and-assets'],
+  },
 ]
