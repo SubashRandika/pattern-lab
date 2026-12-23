@@ -97,7 +97,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 
 - [x] **1. Fetching Data**
 - [x] **2. Server Functions**
-- [ ] **3. Hydration**, with its visualization
+- [x] **3. Hydration**, with its visualization
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
@@ -118,3 +118,11 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
   - An id that the server does not know is answered with 409.
   - The mistake about thrown messages stays, although Actions has one about throwing: there the form disappears, here the message does.
   - `renderServer` takes a third argument, the Server Functions of a sample. Mention it in ADDING_A_LESSON with `serverCache`.
+- **Hydration:** its samples ran in a small Next.js app in Edge, with the server in UTC, the browser in Tokyo and six hours later, and the scripts held back.
+  - **What a difference costs.** Another text or element gave “Minified React error #418” and new elements. Typed text was lost, and the theme that a script had set was back to its default. The same difference inside `Suspense` was reported too, but the rest of the page kept its text and its theme.
+  - **`browser()`** from `react-dom` is new and stable in React 19.3, and is in the React DOM of the installed Next.js. With `use(browser())` in a `Suspense`, the server sent the fallback and no error was reported. The lesson teaches it beside `useSyncExternalStore`.
+  - **Before the scripts.** A click on a button with a handler was lost, and a second one worked. Text typed into a field stayed in the field, while the state was empty.
+  - **`suppressHydrationWarning`** kept the theme without an error. On a countdown it kept the old hours, which became the first mistake.
+  - **Seen in the tests only, not in Edge:** pieces hydrated in order, a click that brings its piece to the front, and a class that differs, which React leaves as it is and names in development.
+  - That app did not check types. The project's own type check covers the samples. `mistake-silence-right.tsx` was corrected afterwards, and `ObservatoryPage` was renamed `TonightPage` to fit its box in the drawing. Both have tests, but were not built again in that app.
+  - `countdown-1.tsx` and `countdown-2.tsx` are wrong on purpose, so `eslint.config.mjs` lists them with the others of that kind.

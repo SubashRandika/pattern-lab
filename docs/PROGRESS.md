@@ -41,7 +41,7 @@ Last updated: 2026-12-23
 - **Phase 31, twentieth batch.** Approved 2026-12-23 and merged as #27. Rendering Strategies, Server and Client Components and The Server-Client Boundary open the path Server and Client Rendering.
 
 ## In progress
-- **Phase 32, twenty-first batch.** Plan approved 2026-12-23. Fetching Data and Server Functions are written; Hydration follows. See the [plan](superpowers/plans/2026-12-23-phase-32-twenty-first-batch.md).
+- **Phase 32, twenty-first batch.** Plan approved 2026-12-23. Fetching Data, Server Functions and Hydration are written; the finish follows. See the [plan](superpowers/plans/2026-12-23-phase-32-twenty-first-batch.md).
 
 ## Remaining
 - **Phase 33 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -67,7 +67,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Write Hydration, as in the plan of Phase 32.
+1. Finish Phase 32: task 4 of its plan.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

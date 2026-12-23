@@ -1083,4 +1083,19 @@ export const topics: Topic[] = [
     objectives: ['Turn a function on the server into something that a form or a click can call, and say what the browser gets', 'Check in the function itself who is calling, what was sent, and whether it is allowed', 'Answer what you expect, and show the change without loading the page again'],
     related: ['actions', 'form-actions', 'server-client-boundary', 'fetching-data'],
   },
+  {
+    id: 'hydration', slug: 'hydration', title: 'Hydration',
+    summary: 'Let React take over a page from the server without an error, and show what only the browser knows right after.',
+    pitch: 'The server sends `HTML`. React runs `TonightPage` in the browser and expects the same. `Countdown` first says what the server said, and then the real time. A click brings `BookingForm` to the front, before `SkyMap`.',
+    figure: [
+      { shape: 'ring', box: [8, 40, 50, 50] }, { arrow: [66, 65, 94, 65] }, { shape: 'frame', box: [102, 10, 92, 110] },
+      { shape: 'square', box: [116, 24, 28, 28] }, { shape: 'triangle', box: [152, 24, 30, 28] }, { shape: 'circle', box: [130, 68, 38, 38] },
+    ],
+    aliases: ['Hydration Behavior', 'Selective Hydration', 'Partial and Selective Hydration', 'hydrateRoot', 'Hydration Mismatch', 'Hydration Error', 'suppressHydrationWarning', 'browser()', 'Text content does not match'],
+    category: 'server', classification: 'rendering-technique', difficulty: 'advanced', minutes: 35,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Rendering Strategies', 'Server and Client Components', 'Suspense'],
+    objectives: ['Say what React expects of the first render in the browser, and what it does when the two differ', 'Show the time, the time zone and other things that only the browser knows, without an error', 'Divide a page into pieces, so that an early click counts and one difference stays small'],
+    related: ['rendering-strategies', 'persisting-state', 'external-stores', 'server-and-client-components'],
+  },
 ]
