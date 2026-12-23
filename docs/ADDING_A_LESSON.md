@@ -100,6 +100,8 @@ A sample that is itself a test is named `*.test.tsx` when it must pass: it then 
 
 In a test with MSW 3, set `onUnhandledFrame: 'error'`. The older name `onUnhandledRequest` is ignored, and the request goes out to the network, or to a server that runs on your computer.
 
+To test a sample made of Server Components, use `renderServer` in `src/test/render-server.ts`. Name the parts whose file starts with `'use client'`; they are left for the browser. It gives the `payload`, which is what the visitor receives, the `errors`, and `page()`, the tree to render or hydrate. It does not read `'use client'` from the files, and it does not run Next.js: check what a build does in a small app outside this project. When a sample is rendered to a stream and nothing stands outside its `Suspense`, React holds the first HTML back; put the page in a `<body>`, as a layout does.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide

@@ -476,3 +476,20 @@ react.dev could not be opened from the development session (as D-63 to D-97).
 - **Async.** A plain `render` of a component that reads a promise with `use` stays at the fallback, also with `findBy`; an awaited `act` does not. `onCaughtError` takes the report of an error boundary. A click in `waitFor` runs more than once. With `vi.useFakeTimers()` alone, `user.click` never ends; with `shouldAdvanceTime` it does. MSW 3 ignores `onUnhandledRequest`; `onUnhandledFrame` stops the request.
 - **Not tested:** that Testing Library cleans up, and sets the `act` environment, by itself when Vitest's `globals` are on. That is read from its installed code.
 The lessons were not compared with the official documentation: the pages could not be read from the development session.
+
+## D-102 The twentieth batch: lessons about the server
+**Accepted, 2026-12-23.**
+- **No playground and no challenge.** The sandbox has no server. The three lessons end at Proficient, and say so.
+- **What React does is a test.** `src/test/render-server.ts` renders samples with the `react-server-dom-webpack` that Next.js carries, in its production build, because the development build adds the props of Server Components to the payload. It imports a file inside the `next` package, so an update of Next.js can move it; the tests then fail at once.
+- **What Next.js does was built once, by hand.** The samples ran in small apps with Next.js 16.5.1, outside the project. Our tests do not repeat this, so look at D-103 again after a large update of Next.js.
+- **`server-only` is an empty file in our tests.** Vitest has no server and client builds to tell apart.
+- **Rendering Strategies** owns when a page is made. **Server and Client Components** owns which component runs where. **The Server-Client Boundary** owns what crosses, and private data.
+- **Left for later lessons:** more about caching (Fetching Data), `'use server'` in use (Server Functions), mismatches (Hydration), and the guide “Server or Client Components”.
+
+## D-103 What the twentieth batch rests on
+**Accepted, 2026-12-23.** Seen with Next.js 16.5.1 and React 19.3.1.
+- **Strategies, in builds.** With Cache Components, `export const revalidate` and `new Date()` in a page made at the build each stop the build. Without them, the page keeps the time of the build. A cookie read in the root layout makes every page dynamic. `searchParams` makes a page dynamic; `useSearchParams` inside `Suspense` does not.
+- **Components, in builds.** A library is in the browser's files only where a client file imports it. `window` while rendering, a handler in a Server Component and a context read in one each stop the build.
+- **Boundary, in builds.** A passport number in a whole record is in the HTML file, also when the type leaves it out or a client part hides it. A key read in a Client Component is in the HTML and in none of the browser's files. A function or an instance of a class as a prop stops a page made at the build, and so does a client file that imports `server-only` code.
+- **Kept as tests:** what is in the payload, what may cross, the errors for what may not, hydration, and that a `URL` arrives as text and an `Error` without its message.
+The lessons were not compared with the official documentation: the pages could not be read from the development session.
