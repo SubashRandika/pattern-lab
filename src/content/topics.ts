@@ -977,4 +977,19 @@ export const topics: Topic[] = [
     objectives: ['Find the parts of a page as a person does: by role, label and text', 'Act on a page with user-event, wait for it, and check what the page says', 'Write tests that can fail and that do not depend on each other, for components that are easy to test'],
     related: ['events', 'building-forms', 'keyboard-and-focus'],
   },
+  {
+    id: 'testing-hooks', slug: 'testing-hooks', title: 'Testing Hooks, Context and Reducers',
+    summary: 'Test each rule at the smallest part that holds it, and the page once, so that a failure says what is broken.',
+    pitch: 'The `test` calls `scoresReducer` as a plain function. For `useScores` it needs a component, so `renderHook` runs the hook inside `ScoresProvider`, and `result` holds what it returned last.',
+    figure: [
+      { shape: 'frame', box: [6, 10, 188, 110] }, { shape: 'triangle', box: [20, 47, 36, 36] },
+      { shape: 'square', box: [76, 28, 74, 74] }, { shape: 'circle', box: [90, 42, 46, 46], cut: true }, { shape: 'circle', box: [95, 47, 36, 36] }, { shape: 'ring', box: [158, 53, 24, 24] },
+    ],
+    aliases: ['Testing Custom Hooks', 'renderHook', 'Testing Context Providers', 'Testing Reducers', 'Testing State Transitions'],
+    category: 'testing', classification: 'engineering-practice', difficulty: 'intermediate', minutes: 25,
+    secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Testing Components', 'Custom Hooks', 'Reducers with useReducer', 'Context Provider'],
+    objectives: ['Test a reducer as a function: its edges, a series of events, and that it leaves its state alone', 'Test a shared hook with renderHook and act, and know when to test the component instead', 'Put the real provider around what you test, and check what happens without one'],
+    related: ['testing-components', 'custom-hooks', 'reducers', 'context-provider'],
+  },
 ]

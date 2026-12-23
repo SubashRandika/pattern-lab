@@ -39,7 +39,7 @@ Last updated: 2026-12-23
 - **Phase 29, eighteenth batch.** Approved 2026-12-23, merged as pull request #25. Refs as Props (short, intermediate), Portals and Browser APIs (full, intermediate). With Refs and Effects they open the path Advanced React APIs with five of its ten lessons. See D-98 and D-99, and the [plan](superpowers/plans/2026-12-23-phase-29-eighteenth-batch.md). Content, with a browser test for each lesson. The full check passed (2,316 unit tests, 572 browser tests) after one browser test of State Machines (Phase 28) was run again: it measures time, and on a loaded computer it can read the paused upload after its last part has arrived.
 
 ## In progress
-- **Phase 30, nineteenth batch.** Plan approved 2026-12-23, with MSW as a dev dependency. Testing Components is written; the other two follow. Testing Components, Testing Hooks, Context and Reducers, and Testing Async UI (all short). They open the path Testing React.
+- **Phase 30, nineteenth batch.** Plan approved 2026-12-23, with MSW as a dev dependency. Testing Components and Testing Hooks, Context and Reducers are written; Testing Async UI follows. Testing Components, Testing Hooks, Context and Reducers, and Testing Async UI (all short). They open the path Testing React.
 
 ## Remaining
 - **Phase 31 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -65,7 +65,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Write Testing Hooks, Context and Reducers, then Testing Async UI, then finish the phase, as in its plan.
+1. Write Testing Async UI, then finish the phase, as in its plan.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
