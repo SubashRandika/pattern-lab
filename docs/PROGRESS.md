@@ -42,7 +42,7 @@ Last updated: 2026-12-23
 - **Phase 32, twenty-first batch.** Approved 2026-12-23, merged as pull request #28. Fetching Data, Server Functions and Hydration (short, advanced) are written, and the path Server and Client Rendering has six of its seven lessons. See D-104 and D-105. Content only. The full check passed (2,478 unit tests and 39 samples that must fail, 601 browser tests). See the [plan](superpowers/plans/2026-12-23-phase-32-twenty-first-batch.md).
 
 ## In progress
-- **Phase 33, twenty-second batch.** Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components”. Plan approved 2026-12-23. Streaming is written; the guide follows. See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
+- **Phase 33, twenty-second batch.** Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components”. Plan approved 2026-12-23. Streaming and the guide are written; Imperative Handles follows. See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
 
 ## Remaining
 - **Phase 34 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -68,7 +68,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Write the guide “Server or Client Components”, as in the plan of Phase 33.
+1. Write Imperative Handles, as in the plan of Phase 33.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

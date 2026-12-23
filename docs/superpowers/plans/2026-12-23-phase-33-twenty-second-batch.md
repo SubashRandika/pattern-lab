@@ -94,7 +94,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 ## Tasks
 
 - [x] **1. Streaming**, with its visualization
-- [ ] **2. The guide “Server or Client Components”**
+- [x] **2. The guide “Server or Client Components”**
 - [ ] **3. Imperative Handles**, with its visualization, playground and challenge
 - [ ] **4. Layout and Insertion Effects**, with its playground
 - [ ] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
@@ -110,3 +110,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
   - **A proxy that collects the answer** passed on the first piece after 1.53 s instead of 0.04 s.
   - The tests run the samples in React's own renderer, ten times as fast, and check the order of the pieces, not the time.
   - Not tried: Nginx with `X-Accel-Buffering`, a CDN, and compression. The lesson says what the Next.js documentation says about them.
+- **The guide:** its page ran in a small Next.js build without Cache Components, used in Edge.
+  - The vet's notes were in no HTML file and no browser file of the recommended page. They were in the HTML when the whole record went to a Client Component.
+  - The next feeding moved on at 14:00, and the favourite was still set after a reload. Without JavaScript the list was complete, and the next feeding stayed “…”.
+  - The questions start with “does it change while the page is open”, because time also changes a part, not only the visitor. Private data comes last: it does not decide where a part runs, only who chooses its fields.
