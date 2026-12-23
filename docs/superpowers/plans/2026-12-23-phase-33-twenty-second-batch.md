@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 32. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check. Types and lint run at the same time. The unit tests, the build and the browser tests run one after another, because some tests measure time.
 
-**Status:** waiting for approval by the product owner.
+**Status:** approved by the product owner on 2026-12-23.
 
 ## Constraints
 
@@ -93,10 +93,20 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 
 ## Tasks
 
-- [ ] **1. Streaming**, with its visualization
+- [x] **1. Streaming**, with its visualization
 - [ ] **2. The guide “Server or Client Components”**
 - [ ] **3. Imperative Handles**, with its visualization, playground and challenge
 - [ ] **4. Layout and Insertion Effects**, with its playground
 - [ ] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
+
+- **Streaming:** its samples ran in two small Next.js apps, one of them with Cache Components, asked by hand and through Edge.
+  - **When the first piece came.** Both versions of the problem sent nothing for 1.57 s. With `loading.tsx` or a `Suspense` for each part, the first piece came at once, the lifts after 0.5 s and the snow after 1.5 s.
+  - **Status.** An unknown resort got 404 when the page asked first, and 200 with `noindex` when a part asked. With Cache Components it got 200 both times. With a check in `proxy.ts` it got 404.
+  - **A failing part.** `error.tsx` replaced the title and the text. A boundary around the part, of our own or from `catchError`, kept them. `catchError` let `notFound` through.
+  - **A layout that waits** became a mistake: it held back `loading.tsx` by half a second. It took the place of a `Suspense` around something quick, which is not clearly wrong, because Cache Components asks for one.
+  - **The jump.** Without room, the link moved down by 54 pixels when the list came. With room it stayed.
+  - **A proxy that collects the answer** passed on the first piece after 1.53 s instead of 0.04 s.
+  - The tests run the samples in React's own renderer, ten times as fast, and check the order of the pieces, not the time.
+  - Not tried: Nginx with `X-Accel-Buffering`, a CDN, and compression. The lesson says what the Next.js documentation says about them.

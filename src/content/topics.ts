@@ -1098,4 +1098,19 @@ export const topics: Topic[] = [
     objectives: ['Say what React expects of the first render in the browser, and what it does when the two differ', 'Show the time, the time zone and other things that only the browser knows, without an error', 'Divide a page into pieces, so that an early click counts and one difference stays small'],
     related: ['rendering-strategies', 'persisting-state', 'external-stores', 'server-and-client-components'],
   },
+  {
+    id: 'streaming', slug: 'streaming', title: 'Streaming',
+    summary: 'Send the page in pieces: what is ready at once, and each slow part when it has arrived.',
+    pitch: 'The server sends `HTML` before it has everything. `ResortPage` goes first, with a fallback for each `Suspense`. `Lifts` follows when it is ready, and `SnowReport` last, in the same answer.',
+    figure: [
+      { shape: 'frame', box: [6, 10, 92, 110] }, { shape: 'square', box: [22, 26, 60, 34] }, { shape: 'square', box: [22, 70, 60, 34] },
+      { arrow: [134, 43, 104, 43] }, { shape: 'circle', box: [140, 27, 32, 32] }, { arrow: [154, 87, 104, 87] }, { shape: 'triangle', box: [160, 70, 34, 32] },
+    ],
+    aliases: ['Streaming Rendering', 'Streaming Server Rendering', 'Streaming SSR', 'renderToReadableStream', 'renderToPipeableStream', 'prerender', 'resume', 'loading.js', 'Static Shell'],
+    category: 'server', classification: 'rendering-technique', difficulty: 'expert', minutes: 35,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Suspense', 'Rendering Strategies', 'Fetching Data'],
+    objectives: ['Send the quick parts of a page first, and each slow part when it is ready', 'Decide what has to be known before the first piece is sent', 'Keep the rest of the page when a part fails, and find out why nothing arrives early'],
+    related: ['suspense', 'rendering-strategies', 'fetching-data', 'hydration', 'error-boundaries'],
+  },
 ]
