@@ -992,4 +992,19 @@ export const topics: Topic[] = [
     objectives: ['Test a reducer as a function: its edges, a series of events, and that it leaves its state alone', 'Test a shared hook with renderHook and act, and know when to test the component instead', 'Put the real provider around what you test, and check what happens without one'],
     related: ['testing-components', 'custom-hooks', 'reducers', 'context-provider'],
   },
+  {
+    id: 'testing-async-ui', slug: 'testing-async-ui', title: 'Testing Async UI',
+    summary: 'Test pages that load, fail and try again: decide what the server answers, and wait for the page, not for the clock.',
+    pitch: 'The `test` tells the `server` what to say, and can hold its `answer` back. `FreeTimes` loads as it would in the app, and `findByText` waits until the page shows the result.',
+    figure: [
+      { shape: 'frame', box: [6, 10, 188, 110] }, { shape: 'square', box: [20, 40, 50, 50] },
+      { arrow: [130, 65, 78, 65] }, { shape: 'circle', box: [134, 41, 48, 48] }, { shape: 'ring', box: [92, 24, 24, 24] },
+    ],
+    aliases: ['Testing Asynchronous Components', 'Testing Suspense Boundaries', 'Testing Error Boundaries', 'Mocking Network Requests', 'MSW', 'Mock Service Worker', 'Fake Timers', 'findBy', 'waitFor'],
+    category: 'testing', classification: 'engineering-practice', difficulty: 'advanced', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Testing Components', 'Effects', 'Suspense', 'Error Boundaries'],
+    objectives: ['Wait for what the page shows, never for an amount of time', 'Decide in a test what the server answers: later, not at all, or only the second time', 'Test Suspense, error boundaries and timers without waiting for real'],
+    related: ['testing-components', 'suspense', 'error-boundaries', 'cancelling-requests', 'recovering-from-failure'],
+  },
 ]
