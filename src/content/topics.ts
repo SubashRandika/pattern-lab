@@ -1022,4 +1022,19 @@ export const topics: Topic[] = [
     objectives: ['Say when a page is made, what the visitor sees first, and how old it may be', 'Choose for each page: at the build, after a time, for each visit, or in the browser', 'Keep one personal or changing part from slowing the whole page'],
     related: ['suspense', 'bundles-and-assets', 'effects'],
   },
+  {
+    id: 'server-and-client-components', slug: 'server-and-client-components', title: 'Server and Client Components',
+    summary: 'Keep pages on the server, and send the browser only the small parts that need it.',
+    pitch: '`HutPage` runs on the server and hands `RouteNotes` to `Fold`. The `payload` brings the finished notes and the name of the file of `Fold`, which is the only part that becomes JavaScript in the browser.',
+    figure: [
+      { shape: 'frame', box: [6, 10, 104, 110] }, { shape: 'circle', box: [34, 41, 48, 48] },
+      { arrow: [116, 65, 140, 65] }, { shape: 'square', box: [146, 41, 48, 48] },
+    ],
+    aliases: ['React Server Components', 'RSC', 'React Client Components', 'Server and Client Component Composition', 'use client', 'RSC Payload', 'Async Components', 'Interleaving Server and Client Components'],
+    category: 'server', classification: 'architecture', difficulty: 'advanced', minutes: 35,
+    secondary: ['react-api', 'rendering-technique'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Children Composition', 'Effects', 'Rendering Strategies'],
+    objectives: ['Say where each kind of component runs, what it may use, and what is sent to the browser', 'Start on the server, and make only the smallest part that needs it a Client Component', 'Hand server parts to client parts as children, and put providers around them'],
+    related: ['rendering-strategies', 'children-composition', 'bundles-and-assets', 'context-provider'],
+  },
 ]

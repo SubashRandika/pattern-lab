@@ -40,7 +40,7 @@ Last updated: 2026-12-23
 - **Phase 30, nineteenth batch.** Approved 2026-12-23, merged as pull request #26. Testing Components (short, beginner), Testing Hooks, Context and Reducers (short, intermediate) and Testing Async UI (short, advanced). They open the path Testing React with three of its five lessons, and every lesson for beginners is now published. See D-100 and D-101, and the [plan](superpowers/plans/2026-12-23-phase-30-nineteenth-batch.md). MSW was added as a dev dependency, for the tests of samples only. The full check passed (2,429 unit tests, of which 39 are samples that must fail, and 581 browser tests).
 
 ## In progress
-- **Phase 31, twentieth batch.** Plan approved 2026-12-23. Rendering Strategies is written; Server and Client Components follows. See the [plan](superpowers/plans/2026-12-23-phase-31-twentieth-batch.md).
+- **Phase 31, twentieth batch.** Plan approved 2026-12-23. Rendering Strategies and Server and Client Components are written; The Server-Client Boundary follows. See the [plan](superpowers/plans/2026-12-23-phase-31-twentieth-batch.md).
 
 ## Remaining
 - **Phase 32 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -66,7 +66,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Write Server and Client Components, with its visualization, as in the plan of Phase 31.
+1. Write The Server-Client Boundary, as in the plan of Phase 31.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.

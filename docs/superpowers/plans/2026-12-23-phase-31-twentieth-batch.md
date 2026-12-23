@@ -92,7 +92,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 ## Tasks
 
 - [x] **1. Rendering Strategies**
-- [ ] **2. Server and Client Components**, with its visualization and `src/test/render-server.ts`
+- [x] **2. Server and Client Components**, with its visualization and `src/test/render-server.ts`
 - [ ] **3. The Server-Client Boundary**
 - [ ] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
@@ -105,3 +105,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
   - `searchParams` marks the page ƒ. `useSearchParams` inside `Suspense` leaves it ○, with the fallback in the HTML.
   - A page for one person made at the build cannot happen by accident, because reading the cookie makes it a page for each visit. It is a question, not a mistake. The mistakes are an old page after a quiet night, a filter, a fallback around the whole page, and building every page.
   - The tests render the samples with the installed React DOM. React holds the first HTML back when nothing stands outside `Suspense`, so the test puts the page in a `<body>`, as a layout does.
+- **Server and Client Components:** `src/test/render-server.ts` renders a sample as Server Components, gives the payload, and lets React read it back as the browser would. The visualization's test follows the whole way: server, payload, HTML, hydration, click.
+  - The helper uses React's production build, because the development build also puts the props of Server Components into the payload, for debugging. That would make a test of what is sent useless.
+  - The samples were also built in six small Next.js apps. The library that formats the text is in the browser's files only where a client file imports it. `window` while rendering, a handler in a Server Component and a context read in one each stop the build.
+  - The lesson has three mistakes. The planned provider example is a stage of the implementation instead.
