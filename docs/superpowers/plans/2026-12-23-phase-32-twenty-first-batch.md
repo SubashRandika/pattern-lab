@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 31. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check. Types and lint run at the same time. The unit tests, the build and the browser tests run one after another, because some tests measure time.
 
-**Status:** waiting for the product owner's approval.
+**Status:** approved by the product owner on 2026-12-23.
 
 ## Constraints
 
@@ -95,11 +95,15 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 
 ## Tasks
 
-- [ ] **1. Fetching Data**
+- [x] **1. Fetching Data**
 - [ ] **2. Server Functions**
 - [ ] **3. Hydration**, with its visualization
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
-None yet.
+- **Fetching Data:** its samples were built in two small Next.js apps that counted what the database was asked. With 200 ms for each answer, the first version took 617 ms, the second 420 ms with three questions about the same member, and the recommended one 203 ms with one.
+  - A variable at the top of a server file gave the second visitor the member of the first. This became the first mistake, in place of one person's data in `'use cache'`: there, Next.js stops the build when a cookie is read.
+  - `cache` called twice with **the same function** shared its answer in the installed React. Only a new function starts empty, so the question about `cache` inside a component wraps a new one.
+  - `serverCache` in `src/test/render-server.ts` gives the tests React's real `cache`. The one that `react` gives in Vitest remembers nothing.
+  - `cacheSignal` is found by search, and not taught: no part of the lesson needs it.

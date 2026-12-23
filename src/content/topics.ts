@@ -1052,4 +1052,20 @@ export const topics: Topic[] = [
     objectives: ['Say what crosses the boundary: code through imports, data through props, and what cannot cross', 'Send only what is shown, and keep private data and keys on the server', 'Put the boundary where little has to cross it'],
     related: ['server-and-client-components', 'reading-resources', 'compound-components', 'bundles-and-assets'],
   },
+  {
+    id: 'fetching-data', slug: 'fetching-data', title: 'Fetching Data',
+    summary: 'Let each part of a page ask for its own data, without waiting in a row and without asking twice.',
+    pitch: '`CourseList` and `KilnTimes` each ask for what they show, at the same time. Both call `getMember`, and the database is asked for the `member` once. `MemberPage` only puts them together.',
+    figure: [
+      { shape: 'square', box: [66, 6, 68, 52] }, { shape: 'ring', box: [84, 16, 32, 32] },
+      { arrow: [84, 64, 56, 86] }, { arrow: [116, 64, 144, 86] },
+      { shape: 'circle', box: [22, 88, 40, 40] }, { shape: 'triangle', box: [138, 88, 44, 40] },
+    ],
+    aliases: ['Data Fetching', 'Data Fetching and Component Composition', 'Suspense-Based Data Loading', 'Request Waterfall', 'Parallel Data Fetching', 'cache', 'cacheSignal', 'Request Memoization', 'Caching and Revalidation', 'use cache', 'cacheTag', 'updateTag'],
+    category: 'server', classification: 'rendering-technique', difficulty: 'advanced', minutes: 35,
+    secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Server and Client Components', 'Suspense'],
+    objectives: ['Ask for data in the part that shows it, and start together what does not depend on each other', 'Ask once for each visit with cache, however many parts need the answer', 'Decide what may be kept for all visitors, for how long, and when to ask again'],
+    related: ['rendering-strategies', 'server-client-boundary', 'reading-resources', 'server-and-client-state'],
+  },
 ]

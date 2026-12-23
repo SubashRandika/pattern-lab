@@ -37,6 +37,9 @@ const parts: Record<string, unknown> = {}
 Object.assign(globalThis, { __next_require__: () => parts, __next_chunk_load__: async () => {} })
 const [renderer, reader] = loadBuilds()
 
+/** React's `cache` for the server. The one that `react` gives in a test remembers nothing: put this in its place with `vi.mock`. */
+export const serverCache = (load(`${compiled}react/react.react-server.js`) as typeof import('react')).cache
+
 /**
  * Renders `tree` as a server would. `client` names the parts whose file starts with 'use client': the server only refers to them.
  * `page` is what the browser makes of the payload, to give to `render`, `renderToString` or `hydrateRoot`.
