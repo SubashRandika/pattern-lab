@@ -23,7 +23,7 @@ export const lesson: Lesson = {
     { type: 'evolution', steps: [
       { label: '1. In the row', note: 'The menu sits under its button, inside the row. For the last rooms, **it is cut off at the edge of the panel**, because the panel scrolls. `zIndex: 10` changes nothing: `z-index` decides what is in front, not what a box cuts off.', sample: 'menu-1.tsx', marks: [18, 21] },
       { label: '2. In the body', note: '`createPortal` puts the `<ul>` at the end of the `<body>`, and `position: fixed` places it under the button. The menu is whole. Now **Mark clean does nothing**: the check for a press outside asks `box`, which no longer contains the menu, so the menu closes before the click.', sample: 'menu-2.tsx', marks: [11, 13] },
-      { label: '3. The check asks the menu', note: 'The check asks the menu as well. And the `<ul>` lost its `stopPropagation`: on the page, the menu is no longer inside the row, so a click in it cannot reach the row. Yet **Mark clean also opens the room**.', sample: 'menu-3.tsx', marks: [24, 24] },
+      { label: '3. The check asks the menu', note: 'The check asks the menu as well. And the `<ul>` lost its `stopPropagation`, because on the page the menu is no longer inside the row, and it seemed that a click there could not reach the row. Yet **Mark clean also opens the room**.', sample: 'menu-3.tsx', marks: [24, 24] },
     ] },
     { type: 'heading', text: 'Why it gets harder' },
     { type: 'list', items: [

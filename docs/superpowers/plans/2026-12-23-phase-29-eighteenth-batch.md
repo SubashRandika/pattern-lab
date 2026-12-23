@@ -76,11 +76,15 @@ Each line is a claim, a mistake or a check in the part that owns it:
 
 ## Tasks
 
-- [ ] **1. Refs as Props**
-- [ ] **2. Portals**, with a browser test for the clipped menu, the click outside and the order of Tab
-- [ ] **3. Browser APIs**, with a browser test for the inline ref callback and for what the playground refuses
-- [ ] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-98 and D-99, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **1. Refs as Props**
+- [x] **2. Portals**, with a browser test for the clipped menu, the click outside and the order of Tab
+- [x] **3. Browser APIs**, with a browser test for the inline ref callback and for what the playground refuses
+- [x] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, each new playground used in Edge, `npm run check`, documents (PROGRESS, DECISIONS D-98 and D-99, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
-None yet.
+- The product owner approved the plan on 2026-12-23, with Testing Components left for Phase 30.
+- **Refs as Props:** the problem teaches the dropped ref and the two refs, and a question asks about the two refs again, so the mistakes are three others: a merged ref made at every render, a cleanup that forgets the page's ref, and half out of `forwardRef`. React 19.3.1 warns when `forwardRef` gets a function with one parameter, at the moment `forwardRef` is called, so its test imports that sample after the spy. TypeScript refuses `<Hint ref={…}>` when the props of `Hint` have no `ref`, so the dropped ref in the problem comes from props typed as an input's.
+- **Portals:** the lesson's own menu gets clicks right in both trees, and leaves the focus and Escape to the challenge, so that the playground does not hold the challenge's solution. Two checks click an item without a press first, so that the menu that closes on a press fails only its own check. The first browser run found four faults in the tests and the content, none in the app: the starter exported `HousekeepingScreen`, while a challenge's preview renders `App`; waits that compared repeated spaces, which `toHaveText` ignores; a role name that also matched a longer one; and a recap of 25 lines. The mistake about a second root became one about a new place for every note, which a test can show; a second root's lost context is a test of the real-world stage instead.
+- **Browser APIs:** in a frame from another origin, such as the playground, Edge ignores `rootMargin` when the root is the window, so every observer of the lesson uses `root: document`, and the concept says why. The concept's map of four shapes is a list, because as a table it scrolled sideways on a phone.
+- **The finish** added a browser test that uses the playground of Refs as Props. The self-review corrected two sentences: Portals' third step stated the developer's wrong belief as a fact, and Refs as Props said React fills a ref only at an element, forgetting class components. The full check passed after one browser test of State Machines was run again: it reads the paused upload a moment late on a loaded computer, and then waits for a part that has already arrived.

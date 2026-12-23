@@ -35,7 +35,7 @@ export const lesson: Lesson = {
   ],
 
   concept: [
-    { type: 'prose', text: 'Since React 19, a function component receives `ref` with its other props. On the way down it is not special: a component hands it on, or it does not. React fills it only when it reaches an element.' },
+    { type: 'prose', text: 'Since React 19, a function component receives `ref` with its other props. On the way down it is not special: a component hands it on, or it does not. React fills it only when it reaches an element, or a class component.' },
     { type: 'code', sample: 'hand-on.tsx', marks: [5, 18] },
     { type: 'prose', text: 'React does not complain about `Dropped`, and the page’s ref stays `null`. When a component’s props have no `ref` at all, TypeScript refuses `ref={field}`, which is one reason to type them exactly.' },
     { type: 'heading', text: 'One element, two refs' },

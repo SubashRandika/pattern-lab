@@ -86,6 +86,16 @@ A wrong solution can fail a check that is not its own through a path they share:
 
 To see the text of a page after each render, including those between tasks, Composing State Management has `renderLive`: it renders without `act` and records every change.
 
+A challenge's preview renders `App` from `app.tsx`. Export the starter's page under that name, and render it in `challenge.test.tsx`, as Portals does: a wrong name shows only an error in the preview.
+
+React warns about a `forwardRef` whose function takes one parameter when `forwardRef` is called, which happens when the sample is imported. Import such a sample inside its test, after the spy, as Refs as Props does.
+
+A check that needs a browser API that jsdom lacks, or that the sandbox refuses, puts a stand-in in place for that check, and puts the real one back in `finally`. In Edge, `navigator.share` and `navigator.clipboard` live on `Navigator.prototype`: to take one away, delete it there too. Browser APIs has examples, for `IntersectionObserver` as well.
+
+A portal's elements are in the body, where `screen` finds them, and Testing Library's cleanup removes them with the page. A browser test that clicks into a portal in the preview finds it in the preview's frame.
+
+In a browser test, `toHaveText` ignores repeated spaces, so a marker made of spaces cannot tell new code from old. Mark the new code with an attribute, such as `data-run`, and wait for it. A role name also matches part of a longer name: “Room 102” finds “More for room 102” too, unless the query says `exact: true`.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide

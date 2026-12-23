@@ -64,4 +64,11 @@ export const paths: LearningPath[] = [
     objectives: ['Respond to clicks and keys, and know which ones are meant for you', 'Build a form that people can fill in, send and correct', 'Check what was typed at the right moment, with one set of rules for the page and the server', 'Decide where the focus goes, and make a group of controls one stop of the Tab key', 'Say what a form is doing, and decide what is left in it afterwards', 'Show a change at once, and take it back when the server says no'],
     lessons: ['events', 'building-forms', 'form-validation', 'keyboard-and-focus', 'form-actions', 'optimistic-updates', 'multi-step-forms'],
   },
+  {
+    id: 'advanced-react-apis', slug: 'advanced-react-apis', title: 'Advanced React APIs',
+    summary: 'The parts of React and the browser that reach past rendering: the elements React made, places outside the tree, and what the browser itself offers.',
+    prerequisites: ['useState', 'Event handlers', 'Custom hooks'],
+    objectives: ['Remember values without rendering, and reach the elements React made', 'Connect to things outside React, and leave nothing behind', 'Hand a ref through components, and give one element to two refs', 'Put a part where nothing cuts it off, and keep it working in both of its trees', 'Give each browser API the shape React needs'],
+    lessons: ['refs', 'effects', 'refs-as-props', 'portals', 'browser-apis'],
+  },
 ]
