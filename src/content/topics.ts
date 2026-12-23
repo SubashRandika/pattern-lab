@@ -122,7 +122,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers'],
     objectives: ['Choose between a ref and state', 'Reach an element, and leave the rest to React', 'Give every component a memory of its own'],
-    related: ['effects', 'state-basics', 'controlled-uncontrolled', 'keyboard-and-focus', 'refs-as-props'],
+    related: ['effects', 'state-basics', 'controlled-uncontrolled', 'keyboard-and-focus', 'refs-as-props', 'imperative-handles'],
   },
   {
     id: 'effects', slug: 'effects', title: 'Effects',
@@ -137,7 +137,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Describe when an effect starts and stops', 'Write an effect that leaves nothing behind', 'Recognise when no effect is needed'],
-    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests', 'activity', 'browser-apis'],
+    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests', 'activity', 'browser-apis', 'layout-effects'],
   },
   {
     id: 'building-forms', slug: 'building-forms', title: 'Building Forms',
@@ -212,7 +212,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Effects', 'Derived State', 'Keys that start a component again'],
     objectives: ['Ask why each piece of code runs, and put it in a handler, in rendering or in an effect', 'Do the whole work of a click in its handler, and start state again with a key, all of it or a part', 'Keep the effects that keep something outside React in step, and know when a chain of them is right'],
-    related: ['effects', 'derived-state', 'keys-and-identity', 'where-state-lives'],
+    related: ['effects', 'derived-state', 'keys-and-identity', 'where-state-lives', 'layout-effects'],
   },
   {
     id: 'composing-hooks', slug: 'composing-hooks', title: 'Composing Hooks',
@@ -606,7 +606,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Effects', 'Code Splitting'],
     objectives: ['Read data with use, from promises that stay the same between renders', 'Place Suspense boundaries so that parts appear together, or on their own', 'Start the loads of a page together, and show another page’s loading message instead of the last page'],
-    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity', 'reading-resources', 'coordinating-async-ui', 'server-and-client-state', 'testing-async-ui', 'rendering-strategies'],
+    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity', 'reading-resources', 'coordinating-async-ui', 'server-and-client-state', 'testing-async-ui', 'rendering-strategies', 'streaming'],
   },
   {
     id: 'error-boundaries', slug: 'error-boundaries', title: 'Error Boundaries',
@@ -930,7 +930,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
     prerequisites: ['Refs', 'Components and props'],
     objectives: ['Hand a ref through the components between a page and its element, and see where it stops', 'Give one element to two refs with a single ref callback, made once', 'Read and move older ref code: forwardRef, class refs, string refs and element.ref'],
-    related: ['refs', 'keyboard-and-focus', 'component-api-design', 'headless-components'],
+    related: ['refs', 'keyboard-and-focus', 'component-api-design', 'headless-components', 'imperative-handles'],
   },
   {
     id: 'portals', slug: 'portals', title: 'Portals',
@@ -945,7 +945,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'situational', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: full,
     prerequisites: ['Events', 'Refs', 'Context Provider'],
     objectives: ['Move a floating part out of a box that cuts it off, and know when the top layer does it without a portal', 'Tell what follows React’s tree from what follows the page’s, and handle clicks, presses outside and forms in both', 'Keep a portal usable with the keyboard, and safe on the server'],
-    related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters'],
+    related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters', 'layout-effects'],
   },
   {
     id: 'browser-apis', slug: 'browser-apis', title: 'Browser APIs',
@@ -1020,7 +1020,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'recommended', source: { from: 'next' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Effects', 'Suspense'],
     objectives: ['Say when a page is made, what the visitor sees first, and how old it may be', 'Choose for each page: at the build, after a time, for each visit, or in the browser', 'Keep one personal or changing part from slowing the whole page'],
-    related: ['suspense', 'bundles-and-assets', 'effects', 'fetching-data', 'hydration'],
+    related: ['suspense', 'bundles-and-assets', 'effects', 'fetching-data', 'hydration', 'streaming'],
   },
   {
     id: 'server-and-client-components', slug: 'server-and-client-components', title: 'Server and Client Components',
@@ -1066,7 +1066,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Server and Client Components', 'Suspense'],
     objectives: ['Ask for data in the part that shows it, and start together what does not depend on each other', 'Ask once for each visit with cache, however many parts need the answer', 'Decide what may be kept for all visitors, for how long, and when to ask again'],
-    related: ['rendering-strategies', 'server-client-boundary', 'reading-resources', 'server-and-client-state'],
+    related: ['rendering-strategies', 'server-client-boundary', 'reading-resources', 'server-and-client-state', 'streaming'],
   },
   {
     id: 'server-functions', slug: 'server-functions', title: 'Server Functions',
@@ -1096,7 +1096,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Rendering Strategies', 'Server and Client Components', 'Suspense'],
     objectives: ['Say what React expects of the first render in the browser, and what it does when the two differ', 'Show the time, the time zone and other things that only the browser knows, without an error', 'Divide a page into pieces, so that an early click counts and one difference stays small'],
-    related: ['rendering-strategies', 'persisting-state', 'external-stores', 'server-and-client-components'],
+    related: ['rendering-strategies', 'persisting-state', 'external-stores', 'server-and-client-components', 'streaming'],
   },
   {
     id: 'streaming', slug: 'streaming', title: 'Streaming',

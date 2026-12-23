@@ -97,7 +97,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 - [x] **2. The guide “Server or Client Components”**
 - [x] **3. Imperative Handles**, with its visualization, playground and challenge
 - [x] **4. Layout and Insertion Effects**, with its playground
-- [ ] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 

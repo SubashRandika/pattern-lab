@@ -1,6 +1,6 @@
 # PatternLab: Progress
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 **Current phase:** Phase 33, Twenty-Second Batch of Lessons, on the branch `phase-33-twenty-second-batch`. See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
 
@@ -42,7 +42,7 @@ Last updated: 2026-12-23
 - **Phase 32, twenty-first batch.** Approved 2026-12-23, merged as pull request #28. Fetching Data, Server Functions and Hydration (short, advanced) are written, and the path Server and Client Rendering has six of its seven lessons. See D-104 and D-105. Content only. The full check passed (2,478 unit tests and 39 samples that must fail, 601 browser tests). See the [plan](superpowers/plans/2026-12-23-phase-32-twenty-first-batch.md).
 
 ## In progress
-- **Phase 33, twenty-second batch.** Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components”. Plan approved 2026-12-23. All four are written; the finish follows. See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
+- **Phase 33, twenty-second batch.** Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components”. Approved 2026-12-24, waiting for the merge. Server and Client Rendering is complete with seven lessons, and Advanced React APIs has seven of its ten. See D-106 and D-107. Content only. The full check passed (2,542 unit tests and 39 samples that must fail, 627 browser tests). See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
 
 ## Remaining
 - **Phase 34 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -51,7 +51,7 @@ Last updated: 2026-12-23
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 32 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99, D-101, D-103, D-105). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 33 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99, D-101, D-103, D-105, D-107). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again.
@@ -68,7 +68,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Finish Phase 33, as in its plan: paths, related lessons, documents and the full check.
+1. Phase 33: the merge of its pull request by the product owner. After that, plan Phase 34. The suggestion is in [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
