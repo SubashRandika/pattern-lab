@@ -95,7 +95,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 
 - [x] **1. Streaming**, with its visualization
 - [x] **2. The guide “Server or Client Components”**
-- [ ] **3. Imperative Handles**, with its visualization, playground and challenge
+- [x] **3. Imperative Handles**, with its visualization, playground and challenge
 - [ ] **4. Layout and Insertion Effects**, with its playground
 - [ ] **5. Finish.** The paths, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
@@ -114,3 +114,8 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
   - The vet's notes were in no HTML file and no browser file of the recommended page. They were in the HTML when the whole record went to a Client Component.
   - The next feeding moved on at 14:00, and the favourite was still set after a reload. Without JavaScript the list was complete, and the next feeding stayed “…”.
   - The questions start with “does it change while the page is open”, because time also changes a part, not only the visitor. Private data comes last: it does not decide where a part runs, only who chooses its fields.
+- **Imperative Handles:**
+  - Handing out the whole element moved from the mistakes to the problem, as its second step. Boxes emptied by hand are full again at once, because React writes the digits back. Two mistakes took its place: a prop for something that happens, which works only the first time, and a new `key`, which loses the focus.
+  - A call to `clear()` and then `focus()` in one click still sees the old digits. So `clear` moves the focus itself, and this became a question.
+  - The lesson says that one `<input>` for the whole code would need no handle.
+  - Seen in Edge: where the focus goes, the lost focus after a new `key`, and the scrolling of the wall. The film was tested with a stand-in for `play` and `pause`; no video was played.

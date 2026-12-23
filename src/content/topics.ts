@@ -1113,4 +1113,19 @@ export const topics: Topic[] = [
     objectives: ['Send the quick parts of a page first, and each slow part when it is ready', 'Decide what has to be known before the first piece is sent', 'Keep the rest of the page when a part fails, and find out why nothing arrives early'],
     related: ['suspense', 'rendering-strategies', 'fetching-data', 'hydration', 'error-boundaries'],
   },
+  {
+    id: 'imperative-handles', slug: 'imperative-handles', title: 'Imperative Handles',
+    summary: 'Let a page tell a component to do something now, such as start again, without handing out what is inside.',
+    pitch: '`LockerPage` cannot empty the boxes of `CodeField`. So `CodeField` fills the page’s `field` with a `handle` of two methods, clear and focus, and keeps each `<input>` to itself.',
+    figure: [
+      { shape: 'frame', box: [6, 40, 50, 50] }, { arrow: [62, 65, 82, 65] }, { shape: 'circle', box: [88, 53, 24, 24] },
+      { shape: 'square', box: [118, 24, 76, 82] }, { shape: 'bar', box: [130, 40, 52, 18], cut: true }, { shape: 'bar', box: [130, 72, 52, 18], cut: true },
+    ],
+    aliases: ['useImperativeHandle', 'Imperative Interaction through Refs', 'Ref Handle', 'Exposing Methods', 'ComponentRef'],
+    category: 'apis', classification: 'react-api', difficulty: 'advanced', minutes: 45,
+    secondary: [], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-23', sections: full,
+    prerequisites: ['Refs', 'Refs as Props'],
+    objectives: ['Give a page a few methods for what a component must do now, and keep the rest inside', 'Keep a handle up to date with its list of dependencies, and call it only when it is there', 'Choose between a handle, a ref to an element, a prop and a new key'],
+    related: ['refs', 'refs-as-props', 'controlled-uncontrolled', 'keys-and-identity'],
+  },
 ]

@@ -102,6 +102,8 @@ In a test with MSW 3, set `onUnhandledFrame: 'error'`. The older name `onUnhandl
 
 To test a sample made of Server Components, use `renderServer` in `src/test/render-server.ts`. Name the parts whose file starts with `'use client'`; they are left for the browser. It gives the `payload`, which is what the visitor receives, the `errors`, and `page()`, the tree to render or hydrate. Name the Server Functions of the sample in the third argument, and they run when the page calls them. The `cache` that `react` gives in a test remembers nothing: use `serverCache` from the same file with `vi.mock`. It does not read `'use client'` from the files, and it does not run Next.js: check what a build does in a small app outside this project. When a sample is rendered to a stream and nothing stands outside its `Suspense`, React holds the first HTML back; put the page in a `<body>`, as a layout does.
 
+A challenge has seven checks, and its starter passes at most three: the browser tests expect both. A page in the playground or in a challenge has no `<main>` of its own, because the app around the preview has one.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide
