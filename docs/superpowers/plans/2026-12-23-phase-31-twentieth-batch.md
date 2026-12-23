@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 30. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check. Types, lint and unit tests do not depend on each other and run at the same time. The browser tests run alone, after the build, with the computer kept awake, because some of them measure time.
 
-**Status:** waiting for the product owner's approval.
+**Status:** approved by the product owner on 2026-12-23.
 
 ## Constraints
 
@@ -91,9 +91,17 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 
 ## Tasks
 
-- [ ] **1. Rendering Strategies**
+- [x] **1. Rendering Strategies**
 - [ ] **2. Server and Client Components**, with its visualization and `src/test/render-server.ts`
 - [ ] **3. The Server-Client Boundary**
 - [ ] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
+
+- **Rendering Strategies:** its own samples were built and started in small Next.js apps, with and without Cache Components.
+  - New apps from `create-next-app` have Cache Components on by default, so the lesson shows `'use cache'` with `cacheLife` once beside `revalidate`, and says for each piece of code which setting it needs. More about caching stays with Fetching Data.
+  - With Cache Components, `export const revalidate` stops the build, and so does `new Date()` in a page made at the build. Without them, such a page keeps the time of the build.
+  - A cookie read in the root layout marks every page ƒ, also the timetable. This became the second step of the problem.
+  - `searchParams` marks the page ƒ. `useSearchParams` inside `Suspense` leaves it ○, with the fallback in the HTML.
+  - A page for one person made at the build cannot happen by accident, because reading the cookie makes it a page for each visit. It is a question, not a mistake. The mistakes are an old page after a quiet night, a filter, a fallback around the whole page, and building every page.
+  - The tests render the samples with the installed React DOM. React holds the first HTML back when nothing stands outside `Suspense`, so the test puts the page in a `<body>`, as a layout does.

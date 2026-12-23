@@ -1007,4 +1007,19 @@ export const topics: Topic[] = [
     objectives: ['Wait for what the page shows, never for an amount of time', 'Decide in a test what the server answers: later, not at all, or only the second time', 'Test Suspense, error boundaries and timers without waiting for real'],
     related: ['testing-components', 'suspense', 'error-boundaries', 'cancelling-requests', 'recovering-from-failure'],
   },
+  {
+    id: 'rendering-strategies', slug: 'rendering-strategies', title: 'Rendering Strategies',
+    summary: 'Decide for each page when its HTML is made: at the build, after a time, for each visit, or in the browser.',
+    pitch: '`TimetablePage` is made once, and every `visitor` gets the same `HTML`. `NewsPage` is made again after ten minutes, `BookingsPage` for each visit, and `SeatPicker` does its work in the browser.',
+    figure: [
+      { shape: 'frame', box: [6, 10, 188, 110] }, { shape: 'square', box: [20, 40, 50, 50] },
+      { arrow: [78, 65, 104, 65] }, { shape: 'ring', box: [110, 53, 24, 24] }, { shape: 'circle', box: [142, 47, 36, 36] },
+    ],
+    aliases: ['Client-Side Rendering', 'CSR', 'Server-Side Rendering', 'SSR', 'Static Site Generation', 'SSG', 'Incremental Static Regeneration', 'ISR', 'Hybrid Rendering', 'Server and Client Rendering Trade-offs', 'Partial Prerendering', 'PPR', 'Prerendering', 'Static and Dynamic Rendering', 'revalidate', 'generateStaticParams'],
+    category: 'server', classification: 'rendering-technique', difficulty: 'intermediate', minutes: 30,
+    secondary: ['architecture'], standing: 'recommended', source: { from: 'next' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Effects', 'Suspense'],
+    objectives: ['Say when a page is made, what the visitor sees first, and how old it may be', 'Choose for each page: at the build, after a time, for each visit, or in the browser', 'Keep one personal or changing part from slowing the whole page'],
+    related: ['suspense', 'bundles-and-assets', 'effects'],
+  },
 ]
