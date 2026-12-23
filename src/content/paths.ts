@@ -78,4 +78,11 @@ export const paths: LearningPath[] = [
     objectives: ['Test a component as a person uses it', 'Test each rule at the smallest part that holds it', 'Decide what the server answers in a test, and wait for the page, not for the clock'],
     lessons: ['testing-components', 'testing-hooks', 'testing-async-ui'],
   },
+  {
+    id: 'server-and-client-rendering', slug: 'server-and-client-rendering', title: 'Server and Client Rendering',
+    summary: 'When a page is made, which parts of it run on the server, which in the browser, and what is sent between them.',
+    prerequisites: ['Children Composition', 'Effects', 'Suspense'],
+    objectives: ['Choose for each page when its HTML is made', 'Keep the client parts of a page small', 'Send the browser only what it shows'],
+    lessons: ['rendering-strategies', 'server-and-client-components', 'server-client-boundary'],
+  },
 ]

@@ -94,7 +94,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 - [x] **1. Rendering Strategies**
 - [x] **2. Server and Client Components**, with its visualization and `src/test/render-server.ts`
 - [x] **3. The Server-Client Boundary**
-- [ ] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 

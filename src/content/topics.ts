@@ -167,7 +167,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Components and props', 'useState'],
     objectives: ['Notice when props describe content that the page could write itself', 'Build a component that takes any content', 'Use composition to pass less data and run less code'],
-    related: ['composition-over-configuration', 'slot-pattern', 'compound-components', 'render-props'],
+    related: ['composition-over-configuration', 'slot-pattern', 'compound-components', 'render-props', 'server-and-client-components'],
   },
   {
     id: 'controlled-uncontrolled', slug: 'controlled-uncontrolled', title: 'Controlled and Uncontrolled Components',
@@ -274,7 +274,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['Props and children', 'useState'],
     objectives: ['Tell when context helps, and when props or children are better', 'Provide a value with a context, and read it with use', 'Say which components run when the value changes'],
-    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores', 'testing-hooks'],
+    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores', 'testing-hooks', 'server-and-client-components'],
   },
   {
     id: 'keys-and-identity', slug: 'keys-and-identity', title: 'Keys and Identity',
@@ -335,7 +335,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'next' }, reviewed: '2026-12-14', sections: ['discover', 'concept', 'implementation', 'applications', 'mistakes', 'assessment'],
     prerequisites: ['Code Splitting', 'Measuring Performance'],
     objectives: ['Send images at the size the screen needs, and load the main one first', 'Keep fonts, scripts from other sites and large libraries from slowing the first screen', 'Start downloads and connections early with React DOM, and tell React DOM and Next.js apart'],
-    related: ['code-splitting', 'measuring-performance', 'avoiding-re-renders'],
+    related: ['code-splitting', 'measuring-performance', 'avoiding-re-renders', 'server-and-client-components'],
   },
   {
     id: 'avoiding-re-renders', slug: 'avoiding-re-renders', title: 'Avoiding Unnecessary Re-renders',
@@ -606,7 +606,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Effects', 'Code Splitting'],
     objectives: ['Read data with use, from promises that stay the same between renders', 'Place Suspense boundaries so that parts appear together, or on their own', 'Start the loads of a page together, and show another page’s loading message instead of the last page'],
-    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity', 'reading-resources', 'coordinating-async-ui', 'server-and-client-state', 'testing-async-ui'],
+    related: ['code-splitting', 'error-boundaries', 'effects', 'keys-and-identity', 'reading-resources', 'coordinating-async-ui', 'server-and-client-state', 'testing-async-ui', 'rendering-strategies'],
   },
   {
     id: 'error-boundaries', slug: 'error-boundaries', title: 'Error Boundaries',
@@ -698,7 +698,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-19', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
     prerequisites: ['Suspense', 'Error Boundaries', 'Context Provider'],
     objectives: ['Read a promise or a context with use, also in a condition or after an early return', 'Start loading where the need begins, hand the promise down, and turn an answer you expect into a value where the promise is made', 'Know where use cannot go, and why a promise read for the first time shows the fallback'],
-    related: ['suspense', 'context-provider', 'error-boundaries', 'transitions'],
+    related: ['suspense', 'context-provider', 'error-boundaries', 'transitions', 'server-client-boundary'],
   },
   {
     id: 'optimistic-updates', slug: 'optimistic-updates', title: 'Optimistic Updates',
