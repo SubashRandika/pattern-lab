@@ -510,3 +510,21 @@ The Next.js documentation inside the installed package was read while the phase 
 - **Seen in tests only:** the order in which pieces are hydrated, an early click that brings its piece to the front, and an attribute that differs, which React leaves as it is.
 - **Not repeated in a build:** after the Hydration app was used, `mistake-silence-right.tsx` was corrected and a component was renamed. Both have tests.
 The Next.js documentation inside the installed package was read. The lessons were not compared with react.dev, whose pages could not be read from the development session.
+
+## D-106 The twenty-second batch: streaming, handles and layout effects
+**Accepted, 2026-12-24.**
+- **Streaming** owns what is sent first, the status that cannot change any more, a failure in the middle, and what holds the answer back on the way. As in D-102, it has no playground and no challenge, because the sandbox has no server.
+- **Imperative Handles** owns `useImperativeHandle`, and when a prop, a ref on an element or a new `key` is better. It is a full lesson with a challenge.
+- **Layout and Insertion Effects** owns measuring before the paint, the order of the three effects, and `useInsertionEffect` for style libraries. It has a playground, because the jump has to be seen, and no challenge: a check cannot see reliably what the browser paints. It ends at Proficient.
+- **The guide “Server or Client Components”** decides for each part of a page, not for the page. Its first question is whether the part changes while the page is open. Private data comes last: it decides who chooses the fields, not where a part runs.
+- **Paths.** Server and Client Rendering is complete with seven lessons. Advanced React APIs has seven of ten. Effect Events is left for the next batch, with the two lessons that need it.
+- **A recap may show a sample of the lesson.** Layout and Insertion Effects shows `tank-label.tsx`, so the browser test of the recaps accepts any file name.
+
+## D-107 What the twenty-second batch rests on
+**Accepted, 2026-12-24.** Seen with Next.js 16.5.1, React 19.3.1 and Edge 159, in builds used by hand. Look at it again after a large update of any of them. The details are in the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
+- **Streaming, in builds.** With a wait at the top of the page, nothing came for 1.57 s; with `loading.tsx` or a `Suspense` for each part, the first piece came at once. `notFound()` gives 404 when the page asks first, and 200 with `noindex` when a part asks. With Cache Components it gives 200 both times, and a check in `proxy.ts` gives 404. `error.tsx` replaced the title too; a boundary around the part kept it. A layout that waits holds `loading.tsx` back. A proxy that collects the answer passed the first piece on after 1.53 s instead of 0.04 s.
+- **The guide, in a build without Cache Components.** The vet's notes were in no HTML and no browser file of the recommended page, and in the HTML when the whole record went to a Client Component.
+- **Imperative Handles, in Edge.** Where the focus goes, the focus lost with a new `key`, and the scrolling. These are browser tests now.
+- **Layout effects, in Edge.** After a click, an effect that sets state painted the wrong place first in every run, and a layout effect never did. A slow effect holds the page back after a click as long as a layout effect does, so the lesson starts slow work after the paint. The playground versions of both are browser tests now.
+- **Not tried:** Nginx with `X-Accel-Buffering`, a CDN and compression; a real film in Imperative Handles; CSS anchor positioning in a browser other than Edge.
+The streaming guide inside the installed Next.js package was read. The lessons were not compared with react.dev, whose pages could not be read from the development session.

@@ -68,8 +68,8 @@ export const paths: LearningPath[] = [
     id: 'advanced-react-apis', slug: 'advanced-react-apis', title: 'Advanced React APIs',
     summary: 'The parts of React and the browser that reach past rendering: the elements React made, places outside the tree, and what the browser itself offers.',
     prerequisites: ['useState', 'Event handlers', 'Custom hooks'],
-    objectives: ['Remember values without rendering, and reach the elements React made', 'Connect to things outside React, and leave nothing behind', 'Hand a ref through components, and give one element to two refs', 'Put a part where nothing cuts it off, and keep it working in both of its trees', 'Give each browser API the shape React needs'],
-    lessons: ['refs', 'effects', 'refs-as-props', 'portals', 'browser-apis'],
+    objectives: ['Remember values without rendering, and reach the elements React made', 'Connect to things outside React, and leave nothing behind', 'Hand a ref through components, and give one element to two refs', 'Put a part where nothing cuts it off, and keep it working in both of its trees', 'Give each browser API the shape React needs', 'Let a page tell a component to do something now', 'Measure and place a part before anybody sees it'],
+    lessons: ['refs', 'effects', 'refs-as-props', 'portals', 'browser-apis', 'imperative-handles', 'layout-effects'],
   },
   {
     id: 'testing-react', slug: 'testing-react', title: 'Testing React',
@@ -82,7 +82,7 @@ export const paths: LearningPath[] = [
     id: 'server-and-client-rendering', slug: 'server-and-client-rendering', title: 'Server and Client Rendering',
     summary: 'When a page is made, which parts of it run on the server and which in the browser, how data travels between them, and how the page comes alive.',
     prerequisites: ['Children Composition', 'Effects', 'Suspense'],
-    objectives: ['Choose for each page when its HTML is made', 'Keep the client parts of a page small', 'Send the browser only what it shows', 'Load data without needless waiting, and change it with a function on the server', 'Let React take over the page without an error'],
-    lessons: ['rendering-strategies', 'server-and-client-components', 'server-client-boundary', 'fetching-data', 'server-functions', 'hydration'],
+    objectives: ['Choose for each page when its HTML is made', 'Keep the client parts of a page small', 'Send the browser only what it shows', 'Load data without needless waiting, and change it with a function on the server', 'Let React take over the page without an error', 'Send the quick parts of a page first'],
+    lessons: ['rendering-strategies', 'server-and-client-components', 'server-client-boundary', 'fetching-data', 'server-functions', 'hydration', 'streaming'],
   },
 ]
