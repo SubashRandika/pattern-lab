@@ -1,6 +1,6 @@
 # PatternLab: Progress
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 **Current phase:** Phase 38, Twenty-Seventh Batch of Lessons, on the branch `phase-38-twenty-seventh-batch`. See the [plan](superpowers/plans/2026-12-24-phase-38-twenty-seventh-batch.md).
 
@@ -47,7 +47,7 @@ Last updated: 2026-12-24
 - **Phase 37, twenty-sixth batch.** Provider Composition, Dependency Injection, and Observer and Pub/Sub. Approved 2026-12-24, merged as pull request #33. With them, the path Reusable Logic and Custom Hooks is complete with nine lessons, and Scalable React Architecture has five of its nine. See D-114 and D-115, and the [plan](superpowers/plans/2026-12-24-phase-37-twenty-sixth-batch.md). Content only. In the full check, 2,818 unit tests and 49 samples that must fail passed, and 688 of 689 browser tests. The one that failed is the paused upload of State Machines, which measures time (see the known issues); run again alone, it passed six times out of six.
 
 ## In progress
-- **Phase 38, twenty-seventh batch.** Component Variants, Tokens and Theming, and the guide “Controlled or uncontrolled components”. The [plan](superpowers/plans/2026-12-24-phase-38-twenty-seventh-batch.md) waits for approval.
+- **Phase 38, twenty-seventh batch.** Component Variants, Tokens and Theming, and the guide “Controlled or uncontrolled components”. The [plan](superpowers/plans/2026-12-24-phase-38-twenty-seventh-batch.md) was approved on 2026-12-24. Component Variants is written.
 
 ## Remaining
 - **Phase 39 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -72,9 +72,10 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - In the first full check of Phase 36, two unit tests failed: one of Rendering Strategies, which expects a slow part of a page to arrive after the first piece, and the scene test of Transitions, which looks at React between two moments. Both passed five times out of five alone, and in the second full check. The likely cause is a busy computer; run them again before looking for a fault.
 - The tests of Coordinating Async UI run in real time, about 20 seconds, because the 0.3 s between reveals is what they check. On a heavily loaded computer one can fail; run it again before looking for a fault.
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
+- Leave the computer alone during the browser tests. After Phase 37 they ran once more, while other tests and scripts ran beside them. Three tests ran out of time (all steps on a small laptop, and one each in Testing Strategy and in Visual and Accessibility Testing). Alone, all three files passed.
 
 ## Next actions
-1. Phase 38: the product owner approves the plan. Then Component Variants.
+1. Phase 38: Tokens and Theming, then the guide “Controlled or uncontrolled components”.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 

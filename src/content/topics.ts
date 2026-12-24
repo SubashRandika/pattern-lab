@@ -1310,4 +1310,19 @@ export const topics: Topic[] = [
     objectives: ['Build a small bus that nobody can break, and connect it with a hook', 'Tell an event from a value, and choose a prop, a store or a bus', 'Find out why a listener hears nothing, too much or too often'],
     related: ['external-stores', 'effect-events', 'real-time-ui', 'removing-effects'],
   },
+  {
+    id: 'component-variants', slug: 'component-variants', title: 'Component Variants',
+    summary: 'Offer a few named looks in place of many yes-or-no props, and join them with the class of the page.',
+    pitch: '`LaundryPage` asks for a `tone` and a `size`. `Button` hands both to `buttonClass`, which looks them up in `looks` and joins the classes.',
+    figure: [
+      { shape: 'circle', box: [6, 12, 44, 44] }, { shape: 'triangle', box: [6, 74, 44, 40] }, { arrow: [56, 65, 74, 65] },
+      { shape: 'ring', box: [78, 44, 42, 42] }, { arrow: [124, 65, 142, 65] }, { shape: 'square', box: [146, 41, 48, 48] },
+    ],
+    aliases: ['Variants', 'Variant Props', 'Style Variants', 'Compound Variants', 'Class Variance Authority', 'cva', 'Boolean Prop Explosion'],
+    category: 'design-systems', classification: 'component-pattern', difficulty: 'intermediate', minutes: 40,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: full,
+    prerequisites: ['Components and props', 'TypeScript basics', 'CSS classes'],
+    objectives: ['Replace yes-or-no props with named answers in a table', 'Join defaults, mixes and the class of the page into one look', 'Decide between a new answer, a class of the page and another component'],
+    related: ['composition-over-configuration', 'polymorphic-components', 'component-api-design', 'headless-components'],
+  },
 ]
