@@ -26,8 +26,8 @@ export const paths: LearningPath[] = [
     id: 'reusable-logic-and-custom-hooks', slug: 'reusable-logic-and-custom-hooks', title: 'Reusable Logic and Custom Hooks',
     summary: 'Share behaviour between components: write hooks, combine them, keep effects for what needs them, and let pages adapt what you share.',
     prerequisites: ['Components and props', 'useState', 'useEffect'],
-    objectives: ['Share behaviour with a hook, and keep effects for what is outside React', 'Build behaviour from small hooks that hand values to each other', 'Share values with a context, and rendering with a function', 'Let pages add their own props, and change what a hook decides'],
-    lessons: ['custom-hooks', 'removing-effects', 'composing-hooks', 'context-provider', 'render-props', 'prop-getters', 'state-reducer'],
+    objectives: ['Share behaviour with a hook, and keep effects for what is outside React', 'Build behaviour from small hooks that hand values to each other', 'Share values with a context, and rendering with a function', 'Let pages add their own props, and change what a hook decides', 'Hand over services, and tell distant parts what has happened'],
+    lessons: ['custom-hooks', 'removing-effects', 'composing-hooks', 'context-provider', 'render-props', 'prop-getters', 'state-reducer', 'dependency-injection', 'observer-and-pub-sub'],
   },
   {
     id: 'advanced-react-patterns', slug: 'advanced-react-patterns', title: 'Advanced React Patterns',
@@ -89,7 +89,7 @@ export const paths: LearningPath[] = [
     id: 'scalable-react-architecture', slug: 'scalable-react-architecture', title: 'Scalable React Architecture',
     summary: 'How to keep a large app easy to change: what belongs together, what each part may know, and what stays on the screen while the address changes.',
     prerequisites: ['Children Composition', 'Custom Hooks', 'Actions', 'Error Boundaries', 'Server and Client Components'],
-    objectives: ['Group files by what the app is about, and decide which way imports may point', 'Keep the addresses, names and answers of a server out of the components', 'Put what stays into a layout, keep pages thin, and check who is signed in where the data is read'],
-    lessons: ['feature-based-architecture', 'layers-and-data-access', 'routes-and-app-shell'],
+    objectives: ['Group files by what the app is about, and decide which way imports may point', 'Keep the addresses, names and answers of a server out of the components', 'Put what stays into a layout, keep pages thin, and check who is signed in where the data is read', 'Put providers in the right order and place, and choose services from above'],
+    lessons: ['feature-based-architecture', 'layers-and-data-access', 'routes-and-app-shell', 'provider-composition', 'dependency-injection'],
   },
 ]
