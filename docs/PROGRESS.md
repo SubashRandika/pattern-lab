@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-24
 
-**Current phase:** Phase 33, Twenty-Second Batch of Lessons, on the branch `phase-33-twenty-second-batch`. See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
+**Current phase:** Phase 34, Twenty-Third Batch of Lessons, on the branch `phase-34-twenty-third-batch`. See the [plan](superpowers/plans/2026-12-24-phase-34-twenty-third-batch.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -40,12 +40,13 @@ Last updated: 2026-12-24
 - **Phase 30, nineteenth batch.** Approved 2026-12-23, merged as pull request #26. Testing Components (short, beginner), Testing Hooks, Context and Reducers (short, intermediate) and Testing Async UI (short, advanced). They open the path Testing React with three of its five lessons, and every lesson for beginners is now published. See D-100 and D-101, and the [plan](superpowers/plans/2026-12-23-phase-30-nineteenth-batch.md). MSW was added as a dev dependency, for the tests of samples only. The full check passed (2,429 unit tests, of which 39 are samples that must fail, and 581 browser tests).
 - **Phase 31, twentieth batch.** Approved 2026-12-23 and merged as #27. Rendering Strategies, Server and Client Components and The Server-Client Boundary open the path Server and Client Rendering.
 - **Phase 32, twenty-first batch.** Approved 2026-12-23, merged as pull request #28. Fetching Data, Server Functions and Hydration (short, advanced) are written, and the path Server and Client Rendering has six of its seven lessons. See D-104 and D-105. Content only. The full check passed (2,478 unit tests and 39 samples that must fail, 601 browser tests). See the [plan](superpowers/plans/2026-12-23-phase-32-twenty-first-batch.md).
+- **Phase 33, twenty-second batch.** Approved 2026-12-24, merged as pull request #29. Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components”. Server and Client Rendering is complete with seven lessons, and Advanced React APIs has seven of its ten. See D-106 and D-107. Content only. The full check passed (2,542 unit tests and 39 samples that must fail, 627 browser tests). See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
 
 ## In progress
-- **Phase 33, twenty-second batch.** Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components”. Approved 2026-12-24, waiting for the merge. Server and Client Rendering is complete with seven lessons, and Advanced React APIs has seven of its ten. See D-106 and D-107. Content only. The full check passed (2,542 unit tests and 39 samples that must fail, 627 browser tests). See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
+- **Phase 34, twenty-third batch.** Effect Events, Third-Party Widgets and Real-Time UI, which complete the path Advanced React APIs. The plan is written and waits for approval. See the [plan](superpowers/plans/2026-12-24-phase-34-twenty-third-batch.md).
 
 ## Remaining
-- **Phase 34 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 35 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -68,7 +69,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Phase 33: the merge of its pull request by the product owner. After that, plan Phase 34. The suggestion is in [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+1. Phase 34: approval of the plan by the product owner. Then write its lessons, one after another.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
