@@ -1280,4 +1280,19 @@ export const topics: Topic[] = [
     objectives: ['Put providers in an order that works, and notice when it is wrong', 'Decide where each provider stands, so that state stays or starts again on purpose', 'Keep the providers in one readable place, and say what they cost'],
     related: ['context-provider', 'efficient-context', 'composing-state', 'routes-and-app-shell'],
   },
+  {
+    id: 'dependency-injection', slug: 'dependency-injection', title: 'Dependency Injection',
+    summary: 'Let a component say what it needs, and let somebody above hand it over: the real thing in the shop, and a stand-in for practice and for tests.',
+    pitch: '`Till` needs a scale, and does not know which. `CounterPage` puts `counterScale` or `practiceScale` into `ScaleContext`, and `useWeight` listens to the one it finds there.',
+    figure: [
+      { shape: 'circle', box: [8, 12, 44, 44] }, { shape: 'triangle', box: [8, 74, 44, 40] }, { arrow: [58, 65, 76, 65] },
+      { shape: 'ring', box: [80, 44, 42, 42] }, { arrow: [126, 65, 144, 65] }, { shape: 'square', box: [148, 43, 44, 44] },
+    ],
+    aliases: ['Dependency Injection through Context', 'Dependency Passing through Context', 'Component Injection', 'DI', 'Inversion of Control', 'Service Injection', 'Swappable Services', 'Test Doubles'],
+    category: 'communication', classification: 'design-pattern', difficulty: 'advanced', minutes: 45,
+    secondary: ['architecture'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-24', sections: full,
+    prerequisites: ['Context Provider', 'Effects', 'Custom Hooks'],
+    objectives: ['Hand a service to a component with a prop, a context or a component', 'Make a service once, and move cleanly to another one', 'Decide what to hand over, and what to import'],
+    related: ['context-provider', 'layers-and-data-access', 'testing-hooks', 'children-composition'],
+  },
 ]
