@@ -45,7 +45,7 @@ Last updated: 2026-12-24
 - **Phase 35, twenty-fourth batch.** Approved 2026-12-24, merged as pull request #31. Visual and Accessibility Testing, Testing Strategy, and the guide “Manual memoization or the React Compiler”, which complete the path Testing React with five lessons. See D-110 and D-111. Content only, with two development packages for tests of samples. The full check passed (2,670 unit tests and 49 samples that must fail, 663 browser tests). See the [plan](superpowers/plans/2026-12-24-phase-35-twenty-fourth-batch.md).
 
 ## In progress
-- **Phase 36, twenty-fifth batch.** Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture”, which open the path Scalable React Architecture. The plan was approved on 2026-12-24. Feature-Based Architecture is written. See the [plan](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
+- **Phase 36, twenty-fifth batch.** Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture”, which open the path Scalable React Architecture. The plan was approved on 2026-12-24. Feature-Based Architecture and Layers and Data Access are written. See the [plan](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 
 ## Remaining
 - **Phase 37 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -71,7 +71,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Phase 36: write Layers and Data Access.
+1. Phase 36: write Routes and App Shell.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 

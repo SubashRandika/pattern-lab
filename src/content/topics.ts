@@ -1234,4 +1234,19 @@ export const topics: Topic[] = [
     objectives: ['Group files by what the app is about, and say what each group shows to the others', 'Decide which way imports may point, and let a rule check it', 'Tell what belongs in shared, and when to repeat code instead'],
     related: ['component-api-design', 'children-composition', 'server-client-boundary', 'code-splitting'],
   },
+  {
+    id: 'layers-and-data-access', slug: 'layers-and-data-access', title: 'Layers and Data Access',
+    summary: 'Keep the addresses, names and answers of a server out of the components, so that a change there is one change in the app.',
+    pitch: 'Only `items.ts` knows the server. It turns each answer into an `Item`, in the words of the app. `FoundList` shows it, and `keptUntil` works out a date, and neither knows where it came from.',
+    figure: [
+      { shape: 'square', box: [12, 28, 44, 44] }, { arrow: [62, 50, 80, 50] }, { shape: 'ring', box: [84, 32, 36, 36] },
+      { arrow: [124, 50, 142, 50] }, { shape: 'circle', box: [146, 28, 44, 44] }, { arrow: [102, 72, 102, 88] }, { shape: 'triangle', box: [82, 92, 40, 36] },
+    ],
+    aliases: ['Layered Architecture', 'API and Data Access Layer Separation', 'Service Layer Architecture', 'Service Layer', 'Repository Pattern', 'API Client', 'Separation of Concerns', 'Data Mapper'],
+    category: 'architecture', classification: 'architecture', difficulty: 'advanced', minutes: 30,
+    secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Actions', 'Error Boundaries', 'Server and Client Components'],
+    objectives: ['Keep what a server calls things in one file, and give the app words of its own', 'Decide which failures a caller gets as an answer, and which as an error', 'Tell when a layer helps, and when it only passes calls on'],
+    related: ['feature-based-architecture', 'fetching-data', 'server-client-boundary', 'testing-strategy'],
+  },
 ]
