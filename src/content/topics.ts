@@ -1188,4 +1188,19 @@ export const topics: Topic[] = [
     objectives: ['Combine a first copy with live messages, so that nothing is missing, doubled or out of date', 'Show how fresh the page is, and catch up after a break', 'Choose between asking again, Server-Sent Events and WebSocket'],
     related: ['effect-events', 'external-stores', 'recovering-from-failure', 'server-and-client-state'],
   },
+  {
+    id: 'visual-and-accessibility-testing', slug: 'visual-and-accessibility-testing', title: 'Visual and Accessibility Testing',
+    summary: 'Test what only a real browser can show: what covers what, how a part looks, and whether everybody can use it.',
+    pitch: 'A real `browser` opens `BoxOffice`. A click fails when the `Notice` covers `Pay`, a `picture` shows what looks different, and `axe` looks for accessibility faults.',
+    figure: [
+      { shape: 'frame', box: [6, 8, 188, 114] }, { shape: 'square', box: [22, 24, 82, 82] }, { shape: 'circle', box: [40, 42, 46, 46], cut: true },
+      { shape: 'triangle', box: [66, 60, 46, 42] }, { arrow: [118, 65, 138, 65] }, { shape: 'ring', box: [142, 45, 40, 40] },
+    ],
+    aliases: ['Visual Regression Testing', 'Testing Accessibility', 'Accessibility Testing', 'Storybook Interaction Testing', 'Storybook', 'Playwright', 'Screenshot Testing', 'Snapshot Testing', 'axe', 'toHaveScreenshot'],
+    category: 'testing', classification: 'engineering-practice', difficulty: 'advanced', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Testing Components', 'Keyboard and Focus'],
+    objectives: ['Tell which faults only a real browser can show, and test for them', 'Compare a part with an approved picture, without false alarms', 'Use a tool for accessibility, and know what it cannot find'],
+    related: ['testing-components', 'keyboard-and-focus', 'testing-async-ui'],
+  },
 ]

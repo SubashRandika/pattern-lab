@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 34. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** waiting for approval by the product owner.
+**Status:** approved by the product owner on 2026-12-24, with `storybook` and `@storybook/react` as development packages for the tests of the samples.
 
 ## Decision for the product owner
 
@@ -109,11 +109,11 @@ So the compiler does not replace `memo` for the rows of a long list. That is the
 
 ## Tasks
 
-- [ ] **1. Visual and Accessibility Testing**
+- [x] **1. Visual and Accessibility Testing**
 - [ ] **2. Testing Strategy**
 - [ ] **3. The guide “Manual memoization or the React Compiler”**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
-None yet.
+- **Visual and Accessibility Testing.** Its Playwright samples run as they are written, in a Playwright run of their own (`src/test/playwright-samples.config.ts`), against the box office of the lesson and against broken ones. The stories run in jsdom with `composeStories`. Storybook itself was not started: Windows blocks one of its parts on this computer.
