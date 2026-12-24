@@ -111,10 +111,21 @@ So the compiler does not replace `memo` for the rows of a long list. That is the
 
 - [x] **1. Visual and Accessibility Testing**
 - [x] **2. Testing Strategy**
-- [ ] **3. The guide “Manual memoization or the React Compiler”**
+- [x] **3. The guide “Manual memoization or the React Compiler”**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
 - **Visual and Accessibility Testing.** Its Playwright samples run as they are written, in a Playwright run of their own (`src/test/playwright-samples.config.ts`), against the box office of the lesson and against broken ones. The stories run in jsdom with `composeStories`. Storybook itself was not started: Windows blocks one of its parts on this computer.
 - **Testing Strategy.** Its agreement check runs in our tests against a small server that really runs, once as agreed and once with the renamed field. Its journey runs in Edge against a small app. Both lessons now share `e2e/sample-helpers.ts`. Measured on this computer: about 400 ms for each price in the browser, and under 5 ms for all four as a test of the function.
+- **The guide reached another conclusion than this plan.** The plan counted rows that run, and concluded that the compiler does not replace `memo` in a long list. Measured in Edge with production builds, those rows cost almost nothing: each is called, but its date and its JSX are kept. The guide therefore recommends the compiler with plain rows. Median time of the script after one letter / one selection:
+
+  | Version | 300 rows | 10,000 rows |
+  | --- | --- | --- |
+  | Plain | 22 / 19 ms | 650 / 630 ms |
+  | By hand | 0.4 / 0.5 to 0.8 ms | 3 / 3 ms |
+  | Compiled, plain | 0.3 / 0.4 to 0.6 ms | 0.5 / 4 to 5 ms |
+  | Compiled, by hand as well | 0.3 / 0.4 ms | 0.5 / 2.5 to 3 ms |
+
+- **A missing dependency in old memoization** makes the compiler leave the component as written (“Existing memoization could not be preserved”). The guide shows this as the harm of memoization “to be safe”.
+- **`src/test/react-compiler.mjs` did not need its change.** The guide's tests load each sample twice, as written and compiled. The lint rule for dependencies is off for the one sample that is wrong on purpose (`eslint.config.mjs`).
