@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-24
 
-**Current phase:** Phase 35, Twenty-Fourth Batch of Lessons, on the branch `phase-35-twenty-fourth-batch`. See the [plan](superpowers/plans/2026-12-24-phase-35-twenty-fourth-batch.md).
+**Current phase:** Phase 36, Twenty-Fifth Batch of Lessons, on the branch `phase-36-twenty-fifth-batch`. The plan waits for approval. See the [plan](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -42,12 +42,13 @@ Last updated: 2026-12-24
 - **Phase 32, twenty-first batch.** Approved 2026-12-23, merged as pull request #28. Fetching Data, Server Functions and Hydration (short, advanced) are written, and the path Server and Client Rendering has six of its seven lessons. See D-104 and D-105. Content only. The full check passed (2,478 unit tests and 39 samples that must fail, 601 browser tests). See the [plan](superpowers/plans/2026-12-23-phase-32-twenty-first-batch.md).
 - **Phase 33, twenty-second batch.** Approved 2026-12-24, merged as pull request #29. Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components”. Server and Client Rendering is complete with seven lessons, and Advanced React APIs has seven of its ten. See D-106 and D-107. Content only. The full check passed (2,542 unit tests and 39 samples that must fail, 627 browser tests). See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
 - **Phase 34, twenty-third batch.** Approved 2026-12-24, merged as pull request #30. Effect Events, Third-Party Widgets and Real-Time UI complete the path Advanced React APIs with ten lessons. See D-108 and D-109. Content only. In the full check, 2,621 unit tests and 39 samples that must fail passed, and 651 of 652 browser tests. The one that failed is the paused upload of State Machines, which measures time (see the known issues); run again alone, it passed six times out of six. See the [plan](superpowers/plans/2026-12-24-phase-34-twenty-third-batch.md).
+- **Phase 35, twenty-fourth batch.** Approved 2026-12-24, merged as pull request #31. Visual and Accessibility Testing, Testing Strategy, and the guide “Manual memoization or the React Compiler”, which complete the path Testing React with five lessons. See D-110 and D-111. Content only, with two development packages for tests of samples. The full check passed (2,670 unit tests and 49 samples that must fail, 663 browser tests). See the [plan](superpowers/plans/2026-12-24-phase-35-twenty-fourth-batch.md).
 
 ## In progress
-- **Phase 35, twenty-fourth batch.** Visual and Accessibility Testing, Testing Strategy, and the guide “Manual memoization or the React Compiler”, which complete the path Testing React with five lessons. The plan was approved on 2026-12-24. The work is finished and waits for the product owner's approval. See D-110 and D-111. Content only, with two development packages for tests of samples. The full check passed (2,670 unit tests and 49 samples that must fail, 663 browser tests). See the [plan](superpowers/plans/2026-12-24-phase-35-twenty-fourth-batch.md).
+- **Phase 36, twenty-fifth batch.** Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture”, which open the path Scalable React Architecture. The plan waits for approval. See the [plan](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 
 ## Remaining
-- **Phase 36 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 37 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -70,7 +71,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Phase 35: wait for approval, then push the branch and open the pull request. After the merge, plan Phase 36 (see [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next)).
+1. Phase 36: wait for approval of the plan, then start with its first task.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
