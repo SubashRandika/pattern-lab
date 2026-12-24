@@ -118,7 +118,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 ## Tasks
 
 - [x] **1. Effect Events**, with its playground
-- [ ] **2. Third-Party Widgets**, with its visualization, playground and challenge
+- [x] **2. Third-Party Widgets**, with its visualization, playground and challenge
 - [ ] **3. Real-Time UI**, with its visualization, playground and challenge
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
@@ -130,3 +130,7 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
   - Handing the event to a child silences the beat again, because the event is a new function at every render. The event for a click became a question.
   - A mistake was added: an event that only counts, where a function for the setter is enough. It loses a beat when two come before the next render.
   - The lint rule says nothing about a hidden value or the wrong goodbye. The lesson says so for the first.
+- **Third-Party Widgets:** its playground and challenge were used in Edge.
+  - The library announces the element of its popup. An effect that kept the returned element in state broke the lint rule `set-state-in-effect`.
+  - A library that reads `window` when it is imported was tried in a small Next.js app, with the webpack build. The build failed. With `dynamic` and `ssr: false` in a Client Component it passed, and the HTML held only the placeholder. The page was not opened in a browser.
+  - The CodeMirror sample was tested in jsdom, not with real typing in a browser.

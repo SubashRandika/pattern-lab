@@ -1158,4 +1158,19 @@ export const topics: Topic[] = [
     objectives: ['Tell the values that must start an effect again from those it only reads', 'Read the newest value in an effect event, and hand it as an argument what belongs to one run', 'Keep an effect event with its effect, and do without one when nothing needs it'],
     related: ['effects', 'composing-hooks', 'removing-effects', 'refs'],
   },
+  {
+    id: 'third-party-widgets', slug: 'third-party-widgets', title: 'Third-Party Widgets',
+    summary: 'Use a library that draws by itself, such as a map, inside a React page, and keep the two from disturbing each other.',
+    pitch: '`SightingsMap` gives the library an empty `box`. `TileMap` draws in it, and calls `onSelect` for a click. React never looks inside.',
+    figure: [
+      { shape: 'square', box: [8, 8, 114, 114] }, { shape: 'circle', box: [21, 21, 88, 88], cut: true }, { shape: 'triangle', box: [40, 34, 50, 46] },
+      { arrow: [126, 65, 150, 65] }, { shape: 'bar', box: [154, 54, 40, 22] },
+    ],
+    aliases: ['Third-Party Widget Integration', 'Imperative API Integration', 'Wrapping a Library', 'Non-React Libraries', 'Map Integration', 'Chart Integration', 'Leaflet', 'D3', 'CodeMirror', 'ssr: false'],
+    category: 'architecture', classification: 'architecture', difficulty: 'advanced', minutes: 45,
+    secondary: ['component-pattern'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-24', sections: full,
+    prerequisites: ['Effect Events', 'Refs', 'Portals'],
+    objectives: ['Make a widget once, change it through its methods, and destroy it when it leaves', 'Let the widget and the page talk to each other without going round in circles, and put React content inside it', 'Decide whether a library is worth wrapping, and what people need who cannot use it'],
+    related: ['effect-events', 'refs', 'portals', 'imperative-handles', 'code-splitting'],
+  },
 ]
