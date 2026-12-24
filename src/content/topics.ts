@@ -1173,4 +1173,19 @@ export const topics: Topic[] = [
     objectives: ['Make a widget once, change it through its methods, and destroy it when it leaves', 'Let the widget and the page talk to each other without going round in circles, and put React content inside it', 'Decide whether a library is worth wrapping, and what people need who cannot use it'],
     related: ['effect-events', 'refs', 'portals', 'imperative-handles', 'code-splitting'],
   },
+  {
+    id: 'real-time-ui', slug: 'real-time-ui', title: 'Real-Time UI',
+    summary: 'Show what happens on the server as it happens, miss nothing after a break, and say how fresh the page is.',
+    pitch: '`useOrders` listens to the `kitchen`, then loads a copy. `mergeOrders` lets into `orders` only what is newer, so nothing is missing and nothing is there twice.',
+    figure: [
+      { shape: 'circle', box: [6, 40, 50, 50] }, { arrow: [60, 65, 78, 65] }, { shape: 'triangle', box: [82, 42, 46, 42] },
+      { arrow: [130, 65, 146, 65] }, { shape: 'ring', box: [150, 42, 46, 46] },
+    ],
+    aliases: ['Real-Time UI Updates', 'WebSocket Integration', 'WebSocket', 'Server-Sent Events', 'EventSource', 'Polling', 'Live Updates', 'Live Data', 'Push Updates', 'Reconnecting'],
+    category: 'architecture', classification: 'state-technique', difficulty: 'advanced', minutes: 50,
+    secondary: ['architecture'], standing: 'situational', source: { from: 'browser' }, reviewed: '2026-12-24', sections: full,
+    prerequisites: ['Effects', 'Effect Events', 'Server State and Client State'],
+    objectives: ['Combine a first copy with live messages, so that nothing is missing, doubled or out of date', 'Show how fresh the page is, and catch up after a break', 'Choose between asking again, Server-Sent Events and WebSocket'],
+    related: ['effect-events', 'external-stores', 'recovering-from-failure', 'server-and-client-state'],
+  },
 ]
