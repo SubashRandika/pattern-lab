@@ -119,8 +119,8 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 
 - [x] **1. Effect Events**, with its playground
 - [x] **2. Third-Party Widgets**, with its visualization, playground and challenge
-- [ ] **3. Real-Time UI**, with its visualization, playground and challenge
-- [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **3. Real-Time UI**, with its visualization, playground and challenge
+- [x] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
@@ -134,3 +134,9 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
   - The library announces the element of its popup. An effect that kept the returned element in state broke the lint rule `set-state-in-effect`.
   - A library that reads `window` when it is imported was tried in a small Next.js app, with the webpack build. The build failed. With `dynamic` and `ssr: false` in a Client Component it passed, and the HTML held only the placeholder. The page was not opened in a browser.
   - The CodeMirror sample was tested in jsdom, not with real typing in a browser.
+- **Real-Time UI:** its playground and challenge were used in Edge.
+  - The first copy, the messages and the copy after a break all go through one function, `mergeOrders`. So nothing depends on which arrives first, and `onOpen` is the only place that loads.
+  - An order that the server deletes would stay on the page after a merge. The lesson says that a removal has to be a change with a version, and a question asks about it.
+  - When a message changes nothing, React ran the page once more, and not again for the next one. The visualization shows that run.
+  - Counting a message twice became part of the first section, the playground and the challenge. In its place, a mistake about a connection in every component was added.
+  - The code for a real `EventSource` was tested with a stand-in. What the browser itself does was seen before planning.

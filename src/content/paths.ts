@@ -68,8 +68,8 @@ export const paths: LearningPath[] = [
     id: 'advanced-react-apis', slug: 'advanced-react-apis', title: 'Advanced React APIs',
     summary: 'The parts of React and the browser that reach past rendering: the elements React made, places outside the tree, and what the browser itself offers.',
     prerequisites: ['useState', 'Event handlers', 'Custom hooks'],
-    objectives: ['Remember values without rendering, and reach the elements React made', 'Connect to things outside React, and leave nothing behind', 'Hand a ref through components, and give one element to two refs', 'Put a part where nothing cuts it off, and keep it working in both of its trees', 'Give each browser API the shape React needs', 'Let a page tell a component to do something now', 'Measure and place a part before anybody sees it'],
-    lessons: ['refs', 'effects', 'refs-as-props', 'portals', 'browser-apis', 'imperative-handles', 'layout-effects'],
+    objectives: ['Remember values without rendering, and reach the elements React made', 'Connect to things outside React, and leave nothing behind', 'Hand a ref through components, and give one element to two refs', 'Put a part where nothing cuts it off, and keep it working in both of its trees', 'Give each browser API the shape React needs', 'Let a page tell a component to do something now', 'Measure and place a part before anybody sees it', 'Connect once, and still use the newest values', 'Let a library draw inside your page, and keep the two apart', 'Show what happens on a server as it happens, and miss nothing'],
+    lessons: ['refs', 'effects', 'refs-as-props', 'portals', 'browser-apis', 'imperative-handles', 'layout-effects', 'effect-events', 'third-party-widgets', 'real-time-ui'],
   },
   {
     id: 'testing-react', slug: 'testing-react', title: 'Testing React',
