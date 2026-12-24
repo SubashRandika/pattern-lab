@@ -110,5 +110,5 @@ Tried on 2026-12-24 with React 19.3.1, in a temporary test file that is removed 
 
 - [x] **1. Provider Composition.** Checked in a real Next.js build with the files of the lesson, without Cache Components: a sign-in keeps the typed text, the booking layout keeps the booking between its pages and loses it on leaving, and the text of the pages is in no browser script. Not tried: Cache Components switched on
 - [x] **2. Dependency Injection**, with its visualization, playground and challenge. The starter of the challenge passes none of the seven checks, because its parts never use the printer of the page
-- [ ] **3. Observer and Pub/Sub**, with its visualization, playground and challenge
+- [x] **3. Observer and Pub/Sub**, with its visualization, playground and challenge. `EventTarget` and two tabs are tried in Edge, in a browser test that stays. The barrier is a value, so it became the first mistake, and a bell and a log book react to the train. Telling while rendering is worse than planned: React refuses to call an Effect Event there, so the listener never reacts
 - [ ] **4. Finish.** Both paths, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).

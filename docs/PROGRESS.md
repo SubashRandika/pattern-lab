@@ -46,7 +46,7 @@ Last updated: 2026-12-24
 - **Phase 36, twenty-fifth batch.** Approved 2026-12-24, merged as pull request #32. Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture”, which open the path Scalable React Architecture. See D-112 and D-113. Content only. The full check passed (2,732 unit tests and 49 samples that must fail, 672 browser tests) in its second run. In the first, two older tests that depend on timing failed (see the known issues). See the [plan](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 
 ## In progress
-- **Phase 37, twenty-sixth batch.** Provider Composition, Dependency Injection, and Observer and Pub/Sub. The [plan](superpowers/plans/2026-12-24-phase-37-twenty-sixth-batch.md) was approved on 2026-12-24. Provider Composition and Dependency Injection are done.
+- **Phase 37, twenty-sixth batch.** Provider Composition, Dependency Injection, and Observer and Pub/Sub. The [plan](superpowers/plans/2026-12-24-phase-37-twenty-sixth-batch.md) was approved on 2026-12-24. All three lessons are done. The finish is left.
 
 ## Remaining
 - **Phase 38 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -73,7 +73,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Phase 37: Observer and Pub/Sub, then the finish.
+1. Phase 37: the finish, with both paths, related lessons, documents and the full check.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 

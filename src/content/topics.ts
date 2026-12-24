@@ -1295,4 +1295,19 @@ export const topics: Topic[] = [
     objectives: ['Hand a service to a component with a prop, a context or a component', 'Make a service once, and move cleanly to another one', 'Decide what to hand over, and what to import'],
     related: ['context-provider', 'layers-and-data-access', 'testing-hooks', 'children-composition'],
   },
+  {
+    id: 'observer-and-pub-sub', slug: 'observer-and-pub-sub', title: 'Observer and Pub/Sub',
+    summary: 'Tell parts that do not know each other that something has happened, and know when a prop or a store is the better way.',
+    pitch: 'In `Railway`, a train passes the `Sensor`, which tells `trainPassed`, and does not know who hears it. The `Bell` rings, because it joined the list with `useListen`.',
+    figure: [
+      { shape: 'circle', box: [8, 40, 44, 44] }, { arrow: [56, 62, 74, 62] }, { shape: 'square', box: [78, 40, 44, 44] },
+      { arrow: [126, 62, 144, 62] }, { shape: 'triangle', box: [148, 42, 44, 40] }, { shape: 'bar', box: [78, 98, 114, 14] },
+    ],
+    aliases: ['Observer Pattern', 'Observer Pattern Integrations', 'Pub/Sub Integrations', 'Subscription-Based Component Communication', 'Event-Driven UI Architecture', 'Cross-Boundary Communication', 'Publish and Subscribe', 'Event Bus', 'Event Emitter', 'EventTarget', 'BroadcastChannel', 'Custom Events'],
+    category: 'communication', classification: 'design-pattern', difficulty: 'advanced', minutes: 45,
+    secondary: ['logic-reuse'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-24', sections: full,
+    prerequisites: ['Effects', 'Effect Events', 'Where State Lives'],
+    objectives: ['Build a small bus that nobody can break, and connect it with a hook', 'Tell an event from a value, and choose a prop, a store or a bus', 'Find out why a listener hears nothing, too much or too often'],
+    related: ['external-stores', 'effect-events', 'real-time-ui', 'removing-effects'],
+  },
 ]
