@@ -112,7 +112,7 @@ So the compiler does not replace `memo` for the rows of a long list. That is the
 - [x] **1. Visual and Accessibility Testing**
 - [x] **2. Testing Strategy**
 - [x] **3. The guide “Manual memoization or the React Compiler”**
-- [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
+- [x] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 

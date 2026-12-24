@@ -73,10 +73,10 @@ export const paths: LearningPath[] = [
   },
   {
     id: 'testing-react', slug: 'testing-react', title: 'Testing React',
-    summary: 'Tests that fail when something is broken, and only then: for components, for the hooks and rules behind them, and for pages that wait for a server.',
+    summary: 'Tests that fail when something is broken, and only then: for components, for the hooks and rules behind them, for pages that wait for a server, and for what only a browser can show.',
     prerequisites: ['Components and props', 'useState', 'Forms', 'Custom hooks, reducers and context for the second lesson', 'Suspense and error boundaries for the third'],
-    objectives: ['Test a component as a person uses it', 'Test each rule at the smallest part that holds it', 'Decide what the server answers in a test, and wait for the page, not for the clock'],
-    lessons: ['testing-components', 'testing-hooks', 'testing-async-ui'],
+    objectives: ['Test a component as a person uses it', 'Test each rule at the smallest part that holds it', 'Decide what the server answers in a test, and wait for the page, not for the clock', 'Find in a real browser what other tests cannot see', 'Choose the cheapest test for each thing that can go wrong'],
+    lessons: ['testing-components', 'testing-hooks', 'testing-async-ui', 'visual-and-accessibility-testing', 'testing-strategy'],
   },
   {
     id: 'server-and-client-rendering', slug: 'server-and-client-rendering', title: 'Server and Client Rendering',

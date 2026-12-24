@@ -118,6 +118,8 @@ Create `src/content/guides/<id>/` with `guide.ts`, `samples/` and `samples.test.
 
 Give an approach its `lesson` once that lesson is published. The lesson then links to the guide by itself.
 
+For a claim about speed, measure the time in a production build, not only which components run. With the React Compiler, 300 rows that run can cost almost nothing (D-111).
+
 ## Before you publish
 
 Go through the [definition of done](CURRICULUM.md#5-definition-of-done-for-a-lesson).

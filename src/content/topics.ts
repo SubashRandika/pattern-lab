@@ -808,7 +808,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-20', sections: full,
     prerequisites: ['Events', 'Refs'],
     objectives: ['Make a group of controls one stop of the Tab key, with the arrows, Home and End inside', 'Decide where the focus goes when the page changes: a dialog that opens and closes, a card added or deleted, a part out of view', 'Let everyone find their way: a focus they can see, and labels and descriptions joined with ids from useId'],
-    related: ['events', 'refs', 'headless-components', 'compound-components', 'multi-step-forms', 'portals'],
+    related: ['events', 'refs', 'headless-components', 'compound-components', 'multi-step-forms', 'portals', 'visual-and-accessibility-testing'],
   },
   {
     id: 'form-actions', slug: 'form-actions', title: 'Form Actions',
@@ -975,7 +975,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['State Basics', 'Events', 'Building Forms'],
     objectives: ['Find the parts of a page as a person does: by role, label and text', 'Act on a page with user-event, wait for it, and check what the page says', 'Write tests that can fail and that do not depend on each other, for components that are easy to test'],
-    related: ['events', 'building-forms', 'keyboard-and-focus', 'testing-hooks', 'testing-async-ui'],
+    related: ['events', 'building-forms', 'keyboard-and-focus', 'testing-hooks', 'testing-async-ui', 'visual-and-accessibility-testing', 'testing-strategy'],
   },
   {
     id: 'testing-hooks', slug: 'testing-hooks', title: 'Testing Hooks, Context and Reducers',
@@ -990,7 +990,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Testing Components', 'Custom Hooks', 'Reducers with useReducer', 'Context Provider'],
     objectives: ['Test a reducer as a function: its edges, a series of events, and that it leaves its state alone', 'Test a shared hook with renderHook and act, and know when to test the component instead', 'Put the real provider around what you test, and check what happens without one'],
-    related: ['testing-components', 'custom-hooks', 'reducers', 'context-provider'],
+    related: ['testing-components', 'custom-hooks', 'reducers', 'context-provider', 'testing-strategy'],
   },
   {
     id: 'testing-async-ui', slug: 'testing-async-ui', title: 'Testing Async UI',
@@ -1005,7 +1005,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Testing Components', 'Effects', 'Suspense', 'Error Boundaries'],
     objectives: ['Wait for what the page shows, never for an amount of time', 'Decide in a test what the server answers: later, not at all, or only the second time', 'Test Suspense, error boundaries and timers without waiting for real'],
-    related: ['testing-components', 'suspense', 'error-boundaries', 'cancelling-requests', 'recovering-from-failure'],
+    related: ['testing-components', 'suspense', 'error-boundaries', 'cancelling-requests', 'recovering-from-failure', 'testing-strategy'],
   },
   {
     id: 'rendering-strategies', slug: 'rendering-strategies', title: 'Rendering Strategies',
