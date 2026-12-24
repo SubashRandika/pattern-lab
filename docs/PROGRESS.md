@@ -45,7 +45,7 @@ Last updated: 2026-12-24
 - **Phase 35, twenty-fourth batch.** Approved 2026-12-24, merged as pull request #31. Visual and Accessibility Testing, Testing Strategy, and the guide “Manual memoization or the React Compiler”, which complete the path Testing React with five lessons. See D-110 and D-111. Content only, with two development packages for tests of samples. The full check passed (2,670 unit tests and 49 samples that must fail, 663 browser tests). See the [plan](superpowers/plans/2026-12-24-phase-35-twenty-fourth-batch.md).
 
 ## In progress
-- **Phase 36, twenty-fifth batch.** Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture”, which open the path Scalable React Architecture. The plan was approved on 2026-12-24. The three lessons and the guide are written. See the [plan](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
+- **Phase 36, twenty-fifth batch.** Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture”, which open the path Scalable React Architecture. Finished on 2026-12-24, and waiting for the approval of the product owner. See D-112 and D-113. Content only. The full check passed (2,732 unit tests and 49 samples that must fail, 672 browser tests) in its second run. In the first, two older tests that depend on timing failed (see the known issues). See the [plan](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 
 ## Remaining
 - **Phase 37 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -54,10 +54,10 @@ Last updated: 2026-12-24
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 35 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99, D-101, D-103, D-105, D-107, D-109, D-111). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 36 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99, D-101, D-103, D-105, D-107, D-109, D-111, D-113). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
-- Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again. In Phase 35 this concerns learners who completed Testing React with three lessons.
+- Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again. Phase 36 adds no lesson to a published path.
 - On Windows, start the unit tests from a path with a capital drive letter (`C:`). From `c:`, every test file fails with “Vitest failed to find the current suite”.
 - npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
 - With eight browser tests at once, the code editor once needed more than 15 seconds to load, and that test failed. It passed in every run since. If it happens again, run the tests again before looking for a fault.
@@ -67,11 +67,12 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - On a playground page at 1280 by 760, axe reports `scrollable-region-focusable` for the text panel (`.ws-text`): it scrolls, but cannot take the focus. It happens on published lessons too: Code Splitting also at 900 pixels high. In Phase 24 the suggestions of Reading Resources with `use` were shortened so that its panel fits at 900 pixels. The browser tests check one playground page only, at 900 pixels high, where it passes. Found in Phase 22; it needs a change to the app.
 - A table with many columns scrolls sideways on a phone, in a region that cannot take the focus (axe `scrollable-region-focusable`). In Phase 25, two four-column tables became lists to avoid it. Making the region focusable needs a change to the app.
 - The browser test of State Machines that pauses an upload reads the percentage after the pause, and expects the part on its way to add 10. On a loaded computer that part can arrive before the test reads, and the test fails. It passed when run again. A test that records every change of the status would not depend on the timing.
+- In the first full check of Phase 36, two unit tests failed: one of Rendering Strategies, which expects a slow part of a page to arrive after the first piece, and the scene test of Transitions, which looks at React between two moments. Both passed five times out of five alone, and in the second full check. The likely cause is a busy computer; run them again before looking for a fault.
 - The tests of Coordinating Async UI run in real time, about 20 seconds, because the 0.3 s between reveals is what they check. On a heavily loaded computer one can fail; run it again before looking for a fault.
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Phase 36: finish the phase.
+1. Phase 36: approval, push and pull request. Then the plan for Phase 37.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 

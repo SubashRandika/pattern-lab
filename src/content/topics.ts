@@ -167,7 +167,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Components and props', 'useState'],
     objectives: ['Notice when props describe content that the page could write itself', 'Build a component that takes any content', 'Use composition to pass less data and run less code'],
-    related: ['composition-over-configuration', 'slot-pattern', 'compound-components', 'render-props', 'server-and-client-components'],
+    related: ['composition-over-configuration', 'slot-pattern', 'compound-components', 'render-props', 'server-and-client-components', 'routes-and-app-shell'],
   },
   {
     id: 'controlled-uncontrolled', slug: 'controlled-uncontrolled', title: 'Controlled and Uncontrolled Components',
@@ -320,7 +320,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['Conditional Rendering', 'useState'],
     objectives: ['Decide which code can wait, and which belongs in the page', 'Load a component with lazy, and put the Suspense boundary where only that part waits', 'Start the download when the part is likely to be wanted'],
-    related: ['measuring-performance', 'keys-and-identity', 'conditional-rendering', 'suspense'],
+    related: ['measuring-performance', 'keys-and-identity', 'conditional-rendering', 'suspense', 'feature-based-architecture'],
   },
   {
     id: 'bundles-and-assets', slug: 'bundles-and-assets', title: 'Bundles and Assets',
@@ -545,7 +545,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Spreading props', 'Refs', 'Compound components and slots'],
     objectives: ['Start from the pages, and choose names that nobody has to look up', 'Promise as little as possible, and pass on what belongs to the element', 'Open a component one step at a time, and change it without breaking pages'],
-    related: ['composition-over-configuration', 'headless-components', 'polymorphic-components', 'controlled-uncontrolled'],
+    related: ['composition-over-configuration', 'headless-components', 'polymorphic-components', 'controlled-uncontrolled', 'feature-based-architecture'],
   },
   {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
@@ -621,7 +621,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Components and props', 'Effects'],
     objectives: ['Tell which errors a boundary catches, and handle the others where they happen', 'Place boundaries so that a failing part takes only itself off the page', 'Report each error once, and start a boundary again with Try again or a key'],
-    related: ['render-props', 'dynamic-composition', 'suspense', 'recovering-from-failure', 'testing-async-ui'],
+    related: ['render-props', 'dynamic-composition', 'suspense', 'recovering-from-failure', 'testing-async-ui', 'routes-and-app-shell'],
   },
   {
     id: 'actions', slug: 'actions', title: 'Actions',
@@ -1050,7 +1050,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Server and Client Components'],
     objectives: ['Say what crosses the boundary: code through imports, data through props, and what cannot cross', 'Send only what is shown, and keep private data and keys on the server', 'Put the boundary where little has to cross it'],
-    related: ['server-and-client-components', 'reading-resources', 'compound-components', 'bundles-and-assets', 'fetching-data', 'server-functions'],
+    related: ['server-and-client-components', 'reading-resources', 'compound-components', 'bundles-and-assets', 'fetching-data', 'server-functions', 'layers-and-data-access'],
   },
   {
     id: 'fetching-data', slug: 'fetching-data', title: 'Fetching Data',
@@ -1066,7 +1066,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Server and Client Components', 'Suspense'],
     objectives: ['Ask for data in the part that shows it, and start together what does not depend on each other', 'Ask once for each visit with cache, however many parts need the answer', 'Decide what may be kept for all visitors, for how long, and when to ask again'],
-    related: ['rendering-strategies', 'server-client-boundary', 'reading-resources', 'server-and-client-state', 'streaming'],
+    related: ['rendering-strategies', 'server-client-boundary', 'reading-resources', 'server-and-client-state', 'streaming', 'layers-and-data-access'],
   },
   {
     id: 'server-functions', slug: 'server-functions', title: 'Server Functions',
@@ -1111,7 +1111,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Suspense', 'Rendering Strategies', 'Fetching Data'],
     objectives: ['Send the quick parts of a page first, and each slow part when it is ready', 'Decide what has to be known before the first piece is sent', 'Keep the rest of the page when a part fails, and find out why nothing arrives early'],
-    related: ['suspense', 'rendering-strategies', 'fetching-data', 'hydration', 'error-boundaries'],
+    related: ['suspense', 'rendering-strategies', 'fetching-data', 'hydration', 'error-boundaries', 'routes-and-app-shell'],
   },
   {
     id: 'imperative-handles', slug: 'imperative-handles', title: 'Imperative Handles',
@@ -1216,7 +1216,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Testing Components', 'Testing Hooks, Context and Reducers', 'Testing Async UI'],
     objectives: ['Choose the cheapest test that sees a fault', 'Keep a page and its server to one agreement, and notice when it breaks', 'Make test data in one place, so that a test shows what matters'],
-    related: ['testing-components', 'testing-hooks', 'testing-async-ui', 'visual-and-accessibility-testing', 'form-validation'],
+    related: ['testing-components', 'testing-hooks', 'testing-async-ui', 'visual-and-accessibility-testing', 'form-validation', 'layers-and-data-access'],
   },
   {
     id: 'feature-based-architecture', slug: 'feature-based-architecture', title: 'Feature-Based Architecture',
@@ -1232,7 +1232,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Children Composition', 'Custom Hooks', 'Server and Client Components'],
     objectives: ['Group files by what the app is about, and say what each group shows to the others', 'Decide which way imports may point, and let a rule check it', 'Tell what belongs in shared, and when to repeat code instead'],
-    related: ['component-api-design', 'children-composition', 'server-client-boundary', 'code-splitting'],
+    related: ['component-api-design', 'children-composition', 'server-client-boundary', 'code-splitting', 'layers-and-data-access', 'routes-and-app-shell'],
   },
   {
     id: 'layers-and-data-access', slug: 'layers-and-data-access', title: 'Layers and Data Access',

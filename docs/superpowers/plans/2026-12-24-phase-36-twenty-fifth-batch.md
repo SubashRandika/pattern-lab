@@ -100,7 +100,7 @@ Tried on 2026-12-24 with Next.js 16.5.1, React 19.3.1, ESLint and Edge, in small
 - [x] **3. Layers and Data Access**
 - [x] **4. Routes and App Shell**
 - [x] **5. The guide “Feature-based or layered architecture”**
-- [ ] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
+- [x] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 

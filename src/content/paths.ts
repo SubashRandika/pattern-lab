@@ -85,4 +85,11 @@ export const paths: LearningPath[] = [
     objectives: ['Choose for each page when its HTML is made', 'Keep the client parts of a page small', 'Send the browser only what it shows', 'Load data without needless waiting, and change it with a function on the server', 'Let React take over the page without an error', 'Send the quick parts of a page first'],
     lessons: ['rendering-strategies', 'server-and-client-components', 'server-client-boundary', 'fetching-data', 'server-functions', 'hydration', 'streaming'],
   },
+  {
+    id: 'scalable-react-architecture', slug: 'scalable-react-architecture', title: 'Scalable React Architecture',
+    summary: 'How to keep a large app easy to change: what belongs together, what each part may know, and what stays on the screen while the address changes.',
+    prerequisites: ['Children Composition', 'Custom Hooks', 'Actions', 'Error Boundaries', 'Server and Client Components'],
+    objectives: ['Group files by what the app is about, and decide which way imports may point', 'Keep the addresses, names and answers of a server out of the components', 'Put what stays into a layout, keep pages thin, and check who is signed in where the data is read'],
+    lessons: ['feature-based-architecture', 'layers-and-data-access', 'routes-and-app-shell'],
+  },
 ]

@@ -108,6 +108,8 @@ A challenge has seven checks, and its starter passes at most three: the browser 
 
 jsdom has no layout: every width is 0, and nothing is painted. Give the elements widths of your own in the test, and check in a browser test what is painted, by looking at the page in each `requestAnimationFrame`. Layout and Insertion Effects has both. When a browser test replaces a file of the playground that shows only after a click, repeat the click until the new code answers, because the old preview takes clicks until then.
 
+The path of a sample may not have brackets. For a route group such as `(desk)`, call the folder `desk`, and write the real path in a comment on the first line. The code view shows only the name of a file, so two samples on one page need different names: axe reports two regions with the same label. Long paths in a table make it scroll on a phone.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide
