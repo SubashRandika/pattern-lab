@@ -1218,4 +1218,20 @@ export const topics: Topic[] = [
     objectives: ['Choose the cheapest test that sees a fault', 'Keep a page and its server to one agreement, and notice when it breaks', 'Make test data in one place, so that a test shows what matters'],
     related: ['testing-components', 'testing-hooks', 'testing-async-ui', 'visual-and-accessibility-testing', 'form-validation'],
   },
+  {
+    id: 'feature-based-architecture', slug: 'feature-based-architecture', title: 'Feature-Based Architecture',
+    summary: 'Sort the files of an app by what it is about, give each part one entry, and decide which way imports may point.',
+    pitch: 'Everything about `boats` is in one folder, and everything about `bookings` in another. Each shows the others only what its `index.ts` names. `BoatsPage` puts them together, and `shared` knows neither.',
+    figure: [
+      { shape: 'frame', box: [40, 6, 120, 34] }, { arrow: [72, 44, 58, 58] }, { arrow: [128, 44, 142, 58] },
+      { shape: 'square', box: [32, 62, 44, 36] }, { shape: 'circle', box: [124, 60, 40, 40] },
+      { shape: 'bar', box: [32, 112, 136, 14] },
+    ],
+    aliases: ['Domain-Oriented Component Organization', 'Domain-Driven Frontend Organization', 'Feature Module Composition', 'Feature Folders', 'Folder Structure', 'Project Structure', 'Barrel Files', 'Circular Imports', 'Module Boundaries'],
+    category: 'architecture', classification: 'architecture', difficulty: 'advanced', minutes: 30,
+    secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Children Composition', 'Custom Hooks', 'Server and Client Components'],
+    objectives: ['Group files by what the app is about, and say what each group shows to the others', 'Decide which way imports may point, and let a rule check it', 'Tell what belongs in shared, and when to repeat code instead'],
+    related: ['component-api-design', 'children-composition', 'server-client-boundary', 'code-splitting'],
+  },
 ]

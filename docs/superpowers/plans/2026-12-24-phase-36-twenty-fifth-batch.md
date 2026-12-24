@@ -6,9 +6,9 @@
 
 **Method:** As in Phases 12 to 35. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** waiting for the product owner's approval.
+**Status:** approved by the product owner on 2026-12-24, without the folder tree block, which comes later. Folders are shown in tables of two columns, and the phase is content only.
 
-## Decision for the product owner
+## Decision for the product owner (answered: not now)
 
 **A new kind of text block: a folder tree.** These lessons are about folders and the files in them, and so are most later lessons of this path. Today a lesson can only show folders in a table or a list, which loses what is inside what.
 
@@ -17,7 +17,7 @@
 
 ## Constraints
 
-- No change to the app except the block above, if approved. No new dependency. ESLint, Zod and Next.js are already in the project.
+- Content only. No change to the app, and no new dependency. ESLint, Zod and Next.js are already in the project.
 - Existing lessons, addresses and saved progress stay as they are. New addresses: `feature-based-architecture`, `layers-and-data-access`, `routes-and-app-shell`, and the guide `features-or-layers`.
 - All three lessons are short, with the five sections of the other short lessons. The playground has no folders with rules, no server and no routes, so there is no playground and no challenge. The lessons end at Proficient, and say so.
 - Nothing is taught twice. Already taught:
@@ -95,11 +95,13 @@ Tried on 2026-12-24 with Next.js 16.5.1, React 19.3.1, ESLint and Edge, in small
 
 ## Tasks
 
-- [ ] **1. The folder tree block**, if approved: schema, rendering, design system page, tests, and a note in ADDING_A_LESSON.
-- [ ] **2. Feature-Based Architecture**
+- **1. The folder tree block:** left for later, as the product owner decided.
+- [x] **2. Feature-Based Architecture**
 - [ ] **3. Layers and Data Access**
 - [ ] **4. Routes and App Shell**
 - [ ] **5. The guide “Feature-based or layered architecture”**
-- [ ] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, DESIGN_SYSTEM and ADDING_A_LESSON for the block).
+- [ ] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
+
+- **Feature-Based Architecture.** Its samples stand in real folders (`samples/app`, `samples/features`, `samples/shared`), with imports by relative path, because `@/` means this project here. The lint rules of the lesson also report relative paths past an entry, which the usual rule missed, and `rules.test.ts` runs them with ESLint over the lesson's own files. They do not see `import()`, nor two features that import each other through their entries; the lesson says both. Our own rule against `../` imports is off for these samples (`eslint.config.mjs`).
