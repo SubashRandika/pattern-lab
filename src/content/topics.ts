@@ -1203,4 +1203,19 @@ export const topics: Topic[] = [
     objectives: ['Tell which faults only a real browser can show, and test for them', 'Compare a part with an approved picture, without false alarms', 'Use a tool for accessibility, and know what it cannot find'],
     related: ['testing-components', 'keyboard-and-focus', 'testing-async-ui'],
   },
+  {
+    id: 'testing-strategy', slug: 'testing-strategy', title: 'Testing Strategy',
+    summary: 'Decide what to test, and how: list what can go wrong, and catch each fault with the cheapest test that sees it.',
+    pitch: 'A small `test` checks the rule in `priceOf`, and another looks at `BookLane`. Both sides share one `Booking`, so a check of the real `server` finds what has changed. `makeBooking` keeps the test data in one place.',
+    figure: [
+      { shape: 'triangle', box: [14, 22, 40, 36] }, { shape: 'square', box: [14, 72, 40, 40] }, { arrow: [62, 92, 84, 92] },
+      { shape: 'ring', box: [88, 74, 36, 36] }, { arrow: [150, 92, 128, 92] }, { shape: 'circle', box: [152, 72, 40, 40] },
+    ],
+    aliases: ['Integration Testing', 'End-to-End Testing', 'E2E Testing', 'Unit Testing', 'Frontend Testing Architecture', 'Contract Testing for Component APIs', 'Contract Testing', 'Test Data Factories', 'Test Pyramid', 'Testing Trophy', 'Test Coverage'],
+    category: 'testing', classification: 'engineering-practice', difficulty: 'advanced', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Testing Components', 'Testing Hooks, Context and Reducers', 'Testing Async UI'],
+    objectives: ['Choose the cheapest test that sees a fault', 'Keep a page and its server to one agreement, and notice when it breaks', 'Make test data in one place, so that a test shows what matters'],
+    related: ['testing-components', 'testing-hooks', 'testing-async-ui', 'visual-and-accessibility-testing', 'form-validation'],
+  },
 ]

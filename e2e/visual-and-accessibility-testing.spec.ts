@@ -1,10 +1,8 @@
-import { spawn } from 'node:child_process'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import { readFileSync } from 'node:fs'
-import { basename, resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
-import { build } from 'esbuild'
+import { runSamples, samplePage } from './sample-helpers'
 
 // The Playwright samples of the lesson run here as they are written, against its box office and against broken ones.
 
@@ -12,22 +10,9 @@ test.describe.configure({ mode: 'serial', timeout: 90_000 })
 const samples = resolve('src/content/lessons/visual-and-accessibility-testing/samples')
 
 /** The box office with one change to its code. */
-async function boxOffice(change: Record<string, [string, string]> = {}, seats = 12) {
-  const { outputFiles } = await build({
-    stdin: { contents: `import { createRoot } from 'react-dom/client'; import { BoxOffice } from './box-office'
-      const left = new URLSearchParams(location.search).get('left') ?? ${seats}
-      createRoot(document.getElementById('root')).render(<BoxOffice left={Number(left)} />)`, resolveDir: samples, loader: 'tsx' },
-    bundle: true, write: false, jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' },
-    plugins: [{ name: 'change', setup: ({ onLoad }) => onLoad({ filter: /samples[\\/][\w-]+\.tsx$/ }, ({ path }) => {
-      let contents = readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
-      const [from, to] = change[basename(path)] ?? ['', '']
-      if (from && !contents.includes(from)) throw new Error(`${path} has no ${from}`)
-      contents = contents.replaceAll(from, to || from)
-      return { contents, loader: 'tsx' }
-    }) }],
-  })
-  return `<!doctype html><html lang="en"><title>Box office</title><style>body { font: 16px sans-serif }</style><div id="root"></div><script>${outputFiles[0]!.text.replaceAll('</script', '<\\/script')}</script></html>`
-}
+const boxOffice = (change: Record<string, [string, string]> = {}, seats = 12) => samplePage(samples, `import { createRoot } from 'react-dom/client'; import { BoxOffice } from './box-office'
+  const left = new URLSearchParams(location.search).get('left') ?? ${seats}
+  createRoot(document.getElementById('root')).render(<BoxOffice left={Number(left)} />)`, change)
 
 let page = '', server: Server
 test.beforeAll(async () => {
@@ -36,26 +21,9 @@ test.beforeAll(async () => {
 })
 test.afterAll(() => { server.close() })
 
-type Suite = { specs: { title: string; ok: boolean }[]; suites?: Suite[]; file: string }
-/** Runs some samples against `html`, and says which tests passed. The key is the file and the name of the test. */
-async function run(html: string, ...files: string[]): Promise<Record<string, boolean>> {
+const run = (html: string, ...files: string[]) => {
   page = html
-  const child = spawn(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', '-c', 'src/test/playwright-samples.config.ts', ...files.map((file) => `/${file}.spec.ts`)], {
-    env: {
-      ...process.env,
-      // Playwright tells its workers who they are. The run inside must not hear it.
-      ...Object.fromEntries(Object.keys(process.env).filter((name) => /^(TEST_|PW_|PWTEST|PLAYWRIGHT_)/.test(name)).map((name) => [name, undefined])),
-      SAMPLES_DIR: samples, SAMPLES_OUT: test.info().outputPath(), SAMPLES_URL: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
-    },
-  })
-  let out = '', complaints = ''
-  child.stdout.on('data', (part) => { out += part })
-  child.stderr.on('data', (part) => { complaints += part })
-  await new Promise((done) => child.on('close', done))
-  if (!out.includes('"suites"')) throw new Error(out + complaints)
-  const report = JSON.parse(out.slice(out.indexOf('{'))) as { suites: Suite[]; errors: { message: string }[] }
-  expect(report.errors).toEqual([])
-  return Object.fromEntries(report.suites.flatMap((suite) => suite.specs.map((spec) => [`${basename(suite.file, '.spec.ts')}: ${spec.title}`, spec.ok])))
+  return runSamples(samples, `http://127.0.0.1:${(server.address() as AddressInfo).port}`, files)
 }
 const all = (results: Record<string, boolean>) => [...new Set(Object.values(results))]
 

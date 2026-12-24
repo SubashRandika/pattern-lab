@@ -98,7 +98,7 @@ In a browser test, `toHaveText` ignores repeated spaces, so a marker made of spa
 
 A sample that is itself a test is named `*.test.tsx` when it must pass: it then runs with our tests. Name one that shows a mistake `mistake-…-wrong.tsx`, without `.test`. `describeSample`, in `src/test/describe-sample.ts`, runs either kind and says of each test in it whether it must pass or fail. Mock a module in its `load` to give the sample a broken component. Show too that the same sample passes with the real one: a mistake in the mock also makes a test fail. A sample that hangs goes last in its file, with a short `testTimeout`.
 
-A sample that is a Playwright test is named `*.spec.ts`. The test of the lesson in `e2e` starts it with `src/test/playwright-samples.config.ts`, against a page that it serves itself: once a right one, and once for each fault that the lesson names. `e2e/visual-and-accessibility-testing.spec.ts` shows how.
+A sample that is a Playwright test is named `*.spec.ts`. The test of the lesson in `e2e` starts it with `runSamples` from `e2e/sample-helpers.ts`, against a page that it serves itself: once a right one, and once for each fault that the lesson names. `e2e/visual-and-accessibility-testing.spec.ts` shows how. A sample that needs a server that runs is named `*.contract.ts`, so that it does not start by itself. Run it with `describeSample`, first against a right server: with a wrong address it would fail too, and look as if it had found the fault.
 
 In a test with MSW 3, set `onUnhandledFrame: 'error'`. The older name `onUnhandledRequest` is ignored, and the request goes out to the network, or to a server that runs on your computer.
 
