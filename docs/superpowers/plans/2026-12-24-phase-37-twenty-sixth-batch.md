@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 36. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** waiting for the approval of the product owner.
+**Status:** approved by the product owner on 2026-12-24.
 
 ## Constraints
 
@@ -108,7 +108,7 @@ Tried on 2026-12-24 with React 19.3.1, in a temporary test file that is removed 
 
 ## Tasks
 
-- [ ] **1. Provider Composition**
+- [x] **1. Provider Composition.** Checked in a real Next.js build with the files of the lesson, without Cache Components: a sign-in keeps the typed text, the booking layout keeps the booking between its pages and loses it on leaving, and the text of the pages is in no browser script. Not tried: Cache Components switched on
 - [ ] **2. Dependency Injection**, with its visualization, playground and challenge
 - [ ] **3. Observer and Pub/Sub**, with its visualization, playground and challenge
 - [ ] **4. Finish.** Both paths, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).

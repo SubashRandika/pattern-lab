@@ -1264,4 +1264,20 @@ export const topics: Topic[] = [
     objectives: ['Put what stays into a layout, and group the pages that share it', 'Keep pages thin, and let the menu find out where the visitor is', 'Decide where to check who is signed in'],
     related: ['children-composition', 'streaming', 'error-boundaries', 'layers-and-data-access'],
   },
+  {
+    id: 'provider-composition', slug: 'provider-composition', title: 'Provider Composition',
+    summary: 'Put the providers of an app in an order that works, and each one around the pages that need it, so that no state is lost by accident.',
+    pitch: '`RootLayout` has one line for all providers: `AppProviders`. Inside it, `LearnerProvider` comes first. `LanguageProvider` reads the learner, and `NoticeProvider` reads the language, so each one stands inside the one before.',
+    figure: [
+      { shape: 'frame', box: [6, 8, 188, 114] }, { shape: 'square', box: [20, 18, 34, 34] },
+      { arrow: [37, 55, 37, 70] }, { shape: 'circle', box: [18, 73, 38, 38] }, { arrow: [60, 91, 74, 91] },
+      { shape: 'triangle', box: [80, 72, 40, 36] }, { arrow: [124, 91, 138, 91] }, { shape: 'bar', box: [142, 82, 42, 18] },
+    ],
+    aliases: ['Provider Architecture', 'Provider Composition Architecture', 'Application-Level Provider Architecture', 'Provider Hell', 'Nested Providers', 'Provider Order', 'AppProviders', 'Combining Providers'],
+    category: 'communication', classification: 'architecture', difficulty: 'advanced', minutes: 30,
+    secondary: ['component-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Context Provider', 'Children Composition', 'Keys and Identity'],
+    objectives: ['Put providers in an order that works, and notice when it is wrong', 'Decide where each provider stands, so that state stays or starts again on purpose', 'Keep the providers in one readable place, and say what they cost'],
+    related: ['context-provider', 'efficient-context', 'composing-state', 'routes-and-app-shell'],
+  },
 ]
