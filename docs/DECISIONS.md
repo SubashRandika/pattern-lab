@@ -582,3 +582,22 @@ The lessons were not compared with react.dev, whose pages could not be read from
 - **A check of the sign-in only in the layout** let a signed-out visitor see the next page. Opened without a session, the page answered with a redirect that held the data of the page. With the check in the page, it did not.
 - **Not tried:** a build with webpack, Cache Components, the Pages Router, React Router, other tools that check imports, the check in the data function in a real build (it has a unit test), and a large code base.
 The lessons were not compared with react.dev, whose pages could not be read from the development session.
+
+## D-114 The twenty-sixth batch: providers, services and events
+**Accepted, 2026-12-24.**
+- **Provider Composition** owns many providers in one app: their order, where each one stands, and when the state below starts again. It is short, because the lesson is about layouts, which the playground does not have. It ends at Proficient.
+- **Dependency Injection** owns who decides which service a component works with. A prop comes first, then a context for many parts, then a component that is handed over. A pure function is imported.
+- **Observer and Pub/Sub** owns things that happen. Whether something is an event or a value is asked first, and a prop, shared state or a store comes before a bus. It and Dependency Injection are situational.
+- **The barrier of the plan became a mistake.** That a train is on the track is a value, so a barrier that listens to events can stand open. A bell and a log book react to the train instead.
+- **One bus for each kind of news**, such as `trainPassed`, and no names of events as text. TypeScript then checks both sides.
+- **Paths.** Reusable Logic and Custom Hooks is complete with nine lessons, and Scalable React Architecture has five of its nine.
+
+## D-115 What the twenty-sixth batch rests on
+**Accepted, 2026-12-24.** Seen with React 19.3.1, Next.js 16.5.1 with Turbopack, and Edge. Look at it again after a large update of any of them. The details are in the [plan](superpowers/plans/2026-12-24-phase-37-twenty-sixth-batch.md).
+- **Providers, in a build with the files of the lesson.** A sign-in kept the typed text, the layout of the booking kept its state between its pages and lost it when the visitor left, and the text of the pages was in no browser script.
+- **Many providers.** 500 updates below thirty providers took 48 ms, and 37 ms without them, in a development build. They were not measured in production.
+- **A service made while rendering** connected again at every render, and so did one made as the default of a parameter. `useState(() => …)` made it twice in Strict Mode.
+- **Telling an event while rendering.** React does not let an Effect Event run there: it throws, so a listener that uses `useEffectEvent` never reacts. A plain listener that sets state gives a warning.
+- **In Edge,** `EventTarget` and our bus both reported a listener that fails and went on to the next, and `BroadcastChannel` reached a second tab. A browser test keeps checking this.
+- **Not tried:** Cache Components, other browsers, and a real device. That a Server Component cannot hand a service to a Client Component was seen while planning, and has no test of its own in the lesson.
+The lessons were not compared with react.dev, whose pages could not be read from the development session.

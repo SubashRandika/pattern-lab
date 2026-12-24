@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 83 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 86 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -42,9 +42,9 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Higher-Order Components (legacy) | LR | Intermediate | Full | HOCs |
 | Container and Presentational Components (legacy) | CP | Intermediate | Short | Container and Presentational Architecture, Controller Components, Separation of Concerns |
 | **Prop Getters** | CP | Advanced | Full | Prop Getters with State Management |
-| Dependency Injection | DP | Advanced | Full | Dependency Injection through Context, Dependency Passing through Context, Component Injection |
-| Provider Composition | AR | Advanced | Short | Provider Architecture, Provider Composition Architecture, Application-Level Provider Architecture |
-| Observer and Pub/Sub | DP | Advanced | Full | Observer Pattern in React Integrations, Observer Pattern Integrations, Pub/Sub Integrations, Subscription-Based Component Communication, Event-Driven UI Architecture, Cross-Boundary Communication |
+| **Dependency Injection** | DP | Advanced | Full | Dependency Injection through Context, Dependency Passing through Context, Component Injection |
+| **Provider Composition** | AR | Advanced | Short | Provider Architecture, Provider Composition Architecture, Application-Level Provider Architecture |
+| **Observer and Pub/Sub** | DP | Advanced | Full | Observer Pattern in React Integrations, Observer Pattern Integrations, Pub/Sub Integrations, Subscription-Based Component Communication, Event-Driven UI Architecture, Cross-Boundary Communication |
 
 ### State
 
@@ -236,7 +236,7 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | React Foundations | **State Basics** → **How React Renders** → **Conditional Rendering** → **Events** → **Rules of React** → **Where State Lives** → **Derived State** → **Refs** → **Effects** → **Building Forms** |
 | React Design Patterns Foundations | **Children Composition** → **Controlled and Uncontrolled Components** → **Custom Hooks** → **Compound Components** → **Render Props** |
 | Component Composition Mastery | **Children Composition** → **Composition over Configuration** → **Slot Pattern** → **Recursive Components** → **Compound Components** → **Polymorphic Components** → **Headless Components** → **Dynamic Component Composition** → **Component API Design** |
-| Reusable Logic and Custom Hooks | **Custom Hooks** → **Removing Unnecessary Effects** → **Composing Hooks** → **Context Provider** → **Render Props** → **Prop Getters** → **State Reducer** → Dependency Injection → Observer and Pub/Sub |
+| Reusable Logic and Custom Hooks | **Custom Hooks** → **Removing Unnecessary Effects** → **Composing Hooks** → **Context Provider** → **Render Props** → **Prop Getters** → **State Reducer** → **Dependency Injection** → **Observer and Pub/Sub** |
 | Advanced React Patterns | **Compound Components** → **Render Props** → **Prop Getters** → **State Reducer** → **Headless Components** |
 | React State Architecture | **Where State Lives** → **Derived State** → **Structuring State** → **Reducers with `useReducer`** → **Context Provider** → **Server State and Client State** → **Persisting State** → **State Reducer** → **External Stores** → **State Machines** → **Composing State Management** |
 | Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → **The React Compiler** → **Efficient Context** → **List Virtualization** → **Web Workers** |
@@ -245,11 +245,11 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Advanced React APIs | **Refs** → **Effects** → **Refs as Props** → **Portals** → **Browser APIs** → **Imperative Handles** → **Layout and Insertion Effects** → **Effect Events** → **Third-Party Widgets** → **Real-Time UI** |
 | Server and Client Rendering | **Rendering Strategies** → **Server and Client Components** → **The Server-Client Boundary** → **Fetching Data** → **Server Functions** → **Hydration** → **Streaming** |
 | Component Libraries and Design Systems | Component Variants → Tokens and Theming → **Slot Pattern** → **Keyboard and Focus** → **Polymorphic Components** → **Headless Components** → **Component API Design** → Component Library Architecture → Design System Architecture |
-| Scalable React Architecture | **Feature-Based Architecture** → **Layers and Data Access** → **Routes and App Shell** → Provider Composition → Dependency Injection → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
+| Scalable React Architecture | **Feature-Based Architecture** → **Layers and Data Access** → **Routes and App Shell** → **Provider Composition** → **Dependency Injection** → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
 | Testing React | **Testing Components** → **Testing Hooks, Context and Reducers** → **Testing Async UI** → **Visual and Accessibility Testing** → **Testing Strategy** |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81), Async UI and Resilience (D-84, D-86, D-88, D-90), React State Architecture (D-67, D-94, D-96), Forms and Interactive UI (D-92, D-96), Server and Client Rendering (D-106), Advanced React APIs (D-98, D-106, D-108) and Testing React (D-100, D-110) are complete. Reusable Logic and Custom Hooks is published with seven of its nine lessons (D-81), and Scalable React Architecture with three of its nine (D-112). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81), Async UI and Resilience (D-84, D-86, D-88, D-90), React State Architecture (D-67, D-94, D-96), Forms and Interactive UI (D-92, D-96), Server and Client Rendering (D-106), Advanced React APIs (D-98, D-106, D-108), Testing React (D-100, D-110) and Reusable Logic and Custom Hooks (D-81, D-114) are complete. Scalable React Architecture is published with five of its nine lessons (D-112, D-114). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -315,7 +315,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 23, in Phase 34 | Effect Events, Third-Party Widgets, Real-Time UI | Done: Advanced React APIs is complete with ten lessons |
 | 24, in Phase 35 | Visual and Accessibility Testing, Testing Strategy, and the guide “Manual memoization or the React Compiler” | Done: Testing React is complete with five lessons |
 | 25, in Phase 36 | Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture” | Done: opens Scalable React Architecture with three of its nine lessons |
+| 26, in Phase 37 | Provider Composition, Dependency Injection, Observer and Pub/Sub | Done: Reusable Logic and Custom Hooks is complete with nine lessons. Scalable React Architecture has five of its nine |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch is Provider Composition, Dependency Injection, and Observer and Pub/Sub. The first two continue Scalable React Architecture, and the last two complete Reusable Logic and Custom Hooks.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch is Component Variants and Tokens and Theming, which open the path Component Libraries and Design Systems, and the guide “Controlled or uncontrolled components”.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.

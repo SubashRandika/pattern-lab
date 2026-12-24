@@ -274,7 +274,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['Props and children', 'useState'],
     objectives: ['Tell when context helps, and when props or children are better', 'Provide a value with a context, and read it with use', 'Say which components run when the value changes'],
-    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores', 'testing-hooks', 'server-and-client-components'],
+    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores', 'testing-hooks', 'server-and-client-components', 'provider-composition', 'dependency-injection'],
   },
   {
     id: 'keys-and-identity', slug: 'keys-and-identity', title: 'Keys and Identity',
@@ -869,7 +869,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'situational', source: { from: 'react', since: '18' }, reviewed: '2026-12-21', sections: full,
     prerequisites: ['Efficient Context', 'Effects', 'Transitions'],
     objectives: ['Read a value outside React with useSyncExternalStore, in the browser and on the server, and miss no change', 'Let each part choose what it needs, so that a change runs only the parts whose choice changed', 'Say what a store costs, and when state, a context or a store is right'],
-    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state', 'browser-apis', 'hydration', 'real-time-ui'],
+    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state', 'browser-apis', 'hydration', 'real-time-ui', 'observer-and-pub-sub'],
   },
   {
     id: 'state-machines', slug: 'state-machines', title: 'State Machines',
@@ -899,7 +899,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'applications', 'mistakes', 'assessment'],
     prerequisites: ['Server State and Client State', 'External Stores', 'Efficient Context'],
     objectives: ['Give each value one home, chosen by who owns it, who reads it, how long it lasts and how often it changes', 'Let features reach each other only through hooks, and work everything else out from the homes', 'Change two homes in one event without a moment in which the page is wrong'],
-    related: ['server-and-client-state', 'external-stores', 'efficient-context', 'persisting-state'],
+    related: ['server-and-client-state', 'external-stores', 'efficient-context', 'persisting-state', 'provider-composition'],
   },
   {
     id: 'multi-step-forms', slug: 'multi-step-forms', title: 'Dynamic and Multi-Step Forms',
@@ -990,7 +990,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Testing Components', 'Custom Hooks', 'Reducers with useReducer', 'Context Provider'],
     objectives: ['Test a reducer as a function: its edges, a series of events, and that it leaves its state alone', 'Test a shared hook with renderHook and act, and know when to test the component instead', 'Put the real provider around what you test, and check what happens without one'],
-    related: ['testing-components', 'custom-hooks', 'reducers', 'context-provider', 'testing-strategy'],
+    related: ['testing-components', 'custom-hooks', 'reducers', 'context-provider', 'testing-strategy', 'dependency-injection'],
   },
   {
     id: 'testing-async-ui', slug: 'testing-async-ui', title: 'Testing Async UI',
@@ -1156,7 +1156,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react', since: '19.2' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
     prerequisites: ['Effects', 'Custom Hooks'],
     objectives: ['Tell the values that must start an effect again from those it only reads', 'Read the newest value in an effect event, and hand it as an argument what belongs to one run', 'Keep an effect event with its effect, and do without one when nothing needs it'],
-    related: ['effects', 'composing-hooks', 'removing-effects', 'refs'],
+    related: ['effects', 'composing-hooks', 'removing-effects', 'refs', 'observer-and-pub-sub'],
   },
   {
     id: 'third-party-widgets', slug: 'third-party-widgets', title: 'Third-Party Widgets',
@@ -1186,7 +1186,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'situational', source: { from: 'browser' }, reviewed: '2026-12-24', sections: full,
     prerequisites: ['Effects', 'Effect Events', 'Server State and Client State'],
     objectives: ['Combine a first copy with live messages, so that nothing is missing, doubled or out of date', 'Show how fresh the page is, and catch up after a break', 'Choose between asking again, Server-Sent Events and WebSocket'],
-    related: ['effect-events', 'external-stores', 'recovering-from-failure', 'server-and-client-state'],
+    related: ['effect-events', 'external-stores', 'recovering-from-failure', 'server-and-client-state', 'observer-and-pub-sub'],
   },
   {
     id: 'visual-and-accessibility-testing', slug: 'visual-and-accessibility-testing', title: 'Visual and Accessibility Testing',
@@ -1247,7 +1247,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Actions', 'Error Boundaries', 'Server and Client Components'],
     objectives: ['Keep what a server calls things in one file, and give the app words of its own', 'Decide which failures a caller gets as an answer, and which as an error', 'Tell when a layer helps, and when it only passes calls on'],
-    related: ['feature-based-architecture', 'fetching-data', 'server-client-boundary', 'testing-strategy'],
+    related: ['feature-based-architecture', 'fetching-data', 'server-client-boundary', 'testing-strategy', 'dependency-injection'],
   },
   {
     id: 'routes-and-app-shell', slug: 'routes-and-app-shell', title: 'Routes and App Shell',
@@ -1262,7 +1262,7 @@ export const topics: Topic[] = [
     secondary: ['component-pattern'], standing: 'recommended', source: { from: 'next' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Children Composition', 'Server and Client Components', 'Error Boundaries'],
     objectives: ['Put what stays into a layout, and group the pages that share it', 'Keep pages thin, and let the menu find out where the visitor is', 'Decide where to check who is signed in'],
-    related: ['children-composition', 'streaming', 'error-boundaries', 'layers-and-data-access'],
+    related: ['children-composition', 'streaming', 'error-boundaries', 'layers-and-data-access', 'provider-composition'],
   },
   {
     id: 'provider-composition', slug: 'provider-composition', title: 'Provider Composition',
@@ -1303,7 +1303,7 @@ export const topics: Topic[] = [
       { shape: 'circle', box: [8, 40, 44, 44] }, { arrow: [56, 62, 74, 62] }, { shape: 'square', box: [78, 40, 44, 44] },
       { arrow: [126, 62, 144, 62] }, { shape: 'triangle', box: [148, 42, 44, 40] }, { shape: 'bar', box: [78, 98, 114, 14] },
     ],
-    aliases: ['Observer Pattern', 'Observer Pattern Integrations', 'Pub/Sub Integrations', 'Subscription-Based Component Communication', 'Event-Driven UI Architecture', 'Cross-Boundary Communication', 'Publish and Subscribe', 'Event Bus', 'Event Emitter', 'EventTarget', 'BroadcastChannel', 'Custom Events'],
+    aliases: ['Observer Pattern', 'Observer Pattern in React Integrations', 'Observer Pattern Integrations', 'Pub/Sub Integrations', 'Subscription-Based Component Communication', 'Event-Driven UI Architecture', 'Cross-Boundary Communication', 'Publish and Subscribe', 'Event Bus', 'Event Emitter', 'EventTarget', 'BroadcastChannel', 'Custom Events'],
     category: 'communication', classification: 'design-pattern', difficulty: 'advanced', minutes: 45,
     secondary: ['logic-reuse'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-24', sections: full,
     prerequisites: ['Effects', 'Effect Events', 'Where State Lives'],
