@@ -561,3 +561,24 @@ The lessons were not compared with react.dev, whose pages could not be read from
 - **A missing dependency in old memoization** makes the compiler leave the whole component as written.
 - **Not tried:** Storybook's own pages (Windows Application Control blocks a part of it), pictures on another operating system, a screen reader, a coverage tool, a browser other than Edge, and publishing a compiled library.
 The lessons were not compared with react.dev, whose pages could not be read from the development session.
+
+## D-112 The twenty-fifth batch: folders, layers and the shell
+**Accepted, 2026-12-24.**
+- **Feature-Based Architecture** owns what belongs together: folders by subject, one entry for each feature, and which way imports may point.
+- **Layers and Data Access** owns what a part may know. One file knows the addresses, names and answers of the server. What a caller has to handle is returned, and the rest is thrown.
+- **Routes and App Shell** owns what stays while the address changes, and where to check who is signed in: where the data is read, not only in a layout. It is taught with the Next.js App Router.
+- All three are short and advanced. The playground has no folders with rules, no server and no routes, so they have no challenge and end at Proficient.
+- **The guide “Feature-based or layered architecture”** recommends both for a large app, features outside and layers inside, and a few folders by layer for a small one. The sizes and the way to change over are judgement, not measurements.
+- **Folders are shown in tables and in the first line of each sample.** The product owner left the folder tree block for later, because it is a change to the app.
+- **Our rule against `../` imports is off for these samples**, because they show folders that import from each other, and `@/` means this project.
+- **Paths.** Scalable React Architecture opens with three of its nine lessons.
+
+## D-113 What the twenty-fifth batch rests on
+**Accepted, 2026-12-24.** Seen with React 19.3.1, Next.js 16.5.1 with Turbopack, ESLint 10 and Edge. Look at it again after a large update of any of them. The details are in the [plan](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
+- **Entries, in builds.** A client file that took a small function through an `index.ts` also downloaded a list that it never showed. An `index.ts` that also exports a `server-only` file stopped the build. Two features that import each other worked or failed depending on which was loaded first.
+- **Lint rules.** `no-restricted-imports` with the patterns of the lesson reports relative paths past an entry, but not `import()`, nor two features that import each other through their entries.
+- **A renamed field.** After a change in the data file alone, the app had the same items as before.
+- **The shell, in a build with the files of the lesson.** A layout kept its state between its pages and around `error.tsx`, and did not run again on the server. It lost its state when the visitor left the group. Two root layouts loaded the whole document again.
+- **A check of the sign-in only in the layout** let a signed-out visitor see the next page. Opened without a session, the page answered with a redirect that held the data of the page. With the check in the page, it did not.
+- **Not tried:** a build with webpack, Cache Components, the Pages Router, React Router, other tools that check imports, the check in the data function in a real build (it has a unit test), and a large code base.
+The lessons were not compared with react.dev, whose pages could not be read from the development session.

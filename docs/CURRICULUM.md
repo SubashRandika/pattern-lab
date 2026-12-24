@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 80 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 83 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -138,9 +138,9 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Lesson | Type | Level | Format | Also covers |
 | --- | --- | --- | --- | --- |
 | **Browser APIs** | LR | Intermediate | Full | Browser API Integration |
-| Feature-Based Architecture | AR | Advanced | Short | Domain-Oriented Component Organization, Domain-Driven Frontend Organization, Feature Module Composition |
-| Layers and Data Access | AR | Advanced | Short | Layered Architecture, API and Data Access Layer Separation, Service Layer Architecture |
-| Routes and App Shell | AR | Advanced | Short | Route-Based Architecture, Application Shell Architecture |
+| **Feature-Based Architecture** | AR | Advanced | Short | Domain-Oriented Component Organization, Domain-Driven Frontend Organization, Feature Module Composition |
+| **Layers and Data Access** | AR | Advanced | Short | Layered Architecture, API and Data Access Layer Separation, Service Layer Architecture |
+| **Routes and App Shell** | AR | Advanced | Short | Route-Based Architecture, Application Shell Architecture |
 | **Third-Party Widgets** | AR | Advanced | Full | Third-Party Widget Integration, Imperative API Integration |
 | **Real-Time UI** | ST | Advanced | Full | Real-Time UI Updates, WebSocket Integration |
 | Plugin Architecture | AR | Expert | Full | Dynamic Plugin Systems, Runtime Component Registration |
@@ -245,11 +245,11 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Advanced React APIs | **Refs** → **Effects** → **Refs as Props** → **Portals** → **Browser APIs** → **Imperative Handles** → **Layout and Insertion Effects** → **Effect Events** → **Third-Party Widgets** → **Real-Time UI** |
 | Server and Client Rendering | **Rendering Strategies** → **Server and Client Components** → **The Server-Client Boundary** → **Fetching Data** → **Server Functions** → **Hydration** → **Streaming** |
 | Component Libraries and Design Systems | Component Variants → Tokens and Theming → **Slot Pattern** → **Keyboard and Focus** → **Polymorphic Components** → **Headless Components** → **Component API Design** → Component Library Architecture → Design System Architecture |
-| Scalable React Architecture | Feature-Based Architecture → Layers and Data Access → Routes and App Shell → Provider Composition → Dependency Injection → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
+| Scalable React Architecture | **Feature-Based Architecture** → **Layers and Data Access** → **Routes and App Shell** → Provider Composition → Dependency Injection → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
 | Testing React | **Testing Components** → **Testing Hooks, Context and Reducers** → **Testing Async UI** → **Visual and Accessibility Testing** → **Testing Strategy** |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81), Async UI and Resilience (D-84, D-86, D-88, D-90), React State Architecture (D-67, D-94, D-96), Forms and Interactive UI (D-92, D-96), Server and Client Rendering (D-106), Advanced React APIs (D-98, D-106, D-108) and Testing React (D-100, D-110) are complete. Reusable Logic and Custom Hooks is published with seven of its nine lessons (D-81). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81), Async UI and Resilience (D-84, D-86, D-88, D-90), React State Architecture (D-67, D-94, D-96), Forms and Interactive UI (D-92, D-96), Server and Client Rendering (D-106), Advanced React APIs (D-98, D-106, D-108) and Testing React (D-100, D-110) are complete. Reusable Logic and Custom Hooks is published with seven of its nine lessons (D-81), and Scalable React Architecture with three of its nine (D-112). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -281,7 +281,7 @@ Guides in **bold** are published.
 | **Manual memoization or the React Compiler** | **Memoization**, **The React Compiler** |
 | **Server or Client Components** | **Server and Client Components**, **The Server-Client Boundary** |
 | Headless or pre-styled components | **Headless Components**, Component Library Architecture |
-| Feature-based or layered architecture | Feature-Based Architecture, Layers and Data Access |
+| **Feature-based or layered architecture** | **Feature-Based Architecture**, **Layers and Data Access** |
 
 Composition or inheritance is answered in Composition over Configuration, and local or server state in Server State and Client State. Neither needs a guide of its own.
 
@@ -314,7 +314,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 22, in Phase 33 | Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components” | Done: Server and Client Rendering is complete with seven lessons. Advanced React APIs has seven of its ten |
 | 23, in Phase 34 | Effect Events, Third-Party Widgets, Real-Time UI | Done: Advanced React APIs is complete with ten lessons |
 | 24, in Phase 35 | Visual and Accessibility Testing, Testing Strategy, and the guide “Manual memoization or the React Compiler” | Done: Testing React is complete with five lessons |
+| 25, in Phase 36 | Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture” | Done: opens Scalable React Architecture with three of its nine lessons |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch opens Scalable React Architecture with Feature-Based Architecture, Layers and Data Access, and Routes and App Shell, and adds the guide “Feature-based or layered architecture”, which compares the first two. Large applications need these most often. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch is Provider Composition, Dependency Injection, and Observer and Pub/Sub. The first two continue Scalable React Architecture, and the last two complete Reusable Logic and Custom Hooks.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.
