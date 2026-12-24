@@ -528,3 +528,18 @@ The Next.js documentation inside the installed package was read. The lessons wer
 - **Layout effects, in Edge.** After a click, an effect that sets state painted the wrong place first in every run, and a layout effect never did. A slow effect holds the page back after a click as long as a layout effect does, so the lesson starts slow work after the paint. The playground versions of both are browser tests now.
 - **Not tried:** Nginx with `X-Accel-Buffering`, a CDN and compression; a real film in Imperative Handles; CSS anchor positioning in a browser other than Edge.
 The streaming guide inside the installed Next.js package was read. The lessons were not compared with react.dev, whose pages could not be read from the development session.
+
+## D-108 The twenty-third batch: effect events, widgets and live data
+**Accepted, 2026-12-24.**
+- **Effect Events** owns one effect that uses two kinds of values: those that start it again, and those it only reads. It is short, with a playground, because the beat that stumbles has to be seen. It has no challenge, because the challenge of Composing Hooks asks for `useEffectEvent`. It ends at Proficient.
+- **Third-Party Widgets** owns a library that draws in an element of its own: who may change which part, making and destroying it, changes through its methods, its events, and React content inside it. Its map is a stand-in of our own, because the sandbox has no packages; the lesson says so. CodeMirror, which the app already uses, is the real example.
+- **Real-Time UI** owns what happens to messages after they arrive: listen, then load; let in only newer versions; load again after a break; say how fresh the page is. Its classification is state technique, and its source is the browser. It also decides between asking again, Server-Sent Events and WebSocket, so there is no guide for that.
+- **Paths.** Advanced React APIs is complete with ten lessons.
+
+## D-109 What the twenty-third batch rests on
+**Accepted, 2026-12-24.** Seen with React 19.3.1, Next.js 16.5.1 and Edge. Look at it again after a large update of any of them. The details are in the [plan](superpowers/plans/2026-12-24-phase-34-twenty-third-batch.md).
+- **Effect Events, in tests and in Edge.** An event reads the values of the newest render, also in a cleanup. React does not stop a call from a click handler; only the lint rule does.
+- **Widgets, in tests and in a build.** React leaves an empty element alone, and fails when a library has removed or wrapped an element that React made. A library that reads `window` when it is imported stops the build of a Next.js page; `dynamic` with `ssr: false` in a Client Component avoids it.
+- **Live data, in Edge against a small server.** `EventSource` comes back after a lost connection, and gives up after 503 or 204. A WebSocket does not come back, and still said that it was open 1.5 s after the browser went offline. With HTTP/1.1, 5 of 8 connections to one server opened.
+- **Not tried:** Server-Sent Events from a Next.js route handler, a real Wi-Fi drop, a screen reader with the map or with new orders, typing in the CodeMirror sample in a browser, and Leaflet.
+The lessons were not compared with react.dev, whose pages could not be read from the development session.

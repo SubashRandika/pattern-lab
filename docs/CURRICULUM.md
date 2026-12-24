@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 75 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 78 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -74,7 +74,7 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | **Portals** | API | Intermediate | Full | Portal-Based UI Architecture, `createPortal` |
 | **Imperative Handles** | API | Advanced | Full | `useImperativeHandle`, Imperative Interaction through Refs |
 | **Layout and Insertion Effects** | API | Advanced | Short | `useLayoutEffect`, `useInsertionEffect` |
-| Effect Events | API | Advanced | Short | `useEffectEvent` |
+| **Effect Events** | API | Advanced | Short | `useEffectEvent` |
 | **Activity** | API | Advanced | Short |  |
 | **View Transitions** | API | Advanced | Short | `<ViewTransition>`, `addTransitionType` |
 
@@ -141,8 +141,8 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | Feature-Based Architecture | AR | Advanced | Short | Domain-Oriented Component Organization, Domain-Driven Frontend Organization, Feature Module Composition |
 | Layers and Data Access | AR | Advanced | Short | Layered Architecture, API and Data Access Layer Separation, Service Layer Architecture |
 | Routes and App Shell | AR | Advanced | Short | Route-Based Architecture, Application Shell Architecture |
-| Third-Party Widgets | AR | Advanced | Full | Third-Party Widget Integration, Imperative API Integration |
-| Real-Time UI | ST | Advanced | Full | Real-Time UI Updates, WebSocket Integration |
+| **Third-Party Widgets** | AR | Advanced | Full | Third-Party Widget Integration, Imperative API Integration |
+| **Real-Time UI** | ST | Advanced | Full | Real-Time UI Updates, WebSocket Integration |
 | Plugin Architecture | AR | Expert | Full | Dynamic Plugin Systems, Runtime Component Registration |
 | Modular Frontend Architecture | AR | Expert | Short | Modular Component Architecture, Modular React Architecture, Module Composition, Scalable Frontend Architecture |
 | Monorepos and Packages | AR | Expert | Short | Monorepo Architecture, Package-Based Frontend Architecture, Shared Component Packages |
@@ -242,14 +242,14 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Rendering and Performance | **How React Renders** → **Keys and Identity** → **Measuring Performance** → **Code Splitting** → **Bundles and Assets** → **Avoiding Unnecessary Re-renders** → **Memoization** → **The React Compiler** → **Efficient Context** → **List Virtualization** → **Web Workers** |
 | Async UI and Resilience | **Suspense** → **Error Boundaries** → **Actions** → **Cancelling Requests** → **Transitions** → **Deferred Values** → **Reading Resources with `use`** → **Optimistic Updates** → **Recovering from Failure** → **View Transitions** → **Activity** → **Coordinating Async UI** |
 | Forms and Interactive UI | **Events** → **Building Forms** → **Form Validation** → **Keyboard and Focus** → **Form Actions** → **Optimistic Updates** → **Dynamic and Multi-Step Forms** |
-| Advanced React APIs | **Refs** → **Effects** → **Refs as Props** → **Portals** → **Browser APIs** → **Imperative Handles** → **Layout and Insertion Effects** → Effect Events → Third-Party Widgets → Real-Time UI |
+| Advanced React APIs | **Refs** → **Effects** → **Refs as Props** → **Portals** → **Browser APIs** → **Imperative Handles** → **Layout and Insertion Effects** → **Effect Events** → **Third-Party Widgets** → **Real-Time UI** |
 | Server and Client Rendering | **Rendering Strategies** → **Server and Client Components** → **The Server-Client Boundary** → **Fetching Data** → **Server Functions** → **Hydration** → **Streaming** |
 | Component Libraries and Design Systems | Component Variants → Tokens and Theming → **Slot Pattern** → **Keyboard and Focus** → **Polymorphic Components** → **Headless Components** → **Component API Design** → Component Library Architecture → Design System Architecture |
 | Scalable React Architecture | Feature-Based Architecture → Layers and Data Access → Routes and App Shell → Provider Composition → Dependency Injection → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
 | Testing React | **Testing Components** → **Testing Hooks, Context and Reducers** → **Testing Async UI** → Visual and Accessibility Testing → Testing Strategy |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81), Async UI and Resilience (D-84, D-86, D-88, D-90), React State Architecture (D-67, D-94, D-96) and Forms and Interactive UI (D-92, D-96) are complete. Reusable Logic and Custom Hooks is published with seven of its nine lessons (D-81), Advanced React APIs with five of its ten (D-98), and Testing React with three of its five (D-100). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81), Async UI and Resilience (D-84, D-86, D-88, D-90), React State Architecture (D-67, D-94, D-96), Forms and Interactive UI (D-92, D-96), Server and Client Rendering (D-106) and Advanced React APIs (D-98, D-106, D-108) are complete. Reusable Logic and Custom Hooks is published with seven of its nine lessons (D-81), and Testing React with three of its five (D-100). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -312,7 +312,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 20, in Phase 31 | Rendering Strategies, Server and Client Components, The Server-Client Boundary | Done: opens Server and Client Rendering with three of its seven lessons. Every path but three now has lessons |
 | 21, in Phase 32 | Fetching Data, Server Functions, Hydration | Done: Server and Client Rendering has six of its seven lessons |
 | 22, in Phase 33 | Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components” | Done: Server and Client Rendering is complete with seven lessons. Advanced React APIs has seven of its ten |
+| 23, in Phase 34 | Effect Events, Third-Party Widgets, Real-Time UI | Done: Advanced React APIs is complete with ten lessons |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch completes Advanced React APIs with Effect Events, Third-Party Widgets and Real-Time UI, all advanced. The last two need the first, and Imperative Handles and Layout and Insertion Effects prepare for them. Testing React continues later with Visual and Accessibility Testing and Testing Strategy. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch completes Testing React with Visual and Accessibility Testing and Testing Strategy, and adds the guide “Manual memoization or the React Compiler”, whose lessons are both published. Reusable Logic and Custom Hooks still plans Dependency Injection and Observer and Pub/Sub, which are advanced and fit a later batch.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.

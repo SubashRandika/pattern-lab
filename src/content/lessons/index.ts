@@ -19,6 +19,7 @@ import { lesson as deferredValues } from './deferred-values/lesson'
 import { lesson as derivedState } from './derived-state/lesson'
 import { lesson as dynamicComposition } from './dynamic-composition/lesson'
 import { lesson as effects } from './effects/lesson'
+import { lesson as effectEvents } from './effect-events/lesson'
 import { lesson as efficientContext } from './efficient-context/lesson'
 import { lesson as errorBoundaries } from './error-boundaries/lesson'
 import { lesson as events } from './events/lesson'
@@ -71,9 +72,11 @@ import { lesson as suspense } from './suspense/lesson'
 import { lesson as testingAsyncUi } from './testing-async-ui/lesson'
 import { lesson as testingComponents } from './testing-components/lesson'
 import { lesson as testingHooks } from './testing-hooks/lesson'
+import { lesson as realTimeUi } from './real-time-ui/lesson'
+import { lesson as thirdPartyWidgets } from './third-party-widgets/lesson'
 import { lesson as transitions } from './transitions/lesson'
 import { lesson as webWorkers } from './web-workers/lesson'
 import { lesson as whereStateLives } from './where-state-lives/lesson'
 
 /** Every published lesson, in the same order as `topics.ts`. */
-export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, removingEffects, composingHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, componentApiDesign, renderProps, propGetters, stateReducer, suspense, errorBoundaries, actions, cancellingRequests, transitions, deferredValues, readingResources, optimisticUpdates, recoveringFromFailure, viewTransitions, activity, coordinatingAsyncUi, formValidation, keyboardAndFocus, formActions, serverAndClientState, persistingState, externalStores, stateMachines, composingState, multiStepForms, refsAsProps, portals, browserApis, testingComponents, testingHooks, testingAsyncUi, renderingStrategies, serverAndClientComponents, serverClientBoundary, fetchingData, serverFunctions, hydration, streaming, imperativeHandles, layoutEffects]
+export const lessons: Lesson[] = [stateBasics, howReactRenders, conditionalRendering, events, rulesOfReact, whereStateLives, derivedState, refs, effects, buildingForms, childrenComposition, controlledUncontrolled, customHooks, removingEffects, composingHooks, structuringState, reducers, contextProvider, keysAndIdentity, measuringPerformance, codeSplitting, bundlesAndAssets, avoidingReRenders, memoization, reactCompiler, efficientContext, listVirtualization, webWorkers, compositionOverConfiguration, slotPattern, recursiveComponents, compoundComponents, polymorphicComponents, headlessComponents, dynamicComposition, componentApiDesign, renderProps, propGetters, stateReducer, suspense, errorBoundaries, actions, cancellingRequests, transitions, deferredValues, readingResources, optimisticUpdates, recoveringFromFailure, viewTransitions, activity, coordinatingAsyncUi, formValidation, keyboardAndFocus, formActions, serverAndClientState, persistingState, externalStores, stateMachines, composingState, multiStepForms, refsAsProps, portals, browserApis, testingComponents, testingHooks, testingAsyncUi, renderingStrategies, serverAndClientComponents, serverClientBoundary, fetchingData, serverFunctions, hydration, streaming, imperativeHandles, layoutEffects, effectEvents, thirdPartyWidgets, realTimeUi]

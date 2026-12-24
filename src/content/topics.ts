@@ -137,7 +137,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Describe when an effect starts and stops', 'Write an effect that leaves nothing behind', 'Recognise when no effect is needed'],
-    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests', 'activity', 'browser-apis', 'layout-effects'],
+    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests', 'activity', 'browser-apis', 'layout-effects', 'effect-events'],
   },
   {
     id: 'building-forms', slug: 'building-forms', title: 'Building Forms',
@@ -227,7 +227,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Custom hooks', 'Effects and their lists', 'useCallback, in outline'],
     objectives: ['Hand the values of one hook to the next, in the order they are needed', 'Give each value one owner, and a combination of hooks a name', 'Hand on functions that keep their identity, or receive them as events'],
-    related: ['custom-hooks', 'effects', 'removing-effects', 'memoization'],
+    related: ['custom-hooks', 'effects', 'removing-effects', 'memoization', 'effect-events'],
   },
   {
     id: 'structuring-state', slug: 'structuring-state', title: 'Structuring State',
@@ -729,7 +729,7 @@ export const topics: Topic[] = [
     secondary: ['state-technique'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-19', sections: full,
     prerequisites: ['Error Boundaries', 'Reading Resources with use', 'Transitions'],
     objectives: ['Retry the failures that can pass, a few times with growing waits, and give up on the others at once', 'Make Try again really try again, and keep the last good data when a refresh fails', 'Catch the failures that no boundary sees, and say what failed and what to do'],
-    related: ['error-boundaries', 'suspense', 'cancelling-requests', 'effects'],
+    related: ['error-boundaries', 'suspense', 'cancelling-requests', 'effects', 'real-time-ui'],
   },
   {
     id: 'view-transitions', slug: 'view-transitions', title: 'View Transitions',
@@ -838,7 +838,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-21', sections: ['discover', 'concept', 'visualize', 'implementation', 'playground', 'applications', 'mistakes', 'assessment'],
     prerequisites: ['Where State Lives', 'Effects', 'Context Provider'],
     objectives: ['Say who owns a value, and keep client state where it is used', 'Share one copy of server data between every part that shows it, with its age', 'Decide when a copy is read again: when it is too old, and after a change'],
-    related: ['where-state-lives', 'suspense', 'actions', 'recovering-from-failure', 'composing-state', 'fetching-data'],
+    related: ['where-state-lives', 'suspense', 'actions', 'recovering-from-failure', 'composing-state', 'fetching-data', 'real-time-ui'],
   },
   {
     id: 'persisting-state', slug: 'persisting-state', title: 'Persisting State',
@@ -869,7 +869,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'situational', source: { from: 'react', since: '18' }, reviewed: '2026-12-21', sections: full,
     prerequisites: ['Efficient Context', 'Effects', 'Transitions'],
     objectives: ['Read a value outside React with useSyncExternalStore, in the browser and on the server, and miss no change', 'Let each part choose what it needs, so that a change runs only the parts whose choice changed', 'Say what a store costs, and when state, a context or a store is right'],
-    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state', 'browser-apis', 'hydration'],
+    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state', 'browser-apis', 'hydration', 'real-time-ui'],
   },
   {
     id: 'state-machines', slug: 'state-machines', title: 'State Machines',
@@ -945,7 +945,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'situational', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: full,
     prerequisites: ['Events', 'Refs', 'Context Provider'],
     objectives: ['Move a floating part out of a box that cuts it off, and know when the top layer does it without a portal', 'Tell what follows React’s tree from what follows the page’s, and handle clicks, presses outside and forms in both', 'Keep a portal usable with the keyboard, and safe on the server'],
-    related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters', 'layout-effects'],
+    related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters', 'layout-effects', 'third-party-widgets'],
   },
   {
     id: 'browser-apis', slug: 'browser-apis', title: 'Browser APIs',
@@ -1126,7 +1126,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-23', sections: full,
     prerequisites: ['Refs', 'Refs as Props'],
     objectives: ['Give a page a few methods for what a component must do now, and keep the rest inside', 'Keep a handle up to date with its list of dependencies, and call it only when it is there', 'Choose between a handle, a ref to an element, a prop and a new key'],
-    related: ['refs', 'refs-as-props', 'controlled-uncontrolled', 'keys-and-identity'],
+    related: ['refs', 'refs-as-props', 'controlled-uncontrolled', 'keys-and-identity', 'third-party-widgets'],
   },
   {
     id: 'layout-effects', slug: 'layout-effects', title: 'Layout and Insertion Effects',
@@ -1142,5 +1142,50 @@ export const topics: Topic[] = [
     prerequisites: ['Refs', 'Effects'],
     objectives: ['Measure a part of the page and place it before the browser paints', 'Say when each of the three effects runs, and choose the right one', 'Say what a layout effect costs, and what happens on the server'],
     related: ['effects', 'removing-effects', 'portals', 'browser-apis'],
+  },
+  {
+    id: 'effect-events', slug: 'effect-events', title: 'Effect Events',
+    summary: 'Let an effect read the newest value without starting again when that value changes.',
+    pitch: '`Metronome` starts its timer again only for a new `bpm`. Each beat calls `onBeat`, which reads the newest `volume`.',
+    figure: [
+      { shape: 'square', box: [60, 6, 80, 80] }, { shape: 'circle', box: [4, 76, 48, 48] }, { arrow: [34, 72, 56, 56] },
+      { shape: 'bar', box: [74, 34, 52, 24], cut: true }, { shape: 'triangle', box: [150, 78, 46, 44] }, { arrow: [160, 74, 132, 50] },
+    ],
+    aliases: ['useEffectEvent', 'Non-Reactive Logic', 'Separating Events from Effects', 'Latest Ref Pattern', 'Stale Closures in Effects'],
+    category: 'apis', classification: 'react-api', difficulty: 'advanced', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'react', since: '19.2' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['Effects', 'Custom Hooks'],
+    objectives: ['Tell the values that must start an effect again from those it only reads', 'Read the newest value in an effect event, and hand it as an argument what belongs to one run', 'Keep an effect event with its effect, and do without one when nothing needs it'],
+    related: ['effects', 'composing-hooks', 'removing-effects', 'refs'],
+  },
+  {
+    id: 'third-party-widgets', slug: 'third-party-widgets', title: 'Third-Party Widgets',
+    summary: 'Use a library that draws by itself, such as a map, inside a React page, and keep the two from disturbing each other.',
+    pitch: '`SightingsMap` gives the library an empty `box`. `TileMap` draws in it, and calls `onSelect` for a click. React never looks inside.',
+    figure: [
+      { shape: 'square', box: [8, 8, 114, 114] }, { shape: 'circle', box: [21, 21, 88, 88], cut: true }, { shape: 'triangle', box: [40, 34, 50, 46] },
+      { arrow: [126, 65, 150, 65] }, { shape: 'bar', box: [154, 54, 40, 22] },
+    ],
+    aliases: ['Third-Party Widget Integration', 'Imperative API Integration', 'Wrapping a Library', 'Non-React Libraries', 'Map Integration', 'Chart Integration', 'Leaflet', 'D3', 'CodeMirror', 'ssr: false'],
+    category: 'architecture', classification: 'architecture', difficulty: 'advanced', minutes: 45,
+    secondary: ['component-pattern'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-24', sections: full,
+    prerequisites: ['Effect Events', 'Refs', 'Portals'],
+    objectives: ['Make a widget once, change it through its methods, and destroy it when it leaves', 'Let the widget and the page talk to each other without going round in circles, and put React content inside it', 'Decide whether a library is worth wrapping, and what people need who cannot use it'],
+    related: ['effect-events', 'refs', 'portals', 'imperative-handles', 'code-splitting'],
+  },
+  {
+    id: 'real-time-ui', slug: 'real-time-ui', title: 'Real-Time UI',
+    summary: 'Show what happens on the server as it happens, miss nothing after a break, and say how fresh the page is.',
+    pitch: '`useOrders` listens to the `kitchen`, then loads a copy. `mergeOrders` lets into `orders` only what is newer, so nothing is missing and nothing is there twice.',
+    figure: [
+      { shape: 'circle', box: [6, 40, 50, 50] }, { arrow: [60, 65, 78, 65] }, { shape: 'triangle', box: [82, 42, 46, 42] },
+      { arrow: [130, 65, 146, 65] }, { shape: 'ring', box: [150, 42, 46, 46] },
+    ],
+    aliases: ['Real-Time UI Updates', 'WebSocket Integration', 'WebSocket', 'Server-Sent Events', 'EventSource', 'Polling', 'Live Updates', 'Live Data', 'Push Updates', 'Reconnecting'],
+    category: 'architecture', classification: 'state-technique', difficulty: 'advanced', minutes: 50,
+    secondary: ['architecture'], standing: 'situational', source: { from: 'browser' }, reviewed: '2026-12-24', sections: full,
+    prerequisites: ['Effects', 'Effect Events', 'Server State and Client State'],
+    objectives: ['Combine a first copy with live messages, so that nothing is missing, doubled or out of date', 'Show how fresh the page is, and catch up after a break', 'Choose between asking again, Server-Sent Events and WebSocket'],
+    related: ['effect-events', 'external-stores', 'recovering-from-failure', 'server-and-client-state'],
   },
 ]
