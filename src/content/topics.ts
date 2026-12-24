@@ -1249,4 +1249,19 @@ export const topics: Topic[] = [
     objectives: ['Keep what a server calls things in one file, and give the app words of its own', 'Decide which failures a caller gets as an answer, and which as an error', 'Tell when a layer helps, and when it only passes calls on'],
     related: ['feature-based-architecture', 'fetching-data', 'server-client-boundary', 'testing-strategy'],
   },
+  {
+    id: 'routes-and-app-shell', slug: 'routes-and-app-shell', title: 'Routes and App Shell',
+    summary: 'Keep the menu and the search in place while the pages change, keep the pages thin, and check who is signed in where it counts.',
+    pitch: '`RootLayout` is around everything. `DeskLayout` holds the menu and `MemberSearch`, and stays while the pages change. `MembersPage` brings only what is different, and each `MenuLink` marks itself.',
+    figure: [
+      { shape: 'frame', box: [6, 8, 188, 114] }, { shape: 'bar', box: [20, 22, 160, 18] },
+      { shape: 'triangle', box: [22, 62, 36, 32] }, { shape: 'square', box: [76, 54, 46, 46] }, { shape: 'circle', box: [134, 56, 42, 42] },
+    ],
+    aliases: ['Route-Based Architecture', 'Application Shell Architecture', 'App Shell', 'Route Groups', 'Nested Layouts', 'layout.tsx', 'Root Layout', 'Active Link', 'usePathname', 'Thin Pages'],
+    category: 'architecture', classification: 'architecture', difficulty: 'advanced', minutes: 30,
+    secondary: ['component-pattern'], standing: 'recommended', source: { from: 'next' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Children Composition', 'Server and Client Components', 'Error Boundaries'],
+    objectives: ['Put what stays into a layout, and group the pages that share it', 'Keep pages thin, and let the menu find out where the visitor is', 'Decide where to check who is signed in'],
+    related: ['children-composition', 'streaming', 'error-boundaries', 'layers-and-data-access'],
+  },
 ]

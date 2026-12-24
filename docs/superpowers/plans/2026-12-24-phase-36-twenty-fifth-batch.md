@@ -98,7 +98,7 @@ Tried on 2026-12-24 with Next.js 16.5.1, React 19.3.1, ESLint and Edge, in small
 - **1. The folder tree block:** left for later, as the product owner decided.
 - [x] **2. Feature-Based Architecture**
 - [x] **3. Layers and Data Access**
-- [ ] **4. Routes and App Shell**
+- [x] **4. Routes and App Shell**
 - [ ] **5. The guide “Feature-based or layered architecture”**
 - [ ] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
 
@@ -106,3 +106,7 @@ Tried on 2026-12-24 with Next.js 16.5.1, React 19.3.1, ESLint and Edge, in small
 
 - **Feature-Based Architecture.** Its samples stand in real folders (`samples/app`, `samples/features`, `samples/shared`), with imports by relative path, because `@/` means this project here. The lint rules of the lesson also report relative paths past an entry, which the usual rule missed, and `rules.test.ts` runs them with ESLint over the lesson's own files. They do not see `import()`, nor two features that import each other through their entries; the lesson says both. Our own rule against `../` imports is off for these samples (`eslint.config.mjs`).
 - **Layers and Data Access.** The world has a second fault beside the renamed date: a claim button that says “It is yours.” when the server answers 500. The third mistake is a data layer that returns sentences for the screen; the server's names in components are in the discover section. The rename was tried by changing `found_at` in `data/items.ts` alone: the app's items are then the same as before. `no-restricted-globals` with `fetch` reports the two old components and none of the new ones. The alias “Data Access Layer” stays with The Server-Client Boundary.
+- **Routes and App Shell.** A Next.js build with the lesson's own files showed: the old pages emptied the search and marked “Members” on the classes page; the shell kept the search between its pages, at `/members/7` and around `error.tsx`, and lost it on the way to the prices. An unknown address showed the plain 404 page without the shell of the desk.
+- **The check in the layout only is worse than planned for.** After signing out, a click still brought the page. And opened directly without a session, the answer was a redirect (307) with the names of the members in it, in 7 of 7 requests. With the check in the page, none of 4 had them. The lesson says so, and recommends the check in the function that gets the data. That last form was tested in a unit test, not in the build.
+- Exporting a component from `page.tsx` does **not** stop the build in Next.js 16.5.1, so the lesson does not say it does.
+- The address of a sample may not have brackets, so the folder `(desk)` is `desk` in the samples, and the first line of each file names the real folder.
