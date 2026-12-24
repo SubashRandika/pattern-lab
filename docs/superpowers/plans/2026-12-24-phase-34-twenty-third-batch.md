@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 33. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check. Types and lint run at the same time. The unit tests, the build and the browser tests run one after another, because some tests measure time.
 
-**Status:** waiting for approval by the product owner.
+**Status:** approved by the product owner on 2026-12-24.
 
 ## Constraints
 
@@ -117,11 +117,16 @@ Each line is a claim, a mistake or a question in the lesson that owns it:
 
 ## Tasks
 
-- [ ] **1. Effect Events**, with its playground
+- [x] **1. Effect Events**, with its playground
 - [ ] **2. Third-Party Widgets**, with its visualization, playground and challenge
 - [ ] **3. Real-Time UI**, with its visualization, playground and challenge
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
 
-None yet.
+- **Effect Events:** its playground was used in Edge.
+  - While the volume moved for three seconds, the beat went on with an event, and stopped with the volume in the list. With an empty list, the tempo did nothing.
+  - The visit with a basket became a practice log, which stays in the world of the metronome. It notes the song that was left, with the tempo reached.
+  - Handing the event to a child silences the beat again, because the event is a new function at every render. The event for a click became a question.
+  - A mistake was added: an event that only counts, where a function for the setter is enough. It loses a beat when two come before the next render.
+  - The lint rule says nothing about a hidden value or the wrong goodbye. The lesson says so for the first.

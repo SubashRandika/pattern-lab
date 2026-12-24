@@ -1143,4 +1143,19 @@ export const topics: Topic[] = [
     objectives: ['Measure a part of the page and place it before the browser paints', 'Say when each of the three effects runs, and choose the right one', 'Say what a layout effect costs, and what happens on the server'],
     related: ['effects', 'removing-effects', 'portals', 'browser-apis'],
   },
+  {
+    id: 'effect-events', slug: 'effect-events', title: 'Effect Events',
+    summary: 'Let an effect read the newest value without starting again when that value changes.',
+    pitch: '`Metronome` starts its timer again only for a new `bpm`. Each beat calls `onBeat`, which reads the newest `volume`.',
+    figure: [
+      { shape: 'square', box: [60, 6, 80, 80] }, { shape: 'circle', box: [4, 76, 48, 48] }, { arrow: [34, 72, 56, 56] },
+      { shape: 'bar', box: [74, 34, 52, 24], cut: true }, { shape: 'triangle', box: [150, 78, 46, 44] }, { arrow: [160, 74, 132, 50] },
+    ],
+    aliases: ['useEffectEvent', 'Non-Reactive Logic', 'Separating Events from Effects', 'Latest Ref Pattern', 'Stale Closures in Effects'],
+    category: 'apis', classification: 'react-api', difficulty: 'advanced', minutes: 30,
+    secondary: [], standing: 'recommended', source: { from: 'react', since: '19.2' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
+    prerequisites: ['Effects', 'Custom Hooks'],
+    objectives: ['Tell the values that must start an effect again from those it only reads', 'Read the newest value in an effect event, and hand it as an argument what belongs to one run', 'Keep an effect event with its effect, and do without one when nothing needs it'],
+    related: ['effects', 'composing-hooks', 'removing-effects', 'refs'],
+  },
 ]

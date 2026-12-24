@@ -43,7 +43,7 @@ Last updated: 2026-12-24
 - **Phase 33, twenty-second batch.** Approved 2026-12-24, merged as pull request #29. Streaming, Imperative Handles, Layout and Insertion Effects, and the guide “Server or Client Components”. Server and Client Rendering is complete with seven lessons, and Advanced React APIs has seven of its ten. See D-106 and D-107. Content only. The full check passed (2,542 unit tests and 39 samples that must fail, 627 browser tests). See the [plan](superpowers/plans/2026-12-23-phase-33-twenty-second-batch.md).
 
 ## In progress
-- **Phase 34, twenty-third batch.** Effect Events, Third-Party Widgets and Real-Time UI, which complete the path Advanced React APIs. The plan is written and waits for approval. See the [plan](superpowers/plans/2026-12-24-phase-34-twenty-third-batch.md).
+- **Phase 34, twenty-third batch.** Effect Events, Third-Party Widgets and Real-Time UI, which complete the path Advanced React APIs. Plan approved 2026-12-24. Effect Events is written; Third-Party Widgets and Real-Time UI follow. See the [plan](superpowers/plans/2026-12-24-phase-34-twenty-third-batch.md).
 
 ## Remaining
 - **Phase 35 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -69,7 +69,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 
 ## Next actions
-1. Phase 34: approval of the plan by the product owner. Then write its lessons, one after another.
+1. Write Third-Party Widgets, as in the plan of Phase 34.
 2. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
 [DELIVERY.md](DELIVERY.md#recommended-next) has other recommendations, such as trying the app with a few learners first.
