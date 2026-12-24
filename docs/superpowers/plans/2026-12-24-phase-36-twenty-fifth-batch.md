@@ -99,7 +99,7 @@ Tried on 2026-12-24 with Next.js 16.5.1, React 19.3.1, ESLint and Edge, in small
 - [x] **2. Feature-Based Architecture**
 - [x] **3. Layers and Data Access**
 - [x] **4. Routes and App Shell**
-- [ ] **5. The guide “Feature-based or layered architecture”**
+- [x] **5. The guide “Feature-based or layered architecture”**
 - [ ] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
 
 ## Changes during the work
@@ -110,3 +110,4 @@ Tried on 2026-12-24 with Next.js 16.5.1, React 19.3.1, ESLint and Edge, in small
 - **The check in the layout only is worse than planned for.** After signing out, a click still brought the page. And opened directly without a session, the answer was a redirect (307) with the names of the members in it, in 7 of 7 requests. With the check in the page, none of 4 had them. The lesson says so, and recommends the check in the function that gets the data. That last form was tested in a unit test, not in the build.
 - Exporting a component from `page.tsx` does **not** stop the build in Next.js 16.5.1, so the lesson does not say it does.
 - The address of a sample may not have brackets, so the folder `(desk)` is `desk` in the samples, and the first line of each file names the real folder.
+- **The guide.** The same change is written in both structures, and a test follows the imports: three files in three folders, or the same three in one, with one file for the server in both. Apart from the imports, the code is the same. The guide page has a fixed heading, “Choose for your own component”, which fits a guide about a whole app less well. Changing it would be a change to the app, so it stays.
