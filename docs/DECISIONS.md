@@ -543,3 +543,21 @@ The streaming guide inside the installed Next.js package was read. The lessons w
 - **Live data, in Edge against a small server.** `EventSource` comes back after a lost connection, and gives up after 503 or 204. A WebSocket does not come back, and still said that it was open 1.5 s after the browser went offline. With HTTP/1.1, 5 of 8 connections to one server opened.
 - **Not tried:** Server-Sent Events from a Next.js route handler, a real Wi-Fi drop, a screen reader with the map or with new orders, typing in the CodeMirror sample in a browser, and Leaflet.
 The lessons were not compared with react.dev, whose pages could not be read from the development session.
+
+## D-110 The twenty-fourth batch: what a browser shows, the cheapest test, and the compiler
+**Accepted, 2026-12-24.**
+- **Visual and Accessibility Testing** owns what only a real browser can show: what covers what, how a part looks, and which accessibility faults a tool finds or misses. A story is shown as a test of one state.
+- **Testing Strategy** owns the choice of a test for each risk, the agreement between a page and its server, and test data made in one place. It gives no number for coverage as a goal.
+- Both are short, with the five sections of the other testing lessons. The playground cannot run test tools, so they have no challenge and end at Proficient.
+- **The guide “Manual memoization or the React Compiler”** recommends the compiler with plain code. The plan had said that rows of a long list still need `memo`. The measurements in D-111 did not support that, and the product owner accepted the change.
+- **Two development packages**, `storybook` and `@storybook/react` 11.1.0, for the tests of the samples only. The product owner approved them with the plan. They never reach the learner's browser.
+- **Paths.** Testing React is complete with five lessons.
+
+## D-111 What the twenty-fourth batch rests on
+**Accepted, 2026-12-24.** Seen with React 19.3.1, Playwright 1.66, axe 4.14, Storybook 11.1.0, `babel-plugin-react-compiler` 1.0 and Edge. Look at it again after a large update of any of them. The details are in the [plan](superpowers/plans/2026-12-24-phase-35-twenty-fourth-batch.md).
+- **Playwright samples run as they are written**, in a run of their own against the page of the lesson and against broken ones (`e2e/sample-helpers.ts`). The agreement check of Testing Strategy runs against a small real server, and fails when a field is renamed.
+- **axe** missed a `<div>` used as a button, a button without a visible focus, and a useless `alt`. It reports what it cannot tell under `incomplete`.
+- **The compiler, with 300 rows, in production builds.** Plain rows took about 20 ms for a letter or a selection. By hand and compiled, both took under 1 ms. Compiled rows run when one is selected, but keep their work; `memo` on top saved one or two milliseconds with 10,000 rows. These are times of the script on one computer, without drawing the page.
+- **A missing dependency in old memoization** makes the compiler leave the whole component as written.
+- **Not tried:** Storybook's own pages (Windows Application Control blocks a part of it), pictures on another operating system, a screen reader, a coverage tool, a browser other than Edge, and publishing a compiled library.
+The lessons were not compared with react.dev, whose pages could not be read from the development session.

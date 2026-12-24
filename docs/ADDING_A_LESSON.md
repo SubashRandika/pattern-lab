@@ -98,6 +98,8 @@ In a browser test, `toHaveText` ignores repeated spaces, so a marker made of spa
 
 A sample that is itself a test is named `*.test.tsx` when it must pass: it then runs with our tests. Name one that shows a mistake `mistake-…-wrong.tsx`, without `.test`. `describeSample`, in `src/test/describe-sample.ts`, runs either kind and says of each test in it whether it must pass or fail. Mock a module in its `load` to give the sample a broken component. Show too that the same sample passes with the real one: a mistake in the mock also makes a test fail. A sample that hangs goes last in its file, with a short `testTimeout`.
 
+A sample that is a Playwright test is named `*.spec.ts`. The test of the lesson in `e2e` starts it with `runSamples` from `e2e/sample-helpers.ts`, against a page that it serves itself: once a right one, and once for each fault that the lesson names. `e2e/visual-and-accessibility-testing.spec.ts` shows how. A sample that needs a server that runs is named `*.contract.ts`, so that it does not start by itself. Run it with `describeSample`, first against a right server: with a wrong address it would fail too, and look as if it had found the fault.
+
 In a test with MSW 3, set `onUnhandledFrame: 'error'`. The older name `onUnhandledRequest` is ignored, and the request goes out to the network, or to a server that runs on your computer.
 
 To test a sample made of Server Components, use `renderServer` in `src/test/render-server.ts`. Name the parts whose file starts with `'use client'`; they are left for the browser. It gives the `payload`, which is what the visitor receives, the `errors`, and `page()`, the tree to render or hydrate. Name the Server Functions of the sample in the third argument, and they run when the page calls them. The `cache` that `react` gives in a test remembers nothing: use `serverCache` from the same file with `vi.mock`. It does not read `'use client'` from the files, and it does not run Next.js: check what a build does in a small app outside this project. When a sample is rendered to a stream and nothing stands outside its `Suspense`, React holds the first HTML back; put the page in a `<body>`, as a layout does.
@@ -115,6 +117,8 @@ Create `src/content/guides/<id>/` with `guide.ts`, `samples/` and `samples.test.
 `decide` holds the questions. Each answer leads to another question (`to`) or to a choice (`choose`). The build checks that every question can be reached, that no answers go round in circles, and that each approach is the choice somewhere.
 
 Give an approach its `lesson` once that lesson is published. The lesson then links to the guide by itself.
+
+For a claim about speed, measure the time in a production build, not only which components run. With the React Compiler, 300 rows that run can cost almost nothing (D-111).
 
 ## Before you publish
 
