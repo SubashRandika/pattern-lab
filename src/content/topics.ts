@@ -1475,4 +1475,19 @@ export const topics: Topic[] = [
     objectives: ['Decide when several packages belong in one repository, and when not', 'Find what a workspace hides: names, versions and open paths', 'Run the work in the right order, and only where it is needed'],
     related: ['modular-frontend-architecture', 'component-library-architecture', 'feature-based-architecture', 'design-system-architecture', 'bundles-and-assets'],
   },
+  {
+    id: 'micro-frontends', slug: 'micro-frontends', title: 'Micro-Frontends',
+    summary: 'Let teams release their parts of a page alone, and learn what this costs, which simpler ways there are, and how the page survives a missing part.',
+    pitch: 'The `page` has a `Remote` for each part. It loads `restaurant` and `excursions` from their own servers, and knows only their `mount`. When one is missing, the others stay.',
+    figure: [
+      { shape: 'frame', box: [6, 6, 104, 118] }, { shape: 'square', box: [28, 20, 38, 38] }, { shape: 'square', box: [28, 72, 38, 38] },
+      { arrow: [140, 39, 72, 39] }, { arrow: [140, 91, 72, 91] }, { shape: 'circle', box: [148, 18, 42, 42] }, { shape: 'triangle', box: [146, 72, 46, 38] },
+    ],
+    aliases: ['Micro-Frontend Integration', 'Micro-Frontend Architecture', 'Module Federation Concepts', 'Module Federation', 'Microfrontends', 'Multi-Zones', 'single-spa', 'Import Maps', 'iframe'],
+    category: 'architecture', classification: 'architecture', difficulty: 'expert', minutes: 35,
+    secondary: [], standing: 'situational', source: { from: 'browser' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Modular Frontend Architecture', 'Effect Events', 'Error Boundaries'],
+    objectives: ['Decide whether teams need separate releases, or something simpler', 'Choose between a link, a part and a frame, and know what does not go through', 'Keep a page working when a part is missing, broken or newer'],
+    related: ['modular-frontend-architecture', 'monorepos-and-packages', 'third-party-widgets', 'error-boundaries', 'routes-and-app-shell', 'code-splitting'],
+  },
 ]

@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 40. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** approved by the product owner on 2026-12-25. Tasks 1 to 3 are done.
+**Status:** approved by the product owner on 2026-12-25. Tasks 1 to 4 are done.
 
 ## Constraints
 
@@ -131,6 +131,13 @@ The registry question is also a matter of security: whoever owns that name on th
 - The tests make real repositories in a temporary folder, with npm offline and a registry address where nobody answers. They remove the `npm_*` variables of the npm that started them, or the inner npm works in the wrong folder. Their time limit is three minutes, because npm is slow on a busy computer.
 - pnpm, Yarn, Turborepo and Nx are named and were not tried. The lesson says so.
 - This lesson is in the exception for `../` in `eslint.config.mjs` as well.
+- **Micro-Frontends.** The page has three teams and not four. A package is not one of the ways, because the page has to be released again before anybody sees it. So the lesson shows three: a link, a part and a frame.
+- The contract got a third argument, `onError`. A part has a root of its own, and an error boundary of the page does not catch what it throws while it draws.
+- Next.js ships its documentation in `node_modules/next/dist/docs`. It can be read without the internet, and it covers Multi-Zones and `transpilePackages`.
+- Multi-Zones were tried once with two small Next.js apps: one rule in the main app and `basePath` in the other. The page loaded anew and its script worked. There is no lasting test for this.
+- Playwright adds the header for other addresses to every answer that it makes up. The test for a server that does not allow the page uses a real server.
+- The small part is 68 KB with a React of its own and 0.4 KB without, since it also reports errors. Module Federation is named and was not tried.
+- This lesson is in the exception for `../` too.
 
 ## Left for later
 
@@ -142,5 +149,5 @@ The registry question is also a matter of security: whoever owns that name on th
 - [x] **1. Plugin Architecture**, with its visualization, playground and challenge
 - [x] **2. Modular Frontend Architecture**
 - [x] **3. Monorepos and Packages**, with tests that run npm offline
-- [ ] **4. Micro-Frontends**, with a browser test of two apps that are built separately
+- [x] **4. Micro-Frontends**, with a browser test of two apps that are built separately
 - [ ] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).

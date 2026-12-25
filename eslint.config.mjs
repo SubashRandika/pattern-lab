@@ -38,7 +38,7 @@ export default defineConfig([
   // Pages that are slow on purpose, and App Router layouts that rules written for the Pages Router misread.
   { files: ['src/content/lessons/bundles-and-assets/samples/{product-1,product-2,layout-3,question-chat}.tsx'], rules: { '@next/next/no-img-element': 'off', '@next/next/no-head-element': 'off', '@next/next/no-page-custom-font': 'off', '@next/next/no-before-interactive-script-outside-document': 'off' } },
   // These samples show folders that import from each other. Feature-Based Architecture has rules of its own, which its rules.test.ts runs.
-  { files: ['src/content/lessons/{feature-based-architecture,layers-and-data-access,routes-and-app-shell,design-system-architecture,modular-frontend-architecture,monorepos-and-packages}/samples/**', 'src/content/guides/features-or-layers/samples/**'], rules: { 'no-restricted-imports': 'off' } },
+  { files: ['src/content/lessons/{feature-based-architecture,layers-and-data-access,routes-and-app-shell,design-system-architecture,modular-frontend-architecture,monorepos-and-packages,micro-frontends}/samples/**', 'src/content/guides/features-or-layers/samples/**'], rules: { 'no-restricted-imports': 'off' } },
   { files: ['postcss.config.mjs'], rules: { 'import/no-anonymous-default-export': 'off' } },
   globalIgnores(['.next/**', 'out/**', 'next-env.d.ts', 'test-results/**', 'playwright-report/**']),
 ])
