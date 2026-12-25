@@ -1,0 +1,3 @@
+export function CrownCap() {
+  return <svg className="crown-cap" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" /></svg>
+}

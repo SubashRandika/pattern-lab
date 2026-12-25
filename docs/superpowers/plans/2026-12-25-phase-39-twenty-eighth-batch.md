@@ -106,6 +106,8 @@ So adding is not always safe: it depends on whether a value goes in or comes out
 - **Design System Architecture.** Its samples stand in real folders (`samples/system`, `samples/offices`), and import by relative path. Our own rule against `../` imports is off for them in `eslint.config.mjs`, as for the three lessons of Phase 36.
 - The colour rule of the lesson asks for a space or an end around the colour, so it no longer reports `/help#fade`. It still reports a link to `#cafe`, and the lesson says so.
 - The list of components was tried with `import.meta.glob` in Vitest, which uses Vite. Storybook itself was not started: that it can show stories as pages is from its documentation, as far as known, and was not seen.
+- **The guide.** The pre-styled library in it is a small one of our own, `ready-ui.tsx`, which stands for any. It is built on Radix UI, so the tests can compare the two dialogs with the same checks.
+- The questions also ask whether the browser has an element for the work, as Headless Components teaches. The delivery day then needs no library. The menu is the one for the account, because a list of links is not a menu with arrow keys.
 
 ## Left for later
 
@@ -117,5 +119,5 @@ So adding is not always safe: it depends on whether a value goes in or comes out
 
 - [x] **1. Component Library Architecture**, with small packages in its tests that are built and used as an app would
 - [x] **2. Design System Architecture**, with its rules run by ESLint, and its list of components made from real stories
-- [ ] **3. The guide “Headless or pre-styled components”**
+- [x] **3. The guide “Headless or pre-styled components”**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
