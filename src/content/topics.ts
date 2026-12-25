@@ -137,7 +137,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-13', sections: full,
     prerequisites: ['useState', 'Event handlers', 'Promises in JavaScript'],
     objectives: ['Describe when an effect starts and stops', 'Write an effect that leaves nothing behind', 'Recognise when no effect is needed'],
-    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests', 'activity', 'browser-apis', 'layout-effects', 'effect-events'],
+    related: ['refs', 'derived-state', 'removing-effects', 'custom-hooks', 'events', 'cancelling-requests', 'activity', 'browser-apis', 'layout-effects', 'effect-events', 'class-components'],
   },
   {
     id: 'building-forms', slug: 'building-forms', title: 'Building Forms',
@@ -197,7 +197,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['useState', 'useEffect'],
     objectives: ['Explain what a hook shares, and what it does not', 'Tell when to write a hook, a function or a component', 'Write a hook that cleans up after itself'],
-    related: ['effects', 'composing-hooks', 'render-props', 'state-reducer', 'persisting-state', 'testing-hooks'],
+    related: ['effects', 'composing-hooks', 'render-props', 'state-reducer', 'persisting-state', 'testing-hooks', 'higher-order-components', 'container-and-presentational'],
   },
   {
     id: 'removing-effects', slug: 'removing-effects', title: 'Removing Unnecessary Effects',
@@ -560,7 +560,7 @@ export const topics: Topic[] = [
     secondary: ['logic-reuse'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-12', sections: full,
     prerequisites: ['Passing functions as props'],
     objectives: ['Separate behaviour from rendering', 'Recognise function as children as the same idea', 'Choose between a render prop and a custom hook'],
-    related: ['custom-hooks', 'compound-components', 'state-reducer', 'error-boundaries'],
+    related: ['custom-hooks', 'compound-components', 'state-reducer', 'error-boundaries', 'higher-order-components'],
   },
   {
     id: 'prop-getters', slug: 'prop-getters', title: 'Prop Getters',
@@ -621,7 +621,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Components and props', 'Effects'],
     objectives: ['Tell which errors a boundary catches, and handle the others where they happen', 'Place boundaries so that a failing part takes only itself off the page', 'Report each error once, and start a boundary again with Try again or a key'],
-    related: ['render-props', 'dynamic-composition', 'suspense', 'recovering-from-failure', 'testing-async-ui', 'routes-and-app-shell'],
+    related: ['render-props', 'dynamic-composition', 'suspense', 'recovering-from-failure', 'testing-async-ui', 'routes-and-app-shell', 'class-components'],
   },
   {
     id: 'actions', slug: 'actions', title: 'Actions',
@@ -930,7 +930,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'implementation', 'playground', 'mistakes', 'assessment'],
     prerequisites: ['Refs', 'Components and props'],
     objectives: ['Hand a ref through the components between a page and its element, and see where it stops', 'Give one element to two refs with a single ref callback, made once', 'Read and move older ref code: forwardRef, class refs, string refs and element.ref'],
-    related: ['refs', 'keyboard-and-focus', 'component-api-design', 'headless-components', 'imperative-handles'],
+    related: ['refs', 'keyboard-and-focus', 'component-api-design', 'headless-components', 'imperative-handles', 'reading-old-react-code'],
   },
   {
     id: 'portals', slug: 'portals', title: 'Portals',
@@ -1247,7 +1247,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Actions', 'Error Boundaries', 'Server and Client Components'],
     objectives: ['Keep what a server calls things in one file, and give the app words of its own', 'Decide which failures a caller gets as an answer, and which as an error', 'Tell when a layer helps, and when it only passes calls on'],
-    related: ['feature-based-architecture', 'fetching-data', 'server-client-boundary', 'testing-strategy', 'dependency-injection'],
+    related: ['feature-based-architecture', 'fetching-data', 'server-client-boundary', 'testing-strategy', 'dependency-injection', 'container-and-presentational'],
   },
   {
     id: 'routes-and-app-shell', slug: 'routes-and-app-shell', title: 'Routes and App Shell',

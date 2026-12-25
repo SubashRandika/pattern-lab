@@ -127,7 +127,6 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 - The method names are too long for a table of three columns on a phone, so the lifecycle methods stand in a list.
 - `getSnapshotBeforeUpdate` is left out. It is rare, and nothing in the lesson needs it.
 - That hooks came in 2019 with React 16.8 is from documentation, as far as known.
-
 - **Higher-Order Components.** Two wrappers give a prop with the same name, and the last one wins. TypeScript and React both say nothing, and a test shows it.
 - Since React 19 a ref goes through a wrapper that is a function, because `ref` is a prop. A wrapper that is a class still keeps it. Many articles say that a ref never goes through, so the lesson corrects this.
 - The React Compiler leaves the component inside a wrapper function alone. The lesson says so in one line of a table.

@@ -79,7 +79,7 @@ export const lesson: Lesson = {
       '**Repair group 2, and move.** React’s team offers codemods, which are programs that rewrite some of these lines for you. Read what they change.',
       '**Group 3 can wait for a while. Group 4 can stay.** Change a part when you have to work on it anyway.',
     ] },
-    { type: 'callout', title: 'What the sources are', text: 'We tested what React 19 does. What older versions did, and what 18.3 warns about, comes from the documentation. If your shop stands on a version before 18, read the upgrade guide of each step.' },
+    { type: 'callout', title: 'What the sources are', text: 'We tested what React 19 does. What older versions did, and what 18.3 warns about, comes from React’s documentation, and we did not run it. If your shop stands on a version before 18, read the upgrade guide of each step.' },
     { type: 'heading', text: 'Related topics' },
     { type: 'list', items: [
       '**Class Components** teaches how to read and repair a class.',
