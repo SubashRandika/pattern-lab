@@ -99,4 +99,11 @@ export const paths: LearningPath[] = [
     objectives: ['Offer a few named looks in place of many yes-or-no props', 'Name colours after their job, and change the theme with one attribute', 'Give the page places to fill, and let it choose the element', 'Make a group of controls work with the keyboard', 'Share the behaviour of a component without its look', 'Design props that are easy to use correctly', 'Put components into a package that works in every app', 'Agree with several teams on what they share, and let a tool check it'],
     lessons: ['component-variants', 'tokens-and-theming', 'slot-pattern', 'keyboard-and-focus', 'polymorphic-components', 'headless-components', 'component-api-design', 'component-library-architecture', 'design-system-architecture'],
   },
+  {
+    id: 'working-with-existing-code', slug: 'working-with-existing-code', title: 'Working with Existing Code',
+    summary: 'Most work is on code that already exists. Read classes, wrappers and containers, find what React 19 changed without an error, and repair it in small steps.',
+    prerequisites: ['State Basics', 'Effects', 'Custom Hooks', 'Context Provider'],
+    objectives: ['Read a class component, and repair its faults', 'Find out where a prop comes from, through several wrappers', 'Move old logic into a hook, while old pages go on working', 'Sort old code by what React 19 does with it', 'Decide what to change, and what to leave as it is'],
+    lessons: ['class-components', 'higher-order-components', 'container-and-presentational', 'reading-old-react-code'],
+  },
 ]

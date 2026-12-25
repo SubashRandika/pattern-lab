@@ -122,6 +122,10 @@ The heads of a table are plain text: a backtick shows as it is, and a head may n
 
 To test how a package behaves in an app, build a small one in `node_modules/.cache`, and remove it after the test, as Component Library Architecture does. TypeScript takes two packages with the same name and version for one, so give each its own version. A sample is a `.ts` or `.tsx` file, so show a `package.json` as `package-json.ts`.
 
+Long names of code do not wrap in a table. At 360 pixels, a table of two columns has room for about 17 letters of code in one column and 13 in the other. With more, it scrolls sideways, and the browser tests do not look at every table. Use a shorter wording, or a list. Reading Old React Code and Class Components have both.
+
+TypeScript does not miss a required prop that a function component has in its `defaultProps`, although React 19 ignores them. So types that pass do not show that an old sample works: render it in a test.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide

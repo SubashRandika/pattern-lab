@@ -638,3 +638,19 @@ The lessons were not compared with react.dev, whose pages could not be read from
 - **Seen once, without a test:** in a Next.js build, the package built file by file worked, and the one in a single file stopped with “createContext is not a function”. `npm pack --dry-run` left the sources out. Escape closed a `<dialog>` in Edge.
 - **Not tried:** publishing to npm, how npm answers to two versions of React, webpack, a running Storybook, and real pre-styled libraries. The guide uses a small one of our own in their place.
 The lessons were not compared with react.dev, whose pages could not be read from the development session.
+
+## D-120 The twenty-ninth batch: old code, and the last guide
+**Accepted, 2026-12-25.**
+- **All four lessons are legacy.** Each says why the technique existed, what took its place, and what is still right about it. “It works, so leave it” is a right answer in all of them.
+- **Class Components** owns the class, and the way to a function. **Higher-Order Components** owns functions that wrap a component. **Container and Presentational Components** owns the split between getting data and showing it. **Reading Old React Code** owns recognising an old piece, and sorts them by what React 19 does: silent, gone, warned about, or fine.
+- **The first two are full, the last two short.** The challenges check what the learner’s code does. A repaired class passes the challenge of Class Components as well as a function does.
+- **The guide “Custom Hooks, Render Props or Higher-Order Components”** recommends a hook for nearly all new code. A render prop is right when the shared part also draws something and has to hand over a value, and a wrapper when many classes need the logic.
+- **Paths.** Working with Existing Code opens with four lessons and is complete. It is new, and no other path changes, so nobody loses an achievement.
+- **Not a change to the app:** `eslint.config.mjs` names two more samples that are old or wrong on purpose.
+
+## D-121 What the twenty-ninth batch rests on
+**Accepted, 2026-12-25.** Seen with React 19.3.1, TypeScript 6.0.3, ESLint 10.16.0 and Edge 159. Look at it again after a large update of any of them. The details are in the [plan](superpowers/plans/2026-12-25-phase-40-twenty-ninth-batch.md).
+- **Tested each time:** every line of the first three groups in Reading Old React Code; that `defaultProps` are ignored on functions, `memo` and `forwardRef`, and work on classes; that a ref goes through a wrapper that is a function and not through a class; that of two equal props one is lost without an error; and what each way to share a countdown runs each second.
+- **Seen by compiling:** TypeScript does not miss a required prop that a function has in its `defaultProps`.
+- **Not tried:** any older version of React, Redux’s `connect`, codemods, and React 18.3. What the lessons say about them is from general knowledge of their documentation, and Reading Old React Code says so about older versions.
+The lessons were not compared with react.dev, whose pages could not be read from the development session.
