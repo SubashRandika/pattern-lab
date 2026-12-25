@@ -1460,4 +1460,19 @@ export const topics: Topic[] = [
     objectives: ['Find the borders of a large app in the words that its teams use', 'Join modules in the app, without letting them know each other', 'See in the imports and in the history whether a border holds'],
     related: ['feature-based-architecture', 'layers-and-data-access', 'dependency-injection', 'observer-and-pub-sub', 'plugin-architecture', 'code-splitting'],
   },
+  {
+    id: 'monorepos-and-packages', slug: 'monorepos-and-packages', title: 'Monorepos and Packages',
+    summary: 'Keep several apps and their shared packages in one repository, and see what this makes easy, what it hides, and what it does not solve.',
+    pitch: 'The `workspaces` hold `wine`, `labels`, `shop` and `cellar`. One pull request can change them all, and each shows the others only what its `exports` name.',
+    figure: [
+      { shape: 'frame', box: [6, 6, 188, 118] }, { shape: 'square', box: [74, 22, 40, 40] }, { shape: 'bar', box: [126, 34, 50, 16] },
+      { arrow: [84, 66, 66, 78] }, { arrow: [150, 54, 146, 76] }, { shape: 'circle', box: [22, 78, 38, 38] }, { shape: 'triangle', box: [124, 80, 42, 34] },
+    ],
+    aliases: ['Monorepo Architecture', 'Package-Based Frontend Architecture', 'Shared Component Packages', 'Monorepo', 'npm Workspaces', 'pnpm Workspaces', 'Turborepo', 'Nx', 'Phantom Dependencies', 'TypeScript Project References', 'transpilePackages', 'Internal Packages'],
+    category: 'architecture', classification: 'architecture', difficulty: 'expert', minutes: 30,
+    secondary: ['engineering-practice'], standing: 'situational', source: { from: 'library' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Modular Frontend Architecture', 'Component Library Architecture', 'npm and package.json'],
+    objectives: ['Decide when several packages belong in one repository, and when not', 'Find what a workspace hides: names, versions and open paths', 'Run the work in the right order, and only where it is needed'],
+    related: ['modular-frontend-architecture', 'component-library-architecture', 'feature-based-architecture', 'design-system-architecture', 'bundles-and-assets'],
+  },
 ]

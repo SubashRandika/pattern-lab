@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 40. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** approved by the product owner on 2026-12-25. Tasks 1 and 2 are done.
+**Status:** approved by the product owner on 2026-12-25. Tasks 1 to 3 are done.
 
 ## Constraints
 
@@ -124,6 +124,13 @@ The registry question is also a matter of security: whoever owns that name on th
 - **Modular Frontend Architecture.** Feature-Based Architecture already teaches two folders that import each other, with the error that plain modules give. This lesson adds what a build does with the same code: with esbuild and Vite it runs, and prints `undefined`. A test builds it in both orders. The way out is new too: a module says what it needs, and the app gives it.
 - The lint rule for modules that import each other became a short script that finds a circle, because the rule for imports is taught in Feature-Based Architecture.
 - The lesson is in the exception for `../` in `eslint.config.mjs`, like the other lessons whose samples have folders.
+- **Monorepos and Packages.** The winery has four repositories and not three, since the package for the prices has one too.
+- npm runs the work of `--workspaces` in the order of the list, and inside a folder by the alphabet. It never looks at the dependencies.
+- Next.js 16 built the TypeScript source of a linked package with and without `transpilePackages`. The lesson names the option only as a way out.
+- A library that is not named can also be there in another version: the shop got version 2, which only the cellar had asked for.
+- The tests make real repositories in a temporary folder, with npm offline and a registry address where nobody answers. They remove the `npm_*` variables of the npm that started them, or the inner npm works in the wrong folder. Their time limit is three minutes, because npm is slow on a busy computer.
+- pnpm, Yarn, Turborepo and Nx are named and were not tried. The lesson says so.
+- This lesson is in the exception for `../` in `eslint.config.mjs` as well.
 
 ## Left for later
 
@@ -134,6 +141,6 @@ The registry question is also a matter of security: whoever owns that name on th
 
 - [x] **1. Plugin Architecture**, with its visualization, playground and challenge
 - [x] **2. Modular Frontend Architecture**
-- [ ] **3. Monorepos and Packages**, with tests that run npm offline
+- [x] **3. Monorepos and Packages**, with tests that run npm offline
 - [ ] **4. Micro-Frontends**, with a browser test of two apps that are built separately
 - [ ] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).

@@ -78,7 +78,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Leave the computer alone during the browser tests. After Phase 37 they ran once more, while other tests and scripts ran beside them. Three tests ran out of time (all steps on a small laptop, and one each in Testing Strategy and in Visual and Accessibility Testing). Alone, all three files passed.
 
 ## Next actions
-1. Phase 41: Plugin Architecture and Modular Frontend Architecture are written. Next is Monorepos and Packages.
+1. Phase 41: Plugin Architecture, Modular Frontend Architecture, and Monorepos and Packages are written. Next is Micro-Frontends.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
