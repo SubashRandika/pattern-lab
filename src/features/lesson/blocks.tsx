@@ -3,6 +3,7 @@ import { Info } from 'lucide-react'
 import { CodeBlock } from '@/components/ui/code-block'
 import { Status } from '@/components/ui/display'
 import { Inline } from '@/components/ui/inline'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import { castFor, sampleCode } from '@/content'
 import type { Block } from '@/content/schema'
 import type { LineRange } from '@/lib/code'
@@ -47,14 +48,14 @@ function TextBlock({ topicId, block }: { topicId: string; block: TextKind }) {
       return <ul className="max-w-[42rem] list-disc space-y-2.5 pl-5">{block.items.map((item) => <li key={item}><Inline text={item} cast={cast} /></li>)}</ul>
     case 'table':
       return (
-        <div className="overflow-x-auto">
+        <ScrollArea label={`Table: ${block.head.join(', ')}`} className="overflow-x-auto">
           <table className="w-full text-left">
             <thead className="border-b-[3px] border-fg font-display text-lg"><tr>{block.head.map((cell) => <th key={cell} scope="col" className="py-2 pr-6">{cell}</th>)}</tr></thead>
             <tbody className="divide-y divide-line">
               {block.rows.map((row) => <tr key={row.join()}>{row.map((cell, i) => <td key={i} className="py-3 pr-6 align-top"><Inline text={cell} cast={cast} /></td>)}</tr>)}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
       )
   }
 }

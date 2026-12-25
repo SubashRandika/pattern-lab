@@ -672,3 +672,12 @@ The lessons were not compared with react.dev, whose pages could not be read from
 - **Seen once, without a test:** Next.js building the TypeScript source of a linked package with and without `transpilePackages`, and one Next.js app below an address of another.
 - **Not tried:** pnpm, Yarn, Turborepo, Nx, Module Federation, single-spa, and browsers other than Edge. The lessons that name them say so.
 The lessons were not compared with react.dev, whose pages could not be read from the development session. The documentation of Next.js comes with its package, and was read there.
+
+## D-124 Areas that scroll, and three small repairs
+**Accepted, 2026-12-25.** Part A of [Phase 42](superpowers/plans/2026-12-25-phase-42-learner-trial.md), which changes the app.
+- **What was wrong.** A search through every section, guide and main screen at 1280 by 760 and 360 by 800 found 51 pages with an area that scrolls and cannot take the focus: the hints of 30 playgrounds, and tables on 21 concept pages. The other panels hold buttons or code that take the focus, so they stay as they are.
+- **`ScrollArea`** measures itself, and takes the focus only while it scrolls. An area that always does would give people a stop where nothing happens. It is a `group` and not a `region`, because a lesson can have several tables with the same headings, and regions need names of their own.
+- **After it,** the same search found none, once React had started on the page.
+- **“Comes from a library”** has a small letter now.
+- **The timing check** of Coordinating Async UI has 700 milliseconds in place of 200. A stop of 300 milliseconds, made on purpose, failed it before and does not now. Its wrong solutions still fail for their own reasons.
+- **The hints and tables that were shortened** to avoid the fault stay short. They are easier to read that way.

@@ -2,7 +2,7 @@
 
 **Goal:** Repair the small faults that are known, and find out from three to five learners whether the lessons teach what they promise.
 
-**Status:** proposed on 2026-12-25. It waits for the approval of the product owner.
+**Status:** Part A was approved by the product owner on 2026-12-25, and is done. Part B waits for a decision.
 
 **This phase is optional.** With Phase 41 (pull request #37) the lesson map is complete: 98 lessons, 12 guides and 15 paths. No lesson waits for this phase. The two parts do not depend on each other, and either can be approved alone.
 
@@ -66,6 +66,12 @@ To find out first: which browsers already let the keyboard into an area that scr
 - The timing check: the whole unit suite three times.
 - Then `npm run check` in full. Edge only, as before.
 
+## Changes during the work
+
+- Only two places had the fault: the hints of a playground, and the tables of lessons. The scene player, the challenge and the visual experiment hold buttons, and the table of a guide could take the focus already.
+- Edge finds such an area with the Tab key by itself when nothing in it takes the focus. This is general knowledge of its engine and was not measured. The repair gives the area a name, and helps browsers that do not do this.
+- The new area is a `group` and not a `region`, because one lesson has three tables with the same headings.
+
 ## Left out
 
 - Tests in Firefox and Safari. Windows blocks their test versions on this computer (D-16). A build service such as GitHub Actions could run them, and `npm run check` for each pull request. This is worth a decision of its own.
@@ -73,7 +79,7 @@ To find out first: which browsers already let the keyboard into an area that scr
 
 ## Tasks
 
-- [ ] **1. Repairs**, each with its test, and the documents
+- [x] **1. Repairs**, each with its test, and the documents
 - [ ] **2. Material for the trial**
 - [ ] **3. The trial**, by the product owner
 - [ ] **4. What was learned**, and a proposal

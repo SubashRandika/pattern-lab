@@ -115,7 +115,7 @@ export default function checks({ createMatchPage }: typeof Solution): Check[] {
       async run(tools) {
         const { server, until, open, busy } = await setUp(tools, quick)
         await until(() => tools.shown(text.m1.comment) && tools.shown(text.m1.stats))
-        server.times = { ...quick, score: 200, lineups: 200 }
+        server.times = { ...quick, score: 700, lineups: 700 }
         await open('City v Athletic')
         for (let i = 0; i < 4; i++) await tools.settle()
         tools.expect(tools.shown(text.m1.score), 'While the next match loaded, the score of the last one disappeared. Change the match in a transition, so that React keeps what is on screen.')

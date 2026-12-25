@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { Note } from '@/components/ui/display'
 import { Inline } from '@/components/ui/inline'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import { castFor, lessonFor, sampleCode, sampleSource, sceneCode, topics } from '@/content'
 import { challengeLabels, difficultyLabels } from '@/content/labels'
 import { Assessment } from '@/features/assessment/assessment'
@@ -57,11 +58,11 @@ export default async function SectionPage({ params }: Props) {
       <section aria-labelledby="section-title" className="workspace workspace-fixed linked">
         {track}
         <div className="ws-head px-5 pb-4 pt-6 md:px-8">{head}<h2 id="section-title" className="sr-only">{section.title}</h2></div>
-        <div className="ws-text px-5 pb-6 md:px-8">
+        <ScrollArea label="Try this" className="ws-text px-5 pb-6 md:px-8">
           <h3 className="mb-4 text-3xl">Try this</h3>
           <ul className="border-b border-line">{tryThis.map((idea) => <li key={idea} className="border-t border-line py-3"><Inline text={idea} cast={cast} /></li>)}</ul>
           <p className="mt-4 text-fg-2">Code runs as you type. Press Ctrl + Enter to run it now.</p>
-        </div>
+        </ScrollArea>
         <div className="ws-main min-h-0 min-w-0 border-line lg:border-l">
           <PlaygroundSection lessonId={lesson.id} entry={entry} component={component} cast={cast} files={Object.fromEntries(files.map((file) => [file, sampleSource(lesson.id, file)]))} />
         </div>

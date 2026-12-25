@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-25
 
-**Current phase:** none. Phase 41 completed the lesson map. Phase 42, small repairs and a trial with learners, is proposed and optional. See the [plan](superpowers/plans/2026-12-25-phase-42-learner-trial.md).
+**Current phase:** Phase 42, small repairs and a trial with learners, on the branch `phase-42-learner-trial`. The trial has not begun. See the [plan](superpowers/plans/2026-12-25-phase-42-learner-trial.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -51,10 +51,10 @@ Last updated: 2026-12-25
 - **Phase 41, thirtieth batch.** Plugin Architecture, Modular Frontend Architecture, Monorepos and Packages, and Micro-Frontends. The [plan](superpowers/plans/2026-12-25-phase-41-thirtieth-batch.md) was approved on 2026-12-25, and the phase was merged on the same day as pull request #37. All four lessons, the path Scalable React Architecture, now complete with nine lessons, and the documents are done. With them the lesson map is complete: 98 lessons, 12 guides and 15 paths. See D-122 and D-123. Content only. The full check passed (3,165 unit tests and 49 samples that must fail, 763 browser tests). In its first run one unit test failed, a timing check of Coordinating Async UI. It passed five times out of five alone, and in two more runs of all unit tests.
 
 ## In progress
-- Nothing. The [plan of Phase 42](superpowers/plans/2026-12-25-phase-42-learner-trial.md) waits for approval.
+- **Phase 42, small repairs and a trial with learners.** The product owner approved Part A, the repairs, on 2026-12-25. They are done: see D-124. Part B, the trial, waits for a decision.
 
 ## Remaining
-- **Phase 42, optional:** small repairs, and a trial with learners. All lessons of the map in [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next) are published.
+- **Part B of Phase 42, optional:** the trial with learners. All lessons of the map in [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next) are published.
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -70,18 +70,15 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - If the computer goes to sleep during the browser tests, the tests running at that moment fail. Run them again. The Windows event log (Kernel-Power, events 506 and 507) shows whether it slept. A process that calls `SetThreadExecutionState` keeps it awake while the tests run.
 - The tests of Transitions and Deferred Values measure time without `act` (D-86), and the checks of the Recovering from Failure challenge wait in real time (D-88). On a heavily loaded computer, or one that slept, one of them can fail; run it again before looking for a fault.
 - In a visualization, a long name in a circle is wider than the circle: `StationNumbers` (Phase 24) and `getTriggerProps` (Phase 21). The shapes do not grow with their names; that needs a change to the app.
-- On a playground page at 1280 by 760, axe reports `scrollable-region-focusable` for the text panel (`.ws-text`): it scrolls, but cannot take the focus. It happens on published lessons too: Code Splitting also at 900 pixels high. In Phase 24 the suggestions of Reading Resources with `use` were shortened so that its panel fits at 900 pixels. The browser tests check one playground page only, at 900 pixels high, where it passes. Found in Phase 22; it needs a change to the app.
-- The panel with the hints of a playground is the same `.ws-text`. The hints of Plugin Architecture were shortened in Phase 41 so that it does not scroll.
 - The tests of Monorepos and Packages start npm many times. They take about 15 seconds, and took over a minute on a busy computer. Each has three minutes.
-- A table with many columns scrolls sideways on a phone, in a region that cannot take the focus (axe `scrollable-region-focusable`). In Phase 25, two four-column tables became lists to avoid it. Making the region focusable needs a change to the app.
 - The browser test of State Machines that pauses an upload reads the percentage after the pause, and expects the part on its way to add 10. On a loaded computer that part can arrive before the test reads, and the test fails. It passed when run again. A test that records every change of the status would not depend on the timing.
 - In the first full check of Phase 36, two unit tests failed: one of Rendering Strategies, which expects a slow part of a page to arrive after the first piece, and the scene test of Transitions, which looks at React between two moments. Both passed five times out of five alone, and in the second full check. The likely cause is a busy computer; run them again before looking for a fault.
-- The tests of Coordinating Async UI run in real time, about 20 seconds, because the 0.3 s between reveals is what they check. On a heavily loaded computer one can fail; run it again before looking for a fault. It happened in the first full check of Phase 41: the check of its challenge that the old match stays has 200 milliseconds to look.
+- The tests of Coordinating Async UI run in real time, about 20 seconds, because the 0.3 s between reveals is what they check. On a heavily loaded computer one can fail; run it again before looking for a fault. The check of its challenge that the old match stays failed in this way in Phase 41. Since Phase 42 it has 700 milliseconds in place of 200.
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 - Leave the computer alone during the browser tests. After Phase 37 they ran once more, while other tests and scripts ran beside them. Three tests ran out of time (all steps on a small laptop, and one each in Testing Strategy and in Visual and Accessibility Testing). Alone, all three files passed.
 
 ## Next actions
-1. Phase 42: the product owner decides whether to do the repairs, the trial, both or neither.
+1. Phase 42: the product owner reviews the repairs, and decides about the trial.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 

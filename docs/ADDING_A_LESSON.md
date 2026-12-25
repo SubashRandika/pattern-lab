@@ -126,7 +126,7 @@ Long names of code do not wrap in a table. At 360 pixels, a table of two columns
 
 TypeScript does not miss a required prop that a function component has in its `defaultProps`, although React 19 ignores them. So types that pass do not show that an old sample works: render it in a test.
 
-Keep the hints of a playground short. When they do not fit into a window of 1280 by 760, their panel scrolls and cannot take the focus, and axe reports it.
+Keep the hints of a playground short. When they do not fit into a window of 1280 by 760, their panel scrolls. The keyboard can reach it since Phase 42, but a hint that nobody has to scroll to is read more often.
 
 The code view shows only the name of a file. When several samples are called `index.ts` or `package-json.ts`, write the path in a comment on the first line, and count the marked lines after that.
 
