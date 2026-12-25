@@ -3,13 +3,16 @@ import type { Check, CheckTools } from '@/content/challenge'
 import type * as Parts from './solution/draft'
 
 type Save = Parts.Save
-/** Short, so that the checks are quick. The pauses below are measured against it. */
-const delay = 150
+/** Long enough that a slow computer, which can stop for 300 ms, does not look like a writer who pauses. */
+const delay = 500
 
-/** Lets time pass, in small steps, so that React shows each change as a browser would. */
-async function wait({ settle }: Pick<CheckTools, 'settle'>, ms: number) {
-  const until = Date.now() + ms
-  while (Date.now() < until) await settle()
+/** Lets time pass, in small steps, so that React shows each change as a browser would. A step in which the computer stood still counts as `longest`. */
+async function wait({ settle }: Pick<CheckTools, 'settle'>, ms: number, longest = 50) {
+  for (let left = ms; left > 0;) {
+    const from = Date.now()
+    await settle()
+    left -= Math.min(Date.now() - from, longest)
+  }
 }
 
 /** A server that notes each text it is sent. With `hold`, each save waits until it is let go. */
@@ -67,14 +70,14 @@ export default function checks({ useDraft }: typeof Parts): Check[] {
       async run(tools) {
         const { saves, save } = server()
         tools.render(<Letter save={save} />)
-        // Each gap is shorter than the pause, and together they are longer.
-        await type(tools, 'Dear')
-        await wait(tools, delay * 0.6)
-        await type(tools, ' Ms')
-        await wait(tools, delay * 0.6)
-        await type(tools, ' Ng')
+        // Each gap is shorter than the pause, and together they are longer. On a slow computer they must not grow.
+        await type(tools, 'De')
+        for (const more of ['ar', ' M', 's ', 'Ng']) {
+          await wait(tools, delay * 0.27, Infinity)
+          await type(tools, more)
+        }
         tools.expect(saves.length === 0, `The letter was saved while it was still being written: ${list(saves)}. Wait for a pause of ${delay} ms.`)
-        await wait(tools, delay * 3)
+        await wait(tools, delay * 1.5)
         tools.expect(saves.length === 1 && saves[0] === 'Dear Ms Ng', `After a pause, the letter should be saved once, as “Dear Ms Ng”. The server got ${list(saves)}. The wait starts again with each change.`)
         tools.expect(tools.shown('Status: saved'), 'After the save, `status` should be “saved”.')
       },
@@ -94,7 +97,7 @@ export default function checks({ useDraft }: typeof Parts): Check[] {
         }
         tools.render(<Busy />)
         await type(tools, 'Dear')
-        await wait(tools, delay * 4)
+        await wait(tools, delay * 1.5)
         tools.expect(saves.at(-1) === 'Dear', `The page runs every 10 ms, and gives a new \`save\` each time. The letter was never saved. A new function should not start the wait again: read \`save\` with \`useEffectEvent\`.`)
       },
     },
@@ -106,10 +109,10 @@ export default function checks({ useDraft }: typeof Parts): Check[] {
         try {
           tools.render(<Letter save={save} />)
           await type(tools, 'Dear')
-          await wait(tools, delay * 3)
+          await wait(tools, delay * 1.5)
           tools.expect(saves.length === 0, `There is no connection, and the letter was sent anyway: ${list(saves)}. Use \`useOnline\`, and pause the saving while it is false.`)
           connection(true)
-          await wait(tools, delay * 3)
+          await wait(tools, delay * 1.5)
           tools.expect(saves.length === 1 && saves[0] === 'Dear', `The connection came back. The letter should be saved once, as “Dear”, and the server got ${list(saves)}.`)
         } finally { restore() }
       },
@@ -130,7 +133,7 @@ export default function checks({ useDraft }: typeof Parts): Check[] {
         tools.render(<Letter save={save} />)
         tools.expect(!warns(), 'Nothing has been written yet, and the browser would warn before the page is left.')
         await type(tools, 'Dear')
-        await wait(tools, delay * 3)
+        await wait(tools, delay * 1.5)
         tools.expect(!warns(), 'The letter is saved, and the browser would still warn before the page is left. Warn only while something is not saved.')
       },
     },
@@ -140,7 +143,7 @@ export default function checks({ useDraft }: typeof Parts): Check[] {
         const { saves, save, letGo } = server({ hold: true })
         tools.render(<Letter save={save} />)
         await type(tools, 'Dear')
-        await wait(tools, delay * 2)
+        await wait(tools, delay * 1.5)
         tools.expect(saves.length === 1, `The letter should be on its way to the server, and the server got ${list(saves)}.`)
         tools.expect(warns(), 'The save is still running, and the browser would let the page go. Until the server answers, the text is not safe.')
         letGo()
@@ -157,7 +160,7 @@ export default function checks({ useDraft }: typeof Parts): Check[] {
         tools.render(<Page />)
         await type(tools, 'Dear')
         await tools.user.click(tools.screen.getByRole('button', { name: 'Close' }))
-        await wait(tools, delay * 3)
+        await wait(tools, delay * 1.5)
         tools.expect(saves.length === 0, `The letter was closed before the pause, and it was saved after that: ${list(saves)}.`)
         tools.expect(count.added === count.removed, `The letter is gone, and ${count.added - count.removed} of its listeners on window are still there.`)
       }),

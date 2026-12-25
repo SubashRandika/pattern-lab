@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-25
 
-**Current phase:** Phase 42, small repairs and a trial with learners, on the branch `phase-42-learner-trial`. The trial has not begun. See the [plan](superpowers/plans/2026-12-25-phase-42-learner-trial.md).
+**Current phase:** Phase 42, small repairs and a trial with learners, of which Part A is merged (pull request #38). The trial has not begun. See the [plan](superpowers/plans/2026-12-25-phase-42-learner-trial.md).
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -76,10 +76,10 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - The tests of Coordinating Async UI run in real time, about 20 seconds, because the 0.3 s between reveals is what they check. On a heavily loaded computer one can fail; run it again before looking for a fault. The check of its challenge that the old match stays failed in this way in Phase 41. Since Phase 42 it has 700 milliseconds in place of 200.
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 - Leave the computer alone during the browser tests. After Phase 37 they ran once more, while other tests and scripts ran beside them. Three tests ran out of time (all steps on a small laptop, and one each in Testing Strategy and in Visual and Accessibility Testing). Alone, all three files passed. In Phase 42 the last two ran out of time again, so their tests now have 180 seconds in place of 90. When other work uses the computer, run four tests at a time: `npm run test:e2e -- --workers=4`. It takes about 19 minutes.
-- The checks of the Composing Hooks challenge measure a pause of 150 milliseconds in real time. In Phase 42, on a busy computer, the right solution once passed only six of the seven checks. Which one failed is not known. It passed when run again. A learner with a very slow computer could see the same; a longer pause in the checks would probably prevent it.
+- The checks of the Composing Hooks challenge measure a pause in real time. In Phase 42, on a busy computer, the right solution once passed only six of the seven checks. The pause was 150 milliseconds, with gaps of 90 between the words. It is 500 now, with gaps of 135, and time in which the computer stands still hardly counts while a check waits for a save. It does count in the gaps, or they would grow longer than the pause on a slow computer. With freezes of 200 and 300 milliseconds, made on purpose, the right solution failed 17 of 20 times before and 3 of 40 times after. On a page that is slow all the time it passed 8 of 8 times. It can still fail when freezes follow each other closely. The checks take about 8 seconds in place of 4, so the browser test that runs them twice has 60 seconds in place of 30.
 
 ## Next actions
-1. Phase 42: the product owner reviews the repairs, and decides about the trial.
+1. Phase 42: the product owner decides about the trial. The repair of the Composing Hooks checks is on the branch `fix-composing-hooks-checks`.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
