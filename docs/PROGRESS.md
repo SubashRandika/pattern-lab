@@ -48,7 +48,7 @@ Last updated: 2026-12-25
 - **Phase 38, twenty-seventh batch.** Component Variants, Tokens and Theming, and the guide “Controlled or uncontrolled components”. The [plan](superpowers/plans/2026-12-24-phase-38-twenty-seventh-batch.md) was approved on 2026-12-24, and the phase was merged on 2026-12-25 as pull request #34. Both lessons, the guide, the new path Component Libraries and Design Systems with seven of its nine lessons, and the documents are done. See D-116 and D-117. Content, and one approved change to the app: the category buttons of the Pattern Library may wrap. In the first full run, 708 of 709 browser tests passed; the last one found that the name of the new category was too wide for a 320 px screen with more space in the text. After the change, everything passed: 2,893 unit tests and 49 samples that must fail, and 709 browser tests.
 
 ## In progress
-- **Phase 39, twenty-eighth batch.** Component Library Architecture, Design System Architecture, and the guide “Headless or pre-styled components”. The [plan](superpowers/plans/2026-12-25-phase-39-twenty-eighth-batch.md) was approved on 2026-12-25. Component Library Architecture, Design System Architecture and the guide “Headless or pre-styled components” are written.
+- **Phase 39, twenty-eighth batch.** Component Library Architecture, Design System Architecture, and the guide “Headless or pre-styled components”. The [plan](superpowers/plans/2026-12-25-phase-39-twenty-eighth-batch.md) was approved on 2026-12-25. Component Library Architecture, Design System Architecture and the guide “Headless or pre-styled components” are done, and so are the path Component Libraries and Design Systems, now complete with nine lessons, and the documents. See D-118 and D-119. Content only. The full check passed (2,945 unit tests and 49 samples that must fail, 715 browser tests). It waits for the merge.
 
 ## Remaining
 - **Phase 40 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -57,10 +57,10 @@ Last updated: 2026-12-25
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
 
 ## Known issues
-- The lesson map, Rules of React and the lessons of Phases 12 to 38 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99, D-101, D-103, D-105, D-107, D-109, D-111, D-113, D-115, D-117). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
+- The lesson map, Rules of React and the lessons of Phases 12 to 39 were not checked against react.dev (D-63, D-64, D-68, D-70, D-72, D-74, D-76, D-79, D-82, D-85, D-87, D-89, D-91, D-93, D-95, D-97, D-99, D-101, D-103, D-105, D-107, D-109, D-111, D-113, D-115, D-117, D-119). The version that made `ViewTransition` stable is not known (D-91). Their reading links were not opened either.
 - In a visualization step, a long caption and a long list of the code that ran can reach under the step buttons on a laptop screen. The Context Provider caption, three captions of Phase 19 and the long steps of Phase 22 were shortened or split to avoid it; the layout itself was not changed, because a batch changes content only.
 See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
-- Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again. Phase 38 adds no lesson to a published path.
+- Adding a lesson to a learning path can take the "Learning path completed" achievement away, because the path is then unfinished again. Phase 39 adds two lessons to the path Component Libraries and Design Systems, which was published in Phase 38.
 - On Windows, start the unit tests from a path with a capital drive letter (`C:`). From `c:`, every test file fails with “Vitest failed to find the current suite”.
 - npm warns that some ESLint plugins do not list ESLint 10 as supported. Linting works.
 - With eight browser tests at once, the code editor once needed more than 15 seconds to load, and that test failed. It passed in every run since. If it happens again, run the tests again before looking for a fault.
@@ -76,7 +76,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Leave the computer alone during the browser tests. After Phase 37 they ran once more, while other tests and scripts ran beside them. Three tests ran out of time (all steps on a small laptop, and one each in Testing Strategy and in Visual and Accessibility Testing). Alone, all three files passed.
 
 ## Next actions
-1. Phase 39: the finish.
+1. Phase 39: the product owner reviews and merges the pull request. Then plan Phase 40.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 

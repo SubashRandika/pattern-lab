@@ -335,7 +335,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'next' }, reviewed: '2026-12-14', sections: ['discover', 'concept', 'implementation', 'applications', 'mistakes', 'assessment'],
     prerequisites: ['Code Splitting', 'Measuring Performance'],
     objectives: ['Send images at the size the screen needs, and load the main one first', 'Keep fonts, scripts from other sites and large libraries from slowing the first screen', 'Start downloads and connections early with React DOM, and tell React DOM and Next.js apart'],
-    related: ['code-splitting', 'measuring-performance', 'avoiding-re-renders', 'server-and-client-components'],
+    related: ['code-splitting', 'measuring-performance', 'avoiding-re-renders', 'server-and-client-components', 'component-library-architecture'],
   },
   {
     id: 'avoiding-re-renders', slug: 'avoiding-re-renders', title: 'Avoiding Unnecessary Re-renders',
@@ -545,7 +545,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Spreading props', 'Refs', 'Compound components and slots'],
     objectives: ['Start from the pages, and choose names that nobody has to look up', 'Promise as little as possible, and pass on what belongs to the element', 'Open a component one step at a time, and change it without breaking pages'],
-    related: ['composition-over-configuration', 'headless-components', 'polymorphic-components', 'controlled-uncontrolled', 'feature-based-architecture', 'component-variants'],
+    related: ['composition-over-configuration', 'headless-components', 'polymorphic-components', 'controlled-uncontrolled', 'feature-based-architecture', 'component-variants', 'component-library-architecture'],
   },
   {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
@@ -1035,7 +1035,7 @@ export const topics: Topic[] = [
     secondary: ['react-api', 'rendering-technique'], standing: 'recommended', source: { from: 'react', since: '19' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Children Composition', 'Effects', 'Rendering Strategies'],
     objectives: ['Say where each kind of component runs, what it may use, and what is sent to the browser', 'Start on the server, and make only the smallest part that needs it a Client Component', 'Hand server parts to client parts as children, and put providers around them'],
-    related: ['rendering-strategies', 'children-composition', 'bundles-and-assets', 'context-provider', 'hydration'],
+    related: ['rendering-strategies', 'children-composition', 'bundles-and-assets', 'context-provider', 'hydration', 'component-library-architecture'],
   },
   {
     id: 'server-client-boundary', slug: 'server-client-boundary', title: 'The Server-Client Boundary',
@@ -1201,7 +1201,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'library' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Testing Components', 'Keyboard and Focus'],
     objectives: ['Tell which faults only a real browser can show, and test for them', 'Compare a part with an approved picture, without false alarms', 'Use a tool for accessibility, and know what it cannot find'],
-    related: ['testing-components', 'keyboard-and-focus', 'testing-async-ui'],
+    related: ['testing-components', 'keyboard-and-focus', 'testing-async-ui', 'design-system-architecture'],
   },
   {
     id: 'testing-strategy', slug: 'testing-strategy', title: 'Testing Strategy',
@@ -1338,7 +1338,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'recommended', source: { from: 'browser' }, reviewed: '2026-12-25', sections: full,
     prerequisites: ['Components and props', 'Effects', 'CSS rules and selectors'],
     objectives: ['Name colours after their job, and keep their values in one place', 'Choose the theme of a page or a part with one attribute, and follow the computer until somebody chooses', 'Find out why a part does not follow the theme'],
-    related: ['component-variants', 'context-provider', 'portals', 'hydration', 'persisting-state'],
+    related: ['component-variants', 'context-provider', 'portals', 'hydration', 'persisting-state', 'design-system-architecture'],
   },
   {
     id: 'component-library-architecture', slug: 'component-library-architecture', title: 'Component Library Architecture',

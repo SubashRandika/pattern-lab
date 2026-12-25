@@ -94,9 +94,9 @@ export const paths: LearningPath[] = [
   },
   {
     id: 'component-libraries-and-design-systems', slug: 'component-libraries-and-design-systems', title: 'Component Libraries and Design Systems',
-    summary: 'Build components that many pages can share: with a few named looks, colours that follow a theme, room for other content, and props that are easy to use.',
+    summary: 'Build components that many pages can share: with a few named looks, colours that follow a theme, room for other content, and props that are easy to use. Then share them with other apps and teams.',
     prerequisites: ['Children Composition', 'Custom Hooks', 'Context Provider', 'Refs', 'TypeScript basics', 'CSS rules and selectors'],
-    objectives: ['Offer a few named looks in place of many yes-or-no props', 'Name colours after their job, and change the theme with one attribute', 'Give the page places to fill, and let it choose the element', 'Make a group of controls work with the keyboard', 'Share the behaviour of a component without its look', 'Design props that are easy to use correctly'],
-    lessons: ['component-variants', 'tokens-and-theming', 'slot-pattern', 'keyboard-and-focus', 'polymorphic-components', 'headless-components', 'component-api-design'],
+    objectives: ['Offer a few named looks in place of many yes-or-no props', 'Name colours after their job, and change the theme with one attribute', 'Give the page places to fill, and let it choose the element', 'Make a group of controls work with the keyboard', 'Share the behaviour of a component without its look', 'Design props that are easy to use correctly', 'Put components into a package that works in every app', 'Agree with several teams on what they share, and let a tool check it'],
+    lessons: ['component-variants', 'tokens-and-theming', 'slot-pattern', 'keyboard-and-focus', 'polymorphic-components', 'headless-components', 'component-api-design', 'component-library-architecture', 'design-system-architecture'],
   },
 ]

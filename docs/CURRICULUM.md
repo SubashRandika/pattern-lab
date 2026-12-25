@@ -10,7 +10,7 @@ The master prompt and its curriculum update name about 350 topics. Many are the 
 
 Each subject therefore gets **one lesson** (D-10). Its other names become **aliases**, so searching "Windowing" finds List Virtualization. Names that only repeat a lesson's title are left out of the tables.
 
-That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 88 are published.
+That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 intermediate, 41 advanced and 9 expert. Lessons in **bold** are published; the others are planned. 90 are published.
 
 **Checked 2026-12-12** against everything that the installed React 19.3.1 and React DOM export, and against the documentation that comes with Next.js 16.5.1. No lesson was missing, and 14 rows gained names. react.dev could not be opened during this check, so read the matching page there before writing a lesson (CLAUDE.md section 6.6). These exports need no lesson: `createElement`, `isValidElement`, `Fragment`, `createRoot` and `captureOwnerStack`.
 
@@ -154,8 +154,8 @@ That makes **98 lessons**: 60 full and 38 short. 14 are for beginners, 34 interm
 | --- | --- | --- | --- | --- |
 | **Component Variants** | CP | Intermediate | Full |  |
 | **Tokens and Theming** | AR | Intermediate | Full | Design Tokens, Theme Provider Architecture, Theming and Dynamic Themes |
-| Component Library Architecture | AR | Expert | Short | Shared Component Library Architecture, Reusable Component Architecture, Advanced React Library Design, API Compatibility, Component Versioning |
-| Design System Architecture | AR | Expert | Short | Design System Governance, Component Documentation Architecture, Storybook-Based Component Development |
+| **Component Library Architecture** | AR | Expert | Short | Shared Component Library Architecture, Reusable Component Architecture, Advanced React Library Design, API Compatibility, Component Versioning |
+| **Design System Architecture** | AR | Expert | Short | Design System Governance, Component Documentation Architecture, Storybook-Based Component Development |
 
 ### Testing
 
@@ -244,12 +244,12 @@ Paths are data. Progress counts published lessons only, and a path with none pub
 | Forms and Interactive UI | **Events** → **Building Forms** → **Form Validation** → **Keyboard and Focus** → **Form Actions** → **Optimistic Updates** → **Dynamic and Multi-Step Forms** |
 | Advanced React APIs | **Refs** → **Effects** → **Refs as Props** → **Portals** → **Browser APIs** → **Imperative Handles** → **Layout and Insertion Effects** → **Effect Events** → **Third-Party Widgets** → **Real-Time UI** |
 | Server and Client Rendering | **Rendering Strategies** → **Server and Client Components** → **The Server-Client Boundary** → **Fetching Data** → **Server Functions** → **Hydration** → **Streaming** |
-| Component Libraries and Design Systems | **Component Variants** → **Tokens and Theming** → **Slot Pattern** → **Keyboard and Focus** → **Polymorphic Components** → **Headless Components** → **Component API Design** → Component Library Architecture → Design System Architecture |
+| Component Libraries and Design Systems | **Component Variants** → **Tokens and Theming** → **Slot Pattern** → **Keyboard and Focus** → **Polymorphic Components** → **Headless Components** → **Component API Design** → **Component Library Architecture** → **Design System Architecture** |
 | Scalable React Architecture | **Feature-Based Architecture** → **Layers and Data Access** → **Routes and App Shell** → **Provider Composition** → **Dependency Injection** → Plugin Architecture → Modular Frontend Architecture → Monorepos and Packages → Micro-Frontends |
 | Testing React | **Testing Components** → **Testing Hooks, Context and Reducers** → **Testing Async UI** → **Visual and Accessibility Testing** → **Testing Strategy** |
 | Working with Existing Code | Class Components → Higher-Order Components → Container and Presentational Components → Reading Old React Code |
 
-React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81), Async UI and Resilience (D-84, D-86, D-88, D-90), React State Architecture (D-67, D-94, D-96), Forms and Interactive UI (D-92, D-96), Server and Client Rendering (D-106), Advanced React APIs (D-98, D-106, D-108), Testing React (D-100, D-110) and Reusable Logic and Custom Hooks (D-81, D-114) are complete. Scalable React Architecture is published with five of its nine lessons (D-112, D-114), and Component Libraries and Design Systems with seven of its nine (D-116). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
+React Foundations, React Design Patterns Foundations, Rendering and Performance (D-69, D-71, D-73), Component Composition Mastery (D-75, D-78), Advanced React Patterns (D-81), Async UI and Resilience (D-84, D-86, D-88, D-90), React State Architecture (D-67, D-94, D-96), Forms and Interactive UI (D-92, D-96), Server and Client Rendering (D-106), Advanced React APIs (D-98, D-106, D-108), Testing React (D-100, D-110), Reusable Logic and Custom Hooks (D-81, D-114) and Component Libraries and Design Systems (D-116, D-118) are complete. Scalable React Architecture is published with five of its nine lessons (D-112, D-114). Adding a lesson to a path makes it unfinished again for learners who completed it (see the known issues in [PROGRESS.md](PROGRESS.md#known-issues)).
 
 ## 5. Definition of done for a lesson
 
@@ -280,7 +280,7 @@ Guides in **bold** are published.
 | **Suspense or conditional loading** | **Suspense**, **Conditional Rendering** |
 | **Manual memoization or the React Compiler** | **Memoization**, **The React Compiler** |
 | **Server or Client Components** | **Server and Client Components**, **The Server-Client Boundary** |
-| Headless or pre-styled components | **Headless Components**, Component Library Architecture |
+| **Headless or pre-styled components** | **Headless Components**, **Component Library Architecture** |
 | **Feature-based or layered architecture** | **Feature-Based Architecture**, **Layers and Data Access** |
 
 Composition or inheritance is answered in Composition over Configuration, and local or server state in Server State and Client State. Neither needs a guide of its own.
@@ -317,7 +317,8 @@ Composition or inheritance is answered in Composition over Configuration, and lo
 | 25, in Phase 36 | Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture” | Done: opens Scalable React Architecture with three of its nine lessons |
 | 26, in Phase 37 | Provider Composition, Dependency Injection, Observer and Pub/Sub | Done: Reusable Logic and Custom Hooks is complete with nine lessons. Scalable React Architecture has five of its nine |
 | 27, in Phase 38 | Component Variants, Tokens and Theming, and the guide “Controlled or uncontrolled components” | Done: opens Component Libraries and Design Systems with seven of its nine lessons. Every path but Working with Existing Code now has lessons |
+| 28, in Phase 39 | Component Library Architecture, Design System Architecture, and the guide “Headless or pre-styled components” | Done: Component Libraries and Design Systems is complete with nine lessons |
 
-After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch is Component Library Architecture and Design System Architecture, which complete the path Component Libraries and Design Systems, and the guide “Headless or pre-styled components”, which needs the first of them.
+After that, choose each batch with the rules in CLAUDE.md section 6.7. The suggested next batch is Class Components, Higher-Order Components, Container and Presentational Components, and Reading Old React Code. They make the whole path Working with Existing Code, the only one without a lesson. With them comes the last guide, “Custom Hooks, Render Props or Higher-Order Components”, which needs one of them. After that, only the four lessons that complete Scalable React Architecture are left.
 
 The map is a plan, not a promise. Each batch is approved on its own, and what learners do with one batch can change the next.

@@ -120,4 +120,4 @@ So adding is not always safe: it depends on whether a value goes in or comes out
 - [x] **1. Component Library Architecture**, with small packages in its tests that are built and used as an app would
 - [x] **2. Design System Architecture**, with its rules run by ESLint, and its list of components made from real stories
 - [x] **3. The guide “Headless or pre-styled components”**
-- [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
+- [x] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).

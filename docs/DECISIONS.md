@@ -622,3 +622,19 @@ The lessons were not compared with react.dev, whose pages could not be read from
 - **A picker with real radio buttons** gave its value to a form without any state, and a choice ran no component. With both ways in one component, a choice made while the page had no value yet was lost when the value arrived.
 - **Not tried:** other browsers and a real device. That scroll bars follow `color-scheme` was seen once in a script, and has no test.
 The lessons were not compared with react.dev, whose pages could not be read from the development session.
+
+## D-118 The twenty-eighth batch: a package, a system, and what to build on
+**Accepted, 2026-12-25.**
+- **Component Library Architecture** owns the package: what the app brings, the entries, the build, and which version number a change needs. It recommends a build with TypeScript alone, file by file, because that keeps `'use client'`, has each context once, and writes the types.
+- **Design System Architecture** owns what several teams agree on: what belongs in the system, how a component gets in and out, a list made from the stories, and rules that a tool checks. How a team decides is advice, and the lesson says so.
+- **Both lessons are short** and end at Proficient. The playground builds no packages, and runs no lint rules or Storybook.
+- **The guide “Headless or pre-styled components”** recommends headless components for an app with a strong look of its own, dressed once in components of that app. Pre-styled ones are right when no look of its own is needed, or nobody would take care of it. Its first technical question is whether the browser has an element that does the work.
+- **Paths.** Component Libraries and Design Systems is complete with nine lessons. A learner who had completed its seven has two more to do.
+- **Not a change to the app:** the samples of Design System Architecture may import with `../`, as those of the three lessons on folders, layers and routes. The list is in `eslint.config.mjs`.
+
+## D-119 What the twenty-eighth batch rests on
+**Accepted, 2026-12-25.** Seen with React 19.3.1, esbuild 0.28.2, Vite 8.4.2, TypeScript 6.0.3, ESLint 10.16.0, Radix UI 1.8.4 and Edge 159. Look at it again after a large update of any of them. The details are in the [plan](superpowers/plans/2026-12-25-phase-39-twenty-eighth-batch.md).
+- **Tested each time:** small packages that are built and used as an app would, the lint rules of the lesson on its three offices, the list of components made from the stories, and the same checks on a pre-styled and a headless dialog.
+- **Seen once, without a test:** in a Next.js build, the package built file by file worked, and the one in a single file stopped with “createContext is not a function”. `npm pack --dry-run` left the sources out. Escape closed a `<dialog>` in Edge.
+- **Not tried:** publishing to npm, how npm answers to two versions of React, webpack, a running Storybook, and real pre-styled libraries. The guide uses a small one of our own in their place.
+The lessons were not compared with react.dev, whose pages could not be read from the development session.

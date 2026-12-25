@@ -118,6 +118,10 @@ The playground takes `.ts` and `.tsx` files only. Put the CSS of a lesson into a
 
 jsdom follows CSS tokens, `light-dark()` and `color-scheme`, so a check can read the colour of an element. It always counts as a light system: on a light computer, a check of the system's choice would pass a wrong solution. Test that choice in a browser test, as Tokens and Theming does.
 
+The heads of a table are plain text: a backtick shows as it is, and a head may not be empty.
+
+To test how a package behaves in an app, build a small one in `node_modules/.cache`, and remove it after the test, as Component Library Architecture does. TypeScript takes two packages with the same name and version for one, so give each its own version. A sample is a `.ts` or `.tsx` file, so show a `package.json` as `package-json.ts`.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide
