@@ -112,5 +112,5 @@ Tried on 2026-12-24 with React 19.3.1 in a temporary test that is removed again,
 
 - [x] **1. Component Variants**, with its visualization, playground and challenge. The starter of the challenge passes two of the seven checks. That a class of the page loses to a later rule, and wins against a layer, is tried in Edge, in a browser test that stays
 - [x] **2. Tokens and Theming**, with its visualization, playground and challenge. The starter of the challenge passes two of the seven checks. A browser test for what only a browser shows: `color-scheme`, the system's choice, a portal, printing, forced colours and a canvas
-- [ ] **3. The guide “Controlled or uncontrolled components”.**
+- [x] **3. The guide “Controlled or uncontrolled components”.** It recommends controlled for the campsite, and a small field around the picker when more plain forms come. The guide test in `e2e` now uses the category Testing as the one without a guide, because this guide belongs to Building Forms too
 - [ ] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
