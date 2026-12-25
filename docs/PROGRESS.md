@@ -50,10 +50,10 @@ Last updated: 2026-12-25
 - **Phase 40, twenty-ninth batch.** Class Components, Higher-Order Components, Container and Presentational Components, Reading Old React Code, and the guide “Custom Hooks, Render Props or Higher-Order Components”. The [plan](superpowers/plans/2026-12-25-phase-40-twenty-ninth-batch.md) was approved on 2026-12-25, and the phase was merged on the same day as pull request #36. All four lessons, the guide, the new path Working with Existing Code and the documents are done. See D-120 and D-121. Content only. The full check passed (3,074 unit tests and 49 samples that must fail, 733 browser tests).
 
 ## In progress
-- **Phase 41, thirtieth batch.** Plugin Architecture, Modular Frontend Architecture, Monorepos and Packages, and Micro-Frontends. The [plan](superpowers/plans/2026-12-25-phase-41-thirtieth-batch.md) was approved by the product owner on 2026-12-25.
+- **Phase 41, thirtieth batch.** Plugin Architecture, Modular Frontend Architecture, Monorepos and Packages, and Micro-Frontends. The [plan](superpowers/plans/2026-12-25-phase-41-thirtieth-batch.md) was approved by the product owner on 2026-12-25. All four lessons, the path Scalable React Architecture, now complete with nine lessons, and the documents are done. With them the lesson map is complete: 98 lessons, 12 guides and 15 paths. See D-122 and D-123. Content only. The full check passed (3,165 unit tests and 49 samples that must fail, 763 browser tests). In its first run one unit test failed, a timing check of Coordinating Async UI. It passed five times out of five alone, and in two more runs of all unit tests. The phase waits for the merge.
 
 ## Remaining
-- **Phase 42 and later:** not decided. Phase 41 writes the last lessons of the map in [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 42 and later:** not decided. Phase 41 wrote the last lessons of the map in [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -75,12 +75,12 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - A table with many columns scrolls sideways on a phone, in a region that cannot take the focus (axe `scrollable-region-focusable`). In Phase 25, two four-column tables became lists to avoid it. Making the region focusable needs a change to the app.
 - The browser test of State Machines that pauses an upload reads the percentage after the pause, and expects the part on its way to add 10. On a loaded computer that part can arrive before the test reads, and the test fails. It passed when run again. A test that records every change of the status would not depend on the timing.
 - In the first full check of Phase 36, two unit tests failed: one of Rendering Strategies, which expects a slow part of a page to arrive after the first piece, and the scene test of Transitions, which looks at React between two moments. Both passed five times out of five alone, and in the second full check. The likely cause is a busy computer; run them again before looking for a fault.
-- The tests of Coordinating Async UI run in real time, about 20 seconds, because the 0.3 s between reveals is what they check. On a heavily loaded computer one can fail; run it again before looking for a fault.
+- The tests of Coordinating Async UI run in real time, about 20 seconds, because the 0.3 s between reveals is what they check. On a heavily loaded computer one can fail; run it again before looking for a fault. It happened in the first full check of Phase 41: the check of its challenge that the old match stays has 200 milliseconds to look.
 - Run as a background job of the Claude Code shell, `npm run check` fails at the build: Turbopack cannot start Node for PostCSS (exit code 0xc0000142). The same build passes in the foreground. Start the check in a console of its own instead, for example with PowerShell `Start-Process cmd -WindowStyle Hidden`, and write its output to a log.
 - Leave the computer alone during the browser tests. After Phase 37 they ran once more, while other tests and scripts ran beside them. Three tests ran out of time (all steps on a small laptop, and one each in Testing Strategy and in Visual and Accessibility Testing). Alone, all three files passed.
 
 ## Next actions
-1. Phase 41: all four lessons are written. Next is the finish: the path, the links between lessons, the full check and the documents.
+1. Phase 41: the product owner reviews and merges the pull request. Then decide what comes after the lesson map. The proposal is to try the app with a few learners before anything new is written.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 

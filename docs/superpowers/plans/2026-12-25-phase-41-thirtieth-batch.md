@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 40. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** approved by the product owner on 2026-12-25. Tasks 1 to 5 are done, and the phase waits for the full check.
+**Status:** approved by the product owner on 2026-12-25. All tasks are done, the full check passed, and the phase waits for the merge.
 
 ## Constraints
 
@@ -150,4 +150,4 @@ The registry question is also a matter of security: whoever owns that name on th
 - [x] **2. Modular Frontend Architecture**
 - [x] **3. Monorepos and Packages**, with tests that run npm offline
 - [x] **4. Micro-Frontends**, with a browser test of two apps that are built separately
-- [ ] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
+- [x] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
