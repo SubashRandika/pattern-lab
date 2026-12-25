@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-25
 
-**Current phase:** Phase 39, Twenty-Eighth Batch of Lessons, on the branch `phase-39-twenty-eighth-batch`. See the [plan](superpowers/plans/2026-12-25-phase-39-twenty-eighth-batch.md).
+**Current phase:** Phase 40, Twenty-Ninth Batch of Lessons, on the branch `phase-40-twenty-ninth-batch`. See the [plan](superpowers/plans/2026-12-25-phase-40-twenty-ninth-batch.md), which waits for approval.
 
 ## Completed
 - **Phase 0, specification.** Approved 2026-12-11.
@@ -46,12 +46,13 @@ Last updated: 2026-12-25
 - **Phase 36, twenty-fifth batch.** Approved 2026-12-24, merged as pull request #32. Feature-Based Architecture, Layers and Data Access, Routes and App Shell, and the guide “Feature-based or layered architecture”, which open the path Scalable React Architecture. See D-112 and D-113. Content only. The full check passed (2,732 unit tests and 49 samples that must fail, 672 browser tests) in its second run. In the first, two older tests that depend on timing failed (see the known issues). See the [plan](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 - **Phase 37, twenty-sixth batch.** Provider Composition, Dependency Injection, and Observer and Pub/Sub. Approved 2026-12-24, merged as pull request #33. With them, the path Reusable Logic and Custom Hooks is complete with nine lessons, and Scalable React Architecture has five of its nine. See D-114 and D-115, and the [plan](superpowers/plans/2026-12-24-phase-37-twenty-sixth-batch.md). Content only. In the full check, 2,818 unit tests and 49 samples that must fail passed, and 688 of 689 browser tests. The one that failed is the paused upload of State Machines, which measures time (see the known issues); run again alone, it passed six times out of six.
 - **Phase 38, twenty-seventh batch.** Component Variants, Tokens and Theming, and the guide “Controlled or uncontrolled components”. The [plan](superpowers/plans/2026-12-24-phase-38-twenty-seventh-batch.md) was approved on 2026-12-24, and the phase was merged on 2026-12-25 as pull request #34. Both lessons, the guide, the new path Component Libraries and Design Systems with seven of its nine lessons, and the documents are done. See D-116 and D-117. Content, and one approved change to the app: the category buttons of the Pattern Library may wrap. In the first full run, 708 of 709 browser tests passed; the last one found that the name of the new category was too wide for a 320 px screen with more space in the text. After the change, everything passed: 2,893 unit tests and 49 samples that must fail, and 709 browser tests.
+- **Phase 39, twenty-eighth batch.** Component Library Architecture, Design System Architecture, and the guide “Headless or pre-styled components”. The [plan](superpowers/plans/2026-12-25-phase-39-twenty-eighth-batch.md) was approved on 2026-12-25, and the phase was merged on the same day as pull request #35. Component Library Architecture, Design System Architecture and the guide “Headless or pre-styled components” are done, and so are the path Component Libraries and Design Systems, now complete with nine lessons, and the documents. See D-118 and D-119. Content only. The full check passed (2,945 unit tests and 49 samples that must fail, 715 browser tests).
 
 ## In progress
-- **Phase 39, twenty-eighth batch.** Component Library Architecture, Design System Architecture, and the guide “Headless or pre-styled components”. The [plan](superpowers/plans/2026-12-25-phase-39-twenty-eighth-batch.md) was approved on 2026-12-25. Component Library Architecture, Design System Architecture and the guide “Headless or pre-styled components” are done, and so are the path Component Libraries and Design Systems, now complete with nine lessons, and the documents. See D-118 and D-119. Content only. The full check passed (2,945 unit tests and 49 samples that must fail, 715 browser tests). It waits for the merge.
+- **Phase 40, twenty-ninth batch.** Class Components, Higher-Order Components, Container and Presentational Components, Reading Old React Code, and the guide “Custom Hooks, Render Props or Higher-Order Components”. The [plan](superpowers/plans/2026-12-25-phase-40-twenty-ninth-batch.md) is written.
 
 ## Remaining
-- **Phase 40 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
+- **Phase 41 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
 
 ## How to check the project
 `npm run check` runs everything: types, lint, unit tests, build, page sizes, browser tests.
@@ -76,7 +77,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Leave the computer alone during the browser tests. After Phase 37 they ran once more, while other tests and scripts ran beside them. Three tests ran out of time (all steps on a small laptop, and one each in Testing Strategy and in Visual and Accessibility Testing). Alone, all three files passed.
 
 ## Next actions
-1. Phase 39: the product owner reviews and merges the pull request. Then plan Phase 40.
+1. Phase 40: the product owner approves the plan. Then Class Components.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 
