@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 38. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** waiting for the approval of the product owner.
+**Status:** approved by the product owner on 2026-12-25.
 
 ## Constraints
 
@@ -95,6 +95,15 @@ So adding is not always safe: it depends on whether a value goes in or comes out
 - **Component Libraries and Design Systems** is complete with nine lessons. The two new ones come last, after Component API Design. A learner who has completed its seven lessons has to do two more, as with every path that grows.
 - Related lessons: Component Library Architecture with Component API Design, Bundles and Assets and Server and Client Components; Design System Architecture with Component Library Architecture, Tokens and Theming and Visual and Accessibility Testing. The nearest of them link back. The guide links to Headless Components and Component Library Architecture.
 
+## Changes during the work
+
+- **Component Library Architecture.** The shared value is the region, which decides the currency, and not the theme: Tokens and Theming advises against a theme in a context.
+- The recommended build is TypeScript alone, without a bundler. It writes one file for each source, so it keeps `'use client'`, has each context once, and writes the types.
+- **A Next.js build** with the lesson's own files, in a folder that is removed again: the package built file by file worked, with its provider in a server layout. The package in one file stopped the build with “createContext is not a function”. The tests of the lesson do not repeat this build.
+- That `files` keeps the sources at home was tried once with `npm pack --dry-run`. How npm answers to two versions of React was not tried.
+- A new value that goes in is, by our advice, the second number, with a word in the notes. The lesson says that this is a decision.
+- TypeScript takes two packages with the same name and version for one, so each package in the tests has a version of its own.
+
 ## Left for later
 
 - Monorepos and Packages, and the other three lessons that complete Scalable React Architecture.
@@ -103,7 +112,7 @@ So adding is not always safe: it depends on whether a value goes in or comes out
 
 ## Tasks
 
-- [ ] **1. Component Library Architecture**, with small packages in its tests that are built by esbuild and Vite and used as an app would
+- [x] **1. Component Library Architecture**, with small packages in its tests that are built and used as an app would
 - [ ] **2. Design System Architecture**, with its rules run by ESLint, and its list of components made from real stories
 - [ ] **3. The guide “Headless or pre-styled components”**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).

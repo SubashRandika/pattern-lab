@@ -1340,4 +1340,19 @@ export const topics: Topic[] = [
     objectives: ['Name colours after their job, and keep their values in one place', 'Choose the theme of a page or a part with one attribute, and follow the computer until somebody chooses', 'Find out why a part does not follow the theme'],
     related: ['component-variants', 'context-provider', 'portals', 'hydration', 'persisting-state'],
   },
+  {
+    id: 'component-library-architecture', slug: 'component-library-architecture', title: 'Component Library Architecture',
+    summary: 'Put components into a package that works in every app: what the app brings, what it may import, and what a new version may change.',
+    pitch: '`TillApp` brings its own `react`, and imports `PriceTag` and `RegionProvider` from `@corner/ui`. The package has two entries, one `RegionContext` for both, and no `react` of its own.',
+    figure: [
+      { shape: 'frame', box: [6, 8, 188, 114] }, { shape: 'circle', box: [22, 43, 44, 44] }, { arrow: [72, 65, 94, 65] },
+      { shape: 'square', box: [100, 24, 78, 82] }, { shape: 'triangle', box: [112, 36, 24, 22], cut: true }, { shape: 'bar', box: [144, 42, 24, 12], cut: true }, { shape: 'ring', box: [126, 68, 28, 28], cut: true },
+    ],
+    aliases: ['Shared Component Library Architecture', 'Reusable Component Architecture', 'Advanced React Library Design', 'API Compatibility', 'Component Versioning', 'npm Package', 'Peer Dependencies', 'Semantic Versioning', 'Package Exports', 'Tree Shaking', 'Duplicate React', 'Invalid Hook Call'],
+    category: 'design-systems', classification: 'architecture', difficulty: 'expert', minutes: 35,
+    secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Component API Design', 'Context Provider', 'JavaScript modules', 'npm packages'],
+    objectives: ['Decide what the app brings, and what it may import', 'Build and test a package so that it works in an app as it does at home', 'Choose the version number for a change'],
+    related: ['component-api-design', 'bundles-and-assets', 'server-and-client-components', 'feature-based-architecture', 'component-variants'],
+  },
 ]
