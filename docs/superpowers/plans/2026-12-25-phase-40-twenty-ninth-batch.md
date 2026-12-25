@@ -156,4 +156,4 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 - [x] **3. Container and Presentational Components**
 - [x] **4. Reading Old React Code**, with a test for each line of its table that says what React does
 - [x] **5. The guide “Custom Hooks, Render Props or Higher-Order Components”**
-- [ ] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
+- [x] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
