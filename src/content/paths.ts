@@ -87,10 +87,10 @@ export const paths: LearningPath[] = [
   },
   {
     id: 'scalable-react-architecture', slug: 'scalable-react-architecture', title: 'Scalable React Architecture',
-    summary: 'How to keep a large app easy to change: what belongs together, what each part may know, and what stays on the screen while the address changes.',
+    summary: 'How to keep a large app easy to change: what belongs together, what each part may know, what stays on the screen while the address changes, and how several teams share the work.',
     prerequisites: ['Children Composition', 'Custom Hooks', 'Actions', 'Error Boundaries', 'Server and Client Components'],
-    objectives: ['Group files by what the app is about, and decide which way imports may point', 'Keep the addresses, names and answers of a server out of the components', 'Put what stays into a layout, keep pages thin, and check who is signed in where the data is read', 'Put providers in the right order and place, and choose services from above'],
-    lessons: ['feature-based-architecture', 'layers-and-data-access', 'routes-and-app-shell', 'provider-composition', 'dependency-injection'],
+    objectives: ['Group files by what the app is about, and decide which way imports may point', 'Keep the addresses, names and answers of a server out of the components', 'Put what stays into a layout, keep pages thin, and check who is signed in where the data is read', 'Put providers in the right order and place, and choose services from above', 'Let other people add parts to an app, and survive a part that fails', 'Find the borders between teams, and decide whether they need modules, packages or releases of their own'],
+    lessons: ['feature-based-architecture', 'layers-and-data-access', 'routes-and-app-shell', 'provider-composition', 'dependency-injection', 'plugin-architecture', 'modular-frontend-architecture', 'monorepos-and-packages', 'micro-frontends'],
   },
   {
     id: 'component-libraries-and-design-systems', slug: 'component-libraries-and-design-systems', title: 'Component Libraries and Design Systems',

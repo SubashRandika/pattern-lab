@@ -531,7 +531,7 @@ export const topics: Topic[] = [
     secondary: ['design-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: full,
     prerequisites: ['Lists and keys', 'Union types in TypeScript'],
     objectives: ['Recognise when data should decide which components a page has', 'Build a list of kinds that has an answer for every block', 'Decide what belongs in the data, and what stays in the code'],
-    related: ['slot-pattern', 'keys-and-identity', 'code-splitting'],
+    related: ['slot-pattern', 'keys-and-identity', 'code-splitting', 'plugin-architecture'],
   },
   {
     id: 'component-api-design', slug: 'component-api-design', title: 'Component API Design',
@@ -621,7 +621,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-18', sections: full,
     prerequisites: ['Components and props', 'Effects'],
     objectives: ['Tell which errors a boundary catches, and handle the others where they happen', 'Place boundaries so that a failing part takes only itself off the page', 'Report each error once, and start a boundary again with Try again or a key'],
-    related: ['render-props', 'dynamic-composition', 'suspense', 'recovering-from-failure', 'testing-async-ui', 'routes-and-app-shell', 'class-components'],
+    related: ['render-props', 'dynamic-composition', 'suspense', 'recovering-from-failure', 'testing-async-ui', 'routes-and-app-shell', 'class-components', 'plugin-architecture'],
   },
   {
     id: 'actions', slug: 'actions', title: 'Actions',
@@ -869,7 +869,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'situational', source: { from: 'react', since: '18' }, reviewed: '2026-12-21', sections: full,
     prerequisites: ['Efficient Context', 'Effects', 'Transitions'],
     objectives: ['Read a value outside React with useSyncExternalStore, in the browser and on the server, and miss no change', 'Let each part choose what it needs, so that a change runs only the parts whose choice changed', 'Say what a store costs, and when state, a context or a store is right'],
-    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state', 'browser-apis', 'hydration', 'real-time-ui', 'observer-and-pub-sub'],
+    related: ['efficient-context', 'custom-hooks', 'list-virtualization', 'persisting-state', 'composing-state', 'browser-apis', 'hydration', 'real-time-ui', 'observer-and-pub-sub', 'plugin-architecture'],
   },
   {
     id: 'state-machines', slug: 'state-machines', title: 'State Machines',
@@ -1171,7 +1171,7 @@ export const topics: Topic[] = [
     secondary: ['component-pattern'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-24', sections: full,
     prerequisites: ['Effect Events', 'Refs', 'Portals'],
     objectives: ['Make a widget once, change it through its methods, and destroy it when it leaves', 'Let the widget and the page talk to each other without going round in circles, and put React content inside it', 'Decide whether a library is worth wrapping, and what people need who cannot use it'],
-    related: ['effect-events', 'refs', 'portals', 'imperative-handles', 'code-splitting'],
+    related: ['effect-events', 'refs', 'portals', 'imperative-handles', 'code-splitting', 'micro-frontends'],
   },
   {
     id: 'real-time-ui', slug: 'real-time-ui', title: 'Real-Time UI',
@@ -1232,7 +1232,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Children Composition', 'Custom Hooks', 'Server and Client Components'],
     objectives: ['Group files by what the app is about, and say what each group shows to the others', 'Decide which way imports may point, and let a rule check it', 'Tell what belongs in shared, and when to repeat code instead'],
-    related: ['component-api-design', 'children-composition', 'server-client-boundary', 'code-splitting', 'layers-and-data-access', 'routes-and-app-shell'],
+    related: ['component-api-design', 'children-composition', 'server-client-boundary', 'code-splitting', 'layers-and-data-access', 'routes-and-app-shell', 'modular-frontend-architecture'],
   },
   {
     id: 'layers-and-data-access', slug: 'layers-and-data-access', title: 'Layers and Data Access',
@@ -1247,7 +1247,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Actions', 'Error Boundaries', 'Server and Client Components'],
     objectives: ['Keep what a server calls things in one file, and give the app words of its own', 'Decide which failures a caller gets as an answer, and which as an error', 'Tell when a layer helps, and when it only passes calls on'],
-    related: ['feature-based-architecture', 'fetching-data', 'server-client-boundary', 'testing-strategy', 'dependency-injection', 'container-and-presentational'],
+    related: ['feature-based-architecture', 'fetching-data', 'server-client-boundary', 'testing-strategy', 'dependency-injection', 'container-and-presentational', 'modular-frontend-architecture'],
   },
   {
     id: 'routes-and-app-shell', slug: 'routes-and-app-shell', title: 'Routes and App Shell',
@@ -1262,7 +1262,7 @@ export const topics: Topic[] = [
     secondary: ['component-pattern'], standing: 'recommended', source: { from: 'next' }, reviewed: '2026-12-24', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Children Composition', 'Server and Client Components', 'Error Boundaries'],
     objectives: ['Put what stays into a layout, and group the pages that share it', 'Keep pages thin, and let the menu find out where the visitor is', 'Decide where to check who is signed in'],
-    related: ['children-composition', 'streaming', 'error-boundaries', 'layers-and-data-access', 'provider-composition'],
+    related: ['children-composition', 'streaming', 'error-boundaries', 'layers-and-data-access', 'provider-composition', 'micro-frontends'],
   },
   {
     id: 'provider-composition', slug: 'provider-composition', title: 'Provider Composition',
@@ -1293,7 +1293,7 @@ export const topics: Topic[] = [
     secondary: ['architecture'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-24', sections: full,
     prerequisites: ['Context Provider', 'Effects', 'Custom Hooks'],
     objectives: ['Hand a service to a component with a prop, a context or a component', 'Make a service once, and move cleanly to another one', 'Decide what to hand over, and what to import'],
-    related: ['context-provider', 'layers-and-data-access', 'testing-hooks', 'children-composition'],
+    related: ['context-provider', 'layers-and-data-access', 'testing-hooks', 'children-composition', 'plugin-architecture'],
   },
   {
     id: 'observer-and-pub-sub', slug: 'observer-and-pub-sub', title: 'Observer and Pub/Sub',
@@ -1353,7 +1353,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Component API Design', 'Context Provider', 'JavaScript modules', 'npm packages'],
     objectives: ['Decide what the app brings, and what it may import', 'Build and test a package so that it works in an app as it does at home', 'Choose the version number for a change'],
-    related: ['component-api-design', 'bundles-and-assets', 'server-and-client-components', 'feature-based-architecture', 'component-variants'],
+    related: ['component-api-design', 'bundles-and-assets', 'server-and-client-components', 'feature-based-architecture', 'component-variants', 'monorepos-and-packages'],
   },
   {
     id: 'design-system-architecture', slug: 'design-system-architecture', title: 'Design System Architecture',

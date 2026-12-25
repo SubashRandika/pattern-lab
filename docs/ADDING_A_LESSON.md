@@ -126,6 +126,16 @@ Long names of code do not wrap in a table. At 360 pixels, a table of two columns
 
 TypeScript does not miss a required prop that a function component has in its `defaultProps`, although React 19 ignores them. So types that pass do not show that an old sample works: render it in a test.
 
+Keep the hints of a playground short. When they do not fit into a window of 1280 by 760, their panel scrolls and cannot take the focus, and axe reports it.
+
+The code view shows only the name of a file. When several samples are called `index.ts` or `package-json.ts`, write the path in a comment on the first line, and count the marked lines after that.
+
+A test that starts npm takes the `npm_*` variables out of the environment, or the inner npm works in the wrong folder. Set `npm_config_offline` and a registry address where nobody answers, so that an invented name is never asked for on the public registry. Monorepos and Packages has an example.
+
+Playwright adds `Access-Control-Allow-Origin` to every answer that `route.fulfill` gives. To test a server that does not allow the page, start a real one. In a unit test, `act` throws an error that a second root reports, although the page itself would go on: look at such errors in a browser test. Micro-Frontends has both.
+
+The documentation of the installed Next.js is in `node_modules/next/dist/docs`, and can be read without a network.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide

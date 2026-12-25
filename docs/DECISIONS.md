@@ -654,3 +654,21 @@ The lessons were not compared with react.dev, whose pages could not be read from
 - **Seen by compiling:** TypeScript does not miss a required prop that a function has in its `defaultProps`.
 - **Not tried:** any older version of React, Redux’s `connect`, codemods, and React 18.3. What the lessons say about them is from general knowledge of their documentation, and Reading Old React Code says so about older versions.
 The lessons were not compared with react.dev, whose pages could not be read from the development session.
+
+## D-122 The thirtieth batch: four steps to a larger app, and the end of the map
+**Accepted, 2026-12-25.**
+- **Each lesson goes one step further than the one before.** **Plugin Architecture** owns parts that the app does not know. **Modular Frontend Architecture** owns borders between teams in one app. **Monorepos and Packages** owns several packages in one repository. **Micro-Frontends** owns parts that are released apart. Each says when the step before it is enough.
+- **All four are situational.** A small app needs none of them, and each lesson has a mistake or a question about using it too early.
+- **Plugin Architecture is full, the others are short.** Its challenge checks what a list of plugins does. The other three are about folders, packages and servers, which the playground cannot run.
+- **Micro-Frontends shows three ways:** a link, a part and a frame. A package is not one of them, because the page has to be released again before anybody sees it.
+- **No new guide.** The comparison between the steps is inside the lessons.
+- **Paths.** Scalable React Architecture is complete with nine lessons. A learner who had completed it with five loses the achievement until the four new lessons are done.
+- **The lesson map is complete:** 98 lessons, 12 guides and 15 paths.
+- **Not a change to the app:** `eslint.config.mjs` names three more lessons whose samples import from other folders.
+
+## D-123 What the thirtieth batch rests on
+**Accepted, 2026-12-25.** Seen with React 19.3.1, Next.js 16.5.1, TypeScript 6.0.3, npm 10.9.9, Node 22.23.4, esbuild 0.28.2, Vite 8.4.2 and Edge 159. Look at it again after a large update of any of them. The details are in the [plan](superpowers/plans/2026-12-25-phase-41-thirtieth-batch.md).
+- **Tested each time:** plugins in the real sandbox; two modules that import each other, built in both orders; real repositories made by npm without a network; and parts of a page that are built apart and meet in Edge, with one React and with two.
+- **Seen once, without a test:** Next.js building the TypeScript source of a linked package with and without `transpilePackages`, and one Next.js app below an address of another.
+- **Not tried:** pnpm, Yarn, Turborepo, Nx, Module Federation, single-spa, and browsers other than Edge. The lessons that name them say so.
+The lessons were not compared with react.dev, whose pages could not be read from the development session. The documentation of Next.js comes with its package, and was read there.
