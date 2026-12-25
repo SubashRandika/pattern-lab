@@ -79,7 +79,7 @@ export function Library({ topics, guides }: { topics: Topic[]; guides: GuideCard
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-2">
           <div role="group" aria-label="Category" className="-ml-3 flex flex-wrap">
-            {categories.map((c) => <Button key={c.value} variant="ghost" size="sm" className="text-base" aria-pressed={filters.category === c.value} onClick={() => change({ category: c.value })}>{c.label}</Button>)}
+            {categories.map((c) => <Button key={c.value} variant="ghost" size="sm" className="h-auto min-h-8 max-w-full text-base" aria-pressed={filters.category === c.value} onClick={() => change({ category: c.value })}>{c.label}</Button>)}
           </div>
           <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
             {isFiltered && <Button size="sm" variant="ghost" onClick={clear}>Clear filters</Button>}

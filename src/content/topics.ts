@@ -274,7 +274,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['Props and children', 'useState'],
     objectives: ['Tell when context helps, and when props or children are better', 'Provide a value with a context, and read it with use', 'Say which components run when the value changes'],
-    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores', 'testing-hooks', 'server-and-client-components', 'provider-composition', 'dependency-injection'],
+    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores', 'testing-hooks', 'server-and-client-components', 'provider-composition', 'dependency-injection', 'tokens-and-theming'],
   },
   {
     id: 'keys-and-identity', slug: 'keys-and-identity', title: 'Keys and Identity',
@@ -442,7 +442,7 @@ export const topics: Topic[] = [
     secondary: ['component-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-16', sections: full,
     prerequisites: ['Passing children', 'useState'],
     objectives: ['Notice when a component has a switch for every kind', 'Build each kind from one general part', 'Choose between a prop and a component'],
-    related: ['children-composition', 'compound-components', 'component-api-design', 'structuring-state'],
+    related: ['children-composition', 'compound-components', 'component-api-design', 'structuring-state', 'component-variants'],
   },
   {
     id: 'slot-pattern', slug: 'slot-pattern', title: 'Slot Pattern',
@@ -500,7 +500,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-17', sections: full,
     prerequisites: ['Spreading props', 'Refs', 'Generic types in TypeScript'],
     objectives: ['Recognise when the look and the element are two decisions', 'Build a component whose element the page chooses, with types that follow', 'Choose between an as prop, the page’s own element, and a shared look'],
-    related: ['slot-pattern', 'composition-over-configuration', 'keys-and-identity'],
+    related: ['slot-pattern', 'composition-over-configuration', 'keys-and-identity', 'component-variants'],
   },
   {
     id: 'headless-components', slug: 'headless-components', title: 'Headless Components',
@@ -545,7 +545,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Spreading props', 'Refs', 'Compound components and slots'],
     objectives: ['Start from the pages, and choose names that nobody has to look up', 'Promise as little as possible, and pass on what belongs to the element', 'Open a component one step at a time, and change it without breaking pages'],
-    related: ['composition-over-configuration', 'headless-components', 'polymorphic-components', 'controlled-uncontrolled', 'feature-based-architecture'],
+    related: ['composition-over-configuration', 'headless-components', 'polymorphic-components', 'controlled-uncontrolled', 'feature-based-architecture', 'component-variants'],
   },
   {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
@@ -945,7 +945,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'situational', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: full,
     prerequisites: ['Events', 'Refs', 'Context Provider'],
     objectives: ['Move a floating part out of a box that cuts it off, and know when the top layer does it without a portal', 'Tell what follows React’s tree from what follows the page’s, and handle clicks, presses outside and forms in both', 'Keep a portal usable with the keyboard, and safe on the server'],
-    related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters', 'layout-effects', 'third-party-widgets'],
+    related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters', 'layout-effects', 'third-party-widgets', 'tokens-and-theming'],
   },
   {
     id: 'browser-apis', slug: 'browser-apis', title: 'Browser APIs',
@@ -1096,7 +1096,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Rendering Strategies', 'Server and Client Components', 'Suspense'],
     objectives: ['Say what React expects of the first render in the browser, and what it does when the two differ', 'Show the time, the time zone and other things that only the browser knows, without an error', 'Divide a page into pieces, so that an early click counts and one difference stays small'],
-    related: ['rendering-strategies', 'persisting-state', 'external-stores', 'server-and-client-components', 'streaming'],
+    related: ['rendering-strategies', 'persisting-state', 'external-stores', 'server-and-client-components', 'streaming', 'tokens-and-theming'],
   },
   {
     id: 'streaming', slug: 'streaming', title: 'Streaming',

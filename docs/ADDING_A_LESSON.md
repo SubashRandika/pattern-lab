@@ -114,6 +114,10 @@ React does not let an Effect Event run while rendering, and throws. To test an e
 
 The path of a sample may not have brackets. For a route group such as `(desk)`, call the folder `desk`, and write the real path in a comment on the first line. The code view shows only the name of a file, so two samples on one page need different names: axe reports two regions with the same label. Long paths in a table make it scroll on a phone.
 
+The playground takes `.ts` and `.tsx` files only. Put the CSS of a lesson into a file of text, `styles.ts`, and render it in a `<style>`, as Component Variants does. Say in the lesson that a real app uses a `.css` file.
+
+jsdom follows CSS tokens, `light-dark()` and `color-scheme`, so a check can read the colour of an element. It always counts as a light system: on a light computer, a check of the system's choice would pass a wrong solution. Test that choice in a browser test, as Tokens and Theming does.
+
 Then run `npm run check`. The build stops and lists the problems if the content is incomplete, for example when a file is missing or a question has two right answers. The browser tests take every published lesson from start to Mastered.
 
 ## Adding a comparison guide
@@ -122,7 +126,7 @@ Create `src/content/guides/<id>/` with `guide.ts`, `samples/` and `samples.test.
 
 `decide` holds the questions. Each answer leads to another question (`to`) or to a choice (`choose`). The build checks that every question can be reached, that no answers go round in circles, and that each approach is the choice somewhere.
 
-Give an approach its `lesson` once that lesson is published. The lesson then links to the guide by itself.
+Give an approach its `lesson` once that lesson is published. The lesson then links to the guide by itself. The guide also appears in the library under the category of each of these lessons, so `e2e/guide.spec.ts` needs a category without a guide.
 
 For a claim about speed, measure the time in a production build, not only which components run. With the React Compiler, 300 rows that run can cost almost nothing (D-111).
 
