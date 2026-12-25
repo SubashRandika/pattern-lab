@@ -138,6 +138,11 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 - The alias “Separation of Concerns” belongs to Layers and Data Access already, so it is left out here.
 - That the author of the best-known article advises against the split since hooks came is from general knowledge. The article could not be opened.
 
+- **Reading Old React Code.** Each line of its first three groups has a test. New facts: `defaultProps` are ignored on `memo` and `forwardRef` too, a `javascript:` address is replaced by one that throws, and TypeScript does not miss a required prop that a function has in its `defaultProps`.
+- `use(Context)` worked in the `render` of a class in React 19.3.1, while `useContext` and `useState` threw. The lesson does not recommend it, and a question uses `useContext` instead.
+- `offer-form-1.tsx` has an old method on purpose, so `react/no-deprecated` is off for this one file in `eslint.config.mjs`.
+- That React 18.3 warns about what 19 removes, and that codemods exist, is from general knowledge of the documentation.
+
 ## Left for later
 
 - Plugin Architecture, Modular Frontend Architecture, Monorepos and Packages, and Micro-Frontends. They complete Scalable React Architecture, and with it the lesson map.
@@ -148,6 +153,6 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 - [x] **1. Class Components**, with its visualization, playground and challenge
 - [x] **2. Higher-Order Components**, with its visualization, playground and challenge
 - [x] **3. Container and Presentational Components**
-- [ ] **4. Reading Old React Code**, with a test for each line of its table that says what React does
+- [x] **4. Reading Old React Code**, with a test for each line of its table that says what React does
 - [ ] **5. The guide “Custom Hooks, Render Props or Higher-Order Components”**
 - [ ] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).

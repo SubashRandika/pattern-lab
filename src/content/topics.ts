@@ -1416,4 +1416,18 @@ export const topics: Topic[] = [
     objectives: ['Recognise the split in old code, and say what each half knows', 'Move the logic of a container into a hook, without breaking old pages', 'Decide when a part that only takes props is worth having'],
     related: ['custom-hooks', 'class-components', 'higher-order-components', 'layers-and-data-access', 'testing-components', 'server-and-client-components'],
   },
+  {
+    id: 'reading-old-react-code', slug: 'reading-old-react-code', title: 'Reading Old React Code',
+    summary: 'Look up what an old piece of React does today, find the changes that give no error, and move an app to React 19 in small steps.',
+    pitch: '`PriceTag` and `AuctionPrice` both ask for a default `currency`. In React 19 only one of them gets it, and nothing tells you.',
+    figure: [
+      { shape: 'circle', box: [14, 34, 62, 62] }, { shape: 'triangle', box: [92, 30, 70, 70] }, { shape: 'ring', box: [164, 8, 28, 28] },
+    ],
+    aliases: ['Mixins', 'Legacy Context API', 'Legacy React DOM Rendering APIs', 'Upgrading to React 19', 'Migrating Old React Code', 'defaultProps', 'propTypes', 'createClass', 'ReactDOM.render', 'componentWillReceiveProps', 'useFormState', 'Codemods'],
+    category: 'legacy', classification: 'react-api', difficulty: 'intermediate', minutes: 25,
+    secondary: [], standing: 'legacy', source: { from: 'react' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Class Components', 'Custom Hooks', 'Context Provider'],
+    objectives: ['Sort old code by what React 19 does with it', 'Repair what no longer works, with the smallest change', 'Plan the move to React 19, without rewriting what works'],
+    related: ['class-components', 'higher-order-components', 'container-and-presentational', 'refs-as-props', 'render-props', 'custom-hooks'],
+  },
 ]
