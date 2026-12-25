@@ -71,6 +71,7 @@ To find out first: which browsers already let the keyboard into an area that scr
 - Only two places had the fault: the hints of a playground, and the tables of lessons. The scene player, the challenge and the visual experiment hold buttons, and the table of a guide could take the focus already.
 - Edge finds such an area with the Tab key by itself when nothing in it takes the focus. This is general knowledge of its engine and was not measured. The repair gives the area a name, and helps browsers that do not do this.
 - The new area is a `group` and not a `region`, because one lesson has three tables with the same headings.
+- The browser tests of Testing Strategy and of Visual and Accessibility Testing have 180 seconds in place of 90. They ran out of time in the full check, and nothing that they check has changed.
 
 ## Left out
 

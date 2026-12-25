@@ -35,8 +35,8 @@ Run on 2026-12-25 with Node 22.23.4, Windows 11 and Microsoft Edge.
 | Check | Result |
 | --- | --- |
 | Types and lint | No errors |
-| Unit and component tests | UNITS |
-| Browser tests | BROWSER |
+| Unit and component tests | 3,165 passed, and 49 samples that must fail |
+| Browser tests | 766 passed, four at a time |
 | JavaScript for each page | At most 191 KB, with a limit of 200 KB |
 | Known vulnerabilities in packages (`npm audit`) | None |
 
