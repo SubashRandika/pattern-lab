@@ -91,6 +91,8 @@ Lucide, 16 px beside text, hidden from screen readers when a label is present. I
 | 1024 px and up | Full top bar. Text beside code, or text beside the diagram with code below. |
 | 1280 px and up | Visualize shows text, diagram and code together, without scrolling from 760 px high. |
 
+Words or a table that scroll by themselves go into a `ScrollArea`. It takes the focus only while it scrolls.
+
 A recap uses one row and has to fit on a screen of 1280 by 760 px. A comparison guide is a column of rows, with one table and one set of questions.
 
 Lesson sections have three layouts:
@@ -99,7 +101,7 @@ Lesson sections have three layouts:
 - **Workspace**, for Visualize and Code Playground. It fills the window.
 
 ## Components
-Button, Input, Select, Tabs, Tooltip, Dialog, Popover, Page, Region, Status, Level, Progress, Pips, CodeBlock, LessonNav, Message (empty, error, success), Skeleton, PageHeader, Note, ShapeIcon, ShapeName, PatternFigure, Inline, Logo. Interactive ones use Radix UI for keyboard and screen-reader behaviour.
+Button, Input, Select, Tabs, Tooltip, Dialog, Popover, Page, Region, Status, Level, Progress, Pips, CodeBlock, ScrollArea, LessonNav, Message (empty, error, success), Skeleton, PageHeader, Note, ShapeIcon, ShapeName, PatternFigure, Inline, Logo. Interactive ones use Radix UI for keyboard and screen-reader behaviour.
 
 ## Checks
 `npm run build`, then `npm run test:e2e`, tests every screen in both themes at four widths for accessibility, sideways scrolling and console errors. `e2e/shapes.spec.ts` tests the links between text, diagram and code. `e2e/keyboard.spec.ts` learns and masters a whole lesson without the mouse.

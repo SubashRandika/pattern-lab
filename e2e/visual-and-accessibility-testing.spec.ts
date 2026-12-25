@@ -6,7 +6,8 @@ import { runSamples, samplePage } from './sample-helpers'
 
 // The Playwright samples of the lesson run here as they are written, against its box office and against broken ones.
 
-test.describe.configure({ mode: 'serial', timeout: 90_000 })
+// Each test starts Playwright and a browser several times: up to 46 s alone, and more than three times as long beside the whole suite.
+test.describe.configure({ mode: 'serial', timeout: 180_000 })
 const samples = resolve('src/content/lessons/visual-and-accessibility-testing/samples')
 
 /** The box office with one change to its code. */

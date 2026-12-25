@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 40. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** approved by the product owner on 2026-12-25. All tasks are done, the full check passed, and the phase waits for the merge.
+**Status:** approved by the product owner on 2026-12-25. All tasks are done, the full check passed, and the phase was merged as pull request #37.
 
 ## Constraints
 

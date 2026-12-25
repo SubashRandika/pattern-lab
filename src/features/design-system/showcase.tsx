@@ -7,6 +7,7 @@ import { Inline } from '@/components/ui/inline'
 import { Input } from '@/components/ui/input'
 import { LessonNav } from '@/components/ui/lesson-nav'
 import { Level } from '@/components/ui/level'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import { Logo } from '@/components/ui/logo'
 import { Dialog, DialogClose } from '@/components/ui/dialog'
 import { Popover } from '@/components/ui/popover'
@@ -69,6 +70,7 @@ export function Showcase() {
       </Group>
       <Group title="Lesson navigation"><div className="max-w-sm"><LessonNav current="a" sections={[{ id: 'a', title: 'Discover the problem', href: '/patterns/compound-components/discover', done: true }, { id: 'b', title: 'Understand the concept', href: '/patterns/compound-components/concept', done: false }]} /></div></Group>
       <Group title="Code"><CodeBlock title="example.tsx" code={example} marks={[[2, 2]]} /></Group>
+      <Group title="An area that scrolls"><ScrollArea label="Example of an area that scrolls" className="h-24 max-w-sm overflow-y-auto"><p>While there is more to see than fits, the keyboard can reach this area and scroll it with the arrow keys. In a larger area, the same words would need no scrolling, and the Tab key would go past them. Nobody has to stop at a place where there is nothing to do.</p></ScrollArea></Group>
       <Group title="Empty, error, success and loading">
         <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
           <Message kind="empty" title="Nothing here yet">Finish a section to see it here.</Message>
