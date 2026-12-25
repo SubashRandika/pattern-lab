@@ -1401,4 +1401,19 @@ export const topics: Topic[] = [
     objectives: ['Read a higher-order component, and find where a prop comes from', 'Avoid what goes wrong with them: lost props, equal names, and wrapping while rendering', 'Move the logic into a hook, while the old parts go on working'],
     related: ['custom-hooks', 'render-props', 'class-components', 'refs-as-props', 'memoization', 'children-composition'],
   },
+  {
+    id: 'container-and-presentational', slug: 'container-and-presentational', title: 'Container and Presentational Components',
+    summary: 'Read code that splits each component into one that gets data and one that shows it, and keep the half that is still worth having.',
+    pitch: '`BinListContainer` gets the bins and `BinList` shows them. Today the hook `useBins` does the first job, and parts such as `BinCard` still do the second.',
+    figure: [
+      { shape: 'triangle', box: [8, 12, 104, 104] }, { shape: 'circle', box: [37, 64, 46, 46], cut: true }, { shape: 'circle', box: [43, 70, 34, 34] },
+      { shape: 'square', box: [140, 18, 42, 42] }, { shape: 'circle', box: [140, 74, 42, 42] },
+    ],
+    aliases: ['Container and Presentational Architecture', 'Controller Components', 'Smart and Dumb Components', 'Container Components', 'Presentational Components'],
+    category: 'communication', classification: 'component-pattern', difficulty: 'intermediate', minutes: 20,
+    secondary: [], standing: 'legacy', source: { from: 'react' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Custom Hooks', 'Class Components'],
+    objectives: ['Recognise the split in old code, and say what each half knows', 'Move the logic of a container into a hook, without breaking old pages', 'Decide when a part that only takes props is worth having'],
+    related: ['custom-hooks', 'class-components', 'higher-order-components', 'layers-and-data-access', 'testing-components', 'server-and-client-components'],
+  },
 ]
