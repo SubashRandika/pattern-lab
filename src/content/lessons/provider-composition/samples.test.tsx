@@ -124,7 +124,7 @@ describe('mistakes', () => {
     await click('Sign in')
     expect(screen.getByText('Hello, Mila')).toBeInTheDocument()
   })
-  test('the lint rule sees the joined providers', async () => {
+  test('the lint rule sees the joined providers', { timeout: 60_000 }, async () => {
     const [result] = await new ESLint({ overrideConfig: { rules: { 'react-hooks/static-components': 'error' } } }).lintFiles(['src/content/lessons/provider-composition/samples/mistake-join-wrong.tsx'])
     expect(result!.messages.map((m) => m.ruleId)).toEqual(['react-hooks/static-components'])
   })

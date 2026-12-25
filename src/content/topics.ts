@@ -274,7 +274,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-14', sections: full,
     prerequisites: ['Props and children', 'useState'],
     objectives: ['Tell when context helps, and when props or children are better', 'Provide a value with a context, and read it with use', 'Say which components run when the value changes'],
-    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores', 'testing-hooks', 'server-and-client-components', 'provider-composition', 'dependency-injection'],
+    related: ['children-composition', 'where-state-lives', 'compound-components', 'reading-resources', 'external-stores', 'testing-hooks', 'server-and-client-components', 'provider-composition', 'dependency-injection', 'tokens-and-theming'],
   },
   {
     id: 'keys-and-identity', slug: 'keys-and-identity', title: 'Keys and Identity',
@@ -442,7 +442,7 @@ export const topics: Topic[] = [
     secondary: ['component-pattern'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-16', sections: full,
     prerequisites: ['Passing children', 'useState'],
     objectives: ['Notice when a component has a switch for every kind', 'Build each kind from one general part', 'Choose between a prop and a component'],
-    related: ['children-composition', 'compound-components', 'component-api-design', 'structuring-state'],
+    related: ['children-composition', 'compound-components', 'component-api-design', 'structuring-state', 'component-variants'],
   },
   {
     id: 'slot-pattern', slug: 'slot-pattern', title: 'Slot Pattern',
@@ -500,7 +500,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-17', sections: full,
     prerequisites: ['Spreading props', 'Refs', 'Generic types in TypeScript'],
     objectives: ['Recognise when the look and the element are two decisions', 'Build a component whose element the page chooses, with types that follow', 'Choose between an as prop, the page’s own element, and a shared look'],
-    related: ['slot-pattern', 'composition-over-configuration', 'keys-and-identity'],
+    related: ['slot-pattern', 'composition-over-configuration', 'keys-and-identity', 'component-variants'],
   },
   {
     id: 'headless-components', slug: 'headless-components', title: 'Headless Components',
@@ -545,7 +545,7 @@ export const topics: Topic[] = [
     secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-17', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Spreading props', 'Refs', 'Compound components and slots'],
     objectives: ['Start from the pages, and choose names that nobody has to look up', 'Promise as little as possible, and pass on what belongs to the element', 'Open a component one step at a time, and change it without breaking pages'],
-    related: ['composition-over-configuration', 'headless-components', 'polymorphic-components', 'controlled-uncontrolled', 'feature-based-architecture'],
+    related: ['composition-over-configuration', 'headless-components', 'polymorphic-components', 'controlled-uncontrolled', 'feature-based-architecture', 'component-variants'],
   },
   {
     id: 'render-props', slug: 'render-props', title: 'Render Props',
@@ -945,7 +945,7 @@ export const topics: Topic[] = [
     secondary: [], standing: 'situational', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: full,
     prerequisites: ['Events', 'Refs', 'Context Provider'],
     objectives: ['Move a floating part out of a box that cuts it off, and know when the top layer does it without a portal', 'Tell what follows React’s tree from what follows the page’s, and handle clicks, presses outside and forms in both', 'Keep a portal usable with the keyboard, and safe on the server'],
-    related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters', 'layout-effects', 'third-party-widgets'],
+    related: ['events', 'keyboard-and-focus', 'context-provider', 'prop-getters', 'layout-effects', 'third-party-widgets', 'tokens-and-theming'],
   },
   {
     id: 'browser-apis', slug: 'browser-apis', title: 'Browser APIs',
@@ -1096,7 +1096,7 @@ export const topics: Topic[] = [
     secondary: ['react-api'], standing: 'recommended', source: { from: 'react-dom' }, reviewed: '2026-12-23', sections: ['discover', 'concept', 'visualize', 'implementation', 'mistakes', 'assessment'],
     prerequisites: ['Rendering Strategies', 'Server and Client Components', 'Suspense'],
     objectives: ['Say what React expects of the first render in the browser, and what it does when the two differ', 'Show the time, the time zone and other things that only the browser knows, without an error', 'Divide a page into pieces, so that an early click counts and one difference stays small'],
-    related: ['rendering-strategies', 'persisting-state', 'external-stores', 'server-and-client-components', 'streaming'],
+    related: ['rendering-strategies', 'persisting-state', 'external-stores', 'server-and-client-components', 'streaming', 'tokens-and-theming'],
   },
   {
     id: 'streaming', slug: 'streaming', title: 'Streaming',
@@ -1309,5 +1309,35 @@ export const topics: Topic[] = [
     prerequisites: ['Effects', 'Effect Events', 'Where State Lives'],
     objectives: ['Build a small bus that nobody can break, and connect it with a hook', 'Tell an event from a value, and choose a prop, a store or a bus', 'Find out why a listener hears nothing, too much or too often'],
     related: ['external-stores', 'effect-events', 'real-time-ui', 'removing-effects'],
+  },
+  {
+    id: 'component-variants', slug: 'component-variants', title: 'Component Variants',
+    summary: 'Offer a few named looks in place of many yes-or-no props, and join them with the class of the page.',
+    pitch: '`LaundryPage` asks for a `tone` and a `size`. `Button` hands both to `buttonClass`, which looks them up in `looks` and joins the classes.',
+    figure: [
+      { shape: 'circle', box: [6, 12, 44, 44] }, { shape: 'triangle', box: [6, 74, 44, 40] }, { arrow: [56, 65, 74, 65] },
+      { shape: 'ring', box: [78, 44, 42, 42] }, { arrow: [124, 65, 142, 65] }, { shape: 'square', box: [146, 41, 48, 48] },
+    ],
+    aliases: ['Variants', 'Variant Props', 'Style Variants', 'Compound Variants', 'Class Variance Authority', 'cva', 'Boolean Prop Explosion'],
+    category: 'design-systems', classification: 'component-pattern', difficulty: 'intermediate', minutes: 40,
+    secondary: [], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-24', sections: full,
+    prerequisites: ['Components and props', 'TypeScript basics', 'CSS classes'],
+    objectives: ['Replace yes-or-no props with named answers in a table', 'Join defaults, mixes and the class of the page into one look', 'Decide between a new answer, a class of the page and another component'],
+    related: ['composition-over-configuration', 'polymorphic-components', 'component-api-design', 'headless-components'],
+  },
+  {
+    id: 'tokens-and-theming', slug: 'tokens-and-theming', title: 'Tokens and Theming',
+    summary: 'Give colours a name for their job, and change the look of a page, or of a part of it, with one attribute.',
+    pitch: '`ThemePicker` writes the choice on the page. `tokens` has two values for every name, and the browser takes the right one. `ShowPanel` and `LampMenu` follow without running, and `FoyerScreen` keeps a theme of its own.',
+    figure: [
+      { shape: 'square', box: [8, 43, 44, 44] }, { arrow: [56, 65, 74, 65] }, { shape: 'ring', box: [78, 44, 42, 42] },
+      { arrow: [124, 55, 144, 38] }, { arrow: [124, 75, 144, 92] }, { shape: 'circle', box: [148, 8, 44, 44] }, { shape: 'triangle', box: [148, 78, 44, 40] },
+    ],
+    aliases: ['Design Tokens', 'Theming', 'Dynamic Themes', 'Theme Provider Architecture', 'Dark Mode', 'Theme Switcher', 'CSS Variables', 'CSS Custom Properties', 'light-dark()', 'color-scheme', 'prefers-color-scheme'],
+    category: 'design-systems', classification: 'architecture', difficulty: 'intermediate', minutes: 45,
+    secondary: [], standing: 'recommended', source: { from: 'browser' }, reviewed: '2026-12-25', sections: full,
+    prerequisites: ['Components and props', 'Effects', 'CSS rules and selectors'],
+    objectives: ['Name colours after their job, and keep their values in one place', 'Choose the theme of a page or a part with one attribute, and follow the computer until somebody chooses', 'Find out why a part does not follow the theme'],
+    related: ['component-variants', 'context-provider', 'portals', 'hydration', 'persisting-state'],
   },
 ]

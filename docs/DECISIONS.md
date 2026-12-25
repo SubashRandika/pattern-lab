@@ -601,3 +601,24 @@ The lessons were not compared with react.dev, whose pages could not be read from
 - **In Edge,** `EventTarget` and our bus both reported a listener that fails and went on to the next, and `BroadcastChannel` reached a second tab. A browser test keeps checking this.
 - **Not tried:** Cache Components, other browsers, and a real device. That a Server Component cannot hand a service to a Client Component was seen while planning, and has no test of its own in the lesson.
 The lessons were not compared with react.dev, whose pages could not be read from the development session.
+
+## D-116 The twenty-seventh batch: looks, themes and who keeps the value
+**Accepted, 2026-12-25.**
+- **Component Variants** owns the looks that a component offers: one prop for each question, named answers in a table, defaults, and a rule for a combination. The class of the page is for the place of the component, not for its look.
+- **Tokens and Theming** owns the values behind the look: names for a job, one place with the values, and an attribute that changes them for the page or a part of it. It recommends `light-dark()` for light and dark, and shows sets of values for more themes.
+- **React keeps the choice of the theme, and CSS does the rest.** A component reads the theme only if it draws something that CSS cannot reach, such as a canvas.
+- **CSS stands in a file of text**, `styles.ts`, because the playground takes `.ts` and `.tsx` files only. Class libraries and Tailwind are not taught.
+- **The challenge of Tokens and Theming does not check the choice of the system**, as the plan had said. A page cannot change that choice, so a wrong solution would pass on a light computer. The browser test of the lesson covers it.
+- **The guide “Controlled or uncontrolled components”** is about a component that you write. It recommends controlled when the pages are in one app, with a small field around it for plain forms. Both ways in one component is for a library whose pages you do not know.
+- **Paths.** Component Libraries and Design Systems opens with seven of its nine lessons. It is a new path, so nobody loses an achievement.
+- **One change to the app,** approved on 2026-12-25: the category buttons of the Pattern Library may wrap. The name of the new category was too wide for a 320 px screen with more space in the text (WCAG 1.4.12).
+
+## D-117 What the twenty-seventh batch rests on
+**Accepted, 2026-12-25.** Seen with React 19.3.1, jsdom 31.2 and Edge 159. Look at it again after a large update of any of them. The details are in the [plan](superpowers/plans/2026-12-24-phase-38-twenty-seventh-batch.md).
+- **Classes.** The order of the words in `className` did not matter: of two equal rules, the later one in the CSS won. With `@layer`, the class of the app won over the component's layer.
+- **Tokens made from tokens.** `--button: var(--base)` written only on `:root` kept the light colour in a dark part. With `light-dark()` it followed.
+- **Without `color-scheme`,** a text field stayed white in a dark part.
+- **A theme in a context** ran all 50 components that read it. A theme in an attribute ran none.
+- **A picker with real radio buttons** gave its value to a form without any state, and a choice ran no component. With both ways in one component, a choice made while the page had no value yet was lost when the value arrived.
+- **Not tried:** other browsers and a real device. That scroll bars follow `color-scheme` was seen once in a script, and has no test.
+The lessons were not compared with react.dev, whose pages could not be read from the development session.

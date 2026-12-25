@@ -13,7 +13,7 @@ test('the library lists guides apart from lessons, and search and filters apply 
   await expect(page.getByText(countIn('state'), { exact: true })).toBeVisible()
   await expect(guides.getByRole('link', { name: 'useState or useReducer?' })).toBeVisible()
   await expect(guides.getByRole('link', { name: title })).toBeHidden()
-  await page.goto('/library?category=forms')
+  await page.goto('/library?category=testing')
   await expect(guides).toBeHidden()
   await page.goto('/library')
   await guides.getByRole('link', { name: title }).click()
