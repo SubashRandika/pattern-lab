@@ -1325,4 +1325,19 @@ export const topics: Topic[] = [
     objectives: ['Replace yes-or-no props with named answers in a table', 'Join defaults, mixes and the class of the page into one look', 'Decide between a new answer, a class of the page and another component'],
     related: ['composition-over-configuration', 'polymorphic-components', 'component-api-design', 'headless-components'],
   },
+  {
+    id: 'tokens-and-theming', slug: 'tokens-and-theming', title: 'Tokens and Theming',
+    summary: 'Give colours a name for their job, and change the look of a page, or of a part of it, with one attribute.',
+    pitch: '`ThemePicker` writes the choice on the page. `tokens` has two values for every name, and the browser takes the right one. `ShowPanel` and `LampMenu` follow without running, and `FoyerScreen` keeps a theme of its own.',
+    figure: [
+      { shape: 'square', box: [8, 43, 44, 44] }, { arrow: [56, 65, 74, 65] }, { shape: 'ring', box: [78, 44, 42, 42] },
+      { arrow: [124, 55, 144, 38] }, { arrow: [124, 75, 144, 92] }, { shape: 'circle', box: [148, 8, 44, 44] }, { shape: 'triangle', box: [148, 78, 44, 40] },
+    ],
+    aliases: ['Design Tokens', 'Theming', 'Dynamic Themes', 'Theme Provider Architecture', 'Dark Mode', 'Theme Switcher', 'CSS Variables', 'CSS Custom Properties', 'light-dark()', 'color-scheme', 'prefers-color-scheme'],
+    category: 'design-systems', classification: 'architecture', difficulty: 'intermediate', minutes: 45,
+    secondary: [], standing: 'recommended', source: { from: 'browser' }, reviewed: '2026-12-25', sections: full,
+    prerequisites: ['Components and props', 'Effects', 'CSS rules and selectors'],
+    objectives: ['Name colours after their job, and keep their values in one place', 'Choose the theme of a page or a part with one attribute, and follow the computer until somebody chooses', 'Find out why a part does not follow the theme'],
+    related: ['component-variants', 'context-provider', 'portals', 'hydration', 'persisting-state'],
+  },
 ]

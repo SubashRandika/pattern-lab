@@ -47,7 +47,7 @@ Last updated: 2026-12-25
 - **Phase 37, twenty-sixth batch.** Provider Composition, Dependency Injection, and Observer and Pub/Sub. Approved 2026-12-24, merged as pull request #33. With them, the path Reusable Logic and Custom Hooks is complete with nine lessons, and Scalable React Architecture has five of its nine. See D-114 and D-115, and the [plan](superpowers/plans/2026-12-24-phase-37-twenty-sixth-batch.md). Content only. In the full check, 2,818 unit tests and 49 samples that must fail passed, and 688 of 689 browser tests. The one that failed is the paused upload of State Machines, which measures time (see the known issues); run again alone, it passed six times out of six.
 
 ## In progress
-- **Phase 38, twenty-seventh batch.** Component Variants, Tokens and Theming, and the guide “Controlled or uncontrolled components”. The [plan](superpowers/plans/2026-12-24-phase-38-twenty-seventh-batch.md) was approved on 2026-12-24. Component Variants is written.
+- **Phase 38, twenty-seventh batch.** Component Variants, Tokens and Theming, and the guide “Controlled or uncontrolled components”. The [plan](superpowers/plans/2026-12-24-phase-38-twenty-seventh-batch.md) was approved on 2026-12-24. Component Variants and Tokens and Theming are written.
 
 ## Remaining
 - **Phase 39 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).

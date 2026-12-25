@@ -54,6 +54,15 @@ Tried on 2026-12-24 with React 19.3.1 in a temporary test that is removed again,
 
 **To be checked while writing:** tokens made from tokens in jsdom, both challenges and playgrounds in Edge, contrast of every theme in the samples, a page's class against a variant, and a portal with a theme of its own. What is not tried is not said.
 
+**Tried while writing Tokens and Theming (2026-12-25, jsdom 31.2 and Edge 159)**
+
+- jsdom gave the same colours as Edge for tokens, tokens made from tokens, `light-dark()` and `color-scheme`. Only the grey of a dark text field differs. jsdom always counts as a light system.
+- **With `light-dark()`, a token made from another one does follow a theme inside the page**, because both colours are handed on. So the lesson recommends it for light and dark, and shows sets of values for the general case.
+- A part with its own theme keeps the text colour of the page until it says `color` again. This became a question and a check of the challenge.
+- Scroll bars followed `color-scheme` in Edge, seen once in a script. No test keeps checking this.
+- A canvas ignored the text `light-dark(…)`. An attribute that a parent writes in an Effect came too late for a drawing in its child.
+- **Changed from the plan:** the challenge does not check the choice of the system. A page cannot change that choice, so on a light computer a wrong solution would pass. It checks the text field and the contrast of the hint in its place. The browser test of the lesson covers the choice of the system.
+
 ## The lessons
 
 | | The problem | What it shows |
@@ -102,6 +111,6 @@ Tried on 2026-12-24 with React 19.3.1 in a temporary test that is removed again,
 ## Tasks
 
 - [x] **1. Component Variants**, with its visualization, playground and challenge. The starter of the challenge passes two of the seven checks. That a class of the page loses to a later rule, and wins against a layer, is tried in Edge, in a browser test that stays
-- [ ] **2. Tokens and Theming**, with its visualization, playground and challenge. A browser test for what only a browser shows: `color-scheme`, the system's choice and a portal.
+- [x] **2. Tokens and Theming**, with its visualization, playground and challenge. The starter of the challenge passes two of the seven checks. A browser test for what only a browser shows: `color-scheme`, the system's choice, a portal, printing, forced colours and a canvas
 - [ ] **3. The guide “Controlled or uncontrolled components”.**
 - [ ] **4. Finish.** The new path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
