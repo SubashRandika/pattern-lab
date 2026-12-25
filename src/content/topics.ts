@@ -1371,4 +1371,19 @@ export const topics: Topic[] = [
     objectives: ['Decide what belongs in the system, and what stays with one team', 'Give each component a status and a page that is always right', 'Let rules find what goes past the system, know their limits, and take a component out'],
     related: ['component-library-architecture', 'tokens-and-theming', 'visual-and-accessibility-testing', 'component-variants', 'component-api-design'],
   },
+  {
+    id: 'class-components', slug: 'class-components', title: 'Class Components',
+    summary: 'Read and repair the components of older apps, and move them to functions when it is worth it.',
+    pitch: 'React keeps one object of `SkateCount`, and calls three of its methods to `watch` one size. When a method is missing, `left` shows the number of another size.',
+    figure: [
+      { shape: 'square', box: [6, 20, 88, 90] }, { shape: 'bar', box: [20, 34, 60, 14], cut: true }, { shape: 'bar', box: [20, 58, 60, 14], cut: true }, { shape: 'bar', box: [20, 82, 60, 14], cut: true },
+      { arrow: [102, 65, 124, 65] }, { shape: 'square', box: [132, 36, 60, 58] }, { shape: 'bar', box: [142, 58, 40, 14], cut: true },
+    ],
+    aliases: ['Lifecycle Methods', 'Migration from class components to function components', 'PureComponent', 'componentDidMount', 'componentDidUpdate', 'componentWillUnmount', 'setState', 'this.state', 'Stateful Components'],
+    category: 'legacy', classification: 'react-api', difficulty: 'intermediate', minutes: 45,
+    secondary: ['component-pattern'], standing: 'legacy', source: { from: 'react' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'visualize', 'implementation', 'playground', 'applications', 'mistakes', 'assessment', 'challenge'],
+    prerequisites: ['State Basics', 'Effects', 'JavaScript classes'],
+    objectives: ['Read a class: its state, its props, and when React calls each method', 'Find and repair the faults that classes often have', 'Decide whether to move a class to a function, and know what changes on the way'],
+    related: ['effects', 'error-boundaries', 'custom-hooks', 'state-basics', 'refs-as-props', 'memoization'],
+  },
 ]

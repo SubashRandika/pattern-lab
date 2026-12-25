@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 39. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** waiting for the product owner's approval.
+**Status:** approved by the product owner on 2026-12-25.
 
 ## Constraints
 
@@ -120,6 +120,14 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 - Related lessons: Class Components with Effects, State Basics and Error Boundaries; Higher-Order Components with Custom Hooks, Render Props and Refs as Props; Container and Presentational Components with Layers and Data Access and Custom Hooks; Reading Old React Code with the three others and Refs as Props. The nearest of them link back.
 - The guide links to Custom Hooks, Render Props and Higher-Order Components.
 
+## Changes during the work
+
+- **Class Components.** Its challenge has four faults in an old class. A repaired class passes it as well as a function does, because the checks look at what the ticket does. So the challenge proves that a learner can find and repair the faults, and the questions ask about the move to a function.
+- Two repairs that do not work open the lesson: a hook in the class, and starting again after every update. Both errors are React's own, and are tested.
+- The method names are too long for a table of three columns on a phone, so the lifecycle methods stand in a list.
+- `getSnapshotBeforeUpdate` is left out. It is rare, and nothing in the lesson needs it.
+- That hooks came in 2019 with React 16.8 is from documentation, as far as known.
+
 ## Left for later
 
 - Plugin Architecture, Modular Frontend Architecture, Monorepos and Packages, and Micro-Frontends. They complete Scalable React Architecture, and with it the lesson map.
@@ -127,7 +135,7 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 
 ## Tasks
 
-- [ ] **1. Class Components**, with its visualization, playground and challenge
+- [x] **1. Class Components**, with its visualization, playground and challenge
 - [ ] **2. Higher-Order Components**, with its visualization, playground and challenge
 - [ ] **3. Container and Presentational Components**
 - [ ] **4. Reading Old React Code**, with a test for each line of its table that says what React does
