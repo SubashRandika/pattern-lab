@@ -1445,4 +1445,19 @@ export const topics: Topic[] = [
     objectives: ['Decide when an app needs plugins, and when a list in the code is enough', 'Write a contract: what a plugin brings, what it gets, and what it must not get', 'Build a registry and a place that survive bad, late and leaving plugins'],
     related: ['error-boundaries', 'external-stores', 'dynamic-composition', 'dependency-injection', 'code-splitting', 'feature-based-architecture'],
   },
+  {
+    id: 'modular-frontend-architecture', slug: 'modular-frontend-architecture', title: 'Modular Frontend Architecture',
+    summary: 'Cut one large app into modules where a word changes its meaning, let each say what it needs, and see whether the borders hold.',
+    pitch: '`App` is a list of `modules`. `tickets`, `rides` and `restaurants` each have their own words. `rides` needs `hasTicket`, and the app gives it.',
+    figure: [
+      { shape: 'frame', box: [6, 8, 188, 114] }, { shape: 'square', box: [22, 42, 46, 46] }, { shape: 'circle', box: [78, 42, 46, 46] }, { shape: 'triangle', box: [134, 42, 46, 46] },
+      { shape: 'bar', box: [22, 98, 102, 10] },
+    ],
+    aliases: ['Modular Component Architecture', 'Modular React Architecture', 'Module Composition', 'Scalable Frontend Architecture', 'Bounded Context', 'Modular Monolith', 'Composition Root', 'Domain Modules'],
+    category: 'architecture', classification: 'architecture', difficulty: 'expert', minutes: 30,
+    secondary: ['engineering-practice'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Feature-Based Architecture', 'Layers and Data Access', 'Dependency Injection'],
+    objectives: ['Find the borders of a large app in the words that its teams use', 'Join modules in the app, without letting them know each other', 'See in the imports and in the history whether a border holds'],
+    related: ['feature-based-architecture', 'layers-and-data-access', 'dependency-injection', 'observer-and-pub-sub', 'plugin-architecture', 'code-splitting'],
+  },
 ]

@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 40. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** approved by the product owner on 2026-12-25. Task 1 is done.
+**Status:** approved by the product owner on 2026-12-25. Tasks 1 and 2 are done.
 
 ## Constraints
 
@@ -121,6 +121,9 @@ The registry question is also a matter of security: whoever owns that name on th
 - The panel does not register its plugins. The first version did, and the text beside it said that the panel names no maker. A second file, `desk.tsx`, does it now, and simulates the sensors.
 - The registry refuses a second plugin with the same id, and sorts by name. Both were open in the plan (what happens with equal keys, and the order of plugins that load later).
 - The hints of a playground have to fit into a window of 760 pixels. If they do not, their panel scrolls, and nobody can reach it with the keyboard. This lesson has shorter hints. The app could make the panel focusable, which is a change for the product owner to decide.
+- **Modular Frontend Architecture.** Feature-Based Architecture already teaches two folders that import each other, with the error that plain modules give. This lesson adds what a build does with the same code: with esbuild and Vite it runs, and prints `undefined`. A test builds it in both orders. The way out is new too: a module says what it needs, and the app gives it.
+- The lint rule for modules that import each other became a short script that finds a circle, because the rule for imports is taught in Feature-Based Architecture.
+- The lesson is in the exception for `../` in `eslint.config.mjs`, like the other lessons whose samples have folders.
 
 ## Left for later
 
@@ -130,7 +133,7 @@ The registry question is also a matter of security: whoever owns that name on th
 ## Tasks
 
 - [x] **1. Plugin Architecture**, with its visualization, playground and challenge
-- [ ] **2. Modular Frontend Architecture**
+- [x] **2. Modular Frontend Architecture**
 - [ ] **3. Monorepos and Packages**, with tests that run npm offline
 - [ ] **4. Micro-Frontends**, with a browser test of two apps that are built separately
 - [ ] **5. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
