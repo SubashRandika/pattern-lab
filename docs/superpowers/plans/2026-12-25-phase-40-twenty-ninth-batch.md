@@ -128,6 +128,11 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 - `getSnapshotBeforeUpdate` is left out. It is rare, and nothing in the lesson needs it.
 - That hooks came in 2019 with React 16.8 is from documentation, as far as known.
 
+- **Higher-Order Components.** Two wrappers give a prop with the same name, and the last one wins. TypeScript and React both say nothing, and a test shows it.
+- Since React 19 a ref goes through a wrapper that is a function, because `ref` is a prop. A wrapper that is a class still keeps it. Many articles say that a ref never goes through, so the lesson corrects this.
+- The React Compiler leaves the component inside a wrapper function alone. The lesson says so in one line of a table.
+- One question shows a wrapper that is made while rendering, which ESLint reports. Its sample joined the list of samples that are wrong on purpose in `eslint.config.mjs`.
+
 ## Left for later
 
 - Plugin Architecture, Modular Frontend Architecture, Monorepos and Packages, and Micro-Frontends. They complete Scalable React Architecture, and with it the lesson map.
@@ -136,7 +141,7 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 ## Tasks
 
 - [x] **1. Class Components**, with its visualization, playground and challenge
-- [ ] **2. Higher-Order Components**, with its visualization, playground and challenge
+- [x] **2. Higher-Order Components**, with its visualization, playground and challenge
 - [ ] **3. Container and Presentational Components**
 - [ ] **4. Reading Old React Code**, with a test for each line of its table that says what React does
 - [ ] **5. The guide “Custom Hooks, Render Props or Higher-Order Components”**

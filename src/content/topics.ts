@@ -1386,4 +1386,19 @@ export const topics: Topic[] = [
     objectives: ['Read a class: its state, its props, and when React calls each method', 'Find and repair the faults that classes often have', 'Decide whether to move a class to a function, and know what changes on the way'],
     related: ['effects', 'error-boundaries', 'custom-hooks', 'state-basics', 'refs-as-props', 'memoization'],
   },
+  {
+    id: 'higher-order-components', slug: 'higher-order-components', title: 'Higher-Order Components',
+    summary: 'Read functions that wrap a component to give it props, and move their logic into hooks while old pages go on working.',
+    pitch: '`withCustomer`, `withPrice` and `withStock` each wrap `Card` and give it props. Two of them give a `price`, and `Card` cannot say which one it got.',
+    figure: [
+      { shape: 'bar', box: [8, 8, 184, 114] }, { shape: 'square', box: [50, 20, 100, 90], cut: true }, { shape: 'square', box: [58, 28, 84, 74] },
+      { shape: 'circle', box: [74, 39, 52, 52], cut: true }, { shape: 'circle', box: [80, 45, 40, 40] },
+    ],
+    aliases: ['HOC', 'HOCs', 'withX', 'connect', 'Component Wrapper', 'Component Decorators', 'displayName'],
+    category: 'communication', classification: 'logic-reuse', difficulty: 'intermediate', minutes: 45,
+    secondary: ['component-pattern'], standing: 'legacy', source: { from: 'react' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'visualize', 'implementation', 'playground', 'applications', 'mistakes', 'assessment', 'challenge'],
+    prerequisites: ['Custom Hooks', 'Context Provider', 'Class Components', 'TypeScript generics'],
+    objectives: ['Read a higher-order component, and find where a prop comes from', 'Avoid what goes wrong with them: lost props, equal names, and wrapping while rendering', 'Move the logic into a hook, while the old parts go on working'],
+    related: ['custom-hooks', 'render-props', 'class-components', 'refs-as-props', 'memoization', 'children-composition'],
+  },
 ]
