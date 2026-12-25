@@ -49,7 +49,7 @@ Last updated: 2026-12-25
 - **Phase 39, twenty-eighth batch.** Component Library Architecture, Design System Architecture, and the guide “Headless or pre-styled components”. The [plan](superpowers/plans/2026-12-25-phase-39-twenty-eighth-batch.md) was approved on 2026-12-25, and the phase was merged on the same day as pull request #35. Component Library Architecture, Design System Architecture and the guide “Headless or pre-styled components” are done, and so are the path Component Libraries and Design Systems, now complete with nine lessons, and the documents. See D-118 and D-119. Content only. The full check passed (2,945 unit tests and 49 samples that must fail, 715 browser tests).
 
 ## In progress
-- **Phase 40, twenty-ninth batch.** Class Components, Higher-Order Components, Container and Presentational Components, Reading Old React Code, and the guide “Custom Hooks, Render Props or Higher-Order Components”. The [plan](superpowers/plans/2026-12-25-phase-40-twenty-ninth-batch.md) was approved on 2026-12-25. All four lessons are written.
+- **Phase 40, twenty-ninth batch.** Class Components, Higher-Order Components, Container and Presentational Components, Reading Old React Code, and the guide “Custom Hooks, Render Props or Higher-Order Components”. The [plan](superpowers/plans/2026-12-25-phase-40-twenty-ninth-batch.md) was approved on 2026-12-25. All four lessons and the guide are written.
 
 ## Remaining
 - **Phase 41 and later:** one batch of lessons for each phase. See [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -77,7 +77,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Leave the computer alone during the browser tests. After Phase 37 they ran once more, while other tests and scripts ran beside them. Three tests ran out of time (all steps on a small laptop, and one each in Testing Strategy and in Visual and Accessibility Testing). Alone, all three files passed.
 
 ## Next actions
-1. Phase 40: the guide “Custom Hooks, Render Props or Higher-Order Components”, then the finish.
+1. Phase 40: the finish, with the path Working with Existing Code, the related lessons, the documents and the full check.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 

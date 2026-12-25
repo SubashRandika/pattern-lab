@@ -143,6 +143,8 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 - `offer-form-1.tsx` has an old method on purpose, so `react/no-deprecated` is off for this one file in `eslint.config.mjs`.
 - That React 18.3 warns about what 19 removes, and that codemods exist, is from general knowledge of the documentation.
 
+- **The guide.** Its title in the app is “Custom hook, render prop or higher-order component?”, like the other guides, which are questions. A render prop also works in a class, but its value stays in `render`; a wrapper gives it to every method. Both are tested.
+
 ## Left for later
 
 - Plugin Architecture, Modular Frontend Architecture, Monorepos and Packages, and Micro-Frontends. They complete Scalable React Architecture, and with it the lesson map.
@@ -154,5 +156,5 @@ The dealer's prices are the `defaultProps` that a function no longer gets.
 - [x] **2. Higher-Order Components**, with its visualization, playground and challenge
 - [x] **3. Container and Presentational Components**
 - [x] **4. Reading Old React Code**, with a test for each line of its table that says what React does
-- [ ] **5. The guide “Custom Hooks, Render Props or Higher-Order Components”**
+- [x] **5. The guide “Custom Hooks, Render Props or Higher-Order Components”**
 - [ ] **6. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
