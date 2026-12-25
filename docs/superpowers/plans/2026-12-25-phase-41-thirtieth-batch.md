@@ -6,7 +6,7 @@
 
 **Method:** As in Phases 12 to 40. One lesson after another: samples first, then tests of every claim, then the text, and a commit for each. Every new screen is looked at in both themes and at every width before the full check.
 
-**Status:** waiting for the approval of the product owner.
+**Status:** approved by the product owner on 2026-12-25. Task 1 is done.
 
 ## Constraints
 
@@ -117,7 +117,10 @@ The registry question is also a matter of security: whoever owns that name on th
 
 ## Changes during the work
 
-Nothing yet.
+- **Plugin Architecture.** When a tile throws, React tries it several times before it asks the boundary, so that step of the visualization makes no claim about what runs. Its test checks the result.
+- The panel does not register its plugins. The first version did, and the text beside it said that the panel names no maker. A second file, `desk.tsx`, does it now, and simulates the sensors.
+- The registry refuses a second plugin with the same id, and sorts by name. Both were open in the plan (what happens with equal keys, and the order of plugins that load later).
+- The hints of a playground have to fit into a window of 760 pixels. If they do not, their panel scrolls, and nobody can reach it with the keyboard. This lesson has shorter hints. The app could make the panel focusable, which is a change for the product owner to decide.
 
 ## Left for later
 
@@ -126,7 +129,7 @@ Nothing yet.
 
 ## Tasks
 
-- [ ] **1. Plugin Architecture**, with its visualization, playground and challenge
+- [x] **1. Plugin Architecture**, with its visualization, playground and challenge
 - [ ] **2. Modular Frontend Architecture**
 - [ ] **3. Monorepos and Packages**, with tests that run npm offline
 - [ ] **4. Micro-Frontends**, with a browser test of two apps that are built separately

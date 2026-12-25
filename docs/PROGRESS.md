@@ -50,7 +50,7 @@ Last updated: 2026-12-25
 - **Phase 40, twenty-ninth batch.** Class Components, Higher-Order Components, Container and Presentational Components, Reading Old React Code, and the guide “Custom Hooks, Render Props or Higher-Order Components”. The [plan](superpowers/plans/2026-12-25-phase-40-twenty-ninth-batch.md) was approved on 2026-12-25, and the phase was merged on the same day as pull request #36. All four lessons, the guide, the new path Working with Existing Code and the documents are done. See D-120 and D-121. Content only. The full check passed (3,074 unit tests and 49 samples that must fail, 733 browser tests).
 
 ## In progress
-- **Phase 41, thirtieth batch.** Plugin Architecture, Modular Frontend Architecture, Monorepos and Packages, and Micro-Frontends. The [plan](superpowers/plans/2026-12-25-phase-41-thirtieth-batch.md) waits for the approval of the product owner.
+- **Phase 41, thirtieth batch.** Plugin Architecture, Modular Frontend Architecture, Monorepos and Packages, and Micro-Frontends. The [plan](superpowers/plans/2026-12-25-phase-41-thirtieth-batch.md) was approved by the product owner on 2026-12-25.
 
 ## Remaining
 - **Phase 42 and later:** not decided. Phase 41 writes the last lessons of the map in [CURRICULUM.md](CURRICULUM.md#7-what-to-write-next).
@@ -78,7 +78,7 @@ See [DELIVERY.md](DELIVERY.md#known-limits). For developers, also:
 - Leave the computer alone during the browser tests. After Phase 37 they ran once more, while other tests and scripts ran beside them. Three tests ran out of time (all steps on a small laptop, and one each in Testing Strategy and in Visual and Accessibility Testing). Alone, all three files passed.
 
 ## Next actions
-1. Phase 41: the product owner approves the plan. Then Plugin Architecture.
+1. Phase 41: Plugin Architecture is written. Next is Modular Frontend Architecture.
 1. Left for later by the product owner: a folder tree block for lessons about folders. It is a change to the app, described in the [plan of Phase 36](superpowers/plans/2026-12-24-phase-36-twenty-fifth-batch.md).
 1. Left for later, from Phase 17: a `useMemo` mistake (a dependency that is new at every render) and a question for Memoization.
 

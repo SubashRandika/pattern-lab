@@ -1430,4 +1430,19 @@ export const topics: Topic[] = [
     objectives: ['Sort old code by what React 19 does with it', 'Repair what no longer works, with the smallest change', 'Plan the move to React 19, without rewriting what works'],
     related: ['class-components', 'higher-order-components', 'container-and-presentational', 'refs-as-props', 'render-props', 'custom-hooks'],
   },
+  {
+    id: 'plugin-architecture', slug: 'plugin-architecture', title: 'Plugin Architecture',
+    summary: 'Let others add parts to your app without a change to it, and keep the app working when one of them is bad.',
+    pitch: '`Place` draws a part for each of the `plugins`. `SoilTile` fails, its `PluginBox` says so, and `AirTile` and the `Panel` stay.',
+    figure: [
+      { shape: 'square', box: [8, 10, 116, 110] }, { shape: 'circle', box: [18, 20, 40, 40], cut: true }, { shape: 'circle', box: [22, 24, 32, 32] },
+      { shape: 'bar', box: [18, 72, 96, 38], cut: true }, { arrow: [152, 91, 132, 91] }, { shape: 'triangle', box: [154, 72, 38, 38] },
+    ],
+    aliases: ['Dynamic Plugin Systems', 'Runtime Component Registration', 'Plugins', 'Extension Points', 'Extensions', 'Add-ons', 'Microkernel'],
+    category: 'architecture', classification: 'architecture', difficulty: 'expert', minutes: 50,
+    secondary: ['design-pattern'], standing: 'situational', source: { from: 'react' }, reviewed: '2026-12-25', sections: full,
+    prerequisites: ['Error Boundaries', 'External Stores', 'Dynamic Component Composition', 'TypeScript generics'],
+    objectives: ['Decide when an app needs plugins, and when a list in the code is enough', 'Write a contract: what a plugin brings, what it gets, and what it must not get', 'Build a registry and a place that survive bad, late and leaving plugins'],
+    related: ['error-boundaries', 'external-stores', 'dynamic-composition', 'dependency-injection', 'code-splitting', 'feature-based-architecture'],
+  },
 ]
