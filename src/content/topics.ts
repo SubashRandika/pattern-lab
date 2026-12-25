@@ -1355,4 +1355,20 @@ export const topics: Topic[] = [
     objectives: ['Decide what the app brings, and what it may import', 'Build and test a package so that it works in an app as it does at home', 'Choose the version number for a change'],
     related: ['component-api-design', 'bundles-and-assets', 'server-and-client-components', 'feature-based-architecture', 'component-variants'],
   },
+  {
+    id: 'design-system-architecture', slug: 'design-system-architecture', title: 'Design System Architecture',
+    summary: 'Agree on what several teams share: what belongs in the system, how a component gets in and out, and where everybody can find it.',
+    pitch: '`PassportPage` takes `DateField` from the system. Its `stories` show every state, and the `catalogue` is made from them. Each component has a `status`, and `OldDateField` is on its way out.',
+    figure: [
+      { shape: 'frame', box: [6, 38, 50, 54] }, { arrow: [88, 65, 62, 65] }, { shape: 'square', box: [92, 42, 46, 46] },
+      { shape: 'circle', box: [96, 4, 32, 32] }, { arrow: [134, 20, 152, 20] }, { shape: 'triangle', box: [156, 4, 36, 32] },
+      { shape: 'bar', box: [94, 100, 42, 14] }, { arrow: [142, 107, 172, 107] },
+    ],
+    aliases: ['Design System', 'Design System Governance', 'Component Documentation Architecture', 'Storybook-Based Component Development', 'Component Catalogue', 'Component Status', 'Deprecating a Component', 'Contribution Model'],
+    category: 'design-systems', classification: 'architecture', difficulty: 'expert', minutes: 35,
+    secondary: ['engineering-practice'], standing: 'recommended', source: { from: 'react' }, reviewed: '2026-12-25', sections: ['discover', 'concept', 'implementation', 'mistakes', 'assessment'],
+    prerequisites: ['Component API Design', 'Tokens and Theming', 'Component Library Architecture', 'ESLint basics'],
+    objectives: ['Decide what belongs in the system, and what stays with one team', 'Give each component a status and a page that is always right', 'Let rules find what goes past the system, know their limits, and take a component out'],
+    related: ['component-library-architecture', 'tokens-and-theming', 'visual-and-accessibility-testing', 'component-variants', 'component-api-design'],
+  },
 ]

@@ -103,6 +103,9 @@ So adding is not always safe: it depends on whether a value goes in or comes out
 - That `files` keeps the sources at home was tried once with `npm pack --dry-run`. How npm answers to two versions of React was not tried.
 - A new value that goes in is, by our advice, the second number, with a word in the notes. The lesson says that this is a decision.
 - TypeScript takes two packages with the same name and version for one, so each package in the tests has a version of its own.
+- **Design System Architecture.** Its samples stand in real folders (`samples/system`, `samples/offices`), and import by relative path. Our own rule against `../` imports is off for them in `eslint.config.mjs`, as for the three lessons of Phase 36.
+- The colour rule of the lesson asks for a space or an end around the colour, so it no longer reports `/help#fade`. It still reports a link to `#cafe`, and the lesson says so.
+- The list of components was tried with `import.meta.glob` in Vitest, which uses Vite. Storybook itself was not started: that it can show stories as pages is from its documentation, as far as known, and was not seen.
 
 ## Left for later
 
@@ -113,6 +116,6 @@ So adding is not always safe: it depends on whether a value goes in or comes out
 ## Tasks
 
 - [x] **1. Component Library Architecture**, with small packages in its tests that are built and used as an app would
-- [ ] **2. Design System Architecture**, with its rules run by ESLint, and its list of components made from real stories
+- [x] **2. Design System Architecture**, with its rules run by ESLint, and its list of components made from real stories
 - [ ] **3. The guide “Headless or pre-styled components”**
 - [ ] **4. Finish.** The path, related lessons, every new screen looked at in both themes and at every width, the full check, documents (PROGRESS, DECISIONS, CURRICULUM, README, and ADDING_A_LESSON when a new trap is found).
