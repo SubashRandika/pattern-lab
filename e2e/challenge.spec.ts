@@ -10,6 +10,8 @@ const wrong = (name: string) => sample(compound, `challenge/wrong/${name}.tsx`)
 
 for (const lesson of challenges) {
   test(`${lesson.id}: the starter fails, the solution passes, and the result is kept`, async ({ page }) => {
+    // The checks run twice, and some of them wait in real time.
+    test.setTimeout(60_000)
     await openChallenge(page, lesson)
     await check(page, /^[0-3] of 7 checks pass/)
     await tryCode(page, solutionOf(lesson), 'All 7 checks pass')
